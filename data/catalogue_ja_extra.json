@@ -12940,5 +12940,23 @@
   74,
   -1,
   "\\bflight\\W*legends\\b"
+ ],
+ "ja:theater-limited-vs-pack-3": [
+  "misty's politoed",
+  3,
+  -1,
+  "\\btheater\\W*limited\\W*vs\\W*pack\\b"
+ ],
+ "ja:p-promos-10": [
+  "ho\\-oh",
+  10,
+  -1,
+  "\\bp\\W*promos\\b"
+ ],
+ "ja:mcdonalds-pokemon-e-minimum-pack-6": [
+  "cyndaquil",
+  6,
+  -1,
+  "\\bmcdonald\\W*s\\W*pok\\W*mon\\W*e\\W*minimum\\W*pack\\b"
  ]
 }
