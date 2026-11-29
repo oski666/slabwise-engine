@@ -5810,19 +5810,20 @@
   "added": "2026-11-08"
  },
  "ja:xy-p-276": {
-  "n": 73,
-  "recognised": 43,
-  "share": 0.589,
-  "contradicting": 0.411,
+  "n": 83,
+  "recognised": 53,
+  "share": 0.639,
+  "contradicting": 0.361,
   "tc_id": "124781",
   "tc_set": "XY Promos",
   "tc_url": "/pokemon/xy-promos-japanese/charizard-ex-276",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "41% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:sm-p-287": {
   "n": 94,
@@ -5885,17 +5886,17 @@
   "added": "2026-11-07"
  },
  "ja:pokemon-vs-91": {
-  "n": 80,
-  "recognised": 30,
-  "share": 0.375,
-  "contradicting": 0.625,
+  "n": 98,
+  "recognised": 28,
+  "share": 0.286,
+  "contradicting": 0.673,
   "tc_id": "129886",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/karens-umbreon-91",
   "tc_type": "base",
   "status": "attesa_coerenza",
-  "detail": "62% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-21",
+  "detail": "67% dei titoli contraddice la carta (al massimo il 40%)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -5930,19 +5931,20 @@
   "added": "2026-11-08"
  },
  "ja:mcdonalds-pokemon-e-minimum-pack-7": {
-  "n": 85,
-  "recognised": 42,
-  "share": 0.494,
-  "contradicting": 0.506,
+  "n": 114,
+  "recognised": 97,
+  "share": 0.851,
+  "contradicting": 0.149,
   "tc_id": "250442",
   "tc_set": "McDonald's Pokémon-e Minimum Pack",
   "tc_url": "/pokemon/mcdonalds-pokemon-e-minimum-pack-japanese/squirtle-7",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "51% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:xy-p-090": {
   "n": 49,
@@ -5960,8 +5962,8 @@
   "added": "2026-11-08"
  },
  "ja:sm-p-397": {
-  "n": 1,
-  "recognised": 1,
+  "n": 4,
+  "recognised": 4,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "122740",
@@ -5969,8 +5971,8 @@
   "tc_url": "/pokemon/sun-moon-promos-japanese/lillie-397",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -6105,7 +6107,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -6276,16 +6278,16 @@
  },
  "ja:bw-p-146": {
   "n": 8,
-  "recognised": 8,
-  "share": 1.0,
-  "contradicting": 0.0,
+  "recognised": 7,
+  "share": 0.875,
+  "contradicting": 0.125,
   "tc_id": "125989",
   "tc_set": "Black & White Promos",
   "tc_url": "/pokemon/black-white-promos-japanese/giratina-ex-146",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -6352,8 +6354,8 @@
   "added": "2026-11-07"
  },
  "ja:sm-p-395": {
-  "n": 1,
-  "recognised": 1,
+  "n": 6,
+  "recognised": 6,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "122738",
@@ -6361,8 +6363,8 @@
   "tc_url": "/pokemon/sun-moon-promos-japanese/acerola-395",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -6412,19 +6414,20 @@
   "added": "2026-11-08"
  },
  "ja:mcdonalds-pokemon-e-minimum-pack-4": {
-  "n": 75,
-  "recognised": 33,
-  "share": 0.44,
-  "contradicting": 0.56,
+  "n": 99,
+  "recognised": 92,
+  "share": 0.929,
+  "contradicting": 0.061,
   "tc_id": "250446",
   "tc_set": "McDonald's Pokémon-e Minimum Pack",
   "tc_url": "/pokemon/mcdonalds-pokemon-e-minimum-pack-japanese/charmander-4",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "56% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:sv-p-289": {
   "n": 745,
@@ -6550,19 +6553,20 @@
   "added": "2026-11-08"
  },
  "ja:theater-limited-vs-pack-12": {
-  "n": 2,
-  "recognised": 2,
-  "share": 1.0,
-  "contradicting": 0.0,
+  "n": 29,
+  "recognised": 28,
+  "share": 0.966,
+  "contradicting": 0.034,
   "tc_id": "237491",
   "tc_set": "Theater Limited VS Pack",
   "tc_url": "/pokemon/theater-limited-vs-pack-japanese/alto-mares-latios-12",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:s-p-189": {
   "n": 66,
@@ -6672,19 +6676,20 @@
   "added": "2026-11-08"
  },
  "ja:theater-limited-vs-pack-11": {
-  "n": 1,
-  "recognised": 1,
-  "share": 1.0,
-  "contradicting": 0.0,
+  "n": 29,
+  "recognised": 28,
+  "share": 0.966,
+  "contradicting": 0.034,
   "tc_id": "237476",
   "tc_set": "Theater Limited VS Pack",
   "tc_url": "/pokemon/theater-limited-vs-pack-japanese/alto-mares-latias-11",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:xy-p-277": {
   "n": 3,
@@ -23429,8 +23434,8 @@
   "added": "2026-11-18"
  },
  "ja:beat-of-the-frontier-78": {
-  "n": 6,
-  "recognised": 6,
+  "n": 7,
+  "recognised": 7,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "126700",
@@ -23438,8 +23443,8 @@
   "tc_url": "/pokemon/beat-of-the-frontier-japanese/rayquaza-c-78",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -38607,7 +38612,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -38915,7 +38920,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -39013,9 +39018,9 @@
   "added": "2026-11-24"
  },
  "ja:pcg-promos-36": {
-  "n": 9,
+  "n": 13,
   "recognised": 9,
-  "share": 1.0,
+  "share": 0.692,
   "contradicting": 0.0,
   "tc_id": 128692,
   "tc_set": "PCG Promos",
@@ -39023,7 +39028,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48448,7 +48453,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48463,7 +48468,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48493,7 +48498,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48508,7 +48513,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48538,7 +48543,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48558,8 +48563,8 @@
   "source": "coda giapponese (D134)"
  },
  "ja:split-earth-36": {
-  "n": 4,
-  "recognised": 4,
+  "n": 5,
+  "recognised": 5,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 129356,
@@ -48567,8 +48572,8 @@
   "tc_url": "/pokemon/split-earth-japanese/jolteon-36",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48583,7 +48588,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48603,8 +48608,8 @@
   "source": "coda giapponese (D134)"
  },
  "ja:plasma-gale-59": {
-  "n": 5,
-  "recognised": 5,
+  "n": 7,
+  "recognised": 7,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 125189,
@@ -48612,8 +48617,8 @@
   "tc_url": "/pokemon/plasma-gale-japanese/lugia-ex-59",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48628,7 +48633,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48674,13 +48679,13 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
  "ja:split-earth-9": {
-  "n": 9,
-  "recognised": 9,
+  "n": 10,
+  "recognised": 10,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 129329,
@@ -48688,8 +48693,8 @@
   "tc_url": "/pokemon/split-earth-japanese/crobat-9",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "detail": "10 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48704,39 +48709,40 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
  "ja:pcg-promos-78": {
-  "n": 0,
-  "recognised": 0,
-  "share": 0.0,
+  "n": 2,
+  "recognised": 2,
+  "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 128734,
   "tc_set": "PCG Promos",
   "tc_url": "/pokemon/pcg-promos-japanese/pichu-bros-78",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
  "ja:mysterious-mountains-47": {
-  "n": 13,
-  "recognised": 13,
+  "n": 16,
+  "recognised": 16,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 129276,
   "tc_set": "Mysterious Mountains",
   "tc_url": "/pokemon/mysterious-mountains-japanese/xatu-47",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "13 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:mysterious-mountains-74": {
   "n": 14,
@@ -48842,7 +48848,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48925,19 +48931,20 @@
   "added": "2026-11-23"
  },
  "ja:dragon-blade-51": {
-  "n": 6,
-  "recognised": 6,
+  "n": 11,
+  "recognised": 11,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 125390,
   "tc_set": "Dragon Blade",
   "tc_url": "/pokemon/dragon-blade-japanese/ho-oh-ex-51",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:sm5m-030": {
   "n": 11,
@@ -49020,8 +49027,8 @@
   "added": "2026-11-23"
  },
  "ja:split-earth-34": {
-  "n": 2,
-  "recognised": 2,
+  "n": 3,
+  "recognised": 3,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 129354,
@@ -49029,15 +49036,15 @@
   "tc_url": "/pokemon/split-earth-japanese/raichu-34",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
  "ja:the-town-on-no-map-12": {
-  "n": 1,
+  "n": 2,
   "recognised": 1,
-  "share": 1.0,
+  "share": 0.5,
   "contradicting": 0.0,
   "tc_id": 129513,
   "tc_set": "The Town on No Map",
@@ -49045,7 +49052,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49065,7 +49072,7 @@
   "source": "coda giapponese (D134)"
  },
  "ja:base-expansion-pack-91": {
-  "n": 3,
+  "n": 2,
   "recognised": 0,
   "share": 0.0,
   "contradicting": 1.0,
@@ -49075,7 +49082,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49095,17 +49102,17 @@
   "source": "coda giapponese (D134)"
  },
  "ja:base-expansion-pack-98": {
-  "n": 24,
+  "n": 25,
   "recognised": 1,
-  "share": 0.042,
-  "contradicting": 0.958,
+  "share": 0.04,
+  "contradicting": 0.96,
   "tc_id": 129715,
   "tc_set": "Base Expansion Pack",
   "tc_url": "/pokemon/base-expansion-pack-japanese/butterfree-98",
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49158,19 +49165,20 @@
   "added": "2026-11-27"
  },
  "ja:magma-vs-aqua-two-ambitions-26": {
-  "n": 6,
-  "recognised": 6,
-  "share": 1.0,
+  "n": 12,
+  "recognised": 10,
+  "share": 0.833,
   "contradicting": 0.0,
   "tc_id": 128918,
   "tc_set": "Magma vs Aqua: Two Ambitions",
   "tc_url": "/pokemon/magma-vs-aqua-two-ambitions-japanese/kabutops-ex-26",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:earths-groudon-ex-constructed-starter-deck-8": {
   "n": 7,
@@ -49183,7 +49191,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49198,7 +49206,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49228,7 +49236,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49243,7 +49251,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49273,7 +49281,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-27",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },

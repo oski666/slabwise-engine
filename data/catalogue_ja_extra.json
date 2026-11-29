@@ -12958,5 +12958,53 @@
   6,
   -1,
   "\\bmcdonald\\W*s\\W*pok\\W*mon\\W*e\\W*minimum\\W*pack\\b"
+ ],
+ "ja:mysterious-mountains-47": [
+  "xatu",
+  47,
+  -1,
+  "\\bmysterious\\W*mountains\\b"
+ ],
+ "ja:dragon-blade-51": [
+  "ho\\-oh\\-ex",
+  51,
+  -1,
+  "\\bdragon\\W*blade\\b"
+ ],
+ "ja:magma-vs-aqua-two-ambitions-26": [
+  "kabutops ex",
+  26,
+  -1,
+  "\\bmagma\\W*vs\\W*aqua\\W*two\\W*ambitions\\b"
+ ],
+ "ja:xy-p-276": [
+  "charizard\\-ex",
+  276,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:mcdonalds-pokemon-e-minimum-pack-7": [
+  "squirtle",
+  7,
+  -1,
+  "\\bmcdonald\\W*s\\W*pok\\W*mon\\W*e\\W*minimum\\W*pack\\b"
+ ],
+ "ja:mcdonalds-pokemon-e-minimum-pack-4": [
+  "charmander",
+  4,
+  -1,
+  "\\bmcdonald\\W*s\\W*pok\\W*mon\\W*e\\W*minimum\\W*pack\\b"
+ ],
+ "ja:theater-limited-vs-pack-12": [
+  "alto mare's latios",
+  12,
+  -1,
+  "\\btheater\\W*limited\\W*vs\\W*pack\\b"
+ ],
+ "ja:theater-limited-vs-pack-11": [
+  "alto mare's latias",
+  11,
+  -1,
+  "\\btheater\\W*limited\\W*vs\\W*pack\\b"
  ]
 }
