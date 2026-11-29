@@ -8638,5 +8638,95 @@
    2018,
    2019
   ]
+ ],
+ "pl3-20": [
+  "charizard g",
+  "\\bsupreme\\W*(?:(?:of|the|and)\\W*)?victors\\b",
+  20,
+  [
+   2009,
+   2010
+  ]
+ ],
+ "ex11-7": [
+  "jolteon",
+  "\\bdelta\\W*(?:(?:of|the|and)\\W*)?species\\b",
+  7,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex7-46": [
+  "rocket's meowth",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  46,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "xyp-XY141": [
+  "rayquaza",
+  "\\bpromo",
+  "xy141",
+  [
+   2013,
+   2014
+  ]
+ ],
+ "ex7-70": [
+  "psyduck",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  70,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "neo2-8": [
+  "politoed",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?discovery\\b",
+  8,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "sm9-169": [
+  "(?:latias\\s*(?:&|and)\\s*latios|latios\\s*(?:&|and)\\s*latias) gx",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?up\\b",
+  169,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "base2-2": [
+  "electrode",
+  "\\bjungle\\b",
+  2,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "neo2-6": [
+  "kabutops",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?discovery\\b",
+  6,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "base2-14": [
+  "victreebel",
+  "\\bjungle\\b",
+  14,
+  [
+   1999,
+   2000
+  ]
  ]
 }

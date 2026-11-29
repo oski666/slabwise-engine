@@ -40693,22 +40693,6 @@
   "img_url": "https://images.tcgcharts.com/pokemon/gem-pack-vol-3/0307.webp"
  },
  {
-  "id": "ja:beat-of-the-frontier-78",
-  "en": "pl3-8",
-  "en_same": true,
-  "en_check": "illustrazione uguale (distanza 43/256, §67b M0, D307)",
-  "lang": "ja",
-  "n": "Rayquaza C (giapponese)",
-  "no": "78",
-  "set": "Beat of the Frontier",
-  "set_en": "Beat of the Frontier",
-  "source": "TCGdex ja",
-  "added": "D158",
-  "img": "file:img/ja_beat-of-the-frontier-78.webp",
-  "img_url": "https://images.tcgcharts.com/pokemon/beat-of-the-frontier-japanese/78-large.webp",
-  "pending": true
- },
- {
   "id": "ja:mcdonalds-pokemon-e-minimum-pack-18",
   "en": null,
   "en_same": null,
@@ -41766,5 +41750,40 @@
   "set_en": "Cold Flare",
   "source": "TCGdex ja",
   "added": "D134"
+ },
+ {
+  "id": "ja:s12-105",
+  "en": "xy6-61",
+  "en_same": false,
+  "en_check": "illustrazione diversa (distanza 124/256)",
+  "en_ext": null,
+  "lang": "ja",
+  "n": "スカタンクV",
+  "no": "105",
+  "set": "パラダイムトリガー",
+  "tot": 98,
+  "r": null,
+  "ill": "5ban Graphics",
+  "set_en": "The Best of XY",
+  "source": "TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_s12-105.webp",
+  "img_url": "https://assets.tcgdex.net/ja/S/S12/105/high.webp"
+ },
+ {
+  "id": "ja:beat-of-the-frontier-78",
+  "en": "pl3-8",
+  "en_same": true,
+  "en_check": "illustrazione uguale (distanza 43/256, §67b M0, D307)",
+  "lang": "ja",
+  "n": "Rayquaza C (giapponese)",
+  "no": "78",
+  "set": "Beat of the Frontier",
+  "set_en": "Beat of the Frontier",
+  "source": "TCGdex ja",
+  "added": "D158",
+  "img": "file:img/ja_beat-of-the-frontier-78.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/beat-of-the-frontier-japanese/78-large.webp",
+  "pending": true
  }
 ]
