@@ -13006,5 +13006,35 @@
   11,
   -1,
   "\\btheater\\W*limited\\W*vs\\W*pack\\b"
+ ],
+ "ja:mcdonalds-pokemon-e-minimum-pack-14": [
+  "slowpoke",
+  14,
+  -1,
+  "\\bmcdonald\\W*s\\W*pok\\W*mon\\W*e\\W*minimum\\W*pack\\b"
+ ],
+ "ja:vending-machine-series-1-blue-78": [
+  "rapidash",
+  78,
+  -1,
+  "\\bvending\\W*machine\\W*series\\W*1\\W*blue\\b"
+ ],
+ "ja:gold-silver-to-a-new-world-159": [
+  "croconaw",
+  159,
+  -1,
+  "(?:\\b(?:neo\\W*genesis|neo\\W*1|gold\\W*silver|gold\\W*silver\\W*to\\W*a\\W*new\\W*world)\\b|金、?・?銀、?・?新世界へ)"
+ ],
+ "ja:leaders-stadium-73": [
+  "misty's tentacruel",
+  73,
+  -1,
+  "(?:\\b(?:gym\\W*heroes|gym\\W*1|leaders?\\W*stadium|leaders\\W*stadium)\\b|リーダーズスタジアム)"
+ ],
+ "ja:cold-flare-62": [
+  "white kyurem\\-ex",
+  62,
+  -1,
+  "\\bcold\\W*flare\\b"
  ]
 }

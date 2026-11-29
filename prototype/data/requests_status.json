@@ -6692,8 +6692,8 @@
   "added": "2026-11-29"
  },
  "ja:xy-p-277": {
-  "n": 3,
-  "recognised": 3,
+  "n": 2,
+  "recognised": 2,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "124782",
@@ -6701,8 +6701,8 @@
   "tc_url": "/pokemon/xy-promos-japanese/giovannis-scheme-277",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -6778,7 +6778,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -6828,17 +6828,17 @@
   "added": "2026-11-12"
  },
  "ja:pokemon-vs-97": {
-  "n": 90,
-  "recognised": 31,
-  "share": 0.344,
-  "contradicting": 0.656,
+  "n": 93,
+  "recognised": 13,
+  "share": 0.14,
+  "contradicting": 0.849,
   "tc_id": "129892",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/lances-charizard-97",
   "tc_type": "base",
   "status": "attesa_coerenza",
-  "detail": "66% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-21",
+  "detail": "85% dei titoli contraddice la carta (al massimo il 40%)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -7297,17 +7297,17 @@
   "added": "2026-11-07"
  },
  "ja:xy-p-274": {
-  "n": 6,
+  "n": 7,
   "recognised": 4,
-  "share": 0.667,
-  "contradicting": 0.167,
+  "share": 0.571,
+  "contradicting": 0.286,
   "tc_id": "124779",
   "tc_set": "XY Promos",
   "tc_url": "/pokemon/xy-promos-japanese/poncho-wearing-pikachu-274",
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -7372,17 +7372,17 @@
   "added": "2026-11-08"
  },
  "ja:pokemon-vs-21": {
-  "n": 62,
-  "recognised": 15,
-  "share": 0.242,
-  "contradicting": 0.758,
+  "n": 64,
+  "recognised": 6,
+  "share": 0.094,
+  "contradicting": 0.844,
   "tc_id": "129816",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/mortys-gengar-21",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "15 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -7492,19 +7492,20 @@
   "added": "2026-11-12"
  },
  "ja:mcdonalds-pokemon-e-minimum-pack-14": {
-  "n": 70,
-  "recognised": 30,
-  "share": 0.429,
-  "contradicting": 0.571,
+  "n": 97,
+  "recognised": 91,
+  "share": 0.938,
+  "contradicting": 0.041,
   "tc_id": "250454",
   "tc_set": "McDonald's Pokémon-e Minimum Pack",
   "tc_url": "/pokemon/mcdonalds-pokemon-e-minimum-pack-japanese/slowpoke-14",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "57% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:xy-p-275": {
   "n": 8,
@@ -43529,19 +43530,20 @@
   "added": "2026-11-21"
  },
  "ja:vending-machine-series-1-blue-78": {
-  "n": 9,
-  "recognised": 8,
-  "share": 0.889,
+  "n": 16,
+  "recognised": 15,
+  "share": 0.938,
   "contradicting": 0.0,
   "tc_id": "130649",
   "tc_set": "Vending Machine Series 1 (Blue)",
   "tc_url": "/pokemon/vending-machine-series-1-blue-japanese/rapidash-78",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:split-earth-37": {
   "n": 19,
@@ -43608,19 +43610,20 @@
   "added": "2026-11-21"
  },
  "ja:gold-silver-to-a-new-world-159": {
-  "n": 9,
-  "recognised": 9,
+  "n": 13,
+  "recognised": 13,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "130267",
   "tc_set": "Gold, Silver, to a New World...",
   "tc_url": "/pokemon/gold-silver-to-a-new-world-japanese/croconaw-159",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:crimson-haze-77": {
   "n": 19,
@@ -43655,17 +43658,17 @@
   "added": "2026-11-21"
  },
  "ja:pokemon-vs-72": {
-  "n": 27,
-  "recognised": 3,
-  "share": 0.111,
-  "contradicting": 0.889,
+  "n": 35,
+  "recognised": 6,
+  "share": 0.171,
+  "contradicting": 0.829,
   "tc_id": "129867",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/wills-slowbro-72",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -43702,19 +43705,20 @@
   "added": "2026-11-21"
  },
  "ja:leaders-stadium-73": {
-  "n": 6,
-  "recognised": 6,
+  "n": 22,
+  "recognised": 22,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "130473",
   "tc_set": "Leaders' Stadium",
   "tc_url": "/pokemon/leaders-stadium-japanese/mistys-tentacruel-73",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:vending-machine-series-1-blue-40": {
   "n": 13,
@@ -43845,8 +43849,8 @@
   "added": "2026-11-21"
  },
  "ja:sm-p-247": {
-  "n": 7,
-  "recognised": 7,
+  "n": 6,
+  "recognised": 6,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "122590",
@@ -43854,8 +43858,8 @@
   "tc_url": "/pokemon/sun-moon-promos-japanese/eevee-247",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -43940,8 +43944,8 @@
   "added": "2026-11-21"
  },
  "ja:emerald-break-88": {
-  "n": 8,
-  "recognised": 8,
+  "n": 9,
+  "recognised": 9,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "123890",
@@ -43949,8 +43953,8 @@
   "tc_url": "/pokemon/emerald-break-japanese/winona-88",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -44003,19 +44007,20 @@
   "added": "2026-11-21"
  },
  "ja:cold-flare-62": {
-  "n": 9,
-  "recognised": 9,
+  "n": 11,
+  "recognised": 11,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "125271",
   "tc_set": "Cold Flare",
   "tc_url": "/pokemon/cold-flare-japanese/white-kyurem-ex-62",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-11-29",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-11-29"
  },
  "ja:vstar-universe-230": {
   "n": 65,
@@ -44258,17 +44263,17 @@
   "added": "2026-11-21"
  },
  "ja:xy-p-075": {
-  "n": 4,
-  "recognised": 4,
-  "share": 1.0,
-  "contradicting": 0.0,
+  "n": 6,
+  "recognised": 5,
+  "share": 0.833,
+  "contradicting": 0.167,
   "tc_id": "124580",
   "tc_set": "XY Promos",
   "tc_url": "/pokemon/xy-promos-japanese/charizard-ex-75",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-21",
+  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-11-29",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
