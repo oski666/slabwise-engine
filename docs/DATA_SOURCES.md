@@ -256,6 +256,16 @@ Ricerca del 3 novembre 2026 (Oscar ha segnalato Traded).
 | A cosa serve | leggere i titoli delle vendite giapponesi che scrivono il nome in katakana ("リザードン", "ピカチュウ"): il motore aggiunge al titolo il nome inglese prima del riconoscimento (D237, protocollo §47) |
 | Rischi | errori o nomi mancanti nel file (le specie nuove arrivano con qualche ritardo); un nome giapponese contenuto in un altro ("ミュウ" in "ミュウツー"): si sceglie sempre il nome più lungo; i nomi sono marchi di Nintendo, usati solo per riconoscere i titoli e non pubblicati come contenuto |
 
+## The Art of Pokémon (artofpkm.com): immagini delle carte giapponesi, con il benestare del gestore (D351)
+
+| Cosa | Dettaglio |
+|---|---|
+| Benestare | risposta del gestore (@pkm_jp) a Oscar del 30 novembre 2026: le immagini non sono sue, quindi possiamo usarle come vogliamo |
+| Chi sono | archivio fatto da un appassionato con le illustrazioni di circa 23.000 carte giapponesi, ordinate per espansione, Pokémon e illustratore; nessuna API, condizioni d'uso o contatto sul sito; il robots.txt lascia leggere le pagine delle carte |
+| Cosa ci serve | solo le immagini delle stampe giapponesi del catalogo che non hanno una foto (195 su 2.189 il 30 novembre 2026) |
+| Rischi | le immagini restano di The Pokémon Company e degli illustratori: valgono le stesse regole delle altre immagini delle carte del sito; pagine non documentate che possono cambiare; abbinamento alla stampa giusta (set e numero) da controllare a mano su un campione prima di pubblicare |
+| Regole | lettura lenta (una pagina ogni 4 s o più), solo le carte che ci mancano, una volta; immagini salvate come le altre in `prototype/v7/img/`; sul sito la fonte non si nomina (D108) |
+
 ## Dove stanno i dati grezzi (D163)
 
 Il repository `slabwise-engine` è pubblico. I dati grezzi delle fonti (tcgcharts: vendite, schede, storico, popolazioni; Alt; Pokecolor; base delle vendite; cert delle aste) non si redistribuiscono e stanno nel repository privato `slabwise-data`, con gli stessi percorsi; l'elenco è in `.github/private-paths.txt`. Le corse li scaricano e li salvano con `.github/actions/private-data`.
