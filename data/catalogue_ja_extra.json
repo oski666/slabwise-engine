@@ -13042,5 +13042,47 @@
   105,
   98,
   "\\bbest\\W*xy\\b"
+ ],
+ "ja:shining-legends-80": [
+  "mewtwo\\-gx",
+  80,
+  -1,
+  "(?:\\b(?:shining\\W*legends|sm3\\+|shining\\W*legends)\\b)"
+ ],
+ "ja:p-promos-22": [
+  "wooper",
+  22,
+  -1,
+  "\\bp\\W*promos\\b"
+ ],
+ "ja:psycho-drive-54": [
+  "kyogre\\-ex",
+  54,
+  -1,
+  "\\bpsycho\\W*drive\\b"
+ ],
+ "ja:vending-machine-series-3-green-117": [
+  "seadra",
+  117,
+  -1,
+  "\\bvending\\W*machine\\W*series\\W*3\\W*green\\b"
+ ],
+ "ja:mcdonalds-pokemon-e-minimum-pack-5": [
+  "vulpix",
+  5,
+  -1,
+  "\\bmcdonald\\W*s\\W*pok\\W*mon\\W*e\\W*minimum\\W*pack\\b"
+ ],
+ "ja:sun-moon-family-pokemon-card-game-26": [
+  "mew",
+  26,
+  -1,
+  "\\bsun\\W*moon\\W*family\\W*game\\b"
+ ],
+ "ja:xy-p-257": [
+  "m salamence\\-ex",
+  257,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
  ]
 }
