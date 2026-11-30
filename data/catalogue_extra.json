@@ -8728,5 +8728,104 @@
    1999,
    2000
   ]
+ ],
+ "neo1-10": [
+  "meganium",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?genesis\\b",
+  10,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base2-27": [
+  "snorlax",
+  "\\bjungle\\b",
+  27,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "neo1-8": [
+  "kingdra",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?genesis\\b",
+  8,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "gym1-2": [
+  "brock's rhydon",
+  "\\bgym\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  2,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base1-18": [
+  "dragonair",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  18,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "base5-22": [
+  "dark dragonite",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\b",
+  22,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base5-13": [
+  "dark vileplume",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\b",
+  13,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "gym2-10": [
+  "koga's ditto",
+  "\\bgym\\W*(?:(?:of|the|and)\\W*)?challenge\\b",
+  10,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "neo2-4": [
+  "houndoom",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?discovery\\b",
+  4,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "ecard3-84": [
+  "pikachu",
+  "\\bskyridge\\b",
+  84,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex2-24": [
+  "umbreon",
+  "\\bsandstorm\\b",
+  24,
+  [
+   2003,
+   2004
+  ]
  ]
 }
