@@ -1232,3 +1232,21 @@ Non cambia i valori: decide quali voti mostrano l'avviso. Criteri come in D349, 
 
 Se A1 o A2 non passano, le soglie non si toccano dopo aver visto i risultati: si registra un §72b.
 
+## §73 (registrato il 30 novembre 2026, prima della misura). Vendite sospette: titoli, isolate, ordine dei voti (D350)
+
+**A. Titoli che dicono un'altra carta o un altro voto.** Una vendita PSA di una carta del catalogo si esclude quando il titolo contiene: un voto PSA scritto diverso da quello assegnato (`PSA 9` su una vendita PSA 10, e così per ogni voto); `japanese`, `japan`, `jpn` o `jp` su una carta inglese; `celebrations` su una carta che non è di Celebrations; `lot`, `bundle`, `x2`…`x9` o `N cards`; il nome di un altro ente (CGC, BGS, Beckett, TAG, ACE) seguito da un voto, oltre a quanto già toglie il §66.
+- **A1.** 60 vendite escluse prese a caso e lette: almeno 57 non sono della carta o del voto a cui erano assegnate (95%, come §71).
+- **A2.** Nessuna carta perde più del 10% delle sue vendite PSA dell'ultimo anno; oltre, quella carta si guarda a mano prima di adottare.
+
+**B. Sospette isolate.** Una sospetta (§61) è isolata se non ha, nella stessa carta, voto e direzione (sopra o sotto), un'altra sospetta entro 28 giorni con prezzo tra la metà e il doppio. Le isolate escono dalla revisione e restano al modello.
+- **B1.** Tra le sospette misurate dal motore nella ricostruzione (fino a 150), almeno il 95% delle isolate ha probabilità di essere genuina sotto 0,2.
+
+**D. Ordine dei voti e vendite ripetute.** (1) Il valore di un voto che scende sotto il 70% del valore del voto PSA subito più basso della stessa carta non si pubblica: resta quello della settimana prima, con "da verificare". (2) Vendite della stessa carta e voto con lo stesso titolo e lo stesso prezzo entro 7 giorni contano come una sola.
+- **D1.** Sui casi noti: con i dati del 30 novembre (prima dell'esclusione a mano) il PSA 10 del Charizard Base Set (base1-4) non scende sotto il PSA 9.
+- **D2.** Errore mediano sulla vendita successiva (metrica del protocollo) non peggiore di oltre 1% in nessuna fascia di liquidità rispetto al motore attuale (P12).
+- **D3.** Voti fermati da (1) al massimo il 2% dei voti pubblicati.
+
+**Revisione.** Ogni lunedì una issue nuova nel repository privato con le 10 sospette dei gruppi C e D che spostano di più un valore di oggi, con il link all'annuncio. Le decisioni vanno nel registro delle eccezioni (D275).
+
+Le soglie non si cambiano dopo aver visto i risultati: se un criterio non passa si registra un §73b.
+
