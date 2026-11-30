@@ -1221,3 +1221,14 @@ La correzione (ripresa settimana per settimana, carte base prima delle stampe) t
 **Criteri.** Q1: delle vendite tolte (tutte se sono al massimo 60, altrimenti 60 a caso), lette a mano, almeno il 95% non è della carta a cui erano assegnate. Q2: nessuna carta del sito perde più del 20% delle sue vendite PSA dell'ultimo anno.
 
 **Esito §71 (28 novembre 2026): superato.** Sullo storico e sulle vendite recenti delle carte inglesi la regola toglie 146 vendite. Q1: 60 prese a caso e lette: 57 non sono della carta a cui erano assegnate (Ancient Mew promo del film finito sui Mew e Mewtwo promo e sul Mewtwo di Base Set 2, l'inserto "Catch Mew!"), 3 sì: tre promo vendute con il loro inserto (Snorlax svp-051 "ETB Insert", Pikachu Van Gogh svp-085 "With Insert Card", Charizard V SWSH050 "Holo Insert"); 57/60 = 95%, la soglia. Q2: la carta che perde di più è Mewtwo di Base Set 2 con il 7,2% delle vendite PSA dell'anno (6 su 83). Le tre promo con inserto restano un difetto noto: una regola che tolga "insert" solo quando non è la promo stessa va registrata a parte.
+
+## §72 (registrato il 30 novembre 2026, prima della misura). Allerta prezzo (D349)
+
+Non cambia i valori: decide quali voti mostrano l'avviso. Criteri come in D349, fissati qui prima di contare le carte: valore della settimana, o una vendita, oltre 3 volte o sotto un terzo del valore di 8 settimane prima; al massimo 5 vendite sopra il livello vecchio, oppure più della metà del salto su case d'asta; spenta dopo 8 settimane con almeno 5 vendite e meno del 30% di variazione; "corsa rientrata" sotto la metà del picco, per 8 settimane.
+
+- **A1 (precisione).** 30 voti in allerta presi a caso e letti a mano (vendite, sedi, titoli): almeno 24 su 30 devono essere movimenti che un collezionista chiamerebbe anomali (corsa su poche vendite, vendite strane, crollo su poche vendite).
+- **A2 (misura).** Voti in allerta al massimo il 5% dei voti pubblicati: oltre, l'avviso non distingue più.
+- **A3 (casi noti).** L'allerta si accende sui voti PSA 10 di Team Aqua's Kyogre EX (dc1-6), Team Magma's Groudon EX (dc1-15), Charizard G LV.X (dpp-DP45) e Charizard Base Set (base1-4) con i dati del 30 novembre.
+
+Se A1 o A2 non passano, le soglie non si toccano dopo aver visto i risultati: si registra un §72b.
+
