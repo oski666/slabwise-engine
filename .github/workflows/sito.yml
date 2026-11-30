@@ -44,7 +44,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 210            # D227: a slow day never leaves the site without values; 16 Nov: a full rebuild now takes ~2.5 hours
+    timeout-minutes: 350            # D227: a slow day never leaves the site without values; 16 Nov: a full rebuild took ~2.5 hours with 1.370 cards; 30 Nov: 3.300 cards and 3,4 million sales, the full rebuild of 1 Dec gets the job maximum (360) minus margin
     env:
       HAS_EBAY: ${{ secrets.EBAY_CLIENT_ID != '' }}
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
