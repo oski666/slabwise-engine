@@ -13084,5 +13084,11 @@
   257,
   -1,
   "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:gift-box-mew-lucario-mightyena-quarter-deck-5": [
+  "mightyena ex",
+  5,
+  -1,
+  "\\bgift\\W*box\\W*mew\\W*lucario\\W*mightyena\\W*quarter\\W*deck\\b"
  ]
 }
