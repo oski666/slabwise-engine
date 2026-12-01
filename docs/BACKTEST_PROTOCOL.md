@@ -1263,6 +1263,13 @@ Sul §72b cambiano tre cose:
 
 Misure e soglie del §72b invariate: A1 almeno 24 su 30 a caso (seme 72), A2 al massimo il 5%, A3 accesa su dc1-6, dc1-15 e dpp-DP45 (accesa o rientrata). Se non passa, l'allerta non va sul sito.
 
+### §72c, esito (1° dicembre 2026, dati del sito del 30 novembre)
+
+- **A2 passa**: 324 voti su 12.776 (2,5%), 267 carte; 271 accese, 53 rientrate.
+- **A1 passa**: 28 su 30 letti a mano (seme 72); fuori: Raichu Classic PSA 10 (valore di partenza vecchio e alto, vendite regolari) e Mewtwo Melee PSA 10 (partenza da una settimana isolata bassa).
+- **A3 non passa**: accesa su dc1-15 e dpp-DP45, spenta su dc1-6. Le cinque vendite alte del Kyogre (fra 192.000 e 384.000 $) il modello le ha tutte messe da parte (attendibilità 0) e il valore è tornato a 4.125 $: per la regola 3 non c'è nessuna vendita creduta oltre il livello vecchio.
+- Come registrato, l'allerta non va sul sito; decide Oscar.
+
 ## §73 (registrato il 30 novembre 2026, prima della misura). Vendite sospette: titoli, isolate, ordine dei voti (D350)
 
 **A. Titoli che dicono un'altra carta o un altro voto.** Una vendita PSA di una carta del catalogo si esclude quando il titolo contiene: un voto PSA scritto diverso da quello assegnato (`PSA 9` su una vendita PSA 10, e così per ogni voto); `japanese`, `japan`, `jpn` o `jp` su una carta inglese; `celebrations` su una carta che non è di Celebrations; `lot`, `bundle`, `x2`…`x9` o `N cards`; il nome di un altro ente (CGC, BGS, Beckett, TAG, ACE) seguito da un voto, oltre a quanto già toglie il §66.

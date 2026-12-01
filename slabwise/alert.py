@@ -27,7 +27,7 @@ def grade_alert(hist, sales, asof=None):
     if len(h) <= WEEKS:
         return None
     asof = _d(asof or h[-1][0])
-    start = asof - timedelta(weeks=26)                     # a run older than half a year is history, not news
+    start = asof - timedelta(weeks=WEEKS)                  # §72c: only runs that started in the last 8 weeks, off 8 weeks later
     trig = None
     for i in range(WEEKS, len(h)):
         d1 = _d(h[i][0])
@@ -40,6 +40,8 @@ def grade_alert(hist, sales, asof=None):
         up = max(hit) / ref > JUMP
         beyond = [s for s in sales if d0 < _d(s["date"]) <= d1 and (s["price"] > ref if up else s["price"] < ref)]
         auc = sum(1 for s in beyond if s.get("venue") == AUCTION)
+        if not any((s.get("pgen") is None or s["pgen"] >= 0.5) for s in beyond):
+            continue                                       # §72c: at least one sale the model believes, beyond the old level
         if len(beyond) <= FEW or auc * 2 > len(beyond):
             trig = dict(i=i, since=h[i][0], ref=round(ref, 2), up=up, sales=len(beyond), auctions=auc)
     if not trig:
