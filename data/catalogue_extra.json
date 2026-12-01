@@ -8827,5 +8827,194 @@
    2003,
    2004
   ]
+ ],
+ "ecard3-100": [
+  "snorlax",
+  "\\bskyridge\\b",
+  100,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex7-19": [
+  "dark tyranitar",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  19,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex7-36": [
+  "dark gyarados",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  36,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "svp-124": [
+  "iono",
+  "\\bpromo",
+  124,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "ex13-24": [
+  "mewtwo",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  24,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex10-4": [
+  "feraligatr",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  4,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex8-16": [
+  "deoxys",
+  "\\bdeoxys\\b",
+  16,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex14-14": [
+  "blastoise",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  14,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex14-28": [
+  "venusaur",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  28,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex9-2": [
+  "deoxys",
+  "\\bemerald\\b",
+  2,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ecard1-48": [
+  "gengar",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  48,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex8-8": [
+  "gyarados",
+  "\\bdeoxys\\b",
+  8,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ecard1-43": [
+  "dragonite",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  43,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "bw4-96": [
+  "kyurem\\-ex",
+  "\\bnext\\W*(?:(?:of|the|and)\\W*)?destinies\\b",
+  96,
+  [
+   2012,
+   2013
+  ]
+ ],
+ "hgss4-102": [
+  "(?:palkia\\s*(?:&|and)\\s*dialga|dialga\\s*(?:&|and)\\s*palkia) legend",
+  "\\btriumphant\\b",
+  102,
+  [
+   2010,
+   2011
+  ]
+ ],
+ "np-21": [
+  "jirachi",
+  "\\bpromo",
+  21,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "swsh1-206": [
+  "snorlax vmax",
+  "\\bsword\\W*(?:(?:of|the|and)\\W*)?shield\\b",
+  206,
+  [
+   2020,
+   2021
+  ]
+ ],
+ "ex6-15": [
+  "snorlax",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  15,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex12-85": [
+  "banette ex",
+  "\\blegend\\W*(?:(?:of|the|and)\\W*)?maker\\b",
+  85,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "col1-19": [
+  "palkia",
+  "\\bcall\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  19,
+  [
+   2011,
+   2012
+  ]
+ ],
+ "ex11-18": [
+  "vaporeon",
+  "\\bdelta\\W*(?:(?:of|the|and)\\W*)?species\\b",
+  18,
+  [
+   2005,
+   2006
+  ]
  ]
 }
