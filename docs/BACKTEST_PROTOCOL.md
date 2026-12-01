@@ -1232,6 +1232,21 @@ Non cambia i valori: decide quali voti mostrano l'avviso. Criteri come in D349, 
 
 Se A1 o A2 non passano, le soglie non si toccano dopo aver visto i risultati: si registra un §72b.
 
+### §72, esito della prima misura (1° dicembre 2026, dati del sito del 30 novembre)
+
+- **A2 non passa**: 1.586 voti in allerta su 12.776 pubblicati (12,4%, soglia 5%), su 1.014 carte; 1.448 accese, 138 "corsa rientrata".
+- **A3**: accesa su dc1-6 (rientrata), dc1-15, dpp-DP45 e base1-4. Su base1-4 la accende una vendita sola a 156 $, non il valore.
+- Diagnosi: 850 allerte su 1.586 nascono da una vendita isolata fuori banda mentre il valore della settimana non si è mai mosso di 3 volte; quelle vendite le pesa già il modello (§61) e le revisioni del D350. 377 allerte sono su voti sotto i 100 $.
+- A1 non misurato: con A2 fallito le soglie non si toccano; si registra il §72b.
+
+## §72b (registrato il 1° dicembre 2026, prima della nuova misura). Allerta prezzo solo sul valore
+
+Cambia due cose del §72; il resto (8 settimane, 5 vendite, metà d'asta, spegnimento, corsa rientrata) resta uguale.
+1. Accende l'allerta solo il **valore della settimana** oltre 3 volte o sotto un terzo del valore di 8 settimane prima, non una vendita sola: una vendita isolata è compito delle vendite sospette (D350) e del bollettino (H2–H4).
+2. Solo voti che, al picco o al valore di partenza, valgono almeno **100 $**: sotto, un salto di 3 volte è di poche decine di dollari e non è il movimento che un creator mostrerebbe.
+
+Misure come nel §72: **A1** almeno 24 su 30 a caso; **A2** al massimo il 5% dei voti pubblicati; **A3** accesa su dc1-6, dc1-15 e dpp-DP45 (il Charizard Base Set esce dal caso noto: il suo valore non si è mosso, le vendite basse sono state escluse a mano il 30/11, D350). Se A1 o A2 non passano, l'allerta non va sul sito e si torna da Oscar.
+
 ## §73 (registrato il 30 novembre 2026, prima della misura). Vendite sospette: titoli, isolate, ordine dei voti (D350)
 
 **A. Titoli che dicono un'altra carta o un altro voto.** Una vendita PSA di una carta del catalogo si esclude quando il titolo contiene: un voto PSA scritto diverso da quello assegnato (`PSA 9` su una vendita PSA 10, e così per ogni voto); `japanese`, `japan`, `jpn` o `jp` su una carta inglese; `celebrations` su una carta che non è di Celebrations; `lot`, `bundle`, `x2`…`x9` o `N cards`; il nome di un altro ente (CGC, BGS, Beckett, TAG, ACE) seguito da un voto, oltre a quanto già toglie il §66.
