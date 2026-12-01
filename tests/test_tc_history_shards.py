@@ -25,3 +25,13 @@ def test_merge_writes_year_shards_and_load_reads_them(tmp_path):
     got = sorted((r["card"], r["sale_id"], r["price_cents"]) for r in tc_history.load(str(tmp_path)))
     assert got == [("a", 0, 100), ("a", 1, 100), ("a", 2, 100), ("a", 3, 100), ("a", 4, 150), ("b", 9, 5)]
     assert json.load(gzip.open(tmp_path / "history.json.gz", "rt"))[-1]["sold_date"] < "2024"
+
+
+def test_market_titles_d353():
+    from slabwise.sources.tcgcharts_merge import market_title_ok, _snk_en_ok
+    assert market_title_ok("ブラッキーVMAX CSR S8b 245/184 PSA9", "ja:vmax-climax-245", 9)
+    assert not market_title_ok("ポケモンカード ムサシとコジロウ SR PSA10", "ja:sm10b-062", 10)
+    assert market_title_ok("PSA8 やさしいウインディ LV.47 HP100 ポケモンカード 旧裏 NEO4 #59", "ja:darkness-and-to-light-59", 8)
+    assert not market_title_ok("PSA9 コダック AR 175/165 PSA10", "ja:sv2a-175", 9)
+    assert _snk_en_ok('Iono SIR [PAL EN 269/193](Scarlet & Violet "Paldea Evolved")', "sv02-269")
+    assert not _snk_en_ok('Iono SIR [PAL EN 268/193]', "sv02-269")

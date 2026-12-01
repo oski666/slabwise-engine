@@ -1259,3 +1259,8 @@ Le vendite di queste piattaforme lette da tcgcharts entrano con i controlli del 
 
 Le soglie non si cambiano dopo aver visto i risultati.
 
+**Esito parziale §74 (1° dicembre 2026, codice dietro `SLABWISE_TC_MORE=1`, spento).** Vendite che passano i controlli sulle carte del catalogo: Mercari 3.587 su 4.434, Yahoo! Auctions 769 su 913, PokeColor 1.056 su 1.096 (+ HK 35 su 35), SNKRDUNK sulle inglesi 108 su 111.
+- **M1: passato, 60 su 60.** Campione con seme 74, 15 per piattaforma, letto a mano: tutte della carta e del voto giusti (`/home/claude/work/m1.json` nella sessione).
+- **M2: passato in prima stima.** Mediana del rapporto tra prezzo e valore pubblicato della stessa carta e voto alla data (valori del sito che non contengono queste piattaforme): Mercari 0,90, Yahoo! Auctions 0,88, PokeColor 0,80, PokeColor HK 0,77, SNKRDUNK inglesi 0,98; tutte tra 0,6 e 1,4.
+- **M3: da fare** con il backtest su GitHub.
+
