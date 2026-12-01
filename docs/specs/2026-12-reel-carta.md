@@ -12,6 +12,7 @@ Oscar: il creator «deve poter avere accesso a tutte le carte e… una master ba
   - la popolazione PSA del voto;
   - la gemella giapponese, se c'è;
   - l'allerta prezzo (D349), se è accesa;
+  - il valore del personaggio: quanto valgono in tutto le copie PSA di quel Pokémon (valore per popolazione, sommato su tutte le sue carte del sito) e quale carta pesa di più (Oscar, 1/12: "non si riesce a inserire nel famoso pacchetto…?");
   - una domanda finale.
 - Il copione e la voce, scritti dalle stesse parti del copione del pacchetto, in euro.
 - Le scene con numeri dubbi seguono le regole delle storie: una carta rossa nel bollettino porta l'avviso «Da controllare a mano prima di pubblicare».

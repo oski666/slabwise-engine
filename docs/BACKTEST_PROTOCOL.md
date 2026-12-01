@@ -1247,6 +1247,13 @@ Cambia due cose del §72; il resto (8 settimane, 5 vendite, metà d'asta, spegni
 
 Misure come nel §72: **A1** almeno 24 su 30 a caso; **A2** al massimo il 5% dei voti pubblicati; **A3** accesa su dc1-6, dc1-15 e dpp-DP45 (il Charizard Base Set esce dal caso noto: il suo valore non si è mosso, le vendite basse sono state escluse a mano il 30/11, D350). Se A1 o A2 non passano, l'allerta non va sul sito e si torna da Oscar.
 
+### §72b, esito (1° dicembre 2026, dati del sito del 30 novembre; codice `slabwise/alert.py`, non collegato al sito)
+
+- **A2 passa**: 587 voti su 12.776 (4,6%), su 391 carte; 495 accese, 92 rientrate.
+- **A3 passa**: accesa su dc1-15 e dpp-DP45, "rientrata" su dc1-6.
+- **A1 non passa: 21 su 30** (soglia 24). I 9 casi che un collezionista non chiamerebbe anomali: 8 sono stampe giapponesi; 6 hanno 0 o 1 vendita oltre il livello vecchio (il valore si è mosso trascinato dagli altri voti o dalla gemella, non da vendite); 4 sono corse partite fra giugno e agosto, su carte che non arrivano mai a 5 vendite in 8 settimane e quindi non si spengono; in altri il valore di partenza è una settimana isolata molto più bassa delle vicine. Campione con seme 72, letto a mano il 1° dicembre.
+- Come da §72b l'allerta non va sul sito; si torna da Oscar.
+
 ## §73 (registrato il 30 novembre 2026, prima della misura). Vendite sospette: titoli, isolate, ordine dei voti (D350)
 
 **A. Titoli che dicono un'altra carta o un altro voto.** Una vendita PSA di una carta del catalogo si esclude quando il titolo contiene: un voto PSA scritto diverso da quello assegnato (`PSA 9` su una vendita PSA 10, e così per ogni voto); `japanese`, `japan`, `jpn` o `jp` su una carta inglese; `celebrations` su una carta che non è di Celebrations; `lot`, `bundle`, `x2`…`x9` o `N cards`; il nome di un altro ente (CGC, BGS, Beckett, TAG, ACE) seguito da un voto, oltre a quanto già toglie il §66.
