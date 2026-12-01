@@ -34,3 +34,14 @@ def test_week_stories_at_most_six_two_per_kind_no_card_twice():
     st = S.week_stories(cards, None, {}, 1, "2026-11-23")
     assert len(st) == 2 and all(s["kind"] == "twin" for s in st)
     assert len({c for s in st for c in s["cards"]}) == 4
+
+
+def test_doubtful_cards_stay_out_of_stories():
+    from slabwise.stories import doubtful
+    ok = {"id": "a", "grades": [{"grade": 9, "value": 3000, "history": [["2026-11-20", 2900], ["2026-11-27", 3000]]},
+                                {"grade": 10, "value": 30000, "history": [["2026-11-20", 31000], ["2026-11-27", 30000]]}]}
+    ladder = {"id": "b", "grades": [{"grade": 9, "value": 3000, "history": []}, {"grade": 10, "value": 159, "history": []}]}
+    jump = {"id": "c", "grades": [{"grade": 10, "value": 100000, "history": [["2026-11-20", 2100], ["2026-11-27", 100000]]}]}
+    assert doubtful(ok) == set()
+    assert doubtful(ladder) == {10}
+    assert doubtful(jump) == {10}

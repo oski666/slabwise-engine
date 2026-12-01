@@ -186,6 +186,8 @@ Fuori dai prezzi: notizie trovate nei nostri dati, scelte una volta a settimana 
 
 Al massimo 6 storie, 2 per tipo (salto e caduta contano insieme), mai la stessa carta due volte, in ordine di punteggio. Prezzi in euro al cambio del giorno.
 
+- **Carte in dubbio fuori dalle storie** (1° dicembre 2026, scheda `docs/specs/2026-12-beta-creator.md`, H7; `stories.doubtful`): nessuna storia, né dei reel né del polso della settimana, usa un voto che vale meno del 70% del voto PSA sotto (H2) o che nelle ultime 8 settimane ha un salto settimanale di oltre 3 volte o sotto un terzo (H3). Le storie non rassicurano: niente "non è un errore" né "non è un caso".
+
 ## 9. Limiti noti (P17)
 
 - Testato finora solo su un mercato simulato. La fase con dati reali è obbligatoria prima di qualsiasi uso pubblico (P14).

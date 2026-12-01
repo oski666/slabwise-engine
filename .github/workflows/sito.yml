@@ -118,8 +118,9 @@ jobs:
           # D315: a full rebuild can also be asked with the file prototype/data/full_rebuild, so a waiting full run replaced
           # by a newer push is not lost: the file stays until a full rebuild is published
           # D352: on 1 Dec 2026 the full rebuild (3.300 cards, 3,4 million sales) ran past the 350-minute limit; until the
-          # rotation replaces it, the 1st of the month is a normal build when asked with the input `incremental`
-          if [ "${{ github.event.inputs.incremental }}" = "true" ] || { [ "$(date -u +%d)" != "01" ] && [ "${{ github.event.inputs.full }}" != "true" ] && [ ! -f prototype/data/full_rebuild ]; }; then export SLABWISE_INCREMENTAL=1; else echo "FULL_DONE=1" >> "$GITHUB_ENV"; fi
+          # rotation replaces it, the 1st of the month is a normal build when asked with the input `incremental`, and only the
+          # build after the collection is full on the 1st (a push or a dispatch that day is a normal build)
+          if [ "${{ github.event.inputs.incremental }}" = "true" ] || { { [ "$(date -u +%d)" != "01" ] || [ "${{ github.event_name }}" != "workflow_run" ]; } && [ "${{ github.event.inputs.full }}" != "true" ] && [ ! -f prototype/data/full_rebuild ]; }; then export SLABWISE_INCREMENTAL=1; else echo "FULL_DONE=1" >> "$GITHUB_ENV"; fi
           export SLABWISE_REHIST=data/raw/tcgcharts/rehist.json   # D326 (§68b): a long history no longer asks for a full rebuild
           SLABWISE_CKPT=$HOME/.cache/slabwise/state SLABWISE_TC_HISTORY=1 SLABWISE_INDEX_SELF=1 PYTHONPATH=. python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json
           mkdir -p /tmp/out && cp prototype/data/real.json /tmp/out/real.json   # D227: the values of this run, kept apart from git

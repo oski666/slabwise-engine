@@ -853,8 +853,11 @@ def _story_ok(g):                       # also an established history: the 90-da
     return g["sales90"] >= 3 and g.get("ch90") is not None and not g.get("off") and not g.get("stale")
 
 
+from slabwise.stories import doubtful as _doubtful   # 1 Dec 2026 (spec 2026-12-beta-creator, H7): grades in doubt tell no story
+_bad = {(c["id"], gr) for c in out_cards for gr in _doubtful(c)}
+print("voti in dubbio tenuti fuori dalle storie (H2, H3):", len(_bad))
 cand = [(abs(g["ch30"]), c, gi) for c in out_cards for gi, g in enumerate(c["grades"])
-        if g.get("ch30") is not None and g["hi"] / g["lo"] < 1.5 and _story_ok(g)]
+        if g.get("ch30") is not None and g["hi"] / g["lo"] < 1.5 and _story_ok(g) and (c["id"], g["grade"]) not in _bad]
 stories = []
 if cand:
     _, mc, mg = max(cand, key=lambda x: x[0])
@@ -872,7 +875,8 @@ if caught:
                         value=next(g["value"] for g in cc["grades"] if g["grade"] == ss["grade"]),
                         hook="Venduto a $" + f"{ss['price']:,.0f}".replace(",", ".") + ", ma per il nostro modello non è credibile"))
 lad = [(c["grades"][0]["value"] / c["grades"][1]["value"], c) for c in out_cards
-       if len(c["grades"]) > 1 and c["grades"][0]["grade"] == 10 and c["grades"][1]["grade"] == 9 and _story_ok(c["grades"][0]) and _story_ok(c["grades"][1])]
+       if len(c["grades"]) > 1 and c["grades"][0]["grade"] == 10 and c["grades"][1]["grade"] == 9 and _story_ok(c["grades"][0]) and _story_ok(c["grades"][1])
+       and (c["id"], 10) not in _bad and (c["id"], 9) not in _bad]
 if lad:
     lr, lc = max(lad, key=lambda x: x[0])
     stories.append(dict(kind="ladder", title="Il salto di voto", card=lc["id"], ratio=round(lr, 2), v10=lc["grades"][0]["value"], v9=lc["grades"][1]["value"],
@@ -887,7 +891,8 @@ def _nm(c):                              # a Japanese printing is named after it
 
 # D184: two more stories (the biggest fall, the era that moved most) and the same five all week long
 falls = [(g["ch30"], c, gi) for c in out_cards for gi, g in enumerate(c["grades"])
-         if g.get("ch30") is not None and g["ch30"] < 0 and g["hi"] / g["lo"] < 1.5 and _story_ok(g) and c["id"] not in {x.get("card") for x in stories}]
+         if g.get("ch30") is not None and g["ch30"] < 0 and g["hi"] / g["lo"] < 1.5 and _story_ok(g) and c["id"] not in {x.get("card") for x in stories}
+         and (c["id"], g["grade"]) not in _bad]
 if falls:
     _, fc, fg = min(falls, key=lambda x: x[0])
     g = fc["grades"][fg]

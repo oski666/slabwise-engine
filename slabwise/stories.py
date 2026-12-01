@@ -233,12 +233,12 @@ def jumps(cards, rate, asof):
             numbers = (f"{_label(c)} di {_set(c)}, PSA {g['grade']}: Slabprice {eur(g['value'], rate)}, {pct(ch)} in 30 giorni, "
                        f"{len(new)} vendite negli ultimi due mesi." + (f" In PSA {g['grade']} ne esistono {num(g['pop'])}." if g.get("pop") else ""))
             why = ("Con poche copie bastano due compratori decisi per spostare il prezzo: la prossima vendita dirà se è un nuovo livello."
-                   if up else "Tante vendite, tutte vere: non è un errore, è il mercato che si è riposizionato.")
+                   if up else "Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa.")   # 1 Dec: no reassurance (D347, spec 2026-12-beta-creator R6)
             close = "Nuovo prezzo o bolla?" if up else "È il momento di comprare o scende ancora?"
             scenes = [dict(t="statement", big=f"{eur(prev, rate)} → {eur(g['value'], rate)}", small=f"{_label(c)} · PSA {g['grade']}"),
                       dict(t="beforeafter", items=[dict(card=c["id"], label=_label(c), a=dict(label="Un mese fa", val=eur(prev, rate)),
                                                         b=dict(label="Oggi", val=eur(g["value"], rate)))]),
-                      dict(t="statement", big="Nuovo prezzo o bolla?" if up else "Il mercato si è riposizionato.",
+                      dict(t="statement", big="Nuovo prezzo o bolla?" if up else "Nuovo livello o pausa?",
                            small=f"{len(new)} vendite in due mesi"),
                       dict(t="question", text=close)]
             out.append(_story("jump" if up else "fall", "Il salto" if up else "La caduta", abs(math.log(1 + ch)) * (0.6 if check else 1),
@@ -263,7 +263,7 @@ def new_highs(cards, rate, asof):
             hook = f"{_label(c)} PSA {g['grade']} non è mai costato così tanto."
             numbers = (f"{_label(c)} di {_set(c)}, PSA {g['grade']}: Slabprice {eur(g['value'], rate)}, sopra il massimo di sempre "
                        f"({eur(past, rate)}). Nel {y} valeva {eur(first[1], rate)}.")
-            why = "Un massimo storico con tante vendite vere non è un caso: chi vendeva al vecchio prezzo ha smesso."
+            why = "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene."   # 1 Dec: no reassurance
             close = "Lo terresti o venderesti adesso?"
             scenes = [dict(t="statement", big="Massimo storico", small=f"{_label(c)} · PSA {g['grade']}"),
                       dict(t="beforeafter", items=[dict(card=c["id"], label=_label(c), a=dict(label=f"Nel {y}", val=eur(first[1], rate)),
@@ -275,8 +275,31 @@ def new_highs(cards, rate, asof):
     return out
 
 
+LADDER_MIN = 0.7    # spec 2026-12-beta-creator H2: a grade worth less than 70% of the grade below is out of order
+WEEK_JUMP = 3.0     # H3: a weekly value more than 3 times (or under a third of) the week before, in the last 8 weeks
+
+
+def doubtful(c):
+    """The grades of a card whose numbers are in doubt (spec 2026-12-beta-creator, H2 and H3): out of order with the
+    grade below, or a weekly jump of more than 3 times in the last 8 weeks. A story never uses such a card (H7)."""
+    val = {g["grade"]: g.get("value") for g in c.get("grades") or [] if g.get("value")}
+    bad = set()
+    for gr, v in val.items():
+        lower = [x for x in val if x < gr]
+        if lower and v < LADDER_MIN * val[max(lower)]:
+            bad.add(gr)
+    for g in c.get("grades") or []:
+        h = [r[1] for r in (g.get("history") or [])[-9:] if r[1]]
+        if any(b / a > WEEK_JUMP or b / a < 1 / WEEK_JUMP for a, b in zip(h, h[1:]) if a > 0):
+            bad.add(g["grade"])
+    return bad
+
+
 def week_stories(cards, psa10_share, pop_history, rate, asof):
-    """Up to 6 stories, ordered by how surprising they are, at most 2 of a kind and never the same card twice."""
+    """Up to 6 stories, ordered by how surprising they are, at most 2 of a kind and never the same card twice.
+    1 Dec 2026: cards with a grade in doubt (doubtful) are left out of every story (H7)."""
+    held = {c["id"] for c in cards if doubtful(c)}
+    cards = [c for c in cards if c["id"] not in held]
     allc = twin_gap(cards, rate) + era_share(psa10_share) + supply_price(cards, pop_history, rate, asof) + \
         jumps(cards, rate, asof) + new_highs(cards, rate, asof)
     allc.sort(key=lambda s: -s["score"])
