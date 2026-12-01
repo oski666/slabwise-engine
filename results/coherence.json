@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-01",
- "cards": 3332,
+ "cards": 3333,
  "checks": {
   "C7": {
-   "n": 56,
+   "n": 55,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,7 +18,7 @@
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 74 < PSA 7 83"
+     "PSA 8 73 < PSA 7 83"
     ],
     [
      "dc1-6",
@@ -38,7 +38,7 @@
     [
      "me03-094",
      "Clefairy",
-     "PSA 8 16 < PSA 7 18"
+     "PSA 8 15 < PSA 7 18"
     ],
     [
      "smp-SM163",
@@ -58,20 +58,23 @@
     [
      "me02-109",
      "Mega Charizard X ex",
-     "PSA 9 32 < PSA 8 32"
+     "PSA 9 32 < PSA 8 33"
     ],
     [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 216 < PSA 7 218"
+     "PSA 8 216 < PSA 7 217"
     ]
    ]
   },
   "C9": {
-   "n": 1,
+   "n": 2,
    "examples": [
     [
      "ja:snow-hazard-73"
+    ],
+    [
+     "ja:sm-p-376"
     ]
    ]
   }
