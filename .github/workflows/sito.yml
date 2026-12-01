@@ -245,6 +245,9 @@ jobs:
             git config user.name "slabwise-bot"; git config user.email "slabwise-bot@users.noreply.github.com"
             git rm -q prototype/data/full_rebuild && git commit -q -m "Ricostruzione completa pubblicata (D315)" && for k in 1 2 3; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep 5; done   # 17 Nov: without --autostash the build's own files stopped the pull and the request stayed
           fi
+      - name: Health bulletin (spec 2026-12-beta-creator, H1-H7; reports only, never changes a value)
+        continue-on-error: true
+        run: python scripts/health.py /tmp/out/real.json prototype/data/perimetro.json /tmp/out/health.json
       - name: Page audit, after publishing so it never delays the site (D242)
         continue-on-error: true
         timeout-minutes: 15         # 26 Nov: it hung 90 minutes from 25 Nov, the job hit its 210 and was cancelled before saving the engine states, so every build refitted again
