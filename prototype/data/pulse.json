@@ -7,17 +7,17 @@
    "title": "Lo slab del mese",
    "card": "me01-187",
    "grade": 10,
-   "value": 1696.0,
-   "lo": 1566.79,
-   "hi": 1835.88,
-   "change7": 2.2657,
+   "value": 1700.53,
+   "lo": 1570.97,
+   "hi": 1840.77,
+   "change7": 2.2744,
    "hook": "Mega Gardevoir ex PSA 10: +227% in 30 giorni",
    "reel": {
     "mode": "trend",
     "card": "me01-187",
     "grade": 10,
-    "prev": 477,
-    "now": 1557,
+    "prev": 476,
+    "now": 1559,
     "days": 30
    }
   },
@@ -26,17 +26,17 @@
    "title": "In discesa",
    "card": "bw4-98",
    "grade": 9,
-   "value": 2347.06,
-   "lo": 2111.53,
-   "hi": 2608.86,
-   "change7": -0.7352,
+   "value": 2344.91,
+   "lo": 2109.56,
+   "hi": 2606.51,
+   "change7": -0.7355,
    "hook": "Mewtwo-EX PSA 9: −74% in 30 giorni",
    "reel": {
     "mode": "trend",
     "card": "bw4-98",
     "grade": 9,
-    "prev": 8136,
-    "now": 2154,
+    "prev": 8128,
+    "now": 2150,
     "days": 30
    }
   },
@@ -48,41 +48,41 @@
    "price": 156.0,
    "pgen": 0.0,
    "why": "molto sotto il valore: possibile carta rovinata, falso o voto sbagliato",
-   "value": 34184.85,
+   "value": 34151.97,
    "hook": "Venduto a $156, ma per il nostro modello non è credibile"
   },
   {
    "kind": "ladder",
    "title": "Il salto di voto",
    "card": "base2-12",
-   "ratio": 73.86,
-   "v10": 28023.66,
-   "v9": 379.43,
+   "ratio": 73.87,
+   "v10": 27891.79,
+   "v9": 377.57,
    "hook": "Vaporeon (Unlimited): un PSA 10 vale 73,9 volte un PSA 9"
   },
   {
    "kind": "era",
    "title": "L'era della settimana",
    "series": "Classica",
-   "change": -0.3248,
-   "cap": 1256522771,
-   "hook": "Indice Classica: −32,5% in 4 settimane"
+   "change": -0.3293,
+   "cap": 1242923286,
+   "hook": "Indice Classica: −32,9% in 4 settimane"
   }
  ],
  "reels": [
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 2.8991,
-   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 176 €, l'altro 3.193 €.",
-   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 3.193 €, giapponese (Triplet Beat) 176 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
+   "score": 2.8945,
+   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 176 €, l'altro 3.185 €.",
+   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 3.185 €, giapponese (Triplet Beat) 176 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
    "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care.",
    "close": "Tu quale terresti in vetrina?",
-   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 176 €, l'altro 3.193 €. Magikarp di Paldea Evolved, PSA 10: inglese 3.193 €, giapponese (Triplet Beat) 176 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 176 €, l'altro 3.185 €. Magikarp di Paldea Evolved, PSA 10: inglese 3.185 €, giapponese (Triplet Beat) 176 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
    "scenes": [
     {
      "t": "statement",
-     "big": "176 € contro 3.193 €",
+     "big": "176 € contro 3.185 €",
      "small": "Stesso Magikarp."
     },
     {
@@ -97,7 +97,7 @@
       "card": "sv02-203",
       "label": "Inglese",
       "sub": "Paldea Evolved · PSA 10",
-      "value": "3.193 €"
+      "value": "3.185 €"
      },
      "tag": "18 volte il prezzo"
     },
@@ -137,16 +137,16 @@
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 2.704,
-   "hook": "Stessa illustrazione, stesso Tyranitar. Uno vale 44,8 €, l'altro 670 €.",
-   "numbers": "Tyranitar di Paldea Evolved, PSA 10: inglese 670 €, giapponese (Clay Burst) 44,8 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi.",
+   "score": 2.7034,
+   "hook": "Stessa illustrazione, stesso Tyranitar. Uno vale 44,8 €, l'altro 668 €.",
+   "numbers": "Tyranitar di Paldea Evolved, PSA 10: inglese 668 €, giapponese (Clay Burst) 44,8 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi.",
    "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 15 volte meno care.",
    "close": "Tu quale terresti in vetrina?",
-   "voice": "Stessa illustrazione, stesso Tyranitar. Uno vale 44,8 €, l'altro 670 €. Tyranitar di Paldea Evolved, PSA 10: inglese 670 €, giapponese (Clay Burst) 44,8 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 15 volte meno care. Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Tyranitar. Uno vale 44,8 €, l'altro 668 €. Tyranitar di Paldea Evolved, PSA 10: inglese 668 €, giapponese (Clay Burst) 44,8 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 15 volte meno care. Tu quale terresti in vetrina?",
    "scenes": [
     {
      "t": "statement",
-     "big": "44,8 € contro 670 €",
+     "big": "44,8 € contro 668 €",
      "small": "Stesso Tyranitar."
     },
     {
@@ -161,7 +161,7 @@
       "card": "sv02-222",
       "label": "Inglese",
       "sub": "Paldea Evolved · PSA 10",
-      "value": "670 €"
+      "value": "668 €"
      },
      "tag": "15 volte il prezzo"
     },
@@ -201,12 +201,12 @@
   {
    "kind": "high",
    "title": "Nuovo massimo storico",
-   "score": 2.6007,
+   "score": 2.5694,
    "hook": "Jirachi ◇ giapponese PSA 10 non è mai costato così tanto.",
-   "numbers": "Jirachi ◇ giapponese di TAG TEAM GX: Tag All Stars, PSA 10: Slabprice 228 €, sopra il massimo di sempre (128 €). Nel 2022 valeva 41,3 €.",
+   "numbers": "Jirachi ◇ giapponese di TAG TEAM GX: Tag All Stars, PSA 10: Slabprice 226 €, sopra il massimo di sempre (128 €). Nel 2022 valeva 41,3 €.",
    "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
    "close": "Lo terresti o venderesti adesso?",
-   "voice": "Jirachi ◇ giapponese PSA 10 non è mai costato così tanto. Jirachi ◇ giapponese di TAG TEAM GX: Tag All Stars, PSA 10: Slabprice 228 €, sopra il massimo di sempre (128 €). Nel 2022 valeva 41,3 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "voice": "Jirachi ◇ giapponese PSA 10 non è mai costato così tanto. Jirachi ◇ giapponese di TAG TEAM GX: Tag All Stars, PSA 10: Slabprice 226 €, sopra il massimo di sempre (128 €). Nel 2022 valeva 41,3 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
@@ -225,14 +225,14 @@
        },
        "b": {
         "label": "Oggi",
-        "val": "228 €"
+        "val": "226 €"
        }
       }
      ]
     },
     {
      "t": "statement",
-     "big": "228 €",
+     "big": "226 €",
      "small": "prima il massimo era 128 €"
     },
     {
@@ -249,12 +249,12 @@
   {
    "kind": "high",
    "title": "Nuovo massimo storico",
-   "score": 2.3559,
+   "score": 2.3545,
    "hook": "Latias ◇ giapponese PSA 9 non è mai costato così tanto.",
-   "numbers": "Latias ◇ giapponese di Sky-Splitting Charisma, PSA 9: Slabprice 109 €, sopra il massimo di sempre (65,2 €). Nel 2023 valeva 23,5 €.",
+   "numbers": "Latias ◇ giapponese di Sky-Splitting Charisma, PSA 9: Slabprice 109 €, sopra il massimo di sempre (65,1 €). Nel 2023 valeva 23,5 €.",
    "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
    "close": "Lo terresti o venderesti adesso?",
-   "voice": "Latias ◇ giapponese PSA 9 non è mai costato così tanto. Latias ◇ giapponese di Sky-Splitting Charisma, PSA 9: Slabprice 109 €, sopra il massimo di sempre (65,2 €). Nel 2023 valeva 23,5 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "voice": "Latias ◇ giapponese PSA 9 non è mai costato così tanto. Latias ◇ giapponese di Sky-Splitting Charisma, PSA 9: Slabprice 109 €, sopra il massimo di sempre (65,1 €). Nel 2023 valeva 23,5 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
@@ -281,7 +281,7 @@
     {
      "t": "statement",
      "big": "109 €",
-     "small": "prima il massimo era 65,2 €"
+     "small": "prima il massimo era 65,1 €"
     },
     {
      "t": "question",
@@ -347,16 +347,16 @@
   {
    "kind": "fall",
    "title": "La caduta",
-   "score": 0.9401,
-   "hook": "Groudon PSA 10 si vendeva a 9.107 €. Oggi a 3.557 €.",
-   "numbers": "Groudon di Hidden Legends, PSA 10: Slabprice 3.557 €, −61% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 10 ne esistono 133.",
+   "score": 0.9411,
+   "hook": "Groudon PSA 10 si vendeva a 9.098 €. Oggi a 3.550 €.",
+   "numbers": "Groudon di Hidden Legends, PSA 10: Slabprice 3.550 €, −61% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 10 ne esistono 133.",
    "why": "Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa.",
    "close": "È il momento di comprare o scende ancora?",
-   "voice": "Groudon PSA 10 si vendeva a 9.107 €. Oggi a 3.557 €. Groudon di Hidden Legends, PSA 10: Slabprice 3.557 €, −61% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 10 ne esistono 133. Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa. È il momento di comprare o scende ancora?",
+   "voice": "Groudon PSA 10 si vendeva a 9.098 €. Oggi a 3.550 €. Groudon di Hidden Legends, PSA 10: Slabprice 3.550 €, −61% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 10 ne esistono 133. Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa. È il momento di comprare o scende ancora?",
    "scenes": [
     {
      "t": "statement",
-     "big": "9.107 € → 3.557 €",
+     "big": "9.098 € → 3.550 €",
      "small": "Groudon · PSA 10"
     },
     {
@@ -367,11 +367,11 @@
        "label": "Groudon",
        "a": {
         "label": "Un mese fa",
-        "val": "9.107 €"
+        "val": "9.098 €"
        },
        "b": {
         "label": "Oggi",
-        "val": "3.557 €"
+        "val": "3.550 €"
        }
       }
      ]
