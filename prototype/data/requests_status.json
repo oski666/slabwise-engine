@@ -50411,19 +50411,20 @@
   "added": "2026-11-23"
  },
  "ja:mcdonalds-pokemon-e-minimum-pack-12": {
-  "n": 3,
-  "recognised": 3,
-  "share": 1.0,
+  "n": 16,
+  "recognised": 12,
+  "share": 0.75,
   "contradicting": 0.0,
   "tc_id": "250449",
   "tc_set": "McDonald's Pokémon-e Minimum Pack",
   "tc_url": "/pokemon/mcdonalds-pokemon-e-minimum-pack-japanese/mareep-12",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-23",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-01",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-01"
  },
  "ja:s-p-155": {
   "n": 18,
@@ -50490,17 +50491,17 @@
   "added": "2026-11-23"
  },
  "ja:pokemon-vs-5": {
-  "n": 22,
+  "n": 28,
   "recognised": 3,
-  "share": 0.136,
-  "contradicting": 0.818,
+  "share": 0.107,
+  "contradicting": 0.821,
   "tc_id": "129800",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/falkners-togetic-5",
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-23",
+  "checked": "2026-12-01",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
