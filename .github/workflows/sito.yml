@@ -14,6 +14,9 @@ on:
       full:
         description: "Ricostruzione completa (D292: vendite nuove di carte già presenti)"
         default: "false"
+      incremental:
+        description: "Ricostruzione normale anche il 1° del mese (D352: la completa non sta più in una corsa)"
+        default: "false"
   push:                          # D199, D202: a change to the site, the engine or a character image rebuilds the site by itself
     branches: [main]
     paths: ["prototype/character/**", "prototype/v7/**", "prototype/build_real_data.py", "slabwise/**", "functions/**", "social/reel-studio/**", "prototype/data/curiosita.json"]
@@ -114,7 +117,9 @@ jobs:
           # D286 (§60 passed): new cards are added to the last saved state; a full rebuild on the 1st of the month
           # D315: a full rebuild can also be asked with the file prototype/data/full_rebuild, so a waiting full run replaced
           # by a newer push is not lost: the file stays until a full rebuild is published
-          if [ "$(date -u +%d)" != "01" ] && [ "${{ github.event.inputs.full }}" != "true" ] && [ ! -f prototype/data/full_rebuild ]; then export SLABWISE_INCREMENTAL=1; else echo "FULL_DONE=1" >> "$GITHUB_ENV"; fi
+          # D352: on 1 Dec 2026 the full rebuild (3.300 cards, 3,4 million sales) ran past the 350-minute limit; until the
+          # rotation replaces it, the 1st of the month is a normal build when asked with the input `incremental`
+          if [ "${{ github.event.inputs.incremental }}" = "true" ] || { [ "$(date -u +%d)" != "01" ] && [ "${{ github.event.inputs.full }}" != "true" ] && [ ! -f prototype/data/full_rebuild ]; }; then export SLABWISE_INCREMENTAL=1; else echo "FULL_DONE=1" >> "$GITHUB_ENV"; fi
           export SLABWISE_REHIST=data/raw/tcgcharts/rehist.json   # D326 (§68b): a long history no longer asks for a full rebuild
           SLABWISE_CKPT=$HOME/.cache/slabwise/state SLABWISE_TC_HISTORY=1 SLABWISE_INDEX_SELF=1 PYTHONPATH=. python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json
           mkdir -p /tmp/out && cp prototype/data/real.json /tmp/out/real.json   # D227: the values of this run, kept apart from git
