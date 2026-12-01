@@ -1254,6 +1254,15 @@ Misure come nel §72: **A1** almeno 24 su 30 a caso; **A2** al massimo il 5% dei
 - **A1 non passa: 21 su 30** (soglia 24). I 9 casi che un collezionista non chiamerebbe anomali: 8 sono stampe giapponesi; 6 hanno 0 o 1 vendita oltre il livello vecchio (il valore si è mosso trascinato dagli altri voti o dalla gemella, non da vendite); 4 sono corse partite fra giugno e agosto, su carte che non arrivano mai a 5 vendite in 8 settimane e quindi non si spengono; in altri il valore di partenza è una settimana isolata molto più bassa delle vicine. Campione con seme 72, letto a mano il 1° dicembre.
 - Come da §72b l'allerta non va sul sito; si torna da Oscar.
 
+## §72c (registrato il 1° dicembre 2026, prima della nuova misura; Oscar: "Va bene per l'allerta"). Solo corse recenti, con vendite
+
+Sul §72b cambiano tre cose:
+1. L'allerta si accende solo se la corsa è **partita nelle ultime 8 settimane**.
+2. Si spegne comunque **8 settimane dopo** l'ultima settimana che l'ha accesa, anche senza 5 vendite; la "corsa rientrata" resta come nel §72.
+3. Serve **almeno una vendita vera** (non scartata dal modello) oltre il livello di 8 settimane prima: un valore che si muove senza vendite è un problema del motore e va nel bollettino, non nell'allerta.
+
+Misure e soglie del §72b invariate: A1 almeno 24 su 30 a caso (seme 72), A2 al massimo il 5%, A3 accesa su dc1-6, dc1-15 e dpp-DP45 (accesa o rientrata). Se non passa, l'allerta non va sul sito.
+
 ## §73 (registrato il 30 novembre 2026, prima della misura). Vendite sospette: titoli, isolate, ordine dei voti (D350)
 
 **A. Titoli che dicono un'altra carta o un altro voto.** Una vendita PSA di una carta del catalogo si esclude quando il titolo contiene: un voto PSA scritto diverso da quello assegnato (`PSA 9` su una vendita PSA 10, e così per ogni voto); `japanese`, `japan`, `jpn` o `jp` su una carta inglese; `celebrations` su una carta che non è di Celebrations; `lot`, `bundle`, `x2`…`x9` o `N cards`; il nome di un altro ente (CGC, BGS, Beckett, TAG, ACE) seguito da un voto, oltre a quanto già toglie il §66.
