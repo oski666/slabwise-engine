@@ -3,7 +3,7 @@
  "cards": 3332,
  "checks": {
   "C7": {
-   "n": 55,
+   "n": 56,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,17 +18,17 @@
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 73 < PSA 7 83"
+     "PSA 8 74 < PSA 7 83"
     ],
     [
      "dc1-6",
      "Team Aqua's Kyogre EX",
-     "PSA 10 4043 < PSA 9 4201"
+     "PSA 10 4041 < PSA 9 4199"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 160 < PSA 7 197"
+     "PSA 8 161 < PSA 7 198"
     ],
     [
      "sv03.5-202",
@@ -38,7 +38,7 @@
     [
      "me03-094",
      "Clefairy",
-     "PSA 8 15 < PSA 7 18"
+     "PSA 8 16 < PSA 7 18"
     ],
     [
      "smp-SM163",
@@ -48,12 +48,12 @@
     [
      "sv10.5w-172",
      "Victini",
-     "PSA 9 449 < PSA 8 450"
+     "PSA 9 450 < PSA 8 451"
     ],
     [
      "sv03-228",
      "Charizard ex",
-     "PSA 8 42 < PSA 7 47"
+     "PSA 8 43 < PSA 7 47"
     ],
     [
      "me02-109",
@@ -63,7 +63,7 @@
     [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 216 < PSA 7 217"
+     "PSA 8 216 < PSA 7 218"
     ]
    ]
   },
@@ -71,7 +71,7 @@
    "n": 1,
    "examples": [
     [
-     "ja:generations-start-decks-38"
+     "ja:snow-hazard-73"
     ]
    ]
   }
