@@ -868,7 +868,8 @@ if cand:
                         hook=f"{mc['name']} PSA {g['grade']}: {'+' if ch > 0 else '−'}{abs(ch) * 100:.0f}% in 30 giorni",
                         reel=dict(mode="trend", card=mc["id"], grade=g["grade"], prev=round(g["value"] / (1 + ch) * EUR), now=round(g["value"] * EUR), days=30)))
 recent = str(asof - timedelta(days=60))
-caught = [(s_["pgen"], c, s_) for c in out_cards for s_ in c["sales"] if s_["date"] >= recent and s_["pgen"] < 0.5]
+caught = [(s_["pgen"], c, s_) for c in out_cards for s_ in c["sales"] if s_["date"] >= recent and s_["pgen"] < 0.5
+          and (c["id"], s_["grade"]) not in _bad]
 if caught:
     pg_, cc, ss = min(caught, key=lambda x: x[0])
     stories.append(dict(kind="caught", title="Smascherata", card=cc["id"], grade=ss["grade"], price=ss["price"], pgen=ss["pgen"], why=ss["why"],
