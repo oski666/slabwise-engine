@@ -916,7 +916,11 @@ _monday = date.today() - timedelta(days=date.today().weekday())
 _pp = os.path.join(HERE, "data", "pulse.json")
 _old = json.load(open(_pp)) if os.path.exists(_pp) else None
 _ids = {c["id"] for c in out_cards}
-if _old and _old.get("monday") == str(_monday) and all(not x.get("card") or x["card"] in _ids for x in _old["stories"]):
+_held = {cid for cid, _g in _bad}
+# H7: a week's frozen stories are chosen again if one of them now names a card in doubt
+_fresh = bool(_old) and _old.get("monday") == str(_monday) and not any(x.get("card") in _held for x in _old.get("stories") or []) \
+    and not any(cid in _held for r in _old.get("reels") or [] for cid in ([r.get("card")] + list(r.get("cards") or [])) if cid)
+if _fresh and all(not x.get("card") or x["card"] in _ids for x in _old["stories"]):
     pulse = dict(week=_old["week"], stories=_old["stories"])                  # this week's stories are already chosen
 else:
     pulse = dict(week=f"{asof - timedelta(days=6)}/{asof}", stories=stories)
@@ -1071,7 +1075,7 @@ if os.path.exists(_sev_p):
 # other stories; prices in euros at the day's rate
 try:
     from slabwise import stories as _stories
-    if _old and _old.get("monday") == str(_monday) and _old.get("reels") is not None:
+    if _fresh and _old.get("reels") is not None:
         pulse["reels"] = _old["reels"]
     else:
         _ph_p = os.path.join(HERE, "..", "data", "raw", "gemrate", "pop_history.json")
