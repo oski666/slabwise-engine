@@ -795,6 +795,16 @@ function pickBadge(c, g) {
     <span class="ball" aria-hidden="true"><img src="${PICK_IMG}" alt="" onload="this.parentNode.classList.add('hasimg')" onerror="this.remove()"><span class="top"></span><span class="bot"></span><span class="dot"></span></span>
     <span>${tx("Crea contenuti", "Make content")}</span></button>`;
 }
+// The value of a Pokémon (Oscar, 1/12, scheda reel-carta): Slabprice x PSA population summed over every grade of every
+// card of that Pokémon on the site; grades without an own estimate are left out
+function pokemonCap(c) {
+  if (!c.pokemon) return null;
+  const rows = [];
+  for (const k of D.cards) if (k.pokemon === c.pokemon) for (const g of k.grades || []) if (g.value && g.pop && !g.off && !g.stale) rows.push({id: k.id, name: k.name, set: k.set, no: k.no, lang: k.lang, grade: g.grade, cap: g.value * g.pop});
+  if (!rows.length) return null;
+  const total = rows.reduce((a, r) => a + r.cap, 0), mine = rows.filter(r => r.id === c.id).reduce((a, r) => a + r.cap, 0);
+  return {name: c.pokemon, total, cards: new Set(rows.map(r => r.id)).size, mine, top: rows.sort((a, b) => b.cap - a.cap).slice(0, 3)};
+}
 function goPick(el) {
   const c = cardById[el.dataset.pick], gr = +el.dataset.pickg; if (!c) return;
   const pick = {id: c.id, name: c.name, set: c.set, no: c.no, tot: c.tot, lang: c.lang, series: c.series, img: c.img, rarity: c.rarity,
@@ -803,6 +813,7 @@ function goPick(el) {
                   valve: v ? {st: v.st, word: v.word, line: v.line} : null}; }),
                 // D317: the pack also shows the PSA population growth (GemRate) and what just happened to this card
                 tap: (() => { const t = (D.tap || {})[c.id]; return t ? {year: (t.weekly || []).reduce((a, b) => a + b, 0), new10: t.new10, total: t.total, psa10: t.psa10} : null; })(),
+                pokemon: pokemonCap(c),
                 stories: ((D.pulse && D.pulse.stories) || []).filter(s => s.card === c.id).map(s => ({hook: s.hook, title: s.title, grade: s.grade})), week: D.pulse && D.pulse.week};
   try { localStorage.setItem("sw-pick", JSON.stringify(pick)); } catch (e) { /* the studio reads the card from the address too */ }
   el.classList.add("go");

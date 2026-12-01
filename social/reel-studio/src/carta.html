@@ -187,6 +187,13 @@ async function render() {
     <div class="tile"><h2>Copione</h2><textarea id="tx1">${esc([sc.hook, "", sc.body, "", sc.close].join("\n"))}</textarea><p class="row"><button data-copy="tx1">Copia copione</button></p></div>
     <div class="tile"><h2>Didascalia</h2><textarea id="tx2">${esc(sc.caption)}</textarea><p class="row"><button data-copy="tx2">Copia didascalia</button></p></div>
   </div>
+  ${p.pokemon ? (() => { const k = p.pokemon, big = v => v >= 1e6 ? "$" + nf1.format(v / 1e6) + " milioni" : usd(v);
+    const t = `Quanto valgono tutti i ${k.name} gradati PSA? ${big(k.total)}, sommando ${k.cards} carte che seguiamo, voto per voto. La carta che pesa di più è ${k.top[0].name} (${k.top[0].set} #${k.top[0].no}) in PSA ${k.top[0].grade}: ${big(k.top[0].cap)}.${k.top[0].id !== p.id && k.mine ? ` Questa carta vale in tutto ${big(k.mine)}, il ${nf1.format(k.mine / k.total * 100)}%.` : ""}`;
+    return `<div class="tile" style="margin-top:16px"><h2>Quanto vale ${esc(k.name)}?</h2>
+    <p class="big">${big(k.total)}</p><p class="muted">Tutte le copie PSA delle ${k.cards} carte di ${esc(k.name)} che seguiamo, ogni voto al suo Slabprice.</p>
+    <table><tr><th>Carta</th><th>Voto</th><th>Valore di tutte le copie</th></tr>${k.top.map(r => `<tr><td>${esc(r.name)} · ${esc(r.set)} #${esc(r.no)}</td><td>PSA ${r.grade}</td><td>${big(r.cap)}</td></tr>`).join("")}</table>
+    <textarea id="tx3" style="margin-top:12px">${esc(t)}</textarea><p class="row"><button data-copy="tx3">Copia testo</button></p>
+    <p class="note">La popolazione PSA conta le gradazioni, non le copie: una copia rimandata a PSA può essere contata due volte. Solo le carte e i voti con un valore nostro.</p></div>`; })() : ""}
   <div class="tile" style="margin-top:16px"><h2>Che voto prende di solito?</h2>
     ${gd ? `<p class="muted">Su ${nf.format(p.psa_total)} copie gradate da PSA, ecco quante prendono ogni voto e quanto vale oggi.</p>
     <table><tr><th>Voto</th><th>Copie</th><th>Quota</th><th>Valore oggi</th></tr>${gd.shares.slice().reverse().map(r => `<tr><td>PSA ${r.gr}</td><td>${nf.format(r.g.pop)}</td><td>${nf1.format(r.p * 100)}%</td><td>${usd(r.g.value)}</td></tr>`).join("")}</table>
