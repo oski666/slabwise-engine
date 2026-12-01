@@ -859,6 +859,7 @@ function viewCard(id) {
       <div class="lvl"><span class="lvl-n">3</span><h2>${tx("Per chi vuole scavare", "For those who want to dig")}</h2></div>
       <div class="tile q"><div class="qhead"><span class="qn">?</span><h2>${tx("Quanto ne siamo sicuri?", "How sure are we?")}</h2></div>
         <div data-tour="chart">${noOwn(g) ? `<p class="note">${noEst(g.grade, g)}.</p>` : chart(g, sales)}</div>
+        ${noOwn(g) ? "" : sinceBox(c, g)}
         <div class="legend"><span><i style="background:var(--brand)"></i>${tx("Slabprice e quanto ne siamo sicuri (80%)", "Slabprice and how sure we are (80%)")}</span><span><i style="background:var(--ink)"></i>${tx("Vendita attendibile", "Reliable sale")}</span><span><i style="background:var(--coral)"></i>${tx("Vendita poco credibile", "Implausible sale")}</span><span>${tx("Passa sopra un punto", "Hover a point")}</span></div>
         <div class="why">
           <div class="tile"><b class="num" data-count="${c.sales.length - low.length}">${c.sales.length - low.length}</b><span class="muted" style="font-size:15px">${tx("vendite misurate", "sales measured")}</span></div>
@@ -1064,7 +1065,7 @@ function valveBox(c, g) {
     <div class="tapbars" aria-label="${tx("Copie gradate da PSA ogni settimana, ultimo anno", "Copies graded by PSA each week, last year")}">${w.map(x => `<i style="height:${Math.max(2, x / mx * 100)}%" title="${x}"></i>`).join("")}</div>
     <p class="note">${tx(`In tutto ${nf0.format(tp.total)} gradate, ${nf0.format(tp.psa10)} in PSA 10. La popolazione conta le gradazioni, non le copie.`, `${nf0.format(tp.total)} graded in all, ${nf0.format(tp.psa10)} in PSA 10. The population counts gradings, not copies.`)}</p>` : ""}</div>`;
 }
-function chart(g, sales) {
+function chart(g, sales, since) {
   const W = 720, H = 290, L = 8, R = 66, T = 14, B = 28;
   const h = g.history, t0 = +new Date(h[0][0]), t1 = +new Date(h[h.length - 1][0]);
   const pts = sales.filter(s => +new Date(s.date) >= t0);
@@ -1082,7 +1083,18 @@ function chart(g, sales) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tx("Slabprice, quanto ne siamo sicuri e vendite", "Slabprice, how sure we are, and sales")}">${grid}
     <polygon points="${band}" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>
     <polyline points="${h.map(r => `${x(r[0])},${y(r[1])}`).join(" ")}" fill="none" stroke="var(--brand)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${since ? `<line x1="${x(since[0])}" x2="${x(since[0])}" y1="${T}" y2="${H - B}" stroke="var(--edge)" stroke-width="2" stroke-dasharray="4 6"/><line x1="${x(since[0])}" x2="${x(last[0])}" y1="${y(since[1])}" y2="${y(since[1])}" stroke="var(--edge)" stroke-width="1.5" stroke-dasharray="2 5"/><circle cx="${x(since[0])}" cy="${y(since[1])}" r="7" fill="var(--paper)" stroke="var(--edge)" stroke-width="2.5"/>` : ""}
     ${dots}<circle cx="${x(last[0])}" cy="${y(last[1])}" r="8" fill="var(--sun)" stroke="var(--edge)" stroke-width="2.5"/></svg>`;
+}
+// "Dal 12 mar 2024: +184%" (Oscar, 30/11): the Slabprice of the week that contains the chosen date against today's
+function sinceAt(g, d) { let r = null; for (const x of g.history) { if (x[0] <= d) r = x; else break; } return r || g.history[0]; }
+function sinceText(g, d) {
+  const r = sinceAt(g, d), now = g.history[g.history.length - 1][1], ch = now / r[1] - 1;
+  return `<b class="${ch >= 0 ? "up" : "down"}" style="font:700 20px var(--display)">${tx("Dal", "Since")} ${dateF(r[0])}: ${pct(ch)}</b> <span class="muted">${tx(`da ${usd(r[1])} a ${usd(now)}`, `from ${usd(r[1])} to ${usd(now)}`)}${r[0] > d || d < g.history[0][0] ? tx(` · lo storico parte dal ${dateF(g.history[0][0])}`, ` · the history starts on ${dateF(g.history[0][0])}`) : ""}</span>`;
+}
+function sinceBox(c, g) {
+  const h = g.history; if (!h || h.length < 2) return "";
+  return `<div class="since" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px"><label style="font-weight:700">${tx("Confronta con una data", "Compare with a date")} <input type="date" id="sinceDate" min="${h[0][0]}" max="${h[h.length - 1][0]}" data-id="${esc(c.id)}" data-sg="${g.grade}" style="font:inherit;padding:4px 8px;border:2px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink)"></label><span id="sinceOut" aria-live="polite"></span></div>`;
 }
 function ladder(c, sel) {
   const vals = c.grades.filter(g => !noOwn(g)).flatMap(g => [g.lo, g.hi]);
@@ -1558,6 +1570,14 @@ document.addEventListener("submit", async e => {
   toast(tx(`Aggiunta: ${(cardById[id] || copyInfo(id)).name} PSA ${g}`, `Added: ${(cardById[id] || copyInfo(id)).name} PSA ${g}`));
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "sinceDate") {
+    const c = cardById[e.target.dataset.id], g = c && c.grades.find(x => x.grade === +e.target.dataset.sg), d = e.target.value;
+    if (!g || !d || !g.history || g.history.length < 2) return;
+    $("#sinceOut").innerHTML = sinceText(g, d);
+    const box = e.target.closest(".tile").querySelector("[data-tour=chart]");
+    if (box) box.innerHTML = chart(g, c.sales.filter(s => s.grade === g.grade), sinceAt(g, d));
+    return;
+  }
   if (e.target.id === "statsSwitch") {
     const on = e.target.checked;
     if (on) { try { localStorage.removeItem("sw-stats"); localStorage.setItem("sw-stats-sync", "1"); } catch (x) {} countSend(countAll(1), true); }
