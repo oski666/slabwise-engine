@@ -1,5 +1,5 @@
 {
- "monday": "2026-11-23",
+ "monday": "2026-11-30",
  "week": "2026-11-23/2026-11-29",
  "stories": [
   {
@@ -67,6 +67,330 @@
    "change": -0.2868,
    "cap": 1299978909,
    "hook": "Indice Classica: −28,7% in 4 settimane"
+  }
+ ],
+ "reels": [
+  {
+   "kind": "high",
+   "title": "Nuovo massimo storico",
+   "score": 4.5536,
+   "hook": "Charizard G PSA 9 non è mai costato così tanto.",
+   "numbers": "Charizard G di DP Black Star Promos, PSA 9: Slabprice 9.267 €, sopra il massimo di sempre (649 €). Nel 2024 valeva 219 €.",
+   "why": "Un massimo storico con tante vendite vere non è un caso: chi vendeva al vecchio prezzo ha smesso.",
+   "close": "Lo terresti o venderesti adesso?",
+   "voice": "Charizard G PSA 9 non è mai costato così tanto. Charizard G di DP Black Star Promos, PSA 9: Slabprice 9.267 €, sopra il massimo di sempre (649 €). Nel 2024 valeva 219 €. Un massimo storico con tante vendite vere non è un caso: chi vendeva al vecchio prezzo ha smesso. Lo terresti o venderesti adesso?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "Massimo storico",
+     "small": "Charizard G · PSA 9"
+    },
+    {
+     "t": "beforeafter",
+     "items": [
+      {
+       "card": "dpp-DP45",
+       "label": "Charizard G",
+       "a": {
+        "label": "Nel 2024",
+        "val": "219 €"
+       },
+       "b": {
+        "label": "Oggi",
+        "val": "9.267 €"
+       }
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "9.267 €",
+     "small": "prima il massimo era 649 €"
+    },
+    {
+     "t": "question",
+     "text": "Lo terresti o venderesti adesso?"
+    }
+   ],
+   "cards": [
+    "dpp-DP45"
+   ],
+   "check": true,
+   "grade": 9
+  },
+  {
+   "kind": "fall",
+   "title": "La caduta",
+   "score": 3.2695,
+   "hook": "Charizard (Unlimited) PSA 10 si vendeva a 33.583 €. Oggi a 144 €.",
+   "numbers": "Charizard (Unlimited) di Base Set, PSA 10: Slabprice 144 €, −100% in 30 giorni, 7 vendite negli ultimi due mesi. In PSA 10 ne esistono 489.",
+   "why": "Tante vendite, tutte vere: non è un errore, è il mercato che si è riposizionato.",
+   "close": "È il momento di comprare o scende ancora?",
+   "voice": "Charizard (Unlimited) PSA 10 si vendeva a 33.583 €. Oggi a 144 €. Charizard (Unlimited) di Base Set, PSA 10: Slabprice 144 €, −100% in 30 giorni, 7 vendite negli ultimi due mesi. In PSA 10 ne esistono 489. Tante vendite, tutte vere: non è un errore, è il mercato che si è riposizionato. È il momento di comprare o scende ancora?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "33.583 € → 144 €",
+     "small": "Charizard (Unlimited) · PSA 10"
+    },
+    {
+     "t": "beforeafter",
+     "items": [
+      {
+       "card": "base1-4",
+       "label": "Charizard (Unlimited)",
+       "a": {
+        "label": "Un mese fa",
+        "val": "33.583 €"
+       },
+       "b": {
+        "label": "Oggi",
+        "val": "144 €"
+       }
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "Il mercato si è riposizionato.",
+     "small": "7 vendite in due mesi"
+    },
+    {
+     "t": "question",
+     "text": "È il momento di comprare o scende ancora?"
+    }
+   ],
+   "cards": [
+    "base1-4"
+   ],
+   "check": true,
+   "grade": 10
+  },
+  {
+   "kind": "twin",
+   "title": "Giapponese contro inglese",
+   "score": 2.9105,
+   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 173 €, l'altro 3.186 €.",
+   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 3.186 €, giapponese (Triplet Beat) 173 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
+   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care.",
+   "close": "Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 173 €, l'altro 3.186 €. Magikarp di Paldea Evolved, PSA 10: inglese 3.186 €, giapponese (Triplet Beat) 173 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "173 € contro 3.186 €",
+     "small": "Stesso Magikarp."
+    },
+    {
+     "t": "vs",
+     "a": {
+      "card": "ja:sv1a-080",
+      "label": "Giapponese",
+      "sub": "Triplet Beat · PSA 10",
+      "value": "173 €"
+     },
+     "b": {
+      "card": "sv02-203",
+      "label": "Inglese",
+      "sub": "Paldea Evolved · PSA 10",
+      "value": "3.186 €"
+     },
+     "tag": "18 volte il prezzo"
+    },
+    {
+     "t": "bars",
+     "title": "Copie in PSA 10",
+     "items": [
+      {
+       "label": "Giapponese",
+       "value": 60165,
+       "text": "60.165"
+      },
+      {
+       "label": "Inglese",
+       "value": 4010,
+       "text": "4.010"
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "Lo fa quante copie perfette esistono.",
+     "small": "Il prezzo non lo fa il disegno."
+    },
+    {
+     "t": "question",
+     "text": "Tu quale terresti in vetrina?"
+    }
+   ],
+   "cards": [
+    "ja:sv1a-080",
+    "sv02-203"
+   ],
+   "check": false,
+   "ja_more": false
+  },
+  {
+   "kind": "twin",
+   "title": "Giapponese contro inglese",
+   "score": 2.7735,
+   "hook": "Stessa illustrazione, stesso Drowzee. Uno vale 56,4 €, l'altro 903 €.",
+   "numbers": "Drowzee di Scarlet & Violet, PSA 10: inglese 903 €, giapponese (set giapponese) 56,4 €. In PSA 10 ci sono 10.852 copie giapponesi e 1.738 inglesi.",
+   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 16 volte meno care.",
+   "close": "Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Drowzee. Uno vale 56,4 €, l'altro 903 €. Drowzee di Scarlet & Violet, PSA 10: inglese 903 €, giapponese (set giapponese) 56,4 €. In PSA 10 ci sono 10.852 copie giapponesi e 1.738 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 16 volte meno care. Tu quale terresti in vetrina?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "56,4 € contro 903 €",
+     "small": "Stesso Drowzee."
+    },
+    {
+     "t": "vs",
+     "a": {
+      "card": "ja:sv1v-086",
+      "label": "Giapponese",
+      "sub": "set giapponese · PSA 10",
+      "value": "56,4 €"
+     },
+     "b": {
+      "card": "sv01-210",
+      "label": "Inglese",
+      "sub": "Scarlet & Violet · PSA 10",
+      "value": "903 €"
+     },
+     "tag": "16 volte il prezzo"
+    },
+    {
+     "t": "bars",
+     "title": "Copie in PSA 10",
+     "items": [
+      {
+       "label": "Giapponese",
+       "value": 10852,
+       "text": "10.852"
+      },
+      {
+       "label": "Inglese",
+       "value": 1738,
+       "text": "1.738"
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "Lo fa quante copie perfette esistono.",
+     "small": "Il prezzo non lo fa il disegno."
+    },
+    {
+     "t": "question",
+     "text": "Tu quale terresti in vetrina?"
+    }
+   ],
+   "cards": [
+    "ja:sv1v-086",
+    "sv01-210"
+   ],
+   "check": false,
+   "ja_more": false
+  },
+  {
+   "kind": "high",
+   "title": "Nuovo massimo storico",
+   "score": 2.7064,
+   "hook": "Dialga PSA 7 non è mai costato così tanto.",
+   "numbers": "Dialga di Call of Legends, PSA 7: Slabprice 1.117 €, sopra il massimo di sempre (612 €). Nel 2022 valeva 104 €.",
+   "why": "Un massimo storico con tante vendite vere non è un caso: chi vendeva al vecchio prezzo ha smesso.",
+   "close": "Lo terresti o venderesti adesso?",
+   "voice": "Dialga PSA 7 non è mai costato così tanto. Dialga di Call of Legends, PSA 7: Slabprice 1.117 €, sopra il massimo di sempre (612 €). Nel 2022 valeva 104 €. Un massimo storico con tante vendite vere non è un caso: chi vendeva al vecchio prezzo ha smesso. Lo terresti o venderesti adesso?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "Massimo storico",
+     "small": "Dialga · PSA 7"
+    },
+    {
+     "t": "beforeafter",
+     "items": [
+      {
+       "card": "col1-SL2",
+       "label": "Dialga",
+       "a": {
+        "label": "Nel 2022",
+        "val": "104 €"
+       },
+       "b": {
+        "label": "Oggi",
+        "val": "1.117 €"
+       }
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "1.117 €",
+     "small": "prima il massimo era 612 €"
+    },
+    {
+     "t": "question",
+     "text": "Lo terresti o venderesti adesso?"
+    }
+   ],
+   "cards": [
+    "col1-SL2"
+   ],
+   "check": false,
+   "grade": 7
+  },
+  {
+   "kind": "era_share",
+   "title": "Il PSA 10 per era",
+   "score": 2.37,
+   "hook": "Mandi a gradare una carta dell'era Di mezzo: quante possibilità hai di prendere 10? Una su 132.",
+   "numbers": "Era Di mezzo: nel 2021–22 prendeva PSA 10 l'8,1% delle carte gradate, un anno fa il 1,3%, negli ultimi sei mesi il 0,8%.",
+   "why": "Le copie perfette delle carte vecchie sono già state gradate: quello che arriva oggi è il resto. Prima di spedire, conta sul 9.",
+   "close": "Hai mai preso un 10 su una carta più vecchia di te?",
+   "voice": "Mandi a gradare una carta dell'era Di mezzo: quante possibilità hai di prendere 10? Una su 132. Era Di mezzo: nel 2021–22 prendeva PSA 10 l'8,1% delle carte gradate, un anno fa il 1,3%, negli ultimi sei mesi il 0,8%. Le copie perfette delle carte vecchie sono già state gradate: quello che arriva oggi è il resto. Prima di spedire, conta sul 9. Hai mai preso un 10 su una carta più vecchia di te?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "1 su 132",
+     "small": "prende PSA 10 oggi · era Di mezzo"
+    },
+    {
+     "t": "bars",
+     "title": "Quota di PSA 10 · Di mezzo",
+     "items": [
+      {
+       "label": "2021–22",
+       "value": 0.0813,
+       "text": "8,1%"
+      },
+      {
+       "label": "un anno fa",
+       "value": 0.0126,
+       "text": "1,3%"
+      },
+      {
+       "label": "ultimi 6 mesi",
+       "value": 0.0076,
+       "text": "0,8%"
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "Sul vintage conta sul 9.",
+     "small": "Le copie perfette sono già state gradate."
+    },
+    {
+     "t": "question",
+     "text": "Hai mai preso un 10 su una carta più vecchia di te?"
+    }
+   ],
+   "cards": [],
+   "check": false,
+   "era": "Di mezzo"
   }
  ]
 }
