@@ -1250,3 +1250,12 @@ Se A1 o A2 non passano, le soglie non si toccano dopo aver visto i risultati: si
 
 Le soglie non si cambiano dopo aver visto i risultati: se un criterio non passa si registra un §73b.
 
+## §74 (registrato il 1° dicembre 2026, prima della misura). Mercari, Yahoo! Auctions, PokeColor e SNKRDUNK sulle inglesi (D353)
+
+Le vendite di queste piattaforme lette da tcgcharts entrano con i controlli del D302 (voto PSA 7–10, set e numero del titolo uguali alla carta, nessun altro ente nel titolo), i prezzi già in dollari della fonte, e una sola copia della stessa vendita.
+- **M1 (identità).** 60 vendite prese a caso tra quelle che entrano, 15 per piattaforma (o tutte se sono meno), lette a mano: almeno 57 su 60 della carta e del voto giusti.
+- **M2 (livello).** Per ogni piattaforma, la mediana del rapporto tra il prezzo della vendita e il valore della stessa carta e voto calcolato senza quella piattaforma sta tra 0,6 e 1,4; fuori, la piattaforma resta fuori e si registra un §74b.
+- **M3 (backtest).** Errore mediano sulla vendita successiva non peggiore di oltre 1% in nessuna fascia di liquidità, per le stampe giapponesi e per le inglesi (P12).
+
+Le soglie non si cambiano dopo aver visto i risultati.
+
