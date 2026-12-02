@@ -9016,5 +9016,41 @@
    2005,
    2006
   ]
+ ],
+ "ex13-6": [
+  "deoxys",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  6,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex7-65": [
+  "magikarp",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  65,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "gym1-6": [
+  "lt\\. surge's electabuzz",
+  "\\bgym\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  6,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "ecard1-56": [
+  "mewtwo",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  56,
+  [
+   2002,
+   2003
+  ]
  ]
 }
