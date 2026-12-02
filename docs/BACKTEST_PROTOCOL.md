@@ -1374,3 +1374,9 @@ Cambia solo la V-a del §77; la V-b (set giapponesi solo 1st Edition) e le misur
 
 Come il §77b, ma la parola "reverse" toglie la vendita solo dalle 49 carte base che hanno una Reverse Foil con lo stesso nome e set fra le varianti del perimetro (`data/reverse_in_perimeter.json`; dove il nome nel set corrisponde a più carte, tutte). No Rarity, No Symbol e Master Ball come nel §77. Misure uguali: V1 almeno 57 su 60 (seme 77); V2 già passata.
 
+### §77c, esito (2 dicembre 2026)
+
+- **V1 passa: 60 su 60** (seme 77): Jungle senza simbolo, Expansion Pack giapponese senza simbolo di rarità, Master Ball del 151 finite su carte sbagliate, Reverse di Crystal Guardians, Legend Maker, Dragon Frontiers.
+- **V3**: 1.530 vendite dell'archivio sulla carta sbagliata (1.127 inglesi, 403 giapponesi) su 105 carte.
+- Accesa (P12). Nota trovata accendendola: per le carte inglesi "reverse" e "no symbol" erano già fuori per tutte (lista `EXCLUDE`), e "no rarity" per le giapponesi (`JA_EXCLUDE`). Cambia davvero la Master Ball, che prima restava sulla carta base, e la V-b: Pokekyun Collection e Dark Rush entrano fra i set "solo 1st Edition" e i loro titoli con "1st Edition" tornano sulle carte. Quello che bloccava le varianti non era il titolo ma la mappa: da oggi il giro dei candidati passa le varianti della classifica a `scripts/tc_variants.py` (Reverse Foil, No Rarity, Master Ball, 1st Edition giapponesi), come le 1st Edition e Shadowless del D320.
+

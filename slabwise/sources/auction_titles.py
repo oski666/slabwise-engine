@@ -465,6 +465,15 @@ _ZH_SIGN = re.compile(r"\b(?:chinese|s-chinese|simplified|china|chn|cn)\b|中文
 # traditional Chinese, a different printing
 _ZH_EXCLUDE = re.compile(r"(?<![a-z0-9])(?:kor|kr)(?![a-z0-9])|\blot\b|\(\d+\)|sealed|signed|proxy|\bbgs\b|\bcgc\b|\bsgc\b|\bars\b|korean|"
                          r"traditional|t-chinese|繁体|繁體|韓国|\bpsa\s*(?:10|[1-9](?:\.5)?)\s*\(?\s*(?:oc|mk|st|pd|mc)\b")
+# Protocol §77c (D337): titles naming another printing leave the base card. No Rarity, No Symbol and Master Ball exist
+# only in a few sets, so on any other card they mean another card; "reverse" only on the cards whose Reverse Foil is
+# in the perimeter (elsewhere promos exist only as reverse, and "Reverse World" is a name)
+VARIANT_TITLES = _os.environ.get("SLABWISE_VARIANT_TITLES", "1") == "1"   # §77c passed (2 Dec 2026)
+_OTHER_PRINT = re.compile(r"no\W*rarity|no\W*symbol|master\W*ball|マークなし|マスターボール")
+_REV_WORD = re.compile(r"reverse|\brev\W?(?:holo|foil)\b")
+_REV_NAME = re.compile(r"reverse\W*world")
+_REV_FILE = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "data", "reverse_in_perimeter.json")
+_REV_CARDS = set(_json.load(open(_REV_FILE, encoding="utf-8"))["cards"]) if _os.path.exists(_REV_FILE) else set()
 _VARIANT_WORD = re.compile(r"\b(?:1st\s*ed(?:ition|\.)?|first\s*edition|shadowless)\b")
 _VARIANT_WORDS = {"reverse": re.compile(r"reverse|\brev\W?(?:holo|foil)\b"),        # D337: the printing must be named in the title
                   "norarity": re.compile(r"no\W*rarity|マークなし"), "masterball": re.compile(r"master\W*ball|マスターボール")}
@@ -521,6 +530,9 @@ def accept_assigned(title: str, card: str):
     if nums and not (nums & _card_number(card)):
         return False, "numero diverso"
     if "/" not in card and _VARIANT_WORD.search(t) and not (JA_1ST and card.rsplit("-", 1)[0] in _JA_1ST_SETS):
+        return False, "stampa diversa"
+    if "/" not in card and VARIANT_TITLES and (_OTHER_PRINT.search(t) or (_REV_WORD.search(t) and not _REV_NAME.search(t)
+                                                                      and card in _REV_CARDS)):
         return False, "stampa diversa"
     if "/" in card and not _VARIANT_WORDS.get(card.split("/")[1].split("-")[0], _VARIANT_WORD).search(t):
         return False, "stampa non detta"
