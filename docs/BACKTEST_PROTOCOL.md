@@ -1345,3 +1345,16 @@ Oscar, 2/12: "inizia subito a scrivere la regola che è la roba che ci sta blocc
 - **V3** Quante vendite cambiano posto, per lingua e per regola, e su quante carte del sito; nessuna soglia, si riporta.
 Se V1 o V2 non passano la regola non si accende e si torna da Oscar. Se passano, si accende (P12) e le varianti V-a si aggiungono alla mappa (`scripts/tc_variants.py`).
 
+### §77, esito (2 dicembre 2026, archivio tcgcharts 2024–2026)
+
+- **V3**: la V-a toglierebbe 4.025 vendite dalla carta base (2.279 giapponesi, 1.746 inglesi) su 270 carte. La V-b marca "solo 1st Edition" due set: Pokekyun Collection (83% dei titoli con "1st", rapporto 0,85) e Dark Rush (82%, 0,84).
+- **V2 passa**: 30 su 30 delle vendite tenute sono la carta giusta (29 Pokekyun, 1 Dark Rush).
+- **V1 non passa: al massimo 35 su 60** (letti a mano, seme 77). Le 25 sbagliate sono quasi tutte carte che **esistono solo** in versione reverse, quindi la parola non indica un'altra stampa:
+  - le promo Neo Premium File 2 (Pichu, Entei, Charizard);
+  - le promo Yu Nagaba delle eeveeluzioni;
+  - la promo Kanazawa di Sobble e il Pikachu di Hiroshima;
+  - il nome stesso della carta, "Reverse World's Giratina".
+
+  Giuste invece: le Jungle "No Symbol", le Reverse di Call of Legends ed Evolutions, le Master Ball e le "No Rarity" finite su carte giapponesi sbagliate.
+- Come registrato, la regola non si accende; si torna da Oscar.
+
