@@ -1312,6 +1312,17 @@ Ricostruzione con le vendite confermate di Kyogre (dc1-6) e Groudon (dc1-15) PSA
 Se una non passa, le vendite confermate non vanno sul sito e si torna da Oscar.
 Come si misura (scritto prima della misura, 2/12): la ricostruzione completa supera i 350 minuti (D352), quindi C1 e C2 si misurano a ogni ricostruzione normale rifacendo le due carte sullo stato salvato, con i fattori d'era fermi, settimana per settimana nelle ultime 8 settimane con le sole vendite note a quella data (`SLABWISE_CONFIRMED_TEST`, `results/confirmed_test.json`). Con i fattori fermi le altre carte non si muovono: C3 e C4 si misurano alla prima ricostruzione completa con il registro acceso (`SLABWISE_CONFIRMED=1`).
 
+### §75, esito (2 dicembre 2026, build 46836400113, valori PSA 10 delle ultime 8 settimane)
+
+| Carta | Senza le confermate | Con le confermate | Vendite confermate |
+|---|---|---|---|
+| Groudon dc1-15 | 51.715 → 100.968 → 143.920 → 79.035 | 219.899 → 155.847 → 169.888 → 147.184 | 92.618 – 204.000 |
+| Kyogre dc1-6 | 5.027 → 4.037 | 398.149 → 315.042 | 192.000 – 384.000 |
+
+- **C1 passa**: Groudon 147.184 e Kyogre 315.042, tutti e due dentro le loro vendite confermate.
+- **C2 passa**: con le confermate il Groudon non si muove mai di oltre 2 volte da una settimana all'altra (al massimo −29%); senza, saliva di 1,7 volte in una settimana.
+- C3 e C4 alla prima ricostruzione completa, come registrato. Il registro si accende sul sito (`SLABWISE_CONFIRMED=1`): le carte con vendite confermate si ricalcolano dall'inizio con il ripasso del §68b, a fattori d'era fermi.
+
 ## §76 (registrato il 2 dicembre 2026, prima della misura). Rischio di corsa: prevedere chi corre (D355, scheda 2026-12-rischio-corse)
 
 Il modello si stima solo su dati fino al 30 giugno 2026 e si giudica sulle corse dal 1° luglio al 30 novembre 2026. Corsa = una vendita d'asta oltre 5 volte il valore di 8 settimane prima, oppure un valore settimanale oltre 3 volte quello di 8 settimane prima (§72c).

@@ -198,6 +198,10 @@ if CKPT:
                     _sd = str((t0 + pd.Timedelta(weeks=_ws)).date())
                     _rh = [c_ for c_, d_ in _rh.items() if d_ >= _sd]
                 _redo = set(_rh)
+                if "confirmed" in clean and clean["confirmed"].any():   # D355 (§75): cards with confirmed sales, replayed with them
+                    _cc = {cards[int(c_)] for c_ in clean.loc[clean["confirmed"].astype(bool), "card"].unique()}
+                    _redo |= _cc
+                    print(f"D355: {len(_cc)} carte con vendite confermate ricalcolate dall'inizio", flush=True)
                 _redo &= set(_meta["cards"])
                 if os.environ.get("SLABWISE_REPLAY_WEEKLY", "1") == "1":     # §68b (D326): printings follow their base card
                     _redo |= {c_ for c_ in _meta["cards"] if "/" in c_ and c_.split("/")[0] in _redo}
