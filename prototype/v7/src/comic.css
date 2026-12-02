@@ -744,3 +744,16 @@ footer .wrap{color:var(--c-on-dark-dim)}
 .h-range .hr-t b{color:var(--c-pink)}
 .h-range .hr-s{font-size:.82em;color:var(--c-blue)}
 .h-range .fork.mini{margin:2px 0}
+
+/* 2 Dec 2026 (Oscar: "il sesto va a capo su desktop fa un po' schifo"): grids never leave one or two items alone on the
+   last row. Counts read with :has(); browsers without it keep the old grid */
+.era7{grid-template-columns:repeat(3,minmax(0,1fr))}
+.era7:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width:1760px){.era7:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:900px){.era7,.era7:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.era7,.era7:has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px){.news-row:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts:has(>:nth-child(3):last-child),.facts:has(>:nth-child(6):last-child),.facts:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.cols4:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:561px){.cols4:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.cols4:has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
