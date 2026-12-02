@@ -898,6 +898,15 @@ def _story_ok(g):                       # also an established history: the 90-da
 
 from slabwise.stories import doubtful as _doubtful   # 1 Dec 2026 (spec 2026-12-beta-creator, H7): grades in doubt tell no story
 _bad = {(c["id"], gr) for c in out_cards for gr in _doubtful(c)}
+from slabwise.alert import card_alerts as _alerts   # D349, protocol §72c with the confirmed sales of D355: a warning, never a value
+_n_al = 0
+for _c in out_cards:
+    for _g, _a in _alerts(_c).items():
+        for _gr in _c["grades"]:
+            if _gr["grade"] == _g:
+                _gr["alert"] = _a
+                _n_al += 1
+print("D349: allerte prezzo accese", _n_al, flush=True)
 _held = {cid for cid, _g in _bad}   # H7 judges the card, not the grade: a card with any grade in doubt stays out of the stories
 print("voti in dubbio tenuti fuori dalle storie (H2, H3):", len(_bad), "carte:", len(_held))
 cand = [(abs(g["ch30"]), c, gi) for c in out_cards for gi, g in enumerate(c["grades"])
