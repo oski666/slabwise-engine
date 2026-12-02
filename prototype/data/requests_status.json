@@ -38846,7 +38846,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -38876,7 +38876,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48452,7 +48452,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48497,7 +48497,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48542,7 +48542,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48572,7 +48572,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48617,7 +48617,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49081,7 +49081,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49111,7 +49111,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49235,7 +49235,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49280,7 +49280,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -50633,19 +50633,20 @@
   "added": "2026-11-23"
  },
  "ja:pcg-promos-31": {
-  "n": 8,
-  "recognised": 8,
-  "share": 1.0,
+  "n": 11,
+  "recognised": 10,
+  "share": 0.909,
   "contradicting": 0.0,
   "tc_id": "128687",
   "tc_set": "PCG Promos",
   "tc_url": "/pokemon/pcg-promos-japanese/pichu-31",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-24",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-02",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-02"
  },
  "ja:crimson-haze-76": {
   "n": 44,
@@ -50792,19 +50793,20 @@
   "added": "2026-11-24"
  },
  "ja:secret-of-the-lakes-504": {
-  "n": 7,
-  "recognised": 7,
+  "n": 11,
+  "recognised": 11,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "127533",
   "tc_set": "Secret of the Lakes",
   "tc_url": "/pokemon/secret-of-the-lakes-japanese/garchomp-504",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-24",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-02",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-02"
  },
  "ja:vstar-universe-107": {
   "n": 148,
