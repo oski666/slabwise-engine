@@ -3,7 +3,7 @@
  "cards": 3341,
  "checks": {
   "C7": {
-   "n": 60,
+   "n": 59,
    "examples": [
     [
      "swsh3.5-79",
@@ -13,17 +13,12 @@
     [
      "swsh7-212",
      "Sylveon VMAX",
-     "PSA 9 266 < PSA 8 279"
+     "PSA 9 265 < PSA 8 279"
     ],
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 73 < PSA 7 82"
-    ],
-    [
-     "dc1-6",
-     "Team Aqua's Kyogre EX",
-     "PSA 10 4037 < PSA 9 4192"
+     "PSA 8 73 < PSA 7 83"
     ],
     [
      "me01-187",
@@ -48,7 +43,7 @@
     [
      "sv10.5w-172",
      "Victini",
-     "PSA 9 449 < PSA 8 449"
+     "PSA 9 448 < PSA 8 449"
     ],
     [
      "sv03-228",
@@ -58,23 +53,17 @@
     [
      "me02-109",
      "Mega Charizard X ex",
-     "PSA 9 32 < PSA 8 33"
+     "PSA 9 31 < PSA 8 32"
     ],
     [
      "me01-188",
      "Mega Lucario ex",
      "PSA 8 215 < PSA 7 217"
-    ]
-   ]
-  },
-  "C9": {
-   "n": 2,
-   "examples": [
-    [
-     "ja:generations-start-decks-38"
     ],
     [
-     "ja:sm-p-376"
+     "me02.5-277",
+     "Pikachu ex",
+     "PSA 9 207 < PSA 8 218"
     ]
    ]
   }
