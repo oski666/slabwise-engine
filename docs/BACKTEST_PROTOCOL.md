@@ -1331,3 +1331,17 @@ Il modello si stima solo su dati fino al 30 giugno 2026 e si giudica sulle corse
 - **R3** Nessuna informazione dopo il 30 giugno entra nelle variabili.
 Se passa, il rischio entra nel bollettino come controllo H10 e nella lista delle vendite da controllare; non cambia nessun valore.
 
+## §77 (registrato il 2 dicembre 2026, prima della misura). La regola delle varianti sui titoli (D337)
+
+Oscar, 2/12: "inizia subito a scrivere la regola che è la roba che ci sta bloccando di più". Le varianti del perimetro (292 carte, il 61% della capitalizzazione che manca) non possono entrare finché le loro vendite finiscono sulla carta base (D337). Oggi la carta base scarta solo i titoli con "1st Edition" o "Shadowless".
+
+**La regola.**
+- **V-a.** Sulla carta base, inglese o giapponese, un titolo che nomina un'altra stampa esce come "stampa diversa": "reverse holo/foil", "rev holo", "no rarity", "no symbol", "master ball" (e le scritte giapponesi マークなし, マスターボール). Le carte variante richiedono già la loro parola (D337).
+- **V-b.** Un set giapponese conta come "solo 1st Edition" (D282) se, sulle sue carte, almeno l'80% delle vendite PSA del 2024–2026 ha "1st Edition", "1ED" o "初版" nel titolo e il rapporto fra la mediana dei prezzi con e senza la scritta, voto per voto, sta fra 0,8 e 1,25 (almeno 30 vendite per parte, o la prima condizione al 95%). Lì la scritta non è un'altra stampa e la vendita resta sulla carta. Negli altri set giapponesi la scritta porta fuori dalla carta base (come oggi).
+
+**Misure** (archivio delle vendite 2024–2026, titoli come assegnati dalla fonte):
+- **V1** Su 60 vendite tolte dalla carta base dalla V-a, prese a caso (seme 77), almeno 57 sono davvero un'altra stampa, letto a mano.
+- **V2** Su 30 vendite tenute sulla carta base di un set marcato "solo 1st Edition" dalla V-b, almeno 28 sono la stampa giusta.
+- **V3** Quante vendite cambiano posto, per lingua e per regola, e su quante carte del sito; nessuna soglia, si riporta.
+Se V1 o V2 non passano la regola non si accende e si torna da Oscar. Se passano, si accende (P12) e le varianti V-a si aggiungono alla mappa (`scripts/tc_variants.py`).
+
