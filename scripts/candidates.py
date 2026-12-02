@@ -440,13 +440,23 @@ def main():
     open(os.path.join(out_dir, "new_ready.txt"), "w").write(str(sum(1 for r in ready + ready_ja if r.get("checked") == today)))
     # §77c (D337): the variants of the ranking, in the shape scripts/tc_variants.py reads, so the Reverse Foil, No Rarity,
     # Master Ball and Japanese 1st Edition printings join the mapping as the 1st Edition and Shadowless ones did (D320)
-    var = [dict(r=c.get("pos"), v=c.get("variantType"), id=abs(int(c["id"])) if str(c.get("id", "")).lstrip("-").isdigit() else c.get("id"),
-                url=c.get("url") or c.get("path") or c.get("href"), n=c.get("name"), sn=(c.get("set") or {}).get("name"),
+    def _url(c):                                       # the card page: /pokemon/<set slug>/<card slug with the variant word>
+        st_ = c.get("set") or {}
+        ss = st_.get("slug") or st_.get("id") if isinstance(st_, dict) else None
+        sl, vs = c.get("slug"), c.get("variantSlug")
+        if not (ss and sl):
+            return None
+        if vs and vs not in sl:
+            sl = re.sub(r"(-[^-]+)$", rf"-{vs}\1", sl)
+        return f"/pokemon/{ss}/{sl}"
+    var = [dict(r=c.get("pos"), v=c.get("variantType"), id=int(c["id"]) if str(c.get("id", "")).lstrip("-").isdigit() else c.get("id"),
+                url=c.get("url") or _url(c), n=c.get("name"), sn=(c.get("set") or {}).get("name"),
                 gs=c.get("gradedSupply") or c.get("graded_supply"), lang=c.get("languageCode"))
            for c in RANK_ALL if c.get("variantType")]
     json.dump(var, open(os.path.join(out_dir, "ranking_variants.json"), "w"), ensure_ascii=False)
     if RANK_ALL and not any(v["url"] for v in var):
-        print("§77c: le varianti della classifica non hanno l'indirizzo; campi:", sorted(RANK_ALL[0]), flush=True)
+        print("§77c: le varianti della classifica non hanno l'indirizzo; campi:", sorted(RANK_ALL[0]), "set:", RANK_ALL[0].get("set"), flush=True)
+    print("§77c: esempi di varianti", [(v["v"], v["url"], v["id"]) for v in var[:4]], flush=True)
     print(f"{len(ready)} pronte, {len(wait)} in attesa, {len(added)} aggiunte")
 
 

@@ -32,7 +32,7 @@ SUFFIX = {"1st Edition": "1st", "Shadowless": "shadowless",
           "Reverse Foil": "reverse", "No Rarity Symbol": "norarity", "Master Ball Reverse Holo": "masterball"}   # D337
 added, no_base, have = [], [], 0
 for x in rank:
-    if x.get("r", 1e9) > top or x.get("v") not in SUFFIX:
+    if x.get("r", 1e9) > top or x.get("v") not in SUFFIX or not x.get("url"):
         continue
     slug = x["v"].lower().replace(" ", "-")
     base_url = re.sub(rf"-{re.escape(slug)}(?=-[^-/]+$)", "", x["url"])
