@@ -1358,3 +1358,9 @@ Se V1 o V2 non passano la regola non si accende e si torna da Oscar. Se passano,
   Giuste invece: le Jungle "No Symbol", le Reverse di Call of Legends ed Evolutions, le Master Ball e le "No Rarity" finite su carte giapponesi sbagliate.
 - Come registrato, la regola non si accende; si torna da Oscar.
 
+## §77b (registrato il 2 dicembre 2026, prima della misura; Oscar: "va bene certo"). La regola delle varianti, ristretta
+
+Cambia solo la V-a del §77; la V-b (set giapponesi solo 1st Edition) e le misure restano uguali (V1 almeno 57 su 60 a caso con seme 77, V2 già passata, V3 riportata).
+- **Reverse**: "reverse holo/foil", "rev holo/foil" toglie la vendita dalla carta base solo nei set dove una Reverse Foil è nel perimetro: Legendary Collection (base6), Expedition, Aquapolis, Skyridge (ecard1–3), FireRed & LeafGreen, Team Rocket Returns, Deoxys, Emerald, Unseen Forces, Delta Species, Legend Maker, Holon Phantoms, Crystal Guardians, Dragon Frontiers, Power Keepers (ex6–ex16), Supreme Victors (pl3), Call of Legends (col1), Evolutions (xy12). Mai quando la parola fa parte del nome ("Reverse World"). Nelle promo e negli altri set la parola resta com'è: lì le carte esistono solo così.
+- **No Rarity / No Symbol / Master Ball**: come nel §77, su tutte le carte base: queste stampe esistono solo in set precisi (Expansion Pack giapponese, Jungle senza simbolo, Master Ball del 151 e di pochi altri), e sulle altre carte la parola vuol dire che la vendita è di un'altra carta.
+
