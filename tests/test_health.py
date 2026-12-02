@@ -13,3 +13,10 @@ def test_run_and_dups():
                   [{"date": "2026-11-17", "grade": 10, "price": 900, "venue": "eBay"}] * 3}
     assert health.runs(c)[0]["grade"] == 10
     assert health.dups(c)[0]["n"] == 3
+
+
+def test_confirmed_sale_flag_d355():
+    from slabwise.model import LatentValueModel as LatentModel
+    o = LatentModel._obs(0.0, 1.0, 0, 1, 0, None, False, True)
+    assert o["f"] is True
+    assert "f" not in LatentModel._obs(0.0, 1.0, 0, 1, 0, None, False)

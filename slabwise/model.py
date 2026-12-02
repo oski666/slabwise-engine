@@ -227,6 +227,7 @@ class LatentValueModel:
         cert_ok = sales["cert_ok"].to_numpy().astype(bool)
         lang = (sales["lang"].fillna(0).to_numpy().astype(int) if "lang" in sales
                 else np.zeros(len(y), int))
+        conf = sales["confirmed"].to_numpy().astype(bool) if "confirmed" in sales else np.zeros(len(y), bool)   # D355
 
         if self.p.card_noise and w > 0:                   # §61 arm C: errors against the value of the week before
             self._log_errors(w, cards, gis, y, vix)
@@ -239,15 +240,18 @@ class LatentValueModel:
 
         touched = set()
         for i in range(len(y)):
-            self.obs[cards[i]].append(self._obs(t[i], y[i], gis[i], vix[i], lang[i], cert[i], cert_ok[i]))
+            self.obs[cards[i]].append(self._obs(t[i], y[i], gis[i], vix[i], lang[i], cert[i], cert_ok[i], conf[i]))
             touched.add(cards[i])
         for c in sorted(touched):                         # D279: fixed order (the refits update shared parameters)
             self._refit(c, w)
 
     @staticmethod
-    def _obs(t, y, g, vix, lang, cert, cert_ok):
-        return dict(t=t, y=y, g=g, a=bool(vix == 1), v=int(vix), l=int(lang),
-                    k=cert if isinstance(cert, str) else None, ok=bool(cert_ok), new=True)
+    def _obs(t, y, g, vix, lang, cert, cert_ok, conf=False):
+        o = dict(t=t, y=y, g=g, a=bool(vix == 1), v=int(vix), l=int(lang),
+                 k=cert if isinstance(cert, str) else None, ok=bool(cert_ok), new=True)
+        if conf:
+            o["f"] = True                                # D355: confirmed by Oscar, never treated as an outlier
+        return o
 
     def add_satellite_week(self, c, w, sales):
         """§60: the sales of satellite card c in past week w (already covered by the saved state): the card is fitted
@@ -260,8 +264,9 @@ class LatentValueModel:
         cert = sales["cert"].to_numpy()
         cert_ok = sales["cert_ok"].to_numpy().astype(bool)
         lang = (sales["lang"].fillna(0).to_numpy().astype(int) if "lang" in sales else np.zeros(len(y), int))
+        conf = sales["confirmed"].to_numpy().astype(bool) if "confirmed" in sales else np.zeros(len(y), bool)   # D355
         for i in range(len(y)):
-            self.obs[c].append(self._obs(t[i], y[i], gis[i], vix[i], lang[i], cert[i], cert_ok[i]))
+            self.obs[c].append(self._obs(t[i], y[i], gis[i], vix[i], lang[i], cert[i], cert_ok[i], conf[i]))
         self._refit(c, w)
 
     def qc(self, c):
@@ -537,6 +542,7 @@ class LatentValueModel:
         a = np.array([o["a"] for o in ob])
         vv = np.array([o.get("v", int(o["a"])) for o in ob])
         ok = np.array([o["ok"] for o in ob])
+        self._conf = np.array([bool(o.get("f")) for o in ob])   # D355: read by _irls for this card
         ks = [o["k"] for o in ob]
         ls = np.array([o.get("l", 0) for o in ob])
         langs = sorted({int(x) for x in ls if x})
@@ -725,6 +731,9 @@ class LatentValueModel:
                 sel = ok == flag
                 if sel.any():
                     pg[sel], pl[sel], ph[sel], _ = self._mix(r[sel], var[sel], flag)
+            conf = getattr(self, "_conf", None)
+            if conf is not None and len(conf) == len(pg) and conf.any():   # D355: a confirmed sale is genuine
+                pg[conf], pl[conf], ph[conf] = 1.0, 0.0, 0.0
             S = shared + np.diag(base / np.maximum(pg, 1e-4))
             SX = np.linalg.solve(S, np.column_stack([X, y]))
             A = X.T @ SX[:, :-1] + (prec0 if prec0.ndim == 2 else np.diag(prec0))
@@ -740,6 +749,9 @@ class LatentValueModel:
             if sel.any():
                 pg[sel], pl[sel], ph[sel], ll = self._mix(r[sel], var[sel], flag)
                 obj += ll.sum()
+        conf = getattr(self, "_conf", None)
+        if conf is not None and len(conf) == len(pg) and conf.any():
+            pg[conf], pl[conf], ph[conf] = 1.0, 0.0, 0.0
         dth = th[1:] - m0[1:]
         if tprior is not None:                           # v1.15: t penalty on the steps, quadratic on the rest
             pr = prec0.copy()

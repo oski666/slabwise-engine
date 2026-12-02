@@ -1302,3 +1302,21 @@ Le soglie non si cambiano dopo aver visto i risultati.
 - **M2: passato in prima stima.** Mediana del rapporto tra prezzo e valore pubblicato della stessa carta e voto alla data (valori del sito che non contengono queste piattaforme): Mercari 0,90, Yahoo! Auctions 0,88, PokeColor 0,80, PokeColor HK 0,77, SNKRDUNK inglesi 0,98; tutte tra 0,6 e 1,4.
 - **M3: da fare** con il backtest su GitHub.
 
+## §75 (registrato il 2 dicembre 2026, prima della misura). Vendite confermate (D355)
+
+Ricostruzione con le vendite confermate di Kyogre (dc1-6) e Groudon (dc1-15) PSA 10 contro la stessa ricostruzione senza.
+- **C1** Kyogre e Groudon PSA 10: il valore dell'ultima settimana sta fra la più bassa e la più alta delle loro vendite confermate degli ultimi 6 mesi.
+- **C2** Groudon PSA 10: nelle ultime 8 settimane nessuna settimana si muove di oltre 2 volte rispetto alla precedente (oggi 38.000 → 145.000).
+- **C3** Le carte senza vendite confermate: almeno il 99% dei voti cambia di meno dell'1% (il registro tocca solo le sue carte; si muovono appena i fattori di era).
+- **C4** Errore di previsione del protocollo (§10) sulle vendite delle 4 settimane dopo il taglio, intero catalogo: non peggiora di oltre lo 0,5% relativo.
+Se una non passa, le vendite confermate non vanno sul sito e si torna da Oscar.
+Come si misura (scritto prima della misura, 2/12): la ricostruzione completa supera i 350 minuti (D352), quindi C1 e C2 si misurano a ogni ricostruzione normale rifacendo le due carte sullo stato salvato, con i fattori d'era fermi, settimana per settimana nelle ultime 8 settimane con le sole vendite note a quella data (`SLABWISE_CONFIRMED_TEST`, `results/confirmed_test.json`). Con i fattori fermi le altre carte non si muovono: C3 e C4 si misurano alla prima ricostruzione completa con il registro acceso (`SLABWISE_CONFIRMED=1`).
+
+## §76 (registrato il 2 dicembre 2026, prima della misura). Rischio di corsa: prevedere chi corre (D355, scheda 2026-12-rischio-corse)
+
+Il modello si stima solo su dati fino al 30 giugno 2026 e si giudica sulle corse dal 1° luglio al 30 novembre 2026. Corsa = una vendita d'asta oltre 5 volte il valore di 8 settimane prima, oppure un valore settimanale oltre 3 volte quello di 8 settimane prima (§72c).
+- **R1** Fra il 5% dei voti con il rischio più alto ci sono almeno il 40% delle corse (oggi, a caso, sarebbe il 5%).
+- **R2** Area sotto la curva ROC almeno 0,80.
+- **R3** Nessuna informazione dopo il 30 giugno entra nelle variabili.
+Se passa, il rischio entra nel bollettino come controllo H10 e nella lista delle vendite da controllare; non cambia nessun valore.
+

@@ -39,6 +39,10 @@ if os.path.exists(_reg):
         d = reg.get(str(r["item_id"]))
         if d and d.get("stato") == "esclusa" and not r.get("excluded"):
             r["excluded"], n_exc = "esclusa da Oscar: " + (d.get("motivo") or "prezzo di un'altra stampa"), n_exc + 1
+        elif d and d.get("stato") == "confermata" and not r.get("excluded") and os.environ.get("SLABWISE_CONFIRMED") == "1":
+            # D355: real, it counts in full; on the site only once the protocol §75 has passed
+            r["confirmed"] = True
+            why["vendita confermata da Oscar (D355)"] += 1
     why["eccezione confermata da Oscar"] += n_exc
 if os.environ.get("SLABWISE_JA_MARKETS") == "1":     # D280: SNKRDUNK and Cardova, preview branch only
     from slabwise.sources.ja_markets import ja_market_rows
@@ -60,7 +64,7 @@ if os.environ.get("SLABWISE_JA_MARKETS") == "1":     # D280: SNKRDUNK and Cardov
     _jr = [r for r in _jr if not (r["venue"] == "snkrdunk_fixed" and _wk(r) in _drop_own)]
     got += _jr
     why += _jw
-fields = ["item_id", "date", "card", "grade", "price_usd", "venue", "cert", "best_offer_hidden", "title", "excluded"]
+fields = ["item_id", "date", "card", "grade", "price_usd", "venue", "cert", "best_offer_hidden", "title", "excluded", "confirmed"]
 with open(out, "w", newline="") as fh:
     wr = csv.DictWriter(fh, fieldnames=fields)
     wr.writeheader()

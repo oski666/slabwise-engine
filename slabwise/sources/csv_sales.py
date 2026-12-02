@@ -44,6 +44,7 @@ def load_sales_csv(path: str, start: str | None = None) -> tuple[pd.DataFrame, l
         "price": pd.to_numeric(raw["price_usd"], errors="coerce"),
         "flag_lot": _flag(raw, "is_lot"),
         "flag_bo": _flag(raw, "best_offer_hidden"),
+        "confirmed": _flag(raw, "confirmed"),        # D355: a sale Oscar checked, it always counts in full
         "pre_reason": raw["excluded"].fillna("").astype(str) if "excluded" in raw else "",   # set by the source (D46)
     })
     out = out[out["grade"].isin(GRADES) & (out["price"] > 0) & (out["day"] >= 0)]

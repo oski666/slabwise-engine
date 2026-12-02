@@ -387,6 +387,45 @@ asof = min((t0 + pd.Timedelta(weeks=W)).date(), (t0 + pd.Timedelta(days=float(cl
 day = lambda d: str((t0 + pd.Timedelta(days=float(d))).date())            # noqa: E731
 wk = lambda w: str((t0 + pd.Timedelta(weeks=int(w) + 1)).date())          # noqa: E731
 cid = {c: i for i, c in enumerate(cards)}
+_ctest = os.environ.get("SLABWISE_CONFIRMED_TEST")       # §75 (D355): the cards with confirmed sales, refitted with them
+if _ctest and os.path.exists(_ctest) and not QTEST:
+    try:
+        import copy as _copy
+        from slabwise.model import GRADE_INDEX as _GI
+        _conf_ids = {k for k, v in json.load(open(_ctest)).items() if v.get("stato") == "confermata"}
+        _rows = clean[clean["item_id"].isin(_conf_ids)]
+        _keep = ("F", "V", "obs", "fit", "era", "p")
+        _out = {}
+        for _c in sorted(set(_rows["card"].astype(int))):
+            _rc = _rows[_rows["card"] == _c]
+            _ob = lvm.obs[_c]
+            _mark = set()
+            for _r in _rc.itertuples():
+                _mark |= {k for k, o in enumerate(_ob) if o["g"] == _GI[int(_r.grade)] and abs(o["t"] - _r.day / 7.0) < 1e-6
+                          and abs(o["y"] - np.log(_r.price)) < 1e-9}
+            _snap = {a: _copy.deepcopy(v) for a, v in lvm.__dict__.items() if a not in _keep}
+            _so, _sf = list(_ob), lvm.fit[_c]
+            _new_ob = [dict(o, f=True) if k in _mark else o for k, o in enumerate(_ob)]
+            _path = {}
+            for _w in range(W - 8, W):                     # the last 8 weeks: only the sales known at each week
+                for _lab, _obs_ in (("senza", _so), ("con", _new_ob)):
+                    lvm.obs[_c] = [o for o in _obs_ if o["t"] < _w + 1]
+                    try:
+                        lvm._refit(_c, _w)
+                        _e = lvm.estimates_with_sd(_w)[0]
+                        _path.setdefault(_lab, []).append({str(GRADES[g]): round(float(np.exp(_e[_c, g])), 2) for g in range(4) if np.isfinite(_e[_c, g])})
+                    except Exception as ex:
+                        _path.setdefault(_lab, []).append({"errore": str(ex)})
+            lvm.obs[_c], lvm.fit[_c] = _so, _sf
+            lvm.__dict__.update(_snap)
+            _out[cards[_c]] = dict(confermate=[dict(item_id=r.item_id, grade=int(r.grade), price=float(r.price), day=day(r.day)) for r in _rc.itertuples()],
+                                   marcate=len(_mark), settimane=[wk(w) for w in range(W - 8, W)], **_path)
+        os.makedirs("results", exist_ok=True)
+        json.dump(_out, open(os.path.join("results", "confirmed_test.json"), "w"), indent=1)
+        print(f"§75: {len(_out)} carte con vendite confermate rifatte", flush=True)
+    except Exception as ex:                               # a measurement never stops the build
+        print("§75: misura non riuscita:", ex, flush=True)
+
 
 
 def why(pg, r):
