@@ -1364,3 +1364,13 @@ Cambia solo la V-a del §77; la V-b (set giapponesi solo 1st Edition) e le misur
 - **Reverse**: "reverse holo/foil", "rev holo/foil" toglie la vendita dalla carta base solo nei set dove una Reverse Foil è nel perimetro: Legendary Collection (base6), Expedition, Aquapolis, Skyridge (ecard1–3), FireRed & LeafGreen, Team Rocket Returns, Deoxys, Emerald, Unseen Forces, Delta Species, Legend Maker, Holon Phantoms, Crystal Guardians, Dragon Frontiers, Power Keepers (ex6–ex16), Supreme Victors (pl3), Call of Legends (col1), Evolutions (xy12). Mai quando la parola fa parte del nome ("Reverse World"). Nelle promo e negli altri set la parola resta com'è: lì le carte esistono solo così.
 - **No Rarity / No Symbol / Master Ball**: come nel §77, su tutte le carte base: queste stampe esistono solo in set precisi (Expansion Pack giapponese, Jungle senza simbolo, Master Ball del 151 e di pochi altri), e sulle altre carte la parola vuol dire che la vendita è di un'altra carta.
 
+### §77b, esito (2 dicembre 2026)
+
+- **V3**: 1.716 vendite tolte (1.313 inglesi, 403 giapponesi) su 136 carte.
+- **V1 non passa: 55 su 60.** Le 5 sbagliate: "Reverse Holo" scritto per sbaglio da chi vende su carte che una Reverse non l'hanno, cioè Flareon ex di Delta Species, Salamence ex di Deoxys e Flying Pikachu di Evolutions. I prezzi lo confermano: stesse mediane con e senza la parola (Flying Pikachu PSA 9: 27 contro 20 $; Salamence ex PSA 9: 375 contro 367 $). Dove la Reverse esiste davvero i prezzi si staccano: Mew di Legend Maker PSA 9 221 contro 2.200 $, Charizard di Crystal Guardians PSA 9 1.151 contro 18.000 $.
+- Scelta sbagliata mia: la proposta approvata da Oscar diceva "solo alle carte che hanno davvero quella variante", e io l'ho registrata per set intero. La regola non si accende; segue il §77c, che fa quello che Oscar ha approvato.
+
+## §77c (registrato il 2 dicembre 2026, prima della misura). Reverse solo sulle carte con la Reverse Foil nel perimetro
+
+Come il §77b, ma la parola "reverse" toglie la vendita solo dalle 49 carte base che hanno una Reverse Foil con lo stesso nome e set fra le varianti del perimetro (`data/reverse_in_perimeter.json`; dove il nome nel set corrisponde a più carte, tutte). No Rarity, No Symbol e Master Ball come nel §77. Misure uguali: V1 almeno 57 su 60 (seme 77); V2 già passata.
+
