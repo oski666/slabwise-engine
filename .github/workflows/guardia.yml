@@ -1,0 +1,55 @@
+# Backup of the Cloudflare clock (orologio/worker.js, D116), 3 Dec 2026: the clock stopped from 2 to 3 December
+# (expired token) and nothing noticed. Every 2 hours GitHub's own schedule (late but independent of Cloudflare)
+# checks that the collection, the deals and the requests ran recently; a job that is late is started here and an
+# issue "Orologio fermo" says so. It never runs a job that ran in time.
+name: Guardia dell'orologio
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  issues: write
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check and restart
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, datetime as dt
+          repo = os.environ["REPO"]
+          def gh(*a):
+              return subprocess.run(["gh", "api", *a], capture_output=True, text=True)
+          now = dt.datetime.now(dt.timezone.utc)
+          # file, the most hours it may be late before we start it, and the hours of the day (UTC) it should have run
+          jobs = [("raccolta-tcgcharts.yml", 26), ("occasioni.yml", 9), ("richieste.yml", 4)]
+          busy = json.loads(gh(f"repos/{repo}/actions/runs?status=in_progress&per_page=50").stdout or "{}").get("workflow_runs", []) + \
+                 json.loads(gh(f"repos/{repo}/actions/runs?status=queued&per_page=50").stdout or "{}").get("workflow_runs", [])
+          late = []
+          for wf, hours in jobs:
+              r = json.loads(gh(f"repos/{repo}/actions/workflows/{wf}/runs?per_page=1").stdout or "{}").get("workflow_runs") or []
+              last = dt.datetime.fromisoformat(r[0]["created_at"].replace("Z", "+00:00")) if r else None
+              age = (now - last).total_seconds() / 3600 if last else 1e9
+              print(f"{wf}: ultimo avvio {last} ({age:.1f} ore fa)")
+              if age > hours:
+                  late.append(f"{wf}: {age:.0f} ore senza avvii")
+                  if any(b.get("path", "").endswith(wf) for b in busy):
+                      continue
+                  print("  avvio", wf, gh("-X", "POST", f"repos/{repo}/actions/workflows/{wf}/dispatches", "-f", "ref=main").returncode)
+          if late:
+              title = "Orologio fermo"
+              body = "La guardia (`.github/workflows/guardia.yml`) ha trovato lavori in ritardo e li ha avviati:\n\n" + "\n".join("- " + x for x in late) + \
+                     f"\n\nControllo del {now:%Y-%m-%d %H:%M} UTC. Di solito vuol dire che l'orologio su Cloudflare (worker slabwise-orologio) non riesce più ad avviare i lavori: guarda Settings → Cron events e il segreto GITHUB_TOKEN."
+              old = json.loads(gh(f"repos/{repo}/issues?state=open&per_page=50").stdout or "[]")
+              same = [i for i in old if i.get("title") == title]
+              if same:
+                  gh("-X", "POST", f"repos/{repo}/issues/{same[0]['number']}/comments", "-f", f"body={body}")
+              else:
+                  gh("-X", "POST", f"repos/{repo}/issues", "-f", f"title={title}", "-f", f"body={body}")
+          PY

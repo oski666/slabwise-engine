@@ -103,7 +103,28 @@ def recent(out):
         span = s_.get("span_days")
         pause = 14.0 if not s_.get("n") else min(7.0, max(1.0, 0.5 * (span or 2.0)))
         return (now - s_["at"]) / 86400 / pause          # > 1 means overdue
-    todo = sorted(((cid, g) for cid in mapping for g in (10, 9, 8, 7)), key=lambda x: -due(f"{x[0]}|{x[1]}"))
+    # 3 Dec 2026 (Oscar): the daily budget goes first where it matters. Never read (new cards and variants) first;
+    # then, among the overdue, the grades under a price alert or worth more, so a card worth 50,000 $ is not
+    # left waiting behind a 30 $ one that is a little more overdue. The pauses of D297 do not change.
+    worth, alert = {}, set()
+    try:
+        rj = json.load(open(os.path.join(HERE, "..", "prototype", "data", "real.json")))
+        for c in rj.get("cards") or []:
+            for g_ in c.get("grades") or []:
+                worth[f"{c['id']}|{g_['grade']}"] = g_.get("value") or 0
+                if g_.get("alert"):
+                    alert.add(f"{c['id']}|{g_['grade']}")
+    except (OSError, ValueError):
+        pass
+
+    def rank(x):
+        k = f"{x[0]}|{x[1]}"
+        d = due(k)
+        if d >= 1e9:
+            return -1e12
+        import math
+        return -(d * (1 + math.log10(1 + worth.get(k, 0))) * (3 if k in alert else 1))
+    todo = sorted(((cid, g) for cid in mapping for g in (10, 9, 8, 7)), key=rank)
     todo = [x for x in todo if due(f"{x[0]}|{x[1]}") >= 1]
     sales, done = [], 0
     t0 = time.time()
