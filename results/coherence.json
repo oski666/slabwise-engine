@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-02",
- "cards": 3341,
+ "cards": 3400,
  "checks": {
   "C7": {
-   "n": 57,
+   "n": 58,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,7 +18,7 @@
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 73 < PSA 7 82"
+     "PSA 8 73 < PSA 7 83"
     ],
     [
      "me01-187",
@@ -43,7 +43,7 @@
     [
      "sv10.5w-172",
      "Victini",
-     "PSA 9 447 < PSA 8 448"
+     "PSA 9 447 < PSA 8 447"
     ],
     [
      "sv03-228",
@@ -58,23 +58,12 @@
     [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 215 < PSA 7 216"
+     "PSA 8 215 < PSA 7 217"
     ],
     [
      "me02.5-277",
      "Pikachu ex",
      "PSA 9 206 < PSA 8 217"
-    ]
-   ]
-  },
-  "C9": {
-   "n": 2,
-   "examples": [
-    [
-     "ja:xy-p-142"
-    ],
-    [
-     "ja:vending-machine-series-1-blue-16"
     ]
    ]
   }
