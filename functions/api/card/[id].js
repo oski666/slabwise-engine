@@ -8,5 +8,6 @@ export async function onRequestGet({request, params, env}) {
   if (!/^[A-Za-z0-9.:\/_-]{2,120}$/.test(id)) return json({error: "bad_id"}, 400);   // 24 Nov: up to 120 (48 Japanese ids are longer than 40: their pages did not load)
   const url = new URL(`/x/cards/${id.replace(/[:\/]/g, "_")}.json`, request.url);
   const r = await env.ASSETS.fetch(url);
-  return r.ok ? json(await r.text()) : json({error: "not_found"}, 404);
+  const t = r.ok ? await r.text() : "";
+  return t.trimStart().startsWith("{") ? json(t) : json({error: "not_found"}, 404);   // 3 Dec: a missing file comes back as the page
 }

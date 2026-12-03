@@ -10,20 +10,44 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 });
 const clean = (s, n) => String(s || "").replace(/[<>"'`]/g, "").slice(0, n);
 
-export async function onRequestGet({env}) {
+// D358 (3 Dec 2026): the list shows only open requests. A card already on the site (its file under /x/cards/ exists;
+// a missing file comes back as the page itself, so the body must be JSON) leaves the list and its key is deleted.
+// The state of the others is read live from requests_live.json in the public repository, written by the Richieste
+// job, so the page never waits for a site rebuild.
+const STATE = "https://raw.githubusercontent.com/oski666/slabwise-engine/main/prototype/data/requests_live.json";
+const siteId = r => r.lang === "ja" ? "ja:" + String(r.id).toLowerCase() : String(r.id);
+
+async function onSite(env, base, r) {
+  try {
+    const res = await env.ASSETS.fetch(new URL(`/x/cards/${siteId(r).replace(/[:\/]/g, "_")}.json`, base));
+    if (!res.ok) return false;
+    return (await res.text()).trimStart().startsWith("{");
+  } catch { return false; }
+}
+
+export async function onRequestGet({request, env}) {
   if (!env.REQUESTS) return json({active: false, requests: []});
-  const out = [];
+  const all = [];
   let cursor;
   do {
     const page = await env.REQUESTS.list({prefix: "req:", cursor});
     for (const k of page.keys) {
       const v = await env.REQUESTS.get(k.name, "json");
-      if (v) out.push(v);
+      if (v) all.push([k.name, v]);
     }
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
+  let state = {};
+  try { const r = await fetch(STATE, {cf: {cacheTtl: 60}}); if (r.ok) state = await r.json(); } catch {}
+  const out = [];
+  let done = 0;
+  for (const [key, v] of all) {
+    if (await onSite(env, request.url, v)) { done++; await env.REQUESTS.delete(key); continue; }
+    const st = state[`${v.lang}:${v.id}`];                    // keys as scripts/card_requests.py writes them
+    out.push(st ? {...v, status: st.status, detail: st.detail || ""} : {...v, status: "in_valutazione", detail: ""});
+  }
   out.sort((a, b) => b.n - a.n);
-  return json({active: true, requests: out});
+  return json({active: true, requests: out, done});
 }
 
 export async function onRequestPost({request, env}) {

@@ -340,6 +340,11 @@ def main():
         status[k] = dict(res, checked=today, requests=r["n"])
         print(f"  {k} ({r['n']} richieste): {res['status']} {res.get('detail', '')}", flush=True)
     json.dump(status, open(out, "w"), ensure_ascii=False, indent=1)
+    # D358: the visitors' requests only, read live by /api/richieste (the page no longer waits for a site rebuild)
+    keys = {f"{r['lang']}:{r['id']}" for r in live["requests"]}          # same keys as above
+    json.dump({k: {x: status[k].get(x) for x in ("status", "detail", "checked") if status[k].get(x) is not None}
+               for k in sorted(keys) if k in status},
+              open(os.path.join(os.path.dirname(out), "requests_live.json"), "w"), ensure_ascii=False, indent=1)
     print(f"{len(live['requests'])} richieste, {min(len(todo), MAX_CHECKS)} controllate -> {out}")
 
 

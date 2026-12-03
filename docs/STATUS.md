@@ -56,7 +56,7 @@
 | `occasioni` | 11:23, 17:23, 23:23 UTC | un quarto della raccolta tcgcharts, vendite nuove "nuova: entra nel valore domani" (D323, D325), annunci eBay e offerte (D300); unico a cercare su eBay (D314); coda sua (D315) |
 | `prezzi-giapponesi` | a catena | SNKRDUNK per le giapponesi, 60 carte a giro, salta quelle viste da meno di 7 giorni |
 | `immagini-tcgcharts`, `gemelle` | a mano | D298, D299 |
-| `approva` (a mano, input `ids`; ~3 ore per 100 carte), `richieste` (ogni 3 ore, limite 3 ore), `avvisi`, `raccolta-pokecolor`, `raccolta-alt`, `test` | vari | ingresso delle carte approvate, richieste, avvisi, altre fonti, test |
+| `approva` (a mano, input `ids`; ~3 ore per 100 carte), `richieste` (ogni 3 ore, limite 3 ore; controlla solo le richieste nuove, aggiunge le carte pronte al giro delle 03:41 UTC, D358), `avvisi`, `raccolta-pokecolor`, `raccolta-alt`, `test` | vari | ingresso delle carte approvate, richieste, avvisi, altre fonti, test |
 | `prova-slabrange`, `prova-indici`, `prova-motore`, `prova-storico-incrementale` | a mano | prove del protocollo: SlabRange (giro di dicembre, D308), indici, mercato simulato (P14) |
 
 ## Problemi aperti

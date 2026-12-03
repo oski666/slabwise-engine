@@ -3,7 +3,12 @@
 # then the site is rebuilt. With nothing new it stops after a few seconds.
 name: Richieste
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      aggiungi:
+        description: "Aggiungi subito le carte pronte (di solito solo al giro delle 03:41 UTC)"
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -26,10 +31,16 @@ jobs:
           import json, urllib.request
           live = json.load(urllib.request.urlopen(urllib.request.Request("https://slabwise.pages.dev/api/richieste", headers={"User-Agent": "slabwise-bot"}), timeout=30))
           st = json.load(open("/tmp/st.json"))
-          todo = [r for r in live.get("requests", []) if f"{r['lang']}:{r['id']}" not in st]
-          # 3 Dec 2026: only English cards are added here (add_cards.py leaves the Japanese ones to the manual entry); a
-          # Japanese card "pronta" kept the gate open, so every run re-checked the whole queue for 1-2 hours for nothing
-          ready = [k for k, v in st.items() if v.get("status") == "pronta" and k.startswith("en:")]
+          import datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          def due(r):                                  # D358: a new request, or one on hold checked more than 7 days ago
+              v = st.get(f"{r['lang']}:{r['id']}")
+              if not v:
+                  return True
+              return v.get("status") not in ("aggiunta", "pronta") and (now.date() - dt.date.fromisoformat(v.get("checked", "2000-01-01"))).days >= 7
+          todo = [r for r in live.get("requests", []) if due(r)]
+          # D358: the ready cards join the catalogue once a day, all together, with one engine check (the 03:41 UTC run)
+          ready = [k for k, v in st.items() if v.get("status") == "pronta"] if now.hour == 3 else []
           print("go=" + ("true" if todo or ready else "false"))
           PY
           # 19 Nov 2026 (D330): GitHub keeps one waiting run per queue; an hourly request run joining the tcgcharts queue
@@ -92,7 +103,12 @@ jobs:
         run: |
           pip install -q numpy pandas scipy pillow
           PYTHONPATH=. python scripts/card_requests.py prototype/data/requests_status.json
-          PYTHONPATH=. python scripts/add_cards.py
+          # D358: the additions once a day, all together with one engine check (scripts/add_batch.py), in the 03:41 UTC
+          # run; the Japanese and Chinese ready cards too (from the queue, D134, D338)
+          if [ "$(date -u +%H)" = "03" ] || [ "${{ github.event.inputs.aggiungi }}" = "true" ]; then
+            ids=$(python3 -c "import json; st=json.load(open('prototype/data/requests_status.json')); print(' '.join(k[3:] if k.startswith('en:') else k for k, v in st.items() if v.get('status') == 'pronta'))")
+            if [ -n "$ids" ]; then PYTHONPATH=. python scripts/add_batch.py $ids; else echo "nessuna carta pronta"; fi
+          else echo "aggiunte rinviate al giro delle 03:41 UTC"; fi
       - name: Save the private data (D163)
         uses: ./.github/actions/private-data
         with:
@@ -105,7 +121,7 @@ jobs:
         run: |
           git config user.name "slabwise-bot"
           git config user.email "slabwise-bot@users.noreply.github.com"
-          git add prototype/data/requests_status.json prototype/data/cards.json prototype/data/images.json prototype/data/hires.json data/catalogue_extra.json 2>/dev/null || true
+          git add prototype/data/requests_status.json prototype/data/requests_live.json prototype/data/cards.json prototype/data/cards_ja.json prototype/data/images.json prototype/data/hires.json data/catalogue_extra.json data/catalogue_ja_extra.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Richieste: controllo del $(date -u '+%F %H:%M')"
             git pull --rebase --autostash -q && git push

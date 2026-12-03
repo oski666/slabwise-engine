@@ -1678,22 +1678,22 @@ document.addEventListener("submit", async e => {
 /* card requests (D97): visitors ask for new cards; a daily check decides with the data */
 const REQ = {lang: "en", hits: [], live: null, msg: ""};
 const REQ_STATUS = {
-  aggiunta: ["Aggiunta al sito", "Added to the site"], pronta: ["Dati sufficienti: in arrivo", "Enough data: coming soon"],
+  aggiunta: ["Aggiunta al sito", "Added to the site"], pronta: ["Dati sufficienti: entra nel catalogo stanotte", "Enough data: joins the catalogue tonight"],
   attesa_vendite: ["In attesa: poche vendite gradate", "On hold: few graded sales"], attesa_coerenza: ["In attesa: dati non ancora coerenti", "On hold: data not consistent yet"],
   scartata: ["Scartata: non è la stampa giapponese di quella carta", "Dropped: not the Japanese printing of that card"],
-  non_trovata: ["In attesa: carta non trovata nelle fonti", "On hold: card not found in our sources"], in_valutazione: ["In valutazione: risposta entro tre ore", "Being checked: answer within three hours"],
+  non_trovata: ["In attesa: carta non trovata nelle fonti", "On hold: card not found in our sources"], in_valutazione: ["In valutazione: risposta entro un'ora", "Being checked: answer within an hour"],
   attesa_era: ["In attesa: epoca non ancora coperta dal motore", "On hold: era not covered by the engine yet"], attesa_motore: ["In attesa: i controlli del motore non tornano ancora", "On hold: engine checks not passed yet"],
 };
 function reqStatus(r) {
-  const st = (D.requests_status || {})[reqKey(r.id, r.lang)];
+  const st = r.status ? r : (D.requests_status || {})[reqKey(r.id, r.lang)];   // D358: the API gives the live state
   const k = st ? st.status : "in_valutazione";
   return {k, label: tx(...REQ_STATUS[k] || REQ_STATUS.in_valutazione), why: st && st.detail ? st.detail : ""};
 }
 function reqList() {
   if (REQ.live === null) return `<div class="tile empty">${tx("Carico le richieste…", "Loading requests…")}</div>`;
   if (REQ.live === false) return `<div class="tile empty">${tx("Le richieste non sono ancora attive su questo sito.", "Requests are not active on this site yet.")}</div>`;
-  if (!REQ.live.length) return `<div class="tile empty">${tx("Nessuna richiesta per ora: sii il primo.", "No requests yet: be the first.")}</div>`;
-  const open = REQ.live.filter(r => reqStatus(r).k !== "aggiunta"), done = REQ.live.length - open.length;   // 20 Nov: a card already in the catalogue leaves the list
+  if (!REQ.live.length && !REQ.done) return `<div class="tile empty">${tx("Nessuna richiesta per ora: sii il primo.", "No requests yet: be the first.")}</div>`;
+  const open = REQ.live.filter(r => reqStatus(r).k !== "aggiunta"), done = REQ.live.length - open.length + (REQ.done || 0);   // D358: cards on the site already left the API list   // 20 Nov: a card already in the catalogue leaves the list
   const doneNote = done ? `<div class="note" style="margin-top:8px">${done === 1 ? tx("1 carta richiesta è già entrata nel catalogo.", "1 requested card is already in the catalogue.") : tx(`${done} carte richieste sono già entrate nel catalogo.`, `${done} requested cards are already in the catalogue.`)}</div>` : "";
   if (!open.length) return `<div class="tile empty">${tx("Nessuna richiesta aperta.", "No open requests.")}</div>${doneNote}`;
   return `<div class="reqlist">${open.slice(0, 60).map(r => { const s = reqStatus(r); return `<div class="tile reqrow"><div><b>${esc(r.name || r.id)}</b><span class="muted"> · ${esc(r.set || "")} · ${esc(r.id)} · ${r.lang === "ja" ? tx("giapponese", "Japanese") : tx("inglese", "English")}</span><div class="note">${s.label}${s.why ? " · " + esc(s.why) : ""}</div></div><span class="pill">${r.n} ${r.n === 1 ? tx("richiesta", "request") : tx("richieste", "requests")}</span></div>`; }).join("")}</div>${doneNote}`;
@@ -1743,7 +1743,7 @@ function viewRequests() {
   </section></div>`;
 }
 async function reqLoad() {
-  try { const r = await fetch("/api/richieste"); const j = await r.json(); REQ.live = j.active ? j.requests : false; }
+  try { const r = await fetch("/api/richieste"); const j = await r.json(); REQ.live = j.active ? j.requests : false; REQ.done = j.done || 0; }
   catch (e) { REQ.live = false; }
   const el = document.getElementById("reqlist"); if (el) el.innerHTML = reqList();
 }
