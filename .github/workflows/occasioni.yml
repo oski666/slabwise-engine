@@ -25,7 +25,7 @@ jobs:
     needs: raccolta
     if: always()                   # the deals and the page go out even when the collection fails
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45            # D357 (3 Dec): the search by set takes 15 minutes, the page 10; at 25 the page was cut
     env:
       HAS_EBAY: ${{ secrets.EBAY_CLIENT_ID != '' }}
     steps:
