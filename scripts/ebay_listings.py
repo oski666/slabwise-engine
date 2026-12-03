@@ -168,6 +168,78 @@ def parse_item(it, market, queries, eur):
                      image=(it.get("image") or {}).get("imageUrl"), cert=None)
 
 
+SET_PAGES = 5            # by set (3 Dec 2026): up to 1,000 listings per set on eBay US, one page elsewhere
+SET_MIN_USD = 25         # listings under 25 $ cannot be a deal on a catalogue card worth watching
+
+
+def search_by_set(tok, eur, value, t_start):
+    """By set instead of by card (Oscar, 30/11 and 3/12): one search per set and market finds the listings of every
+    catalogue card of that set, so the whole English catalogue fits in a run (137 sets) instead of 300 cards.
+    The most valuable cards are still searched alone on eBay US, for listings whose title has no set name."""
+    cards = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prototype", "data", "cards.json")))
+    allq = {c["id"]: f'{c["n"]} {c.get("set") or ""} #{str(c.get("no") or "").lstrip("0") or c.get("no")}' for c in cards}
+    sets = {}
+    for c in cards:
+        if c.get("set"):
+            sets.setdefault(c["set"], []).append(c["id"])
+    seen, rows, calls, queried, quota_out = set(), [], 0, {}, False
+    price = f"price:[{SET_MIN_USD}..],priceCurrency:USD"
+
+    def run(q, market, cat, pages):
+        nonlocal calls, quota_out
+        got, total = 0, 0
+        for page in range(pages):
+            params = {"q": q, "limit": "200", "offset": str(page * 200),
+                      "filter": "buyingOptions:{FIXED_PRICE|AUCTION},deliveryCountry:IT," + price}
+            if cat:
+                params["category_ids"] = cat
+            try:
+                res = get("/buy/browse/v1/item_summary/search", tok, market, params)
+            except QuotaExhausted:
+                quota_out = True
+                return None
+            except urllib.error.HTTPError as e:
+                print(f"  {q} {market}: errore {e.code}", flush=True)
+                return None
+            calls += 1
+            total = int(res.get("total") or 0)
+            for it in res.get("itemSummaries", []) or []:
+                got += 1
+                if it["itemId"] in seen:
+                    continue
+                seen.add(it["itemId"])
+                r_ = parse_item(it, market, allq, eur)
+                if r_ is not None:
+                    rows.append(r_)
+            time.sleep(PAUSE_S)
+            if (page + 1) * 200 >= total:
+                break
+        return total > got
+
+    for name, ids in sorted(sets.items(), key=lambda kv: -max(value.get((c, g), 0) or 0 for c in kv[1] for g in (7, 8, 9, 10))):
+        if quota_out or time.time() - t_start > BUDGET_S:
+            break
+        done, capped = 0, False
+        for market, cat in MARKETS.items():
+            r = run(f"pokemon {name} PSA", market, cat, SET_PAGES if market == "EBAY_US" else 1)
+            if r is None:
+                continue
+            done += 1
+            capped = capped or r
+        for cid in ids:
+            queried[cid] = {"markets": done, "capped": capped}
+        print(f"  {name}: {sum(r['card'] in ids for r in rows)} annunci, {calls} chiamate finora", flush=True)
+    top = [k for k, _ in sorted(((cid, max([v for (c_, g_), v in value.items() if c_ == cid and v] or [0])) for cid in allq),
+                                key=lambda x: -x[1])][:TOP_EVERY]
+    for cid in top:                                          # the most valuable cards alone, eBay US only
+        if quota_out or time.time() - t_start > BUDGET_S:
+            break
+        run(allq[cid].replace("#", "") + " PSA", "EBAY_US", MARKETS["EBAY_US"], 1)
+    print(f"per set: {len(sets)} set, {sum(1 for v in queried.values() if v['markets'] == len(MARKETS))} carte cercate su tutti i mercati, "
+          f"{len(rows)} annunci, {calls} chiamate", flush=True)
+    return rows, calls, queried
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "data/raw/ebay/listings.json"
     here = os.path.dirname(os.path.abspath(__file__))
@@ -179,6 +251,9 @@ def main():
     eur = real["eur_rate"]
     value = {(c["id"], g["grade"]): g["value"] for c in real["cards"] for g in c["grades"]}
     tok = token()
+    if os.environ.get("SLABWISE_EBAY_MODE", "set") == "set":
+        rows, calls, queried = search_by_set(tok, eur, value, time.time())
+        return finish(out, rows, calls, queried, value, tok)
     seen, rows, calls = set(), [], 0
     queried = {}                                               # D225: cards searched on every market, and if a search was cut at 200
     queries = catalogue_queries(alt.QUERY)                     # D112: every catalogue card, not only the first 29
@@ -227,6 +302,10 @@ def main():
                 rows.append(r_)
             time.sleep(PAUSE_S)
         print(f"  {cid}: {sum(r['card'] == cid for r in rows)} annunci", flush=True)
+    return finish(out, rows, calls, queried, value, tok)
+
+
+def finish(out, rows, calls, queried, value, tok):
     # only listings that can be deals: their item page gives the cert and the authenticity guarantee
     cand = [r for r in rows if value.get((r["card"], r["grade"])) and (r["ask_usd"] + r["ship_usd"]) <= value[(r["card"], r["grade"])]]
     cand.sort(key=lambda r: (r["ask_usd"] + r["ship_usd"]) / value[(r["card"], r["grade"])])

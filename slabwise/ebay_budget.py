@@ -5,7 +5,7 @@ cards of the catalogue, in the order they entered it, are searched; the others (
 listings are not searched yet) enter the catalogue anyway, with deals_off on the site. Prices are not affected:
 they come from completed sales.
 """
-LIMITS = (("2026-11-09", 70), ("9999-12-31", 300))    # (last day, cards) — 300 once the hourly measurement ends
+LIMITS = (("2026-11-09", 70), ("2026-12-02", 300), ("9999-12-31", 10 ** 6))   # (last day, cards); D357: by set, the whole English catalogue
 
 
 def limit(today: str) -> int:
