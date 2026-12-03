@@ -1,0 +1,175 @@
+"""RWND: the year of the market in screens for the creators (D356, docs/specs/2026-12-rwnd.md).
+
+compute(real, sales_csv) reads the values of a build (real.json) and, when given, every sale of the year
+(data/raw/sales_all.csv); it returns the numbers of the screens. It never changes a value.
+"""
+import csv
+import math
+from collections import defaultdict
+from datetime import date
+
+MIN_VALUE = 500          # screens 4 and 6: grades worth at least 500 $ ...
+MIN_SALES = 10           # ... with at least 10 sales in the year
+MIN_START = 100          # and a starting value of at least 100 $ (a 16 $ start is not a real "card of the year")
+# Grades under a price alert (D349) have their own screen (5) and stay out of 4, 6, 7 and of the Pokémon rise: their runs
+# rest on few auction sales still to be confirmed by Oscar (D355)
+
+
+def _at(hist, day):
+    """The weekly value on or just after a date (the first week of the year), else None."""
+    for r in hist:
+        if r[0] >= day and r[1]:
+            return r
+    return None
+
+
+def _img(c):
+    """The picture as the published site serves it (prototype/v7/build.py moves inline images to /img/)."""
+    fid = c["id"].replace(":", "_").replace("/", "_")
+    for k, suf in (("thumb", "_t"), ("img", "")):
+        v = c.get(k) or ""
+        if v.startswith("data:image/"):
+            return f"/img/{fid}{suf}.{v[11:v.index(';')]}"
+        if v.startswith("http") or v.startswith("img/"):
+            return v if v.startswith("http") else "/" + v
+    return None
+
+
+def _card(c, g=None, **kw):
+    out = dict(id=c["id"], name=c["name"], set=c.get("set"), no=c.get("no"), lang=c.get("lang"), img=_img(c))
+    if g is not None:
+        out["grade"] = g
+    out.update(kw)
+    return out
+
+
+def compute(real, sales_csv=None, year=None, held=frozenset()):
+    """held: card ids in doubt (H2-H4, slabwise.stories.doubtful); they stay out of the card screens."""
+    asof = real["asof"][:10]
+    year = year or int(asof[:4])
+    start = f"{year}-01-01"
+    cards = real["cards"]
+    alerted = {(c["id"], g["grade"]) for c in cards for g in c.get("grades") or [] if g.get("alert")}
+    out = dict(year=year, asof=asof, eur=real.get("eur_rate"))
+
+    # 2. the market of the year: every sale of the year in the catalogue
+    if sales_csv:
+        ids = {c["id"] for c in cards}
+        tot, n, by_venue, by_month = 0.0, 0, defaultdict(float), defaultdict(float)
+        top = None
+        name = {c["id"]: c for c in cards}
+        with open(sales_csv, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("excluded") or not r["date"].startswith(str(year)) or r["card"] not in ids:
+                    continue
+                p = float(r["price_usd"] or 0)
+                if p <= 0:
+                    continue
+                tot += p
+                n += 1
+                by_venue[r.get("venue") or ""] += p
+                by_month[r["date"][:7]] += p
+                if r["card"] not in held and (r["card"], int(float(r["grade"]))) not in alerted and (top is None or p > top[0]):
+                    top = (p, r)
+        out["market"] = dict(usd=round(tot), sales=n, months={k: round(v) for k, v in sorted(by_month.items())},
+                             auction_share=round(sum(v for k, v in by_venue.items() if "ast" in k.lower() or k.lower() in ("auction", "goldin", "fanatics", "alt", "pwcc")) / tot, 3) if tot else None)
+        if top:
+            c = name[top[1]["card"]]
+            out["top_sale"] = _card(c, int(float(top[1]["grade"])), price=round(top[0]), date=top[1]["date"][:10],
+                                    venue=top[1].get("venue"))
+
+    # 3. the SlabDex of the year, with the best and worst month
+    pts = (real.get("index_all") or {}).get("points") or []
+    if pts:
+        a, b = _at(pts, start), pts[-1]
+        months = {}
+        for d, v in pts:
+            if d >= start:
+                months.setdefault(d[:7], [v, v])[1] = v
+        mm = sorted(((v[1] / v[0] - 1, k) for k, v in months.items() if v[0]), reverse=True)
+        out["slabdex"] = dict(start=round(a[1], 1), end=round(b[1], 1), ch=round(b[1] / a[1] - 1, 4) if a else None,
+                              best=dict(month=mm[0][1], ch=round(mm[0][0], 4)) if mm else None,
+                              worst=dict(month=mm[-1][1], ch=round(mm[-1][0], 4)) if mm else None)
+
+    # 4 and 6. the card of the year and the fall of the year
+    moves = []
+    for c in cards:
+        if c["id"] in held:
+            continue
+        for g in c.get("grades") or []:
+            h = [r for r in (g.get("history") or []) if r[1]]
+            a = _at(h, start)
+            if not a or not g.get("value") or g.get("off") or g.get("stale") or g.get("alert"):
+                continue
+            n_y = sum(1 for s in c.get("sales") or [] if s.get("grade") == g["grade"] and s["date"] >= start)
+            if max(a[1], g["value"]) < MIN_VALUE or a[1] < MIN_START or n_y < MIN_SALES:
+                continue
+            moves.append((g["value"] / a[1] - 1, c, g, a[1]))
+    if moves:
+        up = max(moves, key=lambda m: m[0])
+        down = min(moves, key=lambda m: m[0])
+        out["card_of_year"] = _card(up[1], up[2]["grade"], start=round(up[3]), end=round(up[2]["value"]), ch=round(up[0], 4))
+        out["fall_of_year"] = _card(down[1], down[2]["grade"], start=round(down[3]), end=round(down[2]["value"]), ch=round(down[0], 4))
+
+    # 5. the wildest run: the price alert with the largest jump (D349)
+    runs = []
+    for c in cards:
+        for g in c.get("grades") or []:
+            a = g.get("alert")
+            if a and a.get("ref"):
+                runs.append((max(a["peak"] / a["ref"], a["ref"] / a["peak"]), c, g, a))
+    if runs:
+        r = max(runs, key=lambda x: x[0])
+        out["wildest_run"] = _card(r[1], r[2]["grade"], start=round(r[3]["ref"]), peak=round(r[3]["peak"]),
+                                   now=round(r[2]["value"]), since=r[3]["since"], times=round(r[0], 1), state=r[3]["state"])
+
+    # 8. the Pokémon worth the most (Slabprice x PSA population, as in the card pack) and the one that rose the most
+    cap, cap0, capq = defaultdict(float), defaultdict(float), defaultdict(float)
+    for c in cards:
+        if not c.get("pokemon"):
+            continue
+        for g in c.get("grades") or []:
+            if g.get("value") and g.get("pop") and not g.get("off") and not g.get("stale"):
+                cap[c["pokemon"]] += g["value"] * g["pop"]
+                if not g.get("alert"):
+                    capq[c["pokemon"]] += g["value"] * g["pop"]
+                a = _at([r for r in (g.get("history") or []) if r[1]], start)
+                if a and not g.get("alert"):
+                    cap0[c["pokemon"]] += a[1] * g["pop"]
+    if cap:
+        k = max(cap, key=cap.get)
+        out["pokemon_top"] = dict(name=k, usd=round(cap[k]), cards=sum(1 for c in cards if c.get("pokemon") == k))
+        rise = [(capq[p] / cap0[p] - 1, p) for p in cap if cap0.get(p) and capq[p] >= 1e6]
+        if rise:
+            ch, p = max(rise)
+            out["pokemon_rise"] = dict(name=p, ch=round(ch, 4), usd=round(cap[p]))
+
+    # 9 and 10. the era of the year; Japanese against the SlabDex
+    eras = []
+    for k, ix in (real.get("indexes") or {}).items():
+        p = ix.get("points") or []
+        a = _at(p, start)
+        if a and p:
+            eras.append((p[-1][1] / a[1] - 1, k))
+    if eras:
+        eras.sort(reverse=True)
+        out["eras"] = [dict(era=k, ch=round(ch, 4)) for ch, k in eras]
+        best = next(((ch, k) for ch, k in eras if k != "Giappone"), None)
+        if best:
+            out["era_of_year"] = dict(era=best[1], ch=round(best[0], 4))
+        ja = next((ch for ch, k in eras if k == "Giappone"), None)
+        if ja is not None and out.get("slabdex"):
+            out["ja_vs_en"] = dict(ja=round(ja, 4), slabdex=out["slabdex"]["ch"])
+    return out
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    sys.path.insert(0, ".")
+    from slabwise.stories import doubtful
+    real = json.load(open(sys.argv[1]))
+    held = {c["id"] for c in real["cards"] if doubtful(c)}
+    res = compute(real, sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != "-" else None, held=held)
+    json.dump(res, open(sys.argv[3], "w") if len(sys.argv) > 3 else sys.stdout, ensure_ascii=False, indent=1)
+    print(file=sys.stderr)
