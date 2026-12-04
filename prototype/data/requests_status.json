@@ -51823,5 +51823,21 @@
   "requests": 0,
   "source": "catalogo (D111)",
   "added": "2026-12-01"
+ },
+ "ja:adv1-036": {
+  "n": 14,
+  "recognised": 13,
+  "share": 0.929,
+  "contradicting": 0.0,
+  "tc_id": 129115,
+  "tc_set": "ADV Expansion Pack",
+  "tc_url": "/pokemon/adv-expansion-pack-japanese/chansey-ex-36",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-04",
+  "requests": 0,
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-04"
  }
 }
