@@ -13114,5 +13114,29 @@
   504,
   -1,
   "\\bsecret\\W*lakes\\b"
+ ],
+ "ja:xy-p-275": [
+  "poncho\\-wearing pikachu|poncho\\W*(?:wearing\\W*)? pikachu",
+  275,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:xy-p-094": [
+  "warm pikachu",
+  94,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:p-promos-21": [
+  "pikachu",
+  21,
+  -1,
+  "\\bp\\W*promos\\b"
+ ],
+ "ja:leaders-stadium-135": [
+  "lt\\. surge's jolteon",
+  135,
+  -1,
+  "(?:\\b(?:gym\\W*heroes|gym\\W*1|leaders?\\W*stadium|leaders\\W*stadium)\\b|リーダーズスタジアム)"
  ]
 }
