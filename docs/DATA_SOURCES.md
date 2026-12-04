@@ -279,3 +279,11 @@ Il repository `slabwise-engine` è pubblico. I dati grezzi delle fonti (tcgchart
 | Uso | solo per convertire in dollari i prezzi in yen di SNKRDUNK e Cardova quando i mercati giapponesi entrano nel calcolo (nel calcolo del sito dal 13 novembre, D292) |
 | Rischi | dati pubblici di una banca centrale; il servizio intermedio può sparire: la BCE pubblica gli stessi valori |
 
+
+### Elite Fourum, thread "Notable Unpaid Sales" (dal 4 dicembre 2026)
+| | |
+|---|---|
+| Cosa dà | una tabella scritta a mano dai collezionisti del forum con le vendite d'asta note come non pagate (carta, voto, data e prezzo; a volte la vendita pagata dopo); 7 voci del 2024–25 al 4/12/2026, nessuna delle aste del 2026 |
+| Come | lettura pubblica del thread (https://www.elitefourum.com/t/notable-unpaid-sales/51733) una volta alla settimana, il lunedì, da un lavoro programmato di Claude; nessuna raccolta automatica dal sito |
+| Uso | le vendite segnalate che sono nel nostro archivio vanno nel registro delle eccezioni come "esclusa", con il link al thread nel motivo (Oscar, 4/12/2026). Prime due: Charizard Plasma Storm PSA 10 a 14.900 $ e Rocket's Snorlax ex PSA 10 a 9.100 $, eBay, 13/4/2025 |
+| Rischi | fonte non ufficiale: il forum stesso avverte che una rimessa in vendita per mancato pagamento si distingue a fatica da una rivendita veloce; le voci sono poche e possono restare indietro. Serve come conferma, non come prova unica |
