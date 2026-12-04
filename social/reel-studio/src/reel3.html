@@ -248,6 +248,10 @@ body.rec .vp{width:calc(100vh*9/16);max-width:100vw;border-radius:0;box-shadow:n
   <h1>Slabwise Reels</h1>
   <p class="note"><a href="/#settimana" target="_blank" rel="noopener">Storie e copioni della settimana →</a> (solo per noi, D185)</p>
   <p class="note"><a href="/studio/immagini" target="_blank" rel="noopener">Carica immagini del sito (Slabby, Slab-Meter, sticker) →</a></p>
+  <div class="imp">
+   <label>Stile del reel (idee e storie della settimana)</label>
+   <div class="seg wrap" id="istyle"><button data-v="studio" class="on">Studio</button><button data-v="poster">Poster</button><button data-v="slabwise">Slabwise</button><button data-v="retro">Retro</button><button data-v="notizia">Notizia</button></div>
+  </div>
   <div class="imp" id="ideas">
    <label for="iq">Cosa vuoi pubblicare?</label>
    <input id="iq" type="search" placeholder="Carta, Pokémon, set o era (vuoto: le migliori di oggi)">
@@ -257,8 +261,6 @@ body.rec .vp{width:calc(100vh*9/16);max-width:100vw;border-radius:0;box-shadow:n
    <div class="ilist" id="ilist"><span class="note">Carico le idee di oggi…</span></div>
    <button id="isurp">🎲 Sorpresa</button>
    <div id="iinfo" class="hid">
-    <h2>Stile</h2>
-    <div class="seg wrap" id="istyle"><button data-v="studio" class="on">Studio</button><button data-v="poster">Poster</button><button data-v="slabwise">Slabwise</button><button data-v="retro">Retro</button><button data-v="notizia">Notizia</button></div>
     <h2>Gancio</h2>
     <div class="hooks" id="ihooks"></div>
     <p class="note" id="iwarn"></p>
@@ -683,14 +685,16 @@ function sPlay(i){clearTimeout(STM);if(!SCUR)return;SI=i;const box=$("#story");
  box.querySelectorAll(".sbar b").forEach((b,j)=>{b.style.transition="none";b.style.width=j<i?"100%":"0"});
  const d=SDUR[SCUR.scenes[i].t]||3.5,b=box.querySelectorAll(".sbar b")[i];void b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width="100%";
  STM=setTimeout(()=>sPlay((i+1)%SCUR.scenes.length),d*1000);}
-function sOpen(k){const st=REELS.stories[k];$("#st").className="";ICUR=null;
+let SK=null;
+function sOpen(k){const st=REELS.stories[k];ICUR=null;SK=k;
  if(st.check&&!confirm("Storia con un salto anomalo: va controllata a mano prima di pubblicarla. L'hai controllata?"))return;
- SCUR=st;document.body.classList.add("story");playing=false;
- $("#story").innerHTML=`<div class="sbar">${st.scenes.map(()=>"<i><b></b></i>").join("")}</div>`+st.scenes.map(sc=>`<div class="sx">${sScene(sc)}</div>`).join("");
+ SCUR=st;document.body.classList.add("story");playing=false;sDraw();
  document.querySelectorAll("#slist button").forEach((b,j)=>b.classList.toggle("on",j===k));
- $("#sinfo").classList.remove("hid");$("#swarn").textContent=st.check?"⚠ Da controllare a mano prima di pubblicare.":"";
+ $("#sinfo").classList.remove("hid");$("#swarn").textContent=st.check?"⚠ Da controllare a mano prima di pubblicarla.":"";
  $("#svoice").textContent=st.voice;sPlay(0);}
-function sExit(){clearTimeout(STM);SCUR=null;document.body.classList.remove("story");$("#sinfo").classList.add("hid");document.querySelectorAll("#slist button").forEach(b=>b.classList.remove("on"));playing=true;t0=performance.now();}
+function sDraw(){const st=REELS.stories[SK];$("#st").className="s-"+ISTYLE;
+ $("#story").innerHTML=`<div class="bgS"></div><div class="sbar">${st.scenes.map(()=>"<i><b></b></i>").join("")}</div>`+st.scenes.map(sc=>`<div class="sx">${scaled(iScene(sc))}</div>`).join("");}
+function sExit(){clearTimeout(STM);SCUR=null;SK=null;$("#st").className="";document.body.classList.remove("story");$("#sinfo").classList.add("hid");document.querySelectorAll("#slist button").forEach(b=>b.classList.remove("on"));playing=true;t0=performance.now();}
 $("#slist").innerHTML=(REELS.stories||[]).length?REELS.stories.map((s,i)=>`<button>${s.check?'<span class="chk">⚠ </span>':""}${sesc(s.title)} · ${sesc(s.hook.slice(0,70))}${s.hook.length>70?"…":""}</button>`).join(""):'<span class="note">Nessuna storia questa settimana.</span>';
 document.querySelectorAll("#slist button").forEach((b,i)=>b.onclick=()=>sOpen(i));
 $("#sexit").onclick=sExit;
@@ -736,7 +740,7 @@ function iRender(){if(!ICUR)return;
  sPlay(0);}
 function iOpen(id){const x=IDEAS.ideas.find(i=>i.id===id);if(!x)return;
  if(x.check&&!confirm("Idea con un salto anomalo: va controllata a mano prima di pubblicarla. L'hai controllata?"))return;
- ICUR=x;IHOOK=0;document.body.classList.add("story");playing=false;
+ ICUR=x;SK=null;IHOOK=0;document.body.classList.add("story");playing=false;
  document.querySelectorAll("#ilist button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
  $("#iinfo").classList.remove("hid");$("#iwarn").textContent=x.check?"⚠ Da controllare a mano prima di pubblicare.":"";
  $("#ihooks").innerHTML=x.hooks.map((h,i)=>`<button data-i="${i}" class="${i===0?"on":""}">${sesc(h)}</button>`).join("");
@@ -761,7 +765,7 @@ $("#ilist").onclick=e=>{const b=e.target.closest("button");if(b)iOpen(b.dataset.
 $("#isurp").onclick=()=>{const xs=iList()||[];if(xs.length)iOpen(xs[Math.floor(Math.random()*xs.length)].id)};
 $("#ihooks").onclick=e=>{const b=e.target.closest("button");if(!b)return;IHOOK=+b.dataset.i;$("#ihooks").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iRender()};
 $("#istyle").onclick=e=>{const b=e.target.closest("button");if(!b)return;ISTYLE=b.dataset.v;try{localStorage.setItem("sw-style",ISTYLE)}catch(_){}
- $("#istyle").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iRender()};
+ $("#istyle").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(ICUR)iRender();else if(SK!=null){sDraw();sPlay(0)}};
 document.querySelectorAll("#istyle button").forEach(x=>x.classList.toggle("on",x.dataset.v===ISTYLE));
 $("#icap").onclick=()=>{if(ICUR&&navigator.clipboard)navigator.clipboard.writeText(ICUR.caption.replace(ICUR.hooks[0],ICUR.hooks[IHOOK]));$("#icap").textContent="Copiata ✓";setTimeout(()=>$("#icap").textContent="Copia didascalia",1500)};
 $("#ivoice").onclick=()=>{if(ICUR&&navigator.clipboard)navigator.clipboard.writeText(ICUR.voice.replace(ICUR.hooks[0],ICUR.hooks[IHOOK]));$("#ivoice").textContent="Copiato ✓";setTimeout(()=>$("#ivoice").textContent="Copia copione",1500)};

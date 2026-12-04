@@ -52,6 +52,12 @@ def set_of(card_id):
     return re.sub(r"-[^-]+$", "", re.sub(r"^(?:ja|zh):", "", card_id.split("/")[0]))
 
 
+def NM(c):
+    """The card in a reel (D362): its own name, plus the printing when it is not the normal one ("Charizard 1ª edizione")."""
+    ed = S.edition(c)
+    return S._label(c) + (f" {ed}" if ed else "")
+
+
 def share10(c):
     """Gem Rate of the card page (app.html share10, D211)."""
     g = S._g(c, 10)
@@ -112,7 +118,7 @@ def _lang(cs):
 # ---------- formats ----------
 
 def _top10(items, rate):
-    return [dict(card=c["id"], rank=i + 1, label=S._label(c), sub=f"{S._set(c)} · PSA 10", value=eur(g["value"], rate))
+    return [dict(card=c["id"], rank=i + 1, label=NM(c), sub=f"{S._set(c)} · PSA 10", value=eur(g["value"], rate))
             for i, (c, g) in enumerate(items)]
 
 
@@ -127,15 +133,15 @@ def set_ideas(groups, dates, rate):
         if name == "set giapponese":
             continue
         d = (dates.get(f"{lang}:{sid}") or {}).get("date")
-        lab = name + (" (giapponese)" if lang == "ja" else "")
+        lab = name
         top = rows[:3]
         when = f"uscito il {_it_date(d)}" if d else ""
         tot = c0.get("tot")
         hooks = [f"{lab}: le tre carte che valgono di più oggi in PSA 10.",
                  f"Avevi {lab}? Ecco quanto vale oggi la sua carta più cara.",
-                 f"{S._label(c0)} in PSA 10 vale {eur(top[0][1]['value'], rate)}. E le altre due?"]
+                 f"{NM(c0)} in PSA 10 vale {eur(top[0][1]['value'], rate)}. E le altre due?"]
         script = (f"{lab}{', ' + when if when else ''}{f', {tot} carte' if tot else ''}. In PSA 10: "
-                  + ", ".join(f"{S._label(c)} {eur(g['value'], rate)}" for c, g in top) + ".")
+                  + ", ".join(f"{NM(c)} {eur(g['value'], rate)}" for c, g in top) + ".")
         close = "Quale avevi nel raccoglitore?"
         shares = [share10(c) for c, _ in rows if share10(c) is not None]
         scenes = [dict(t="statement", big=lab, small=" · ".join(x for x in (when, f"{tot} carte" if tot else "") if x)),
@@ -174,21 +180,21 @@ def era_ideas(groups, dates, rate):
         sets.sort(key=lambda x: x[0])
         line = sets[:8]
         best = sorted((r for _, r in sets), key=lambda x: -x[1]["value"])[:3]
-        lab = f"l'era {era}" + (" in giapponese" if lang == "ja" else "")
+        lab = f"l'era {era}" + (" in Giappone" if lang == "ja" else "")
         y0, y1 = _year(sets[0][0]), _year(sets[-1][0])
         hooks = [f"La storia dell{lab[1:]}, un set alla volta: {y0}–{y1}.",
                  f"{len(sets)} set, una carta per set. Quale vale di più oggi?",
                  f"Da {y0} a {y1}: la carta più cara di ogni set dell'era {era}."]
-        script = " ".join(f"{_year(d)}, {S._set(c)}: {S._label(c)} {eur(g['value'], rate)}." for d, (c, g) in line)
+        script = " ".join(f"{_year(d)}, {S._set(c)}: {NM(c)} {eur(g['value'], rate)}." for d, (c, g) in line)
         close = "Quale set ti manca?"
-        scenes = [dict(t="statement", big=f"Era {era}", small=f"{y0}–{y1} · {len(sets)} set" + (" · giapponese" if lang == "ja" else "")),
-                  dict(t="timeline", items=[dict(year=_year(d), date=d, set=S._set(c), card=c["id"], label=S._label(c), value=eur(g["value"], rate))
+        scenes = [dict(t="statement", big=f"Era {era}", small=f"{y0}–{y1} · {len(sets)} set" + (" · in Giappone" if lang == "ja" else "")),
+                  dict(t="timeline", items=[dict(year=_year(d), date=d, set=S._set(c), card=c["id"], label=NM(c), value=eur(g["value"], rate))
                                             for d, (c, g) in line]),
                   dict(t="trio", items=_top10(best, rate)),
                   dict(t="question", text=close)]
         cs = [c for _, (c, _) in line] + [c for c, _ in best]
         prices = [[c["id"], 10, eur(g["value"], rate)] for _, (c, g) in line] + [[c["id"], 10, eur(g["value"], rate)] for c, g in best]
-        out.append(_idea("era", f"{lang}:{era}", dict(kind="era", name=era), f"Storia dell'era {era}" + (" (giapponese)" if lang == "ja" else ""),
+        out.append(_idea("era", f"{lang}:{era}", dict(kind="era", name=era), f"Storia dell'era {era}" + (" in Giappone" if lang == "ja" else ""),
                          hooks, scenes, [c["id"] for c in cs], prices, 3 + len(sets) / 10, [era, "era"] + [S._set(c) for c in cs], lang, script, close))
     return out
 
@@ -215,19 +221,19 @@ def top10_ideas(cards, held, rate):
         rows = sorted(rows, key=lambda x: -x[1]["value"])[:10]
         if kind == "era":
             era, lang = key.split("|")
-            lab, tags = f"dell'era {era} ({lang})", [era, lang]
+            lab, tags = f"dell'era {era}" + (" in Giappone" if lang == "giapponesi" else ""), [era, lang]
         elif kind == "lingua":
-            lab, tags = f"tra le carte {key}", [key]
+            lab, tags = ("del Giappone" if key == "giapponesi" else "in inglese"), [key]
         elif kind == "pokemon":
             lab, tags = f"di {key}", [key, "pokemon"]
         else:
             st, lang = key.split("|")
-            lab, tags = f"di {st}" + (" (giapponese)" if lang == "giapponesi" else ""), [st, lang]
+            lab, tags = f"di {st}", [st, lang]
         c1, g1 = rows[0]
         hooks = [f"Le 10 carte più care {lab}, in PSA 10. La prima vale {eur(g1['value'], rate)}.",
                  f"Top 10 {lab}: indovina la numero 1.",
                  f"Dalla decima alla prima: le PSA 10 più care {lab}."]
-        script = " ".join(f"{10 - i}: {S._label(c)}, {eur(g['value'], rate)}." for i, (c, g) in enumerate(reversed(rows)))
+        script = " ".join(f"{10 - i}: {NM(c)}, {eur(g['value'], rate)}." for i, (c, g) in enumerate(reversed(rows)))
         close = "Quante ne hai?"
         scenes = [dict(t="statement", big="Top 10", small=f"le PSA 10 più care {lab}"),
                   dict(t="countdown", items=list(reversed(_top10(rows, rate)))),
@@ -257,10 +263,10 @@ def pokemon_ideas(cards, caps, held, rate):
                  f"{p['cards']} carte di {name}: le tre voci che pesano di più, prezzo per copie."]
         script = (f"{name}: {p['cards']} carte, Market Cap {tot}, posizione {p['rank']} su {p.get('of') or len(caps)}. "
                   f"Le prime tre voci fanno {art(p1(p['top3_share']))}: "
-                  + ", ".join(f"{S._label(c)} PSA {g['grade']} {eur(g['value'], rate)}" for c, g in top) + ".")
+                  + ", ".join(f"{NM(c)} PSA {g['grade']} {eur(g['value'], rate)}" for c, g in top) + ".")
         close = "Quale Pokémon lo supera l'anno prossimo?"
         scenes = [dict(t="cap", big=tot, small=f"Market Cap di {name} · n.{p['rank']}", value=p["usd"] * rate),
-                  dict(t="trio", items=[dict(card=c["id"], rank=i + 1, label=S._label(c), sub=f"{S._set(c)} · PSA {g['grade']}",
+                  dict(t="trio", items=[dict(card=c["id"], rank=i + 1, label=NM(c), sub=f"{S._set(c)} · PSA {g['grade']}",
                                              value=eur(g["value"], rate)) for i, (c, g) in enumerate(top)]),
                   dict(t="statement", big=p1(p["top3_share"]), small="del valore sta in queste tre voci"),
                   dict(t="question", text=close)]
@@ -300,14 +306,14 @@ def set_concentration(groups, rate):
         if sh < 0.3 or name == "set giapponese":
             continue
         n = len({c["id"] for _, c, _ in vals})
-        lab = name + (" (giapponese)" if lang == "ja" else "")
+        lab = name
         close = "Quale delle tre hai?"
         out.append(_idea("concentration", f"set:{lang}:{sid}", dict(kind="set", name=lab), f"Tre slab fanno {lab}",
                          [f"{Art(p1(sh))} del valore di {lab} sta in tre slab.",
                           f"{n} carte di {lab}, ma il valore sta quasi tutto in tre slab.",
                           f"Togli tre slab e {lab} perde {art(p1(sh))} del suo valore."],
                          [dict(t="statement", big=p1(sh), small=f"del valore di {lab} in tre voci carta×voto"),
-                          dict(t="trio", items=[dict(card=c["id"], rank=i + 1, label=S._label(c), sub=f"PSA {g['grade']}",
+                          dict(t="trio", items=[dict(card=c["id"], rank=i + 1, label=NM(c), sub=f"PSA {g['grade']}",
                                                      value=eur(g["value"], rate)) for i, (c, g) in enumerate(top)]),
                           dict(t="question", text=close)],
                          [c["id"] for c, _ in top], [[c["id"], g["grade"], eur(g["value"], rate)] for c, g in top], sh * 4,
@@ -341,7 +347,7 @@ def gem_ideas(cards, held, rate):
             continue
         ratio = g10["value"] / g9["value"] if g9 else None
         harder = s < m
-        lab = S._label(c)
+        lab = NM(c)
         hooks = [f"Solo 1 {lab} su {one} prende PSA 10.",
                  f"Su {num(c['psa_total'])} {lab} gradati da PSA, quanti hanno preso 10?",
                  f"{lab}: {'più difficile' if harder else 'più facile'} da fare 10 delle altre carte del suo set."]
@@ -387,27 +393,27 @@ def hardest_ideas(cards, held, rate):
         rows = sorted(rows, key=lambda x: x[1])[:10 if len(rows) >= 10 else 5]
         if kind == "era":
             era, lang = key.split("|")
-            lab, tags = f"dell'era {era} ({lang})", [era, lang]
+            lab, tags = f"dell'era {era}" + (" in Giappone" if lang == "giapponesi" else ""), [era, lang]
         elif kind == "pokemon":
             lab, tags = f"di {key}", [key, "pokemon"]
         else:
             st, lang = key.split("|")
-            lab, tags = f"di {st}" + (" (giapponese)" if lang == "giapponesi" else ""), [st, lang]
+            lab, tags = f"di {st}", [st, lang]
         c1, s1 = rows[0]
         n = len(rows)
         items = []
         prices = []
         for i, (c, s) in enumerate(rows):
             g = priced(c, 10, held)
-            it = dict(card=c["id"], rank=i + 1, label=S._label(c), sub=f"1 su {max(1, round(1 / s)) if s else '∞'} prende 10", value=p1(s))
+            it = dict(card=c["id"], rank=i + 1, label=NM(c), sub=f"1 su {max(1, round(1 / s)) if s else '∞'} prende 10", value=p1(s))
             if g:
                 it["price"] = eur(g["value"], rate)
                 prices.append([c["id"], 10, it["price"]])
             items.append(it)
         hooks = [f"Le {n} carte {lab} più difficili da portare a PSA 10.",
-                 f"{S._label(c1)}: solo {art(p1(s1))} prende 10. È la più difficile {lab}.",
+                 f"{NM(c1)}: solo {art(p1(s1))} prende 10. È la più difficile {lab}.",
                  f"Vuoi un PSA 10 facile? Allora evita queste {n}."]
-        script = " ".join(f"{n - i}: {S._label(c)}, {p1(s)} di PSA 10." for i, (c, s) in enumerate(reversed(rows)))
+        script = " ".join(f"{n - i}: {NM(c)}, {p1(s)} di PSA 10." for i, (c, s) in enumerate(reversed(rows)))
         close = "Quale hai provato a gradare?"
         scenes = [dict(t="statement", big=f"Le {n} più difficili", small=f"da fare 10 {lab} · almeno {MIN_PSA_HARD} slab PSA"),
                   dict(t="countdown", items=list(reversed(items))),
@@ -427,7 +433,7 @@ def grade_jump_ideas(cards, held, rate):
         r = g10["value"] / g9["value"]
         if r < 2:
             continue
-        lab = S._label(c)
+        lab = NM(c)
         rr = str(round(r, 1)).replace(".", ",")
         hooks = [f"Un punto di voto, {rr} volte il prezzo: {lab}.",
                  f"{lab} PSA 9: {eur(g9['value'], rate)}. Il PSA 10?",
@@ -455,7 +461,7 @@ def worth_ideas(cards, held, rate):
         gs = [(gr, g) for gr, g in gs if g]
         if len(gs) < 3 or sum(g["sales90"] for _, g in gs) < 15:
             continue
-        lab = S._label(c)
+        lab = NM(c)
         hooks = [f"Hai un {lab}? Ecco quanto vale oggi, voto per voto.",
                  f"{lab}: PSA 8, 9 o 10, quanto cambia?",
                  f"Il tuo {lab} in PSA 8 vale {eur(gs[2][1]['value'], rate)}. E in PSA 10?"]
@@ -478,7 +484,7 @@ def hidden_gem_ideas(cards, held, rate):
         g = priced(c, 10, held)
         if not rp.get("gem") or not g:
             continue
-        lab = S._label(c)
+        lab = NM(c)
         hooks = [f"{lab}: rara in PSA 10, ma costa meno di quanto dovrebbe.",
                  f"Solo {num(rp['pop10'])} PSA 10 di {lab}. Il prezzo? {eur(g['value'], rate)}.",
                  f"Una gemma nascosta del {c['series']}: {lab}."]

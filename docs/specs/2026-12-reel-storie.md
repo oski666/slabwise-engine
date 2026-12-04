@@ -32,7 +32,7 @@ Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e gi
 - [ ] Ogni prezzo di ogni idea, convertito, è lo Slabprice della pagina della carta (controllo automatico su tutte le idee).
 - [ ] Nello studio: per "Charizard", "Base Set", "Vintage giapponese" e senza richiesta escono almeno 5 idee diverse, con anteprima.
 - [ ] Ogni formato si scarica come video di 15–45 secondi su Chrome desktop.
-- [ ] Nessuna voce in Allerta prezzo senza avviso; nessun nome di fonte; carte giapponesi col nome inglese e "giapponese" accanto (D291).
+- [ ] Nessuna voce in Allerta prezzo senza avviso; nessun nome di fonte; le carte col loro nome, senza "giapponese" né "(Unlimited)" (D362).
 - [ ] METHOD (come nascono e si ordinano le idee), DATA_SOURCES, test verdi.
 
 ## Stili (Oscar, 4/12: "il formato dei reel? i font, gli stili ecc? chi li decide? ... lo stile del reel che abbiamo visto mi piace abbastanza")

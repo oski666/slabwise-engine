@@ -8,6 +8,7 @@ the scenes of the reel with their short texts. Prices in euros at the day's rate
 Pure functions on the data the build already has: build_real_data.py calls week_stories() once a week.
 """
 import math
+import re
 
 ERA_ORDER = ["Vintage", "Classica", "Di mezzo", "Moderna", "Spada e Scudo", "Scarlatto e Violetto"]
 MAX_STORIES = 6
@@ -56,8 +57,24 @@ def _set(c):
     return st if all(ord(ch) < 0x2E80 for ch in st) else "set giapponese"
 
 
+EDITION_IT = {"Unlimited": "", "1st Edition": "1ª edizione", "Shadowless": "Shadowless", "Reverse Foil": "Reverse",
+              "Master Ball Reverse": "Master Ball", "giapponese": "", "cinese": ""}
+
+
 def _label(c):
-    return c["name"] + (" giapponese" if c.get("lang") == "ja" else "") + (" cinese" if c.get("lang") == "zh" else "")
+    """The card's own name in a reel (Oscar, 4 Dec 2026, D362: "usiamo il loro nome e basta"): no "giapponese", no
+    "(Unlimited)"; the printing, when it matters, goes in edition()."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", c["name"]).strip()
+
+
+def edition(c):
+    """1ª edizione, Shadowless, Reverse... from the card's name or id; "" for the normal printing."""
+    m = re.search(r"\(([^)]*)\)\s*$", c["name"])
+    if m:
+        first = m.group(1).split(",")[0].strip()
+        return EDITION_IT.get(first, first)
+    suf = c["id"].split("/")[1] if "/" in c["id"] else ""
+    return {"1st": "1ª edizione", "shadowless": "Shadowless", "reverse": "Reverse", "masterball": "Master Ball"}.get(suf, "")
 
 
 def _story(kind, title, score, hook, numbers, why, close, scenes, cards, check=False, **extra):
