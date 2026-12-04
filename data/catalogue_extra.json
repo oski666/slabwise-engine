@@ -9106,5 +9106,140 @@
    2003,
    2004
   ]
+ ],
+ "ex5.5-1": [
+  "treecko",
+  "\\bpoke\\W*(?:(?:of|the|and)\\W*)?card\\W*(?:(?:of|the|and)\\W*)?creator\\W*(?:(?:of|the|and)\\W*)?pack\\b",
+  1,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "neo3-1": [
+  "ampharos",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?revelation\\b",
+  1,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "ex13-78": [
+  "pikachu",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  78,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex13-81": [
+  "psyduck",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  81,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex16-57": [
+  "pikachu",
+  "\\bpower\\W*(?:(?:of|the|and)\\W*)?keepers\\b",
+  57,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "ex14-30": [
+  "charmeleon",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  30,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "xy5-150": [
+  "groudon ex",
+  "\\bprimal\\W*(?:(?:of|the|and)\\W*)?clash\\b",
+  150,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "base3-50": [
+  "kabuto",
+  "\\bfossil\\b",
+  50,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "bw8-108": [
+  "lugia\\-ex",
+  "\\bplasma\\W*(?:(?:of|the|and)\\W*)?storm\\b",
+  108,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "base1-32": [
+  "kadabra",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  32,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "base4-7": [
+  "gyarados",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  7,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "si1-7": [
+  "ledyba",
+  "\\bsouthern\\W*(?:(?:of|the|and)\\W*)?islands\\b",
+  7,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "dp6-11": [
+  "mewtwo",
+  "\\blegends\\W*(?:(?:of|the|and)\\W*)?awakened\\b",
+  11,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "ex10-17": [
+  "typhlosion",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  17,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "neo3-10": [
+  "magneton",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?revelation\\b",
+  10,
+  [
+   2001,
+   2002
+  ]
  ]
 }
