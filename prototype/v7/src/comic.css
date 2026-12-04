@@ -758,3 +758,9 @@ footer .wrap{color:var(--c-on-dark-dim)}
 @media (max-width:1100px){.cols4:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:561px){.cols4:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.cols4:has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
+
+/* D359: the Pokémon ranked by Market Cap */
+.pkrank-r{grid-template-columns:36px minmax(0,2fr) minmax(0,1.1fr) repeat(3,minmax(56px,.7fr))}
+.pkrank-r>:first-child{text-align:right;opacity:.7}
+.pkrank-r .note{margin-left:6px;white-space:nowrap}
+@media (max-width:640px){.pkrank-r{grid-template-columns:28px minmax(0,1fr) 78px 60px}.pkrank-r>:nth-child(2),.pkrank-r>:nth-child(3){display:block}.pkrank-r>:nth-child(4),.pkrank-r>:nth-child(5){display:none}.pkrank-r>:nth-child(6){display:block}.pkrank-r .note{display:block;margin-left:0}}

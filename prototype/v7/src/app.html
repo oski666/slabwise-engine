@@ -429,7 +429,7 @@ function eraBody(r) {
 function erasSection() {
   const inner = `<div class="cs-in">${boxTitle(tx("Le <em>ere</em>", "The <em>eras</em>"), D.real ? tx(`${nf0.format(D.n_sales)} vendite vere · indice: 100 = ${D.index_base ? dateF(D.index_base) : "inizio"}, uguale per tutte le ere`, `${nf0.format(D.n_sales)} real sales · index: 100 = ${D.index_base ? dateF(D.index_base) : "start"}, the same for every era`) : tx("Dati dimostrativi", "Demo data"), "ere")}
     ${D.index_all ? `<a class="ixhero" href="#indice-tutto"><span class="label">${tx("SlabDex", "SlabDex")}</span>${ixShown(D.index_all, "level") ? `<b class="num">${nf1.format(D.index_all.points[D.index_all.points.length - 1][1])}</b>` : ""}<span class="${D.index_all.ch30 >= 0 ? "up" : "down"}" style="font-weight:800">${pct(D.index_all.ch30)} ${in30()}</span><span class="note">${tx(`le ${D.index_all.basket.length} carte e voti inglesi più scambiati del catalogo`, `the ${D.index_all.basket.length} most traded cards and grades of the whole catalogue`)} →</span></a>${(D.indexes || {}).Giappone ? `<a class="ixhero ixja" href="#indice-Giappone"><span class="label">${tx("Indice Giappone", "Japan index")}</span><b class="num">${nf1.format(D.indexes.Giappone.points[D.indexes.Giappone.points.length - 1][1])}</b><span class="${D.indexes.Giappone.ch30 >= 0 ? "up" : "down"}" style="font-weight:800">${pct(D.indexes.Giappone.ch30)} ${in30()}</span><span class="note">${tx("le stampe giapponesi più scambiate, a parte dal mercato inglese", "the most traded Japanese printings, apart from the English market")} →</span></a>` : ""}` : ""}
-    <p class="chips" style="margin:10px 0 0"><a class="chip" href="#indici"><b>${tx("Tutti gli indici →", "All indices →")}</b></a>${Object.keys(D.index_pokemon || {}).length ? `<a class="chip" href="#indici-pokemon">${tx(`Pokémon (${Object.keys(D.index_pokemon).length})`, `Pokémon (${Object.keys(D.index_pokemon).length})`)}</a>` : ""}${Object.keys(D.index_sets || {}).length ? `<a class="chip" href="#indici-set">${tx(`Set (${Object.keys(D.index_sets).length})`, `Sets (${Object.keys(D.index_sets).length})`)}</a>` : ""}${D.indexes_grade && Object.keys(D.indexes_grade).length ? `<a class="chip" href="#indici-voto">${tx("Per voto: PSA 10, 9 e 8", "By grade: PSA 10, 9 and 8")}</a>` : ""}</p>
+    <p class="chips" style="margin:10px 0 0"><a class="chip" href="#indici"><b>${tx("Tutti gli indici →", "All indices →")}</b></a>${Object.keys(D.index_pokemon || {}).length ? `<a class="chip" href="#indici-pokemon">${tx(`Pokémon (${Object.keys(D.index_pokemon).length})`, `Pokémon (${Object.keys(D.index_pokemon).length})`)}</a>` : ""}${Object.keys(D.pokemon_cap || {}).length ? `<a class="chip" href="#pokemon">${tx("Classifica per Market Cap", "Ranking by Market Cap")}</a>` : ""}${Object.keys(D.index_sets || {}).length ? `<a class="chip" href="#indici-set">${tx(`Set (${Object.keys(D.index_sets).length})`, `Sets (${Object.keys(D.index_sets).length})`)}</a>` : ""}${D.indexes_grade && Object.keys(D.indexes_grade).length ? `<a class="chip" href="#indici-voto">${tx("Per voto: PSA 10, 9 e 8", "By grade: PSA 10, 9 and 8")}</a>` : ""}</p>
     <div class="era7">${D.rollups.map((r, k) => { const top = eraTop(r.series);
       return `<a class="era8 rv" href="#indice-${encodeURIComponent(r.series)}" style="text-decoration:none;color:inherit;--cat:var(--cat-${SERIES_KEY[r.series] || "sv"});--i:${k};--rr:${k % 2 ? 2 : -2}deg">
       <div class="era-art">${top ? `<span class="img" style="background-image:url('${top.thumb || top.img}')"></span>` : ""}<span class="era-no">${String(k + 1).padStart(2, "0")}</span>${DOODLE[r.series] || ""}</div>
@@ -632,7 +632,7 @@ function capRow(c) {
   return `<div class="ct-cap" title="${tx("Capitalizzazione PSA 7–10: valore di ogni voto × esemplari gradati PSA", "PSA 7–10 market cap: each grade's value × PSA graded copies")}"><span>${tx("Market cap", "Market cap")}</span><b class="num">${v > 0 ? usdK(v) : "—"}</b>${v > 0 ? "" : `<small>${tx("popolazione PSA non disponibile", "PSA population not available")}</small>`}</div>`;
 }
 /* D181: every card sharing a set, a printed rarity or an illustrator, from the technical sheet */
-const LIST_KIND = {allerta: [tx("Allerta prezzo", "Price alert"), c => (c.grades || []).some(g => g.alert) ? tx("Sotto osservazione", "Under watch") : ""], set: [tx("Set", "Set"), c => c.set], rarita: [tx("Rarità", "Rarity"), c => c.rarity], artista: [tx("Illustratore", "Illustrator"), c => c.illustrator]};
+const LIST_KIND = {allerta: [tx("Allerta prezzo", "Price alert"), c => (c.grades || []).some(g => g.alert) ? tx("Sotto osservazione", "Under watch") : ""], set: [tx("Set", "Set"), c => c.set], rarita: [tx("Rarità", "Rarity"), c => c.rarity], artista: [tx("Illustratore", "Illustrator"), c => c.illustrator], pokemon: [tx("Pokémon", "Pokémon"), c => c.pokemon || ""]};
 const listHref = (k, v) => `#elenco-${k}-${encodeURIComponent(v)}`;
 /* Allerta prezzo (D349, protocol §72c, D355): a warning next to the Slabprice, never a different value */
 const ALERT_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 23 21H1Z" fill="var(--coral)" stroke="var(--edge)" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.5" fill="var(--paper)"/></svg>`;
@@ -652,7 +652,9 @@ function sortChips() {
 function viewList(spec) {
   const i = spec.indexOf("-"), k = spec.slice(0, i), v = decodeURIComponent(spec.slice(i + 1)), kind = LIST_KIND[k];
   if (!kind) return viewMarket();
-  const list = D.cards.filter(c => kind[1](c) === v), cap = list.reduce((t, c) => t + capPSA(c), 0);
+  const list = D.cards.filter(c => kind[1](c) === v);
+  // D359: a Pokémon's list shows the same Market Cap as the #pokemon ranking (computed once in the build)
+  const cap = k === "pokemon" && (D.pokemon_cap || {})[v] ? D.pokemon_cap[v].usd : list.reduce((t, c) => t + capPSA(c), 0);
   const sk = k === "set" && list[0] && setOf(list[0]), six = sk && (D.index_sets || {})[sk];
   return `<div class="wrap"><section class="sec" style="padding-top:36px">
     <div><span class="label">${kind[0]}</span><h2 style="font-size:clamp(26px,3.4vw,40px)">${esc(v)}</h2>
@@ -661,6 +663,25 @@ function viewList(spec) {
     <div class="cgrid" style="margin-top:18px">${tiles(list)}</div></section></div>`;
 }
 
+/* D359: the Pokémon ranked by Market Cap (Slabprice x PSA population over their cards), the number computed once in the
+   build and also read by the RWND and the creator pack; P16: the weight of the 3 heaviest card-grades beside it */
+function viewPokemonRank() {
+  const pc = D.pokemon_cap || {}, rows = Object.entries(pc).sort((a, b) => a[1].rank - b[1].rank);
+  if (!rows.length) return viewMarket();
+  const R = ix => ix && ixShown(ix, "w4") && (ix.returns || {}).w4 != null ? `<span class="${ix.returns.w4 >= 0 ? "up" : "down"}">${pct(ix.returns.w4)}</span>` : "—";
+  const head = `<div class="ixcmp-r ixcmp-h pkrank-r" role="row"><span>#</span><span>${tx("Pokémon", "Pokémon")}</span><span>${tx("Market Cap", "Market Cap")}</span><span>${tx("Carte", "Cards")}</span><span>${tx("Prime 3", "Top 3")}</span><span>${tx("Indice, 1 mese", "Index, 1 mo")}</span></div>`;
+  const row = ([k, v]) => `<div class="ixcmp-r pkrank-r" role="row"><span class="num">${v.rank}</span>
+    <span><a href="#indice-${encodeURIComponent("pk:" + k)}"><b>${esc(k)}</b></a> <a class="note" href="${listHref("pokemon", k)}">${tx("le carte →", "the cards →")}</a></span>
+    <span class="num"><b>${usdK(v.usd)}</b></span><span class="num">${nf0.format(v.cards)}</span>
+    <span class="num" title="${tx("quota del Market Cap delle 3 voci carta e voto più pesanti", "share of the Market Cap of the 3 heaviest card and grade pairs")}">${nf1.format(v.top3_share * 100)}%</span>
+    <span class="num">${R((D.index_pokemon || {})[k])}</span></div>`;
+  return `<div class="wrap"><section class="sec" style="padding-top:36px">
+    <div class="sechead"><div><span class="label"><a href="#mercato">${t("market")}</a> · <a href="#indici-pokemon">${tx("indici dei Pokémon", "Pokémon indices")}</a></span><h2>${tx("Market Cap dei Pokémon", "Pokémon Market Cap")}</h2>
+      <p class="muted" style="max-width:66ch;margin-top:8px">${tx("Quanto valgono in tutto le carte PSA di ogni Pokémon che seguiamo: Slabprice per numero di copie gradate. Ci sono i Pokémon con più di 10 carte nel catalogo, inglesi, giapponesi e cinesi.", "What all the PSA cards of each Pokémon we follow are worth together: Slabprice times the number of graded copies. These are the Pokémon with more than 10 cards in the catalogue, English, Japanese and Chinese.")}</p>
+      <p class="note" style="max-width:66ch;margin-top:6px">${tx("Contano solo le carte del nostro catalogo e i voti PSA 7–10 con un nostro valore. \"Prime 3\" è quanto pesano le 3 voci carta e voto più preziose: più è alto, più il valore dipende da poche carte. La popolazione PSA conta le gradazioni, non le copie.", "Only the cards of our catalogue and the PSA 7–10 grades with a value of ours count. \"Top 3\" is the weight of the 3 most valuable card and grade pairs: the higher it is, the more the value rests on a few cards. The PSA population counts gradings, not copies.")}</p></div></div>
+    <div class="ixcmp pkrank" role="table" style="margin-top:18px">${head}${rows.map(row).join("")}</div>
+  </section></div>`;
+}
 /* D209: the hidden gems, with the definition */
 function viewGems() {
   const list = D.cards.filter(c => c.rarity_price && c.rarity_price.gem).sort((a, b) => a.rarity_price.x - b.rarity_price.x);
@@ -811,15 +832,16 @@ function pickBadge(c, g) {
     <span class="ball" aria-hidden="true"><img src="${PICK_IMG}" alt="" onload="this.parentNode.classList.add('hasimg')" onerror="this.remove()"><span class="top"></span><span class="bot"></span><span class="dot"></span></span>
     <span>${tx("Crea contenuti", "Make content")}</span></button>`;
 }
-// The value of a Pokémon (Oscar, 1/12, scheda reel-carta): Slabprice x PSA population summed over every grade of every
-// card of that Pokémon on the site; grades without an own estimate are left out
+// The value of a Pokémon (Oscar, 1/12, scheda reel-carta; D359): the Market Cap computed once in the build
+// (D.pokemon_cap, the same number as the #pokemon ranking and the RWND), with its rank and its 3 heaviest card-grades;
+// only "mine", the share of this card, is summed here from the card's own grades with the same rule
 function pokemonCap(c) {
-  if (!c.pokemon) return null;
-  const rows = [];
-  for (const k of D.cards) if (k.pokemon === c.pokemon) for (const g of k.grades || []) if (g.value && g.pop && !g.off && !g.stale) rows.push({id: k.id, name: k.name, set: k.set, no: k.no, lang: k.lang, grade: g.grade, cap: g.value * g.pop});
-  if (!rows.length) return null;
-  const total = rows.reduce((a, r) => a + r.cap, 0), mine = rows.filter(r => r.id === c.id).reduce((a, r) => a + r.cap, 0);
-  return {name: c.pokemon, total, cards: new Set(rows.map(r => r.id)).size, mine, top: rows.sort((a, b) => b.cap - a.cap).slice(0, 3)};
+  const p = c.pokemon && (D.pokemon_cap || {})[c.pokemon];
+  if (!p) return null;
+  const mine = (c.grades || []).reduce((a, g) => a + (g.value && g.pop && !g.off && !g.stale ? g.value * g.pop : 0), 0);
+  const top = (p.top3 || []).map(r => { const k = cardById[r.id] || {}; return {id: r.id, name: k.name || r.id, set: k.set || "", no: k.no || "", lang: k.lang, grade: r.grade, cap: r.usd}; });
+  return {name: c.pokemon, total: p.usd, cards: p.cards, rank: p.rank, of: Object.keys(D.pokemon_cap).length, top3_share: p.top3_share,
+          ch: p.ch, ch_price: p.ch_price, ch_slabs: p.ch_slabs, since: D.pokemon_cap_since, mine, top};
 }
 function goPick(el) {
   const c = cardById[el.dataset.pick], gr = +el.dataset.pickg; if (!c) return;
@@ -1204,7 +1226,7 @@ function viewIndices(part) {
     <div class="ixcmp" role="table"><div class="ixcmp-r ixcmp-h" role="row" style="grid-template-columns:2fr 1fr 1fr 1fr"><span>${tx("Era", "Era")}</span><span>${tx("Ultimi 6 mesi", "Last 6 months")}</span><span>${tx("Un anno fa", "A year ago")}</span><span>${tx("2021–22", "2021–22")}</span></div>${
     ["Vintage", "Classica", "Di mezzo", "Moderna", "Spada e Scudo", "Scarlatto e Violetto"].filter(e => ps.eras[e]).map(e => `<div class="ixcmp-r" role="row" style="grid-template-columns:2fr 1fr 1fr 1fr"><span>${esc(ser(e))}</span><span><b>${pct(ps.eras[e].now)}</b></span><span>${pct(ps.eras[e].y1)}</span><span>${pct(ps.eras[e].start)}</span></div>`).join("")}</div>` : "";
   const body = part === "confronto" ? `<h3 style="margin:22px 0 8px">${tx("Confronta tutti", "Compare all")}</h3>${table}${psaBox}`
-    : fam.filter(f => !part || f[0] === part).map(f => `<h3 id="ix-${f[0]}" style="margin:26px 0 4px">${esc(f[1])}</h3><p class="note" style="max-width:70ch;margin:0 0 10px">${esc(f[2])}</p><div class="ixgrid">${f[3].map(tile).join("")}</div>`).join("") + (!part || part === "ere" ? psaBox : "");
+    : fam.filter(f => !part || f[0] === part).map(f => `<h3 id="ix-${f[0]}" style="margin:26px 0 4px">${esc(f[1])}</h3><p class="note" style="max-width:70ch;margin:0 0 10px">${esc(f[2])}</p>${f[0] === "pokemon" && Object.keys(D.pokemon_cap || {}).length ? `<p class="chips" style="margin:0 0 10px"><a class="chip" href="#pokemon">${tx("Classifica per Market Cap →", "Ranking by Market Cap →")}</a></p>` : ""}<div class="ixgrid">${f[3].map(tile).join("")}</div>`).join("") + (!part || part === "ere" ? psaBox : "");
   return `<div class="wrap"><section class="sec" style="padding-top:36px">
     <div class="sechead"><div><span class="label"><a href="#mercato">${t("market")}</a> · ${tx("indici", "indices")}</span><h2>${tx("Indici", "Indices")}</h2>
       <p class="muted" style="max-width:66ch;margin-top:8px">${tx("Ogni indice è un numero solo per un pezzo di mercato: segue le combinazioni carta e voto più vendute, tutte con lo stesso peso, e vale 100 alla sua base. Tutti seguono le stesse regole; cambia solo il gruppo di carte.", "Each index is one number for a piece of the market: it tracks the most sold card and grade pairs, all with the same weight, and is 100 at its base. They all follow the same rules; only the group of cards changes.")}${(D.index_all && !D.index_all.live) ? " " + tx("Per ora le linee sono <b>ricostruite</b> con le carte di oggi: mostriamo in cifre solo i movimenti fino a 3 mesi.", "For now the lines are <b>rebuilt</b> with today's cards: we only show moves of up to 3 months as numbers.") : ""}</p>${nav}</div></div>
@@ -1844,6 +1866,7 @@ function route() {
   else if (h === "termini") html = viewLegal("termini");
   else if (h === "contatti") html = viewContact();
   else if (h === "mie") html = viewMine();
+  else if (h === "pokemon") { html = viewPokemonRank(); nav = "mercato"; }
   else { html = viewMarket(); nav = "mercato"; }
   $("#app").innerHTML = html; watchCount(); countSync();
   if (h.startsWith("c-") && cardById[h.slice(2)]) countView(h.slice(2));
