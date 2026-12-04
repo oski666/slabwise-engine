@@ -9052,5 +9052,59 @@
    2002,
    2003
   ]
+ ],
+ "xy3-107": [
+  "lucario ex",
+  "\\bfurious\\W*(?:(?:of|the|and)\\W*)?fists\\b",
+  107,
+  [
+   2014,
+   2015
+  ]
+ ],
+ "ex7-15": [
+  "dark dragonite",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  15,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex4-92": [
+  "raikou ex",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?magma\\W*(?:(?:of|the|and)\\W*)?vs\\W*(?:(?:of|the|and)\\W*)?team\\W*(?:(?:of|the|and)\\W*)?aqua\\b",
+  92,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "dpp-DP38": [
+  "giratina",
+  "\\bpromo",
+  "dp38",
+  [
+   2007,
+   2008
+  ]
+ ],
+ "ecard1-19": [
+  "mew",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  19,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex1-96": [
+  "chansey ex",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  96,
+  [
+   2003,
+   2004
+  ]
  ]
 }
