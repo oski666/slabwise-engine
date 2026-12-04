@@ -95,6 +95,7 @@ html.mo .intro{display:block}
 .langbtn span.on{opacity:1;background:var(--c-yellow);color:var(--c-ink)}
 .langbtn:focus-visible{outline:3px solid var(--c-yellow);outline-offset:2px}
 .search .results{top:calc(100% + 8px);border-radius:0;border:2px solid var(--c-ink);box-shadow:var(--shadow-box)}
+.search .results .res-group{padding:8px 12px 2px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted,#666);border-top:1px solid rgba(0,0,0,.12)}
 
 /* ---------- reveal (the script adds .in when a .rv enters the screen) ---------- */
 @media (prefers-reduced-motion:no-preference){

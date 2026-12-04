@@ -82,7 +82,7 @@ const GLOSSARY = {
 };
 const UI = {   // labels of the fixed page parts (data-i / data-ia)
   a_nav: ["Navigazione", "Navigation"], a_brand: ["Slabwise, mercato", "Slabwise, market"], a_secs: ["Sezioni", "Sections"],
-  search_ph: ["Cerca una carta o un cert  ( / )", "Search a card or a cert  ( / )"], search_aria: ["Cerca una carta o un numero di cert PSA", "Search a card or a PSA cert number"],
+  search_ph: ["Cerca carta, Pokémon, set o cert ( / )", "Search card, Pokémon, set or cert ( / )"], search_aria: ["Cerca una carta, un Pokémon, un set, un indice o un numero di cert PSA", "Search a card, a Pokémon, a set, an index or a PSA cert number"],
   a_week: ["Storie della settimana", "Stories of the week"], a_lang: ["Lingua: italiano / English", "Language: italiano / English"],
   a_theme: ["Cambia tema", "Switch theme"],
   privacy_link: ["Privacy", "Privacy"], terms_link: ["Condizioni d'uso", "Terms of use"], contact_link: ["Contatti", "Contact"],
@@ -2103,12 +2103,26 @@ function animateIn() {
     }
     if (s) D.cards.filter(c => (c.name + " " + c.set + " " + c.no).toLowerCase().includes(s)).slice(0, 7).forEach(c =>
       hits.push({href: "#c-" + c.id, img: c.thumb || c.img, title: esc(c.name), sub: `${esc(c.set)} · ${usdV(gradeOf(c, 10))} ${tx("in PSA 10", "in PSA 10")}`}));
+    // spec 2026-12-ricerca-pokemon, A: after the cards, up to 3 Pokémon, sets and indices (no accents, lower case)
+    const n = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if ((n.match(/\p{L}/gu) || []).length >= 2) {
+      const has = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(n);
+      const group = (label, list) => list.slice(0, 3).forEach((x, i) => hits.push({...x, group: i === 0 ? label : ""}));
+      group(tx("Pokémon", "Pokémon"), Object.entries(D.index_pokemon || {}).filter(([k]) => has(k)).map(([k, v]) => ({
+        href: "#indice-" + encodeURIComponent("pk:" + k), img: "", title: esc(k),
+        sub: `${plural(D.cards.filter(c => c.pokemon === k).length, tx("carta", "card"), tx("carte", "cards"))} · ${tx("indice", "index")} ${pct(v.ch30)} ${in30()}`})));
+      const sets = new Map();
+      D.cards.forEach(c => { if (c.set && has(c.set)) sets.set(c.set, (sets.get(c.set) || 0) + 1); });
+      group(tx("Set", "Sets"), [...sets].map(([k, m]) => ({href: listHref("set", k), img: "", title: esc(k), sub: plural(m, tx("carta nel catalogo", "card in the catalogue"), tx("carte nel catalogo", "cards in the catalogue"))})));
+      const ixs = [["tutto", D.index_all], ...Object.entries(D.indexes || {}), ...Object.entries(D.index_sets || {}).map(([k, v]) => ["set:" + k, v])].filter(([k, v]) => v && has(ixName(k)));
+      group(tx("Indici", "Indices"), ixs.map(([k, v]) => ({href: "#indice-" + encodeURIComponent(k), img: "", title: esc(ixName(k)), sub: `${tx("indice", "index")} ${pct(v.ch30)} ${in30()}`})));
+    }
     clearTimeout(window.__sbOffer);
     if (s.length >= 4 && !/^[\d\s-]+$/.test(s) && !hits.length && window.Slabby && window.Slabby.offerRequest)
       window.__sbOffer = setTimeout(() => window.Slabby.offerRequest(q.value.trim()), 1200);
     if (s.length >= 3 && !/^[\d\s-]+$/.test(s)) hits.push({href: "#richieste", img: "", title: tx("Non trovi la carta? Richiedila", "Can't find the card? Request it"), sub: tx("decidi tu quali carte aggiungiamo", "you decide which cards we add")});
     res.hidden = !hits.length;
-    res.innerHTML = hits.map((x, i) => `<a href="${x.href}" class="${i === sel ? "on" : ""}">${x.img ? `<img src="${x.img}" alt="">` : ""}<span><b>${x.title}</b><br><small class="muted">${x.sub}</small></span></a>`).join("");
+    res.innerHTML = hits.map((x, i) => `${x.group ? `<div class="res-group" aria-hidden="true">${esc(x.group)}</div>` : ""}<a href="${x.href}" class="${i === sel ? "on" : ""}">${x.img ? `<img src="${x.img}" alt="">` : ""}<span><b>${x.title}</b><br><small class="muted">${x.sub}</small></span></a>`).join("");
   };
   q.addEventListener("input", () => { sel = 0; render(); });
   q.addEventListener("keydown", e => {
@@ -2119,6 +2133,12 @@ function animateIn() {
   });
   res.addEventListener("click", () => { q.value = ""; res.hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  document.addEventListener("keydown", e => {        // spec 2026-12-ricerca-pokemon, A: Ctrl+K / Cmd+K too, not while typing elsewhere
+    if (!((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) return;
+    const a = document.activeElement;
+    if (a && a !== q && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+    e.preventDefault(); q.focus();
+  });
   document.addEventListener("click", e => { if (!e.target.closest(".search")) res.hidden = true; });
 })();
 __SLABBY__
