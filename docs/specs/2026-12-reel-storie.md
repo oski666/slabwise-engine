@@ -1,0 +1,42 @@
+# Reel Studio che propone i contenuti
+Stato: approvata (4 dicembre 2026), stili da scegliere sulle anteprime
+
+## Perché
+Oscar, 4/12, dopo un video verticale giapponese (linea del tempo, un set per schermata, prezzi in grande, classifica finale): "il lavoro grosso non è copiare il tizio, ma prendere spunto e fare MOLTI contenuti di questo tipo... il reel studio deve essere abbastanza intelligente da proporci varie soluzioni a seconda di quello che vogliamo pubblicare". Oggi lo studio fa un reel alla volta, scelto a mano, e si esporta registrando lo schermo.
+
+## Cosa deve fare
+Tre pezzi, che insieme fanno da "regia":
+
+1. **Le idee le prepara il motore, ogni giorno.** Nella costruzione del sito un modulo nuovo (`slabwise/reel_ideas.py`) scrive in real.json un catalogo di idee pronte: ognuna ha un formato, un soggetto (carta, Pokémon, set, era, mercato), la scaletta delle scene con i dati già calcolati, 2–3 ganci alternativi, didascalia e copione, e un punteggio. Il punteggio sale con quanto è sorprendente (salti, record, distanze), quanto è fresco (dati della settimana), quanto è solido (vendite, SlabRange stretto) e scende se ci sono voci in Allerta prezzo o vendite da confermare (che restano fuori o portano l'avviso, METHOD 8c). Centinaia di idee al giorno, non una.
+2. **I formati sono combinazioni di scene, non video fatti a mano.** Lo studio ha una libreria di scene riusabili (quelle di oggi più: linea del tempo, tris di slab, classifica a scalare, testa a testa, mappa dei voti, contatore del Market Cap). Un formato è una scaletta di scene: un formato nuovo è una riga di configurazione, non un video da programmare. Formati iniziali: storia di un'era, storia di un Pokémon, top 10 a scalare, testa a testa (due carte o due Pokémon), giapponese contro inglese, il salto di voto (quanto vale il 10 sul 9), la carta della settimana, Market Cap in gara, "quanto vale il tuo…".
+3. **Lo studio chiede "cosa vuoi pubblicare?" e propone.** In alto una ricerca come quella del sito (carta, Pokémon, set, era) e pochi filtri: tono (notizia, curiosità, classifica, confronto), durata (15/30/45 s), lingua delle carte. Lo studio mostra le 5–10 idee migliori per quella richiesta, con anteprima, e una "sorpresa" se non chiedi niente. Scegli, cambi gancio con un clic, scarichi il video (pulsante "Scarica video" su computer; su telefono la registrazione schermo di oggi) e copi didascalia e copione. Le idee già scaricate da quel creator scendono in fondo, così non escono sempre le stesse.
+
+Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e giapponesi del catalogo, registrata in DATA_SOURCES) per le linee del tempo.
+
+## Cosa non fa
+- Non scrive testi con un'intelligenza artificiale a pagamento (P19): i ganci sono varianti scritte da noi e riempite con i dati; si può valutare dopo la beta.
+- Non genera voce né musica; non pubblica da solo sui social.
+- Non tocca motore, indici, SlabRange, Slabvalve; i numeri dei video sono quelli delle pagine (nessun calcolo nello studio).
+
+## Finito quando
+- [ ] Il motore scrive ogni giorno almeno 200 idee su almeno 6 formati, con punteggio, ganci, didascalia e copione.
+- [ ] Ogni prezzo di ogni idea, convertito, è lo Slabprice della pagina della carta (controllo automatico su tutte le idee).
+- [ ] Nello studio: per "Charizard", "Base Set", "Vintage giapponese" e senza richiesta escono almeno 5 idee diverse, con anteprima.
+- [ ] Ogni formato si scarica come video di 15–45 secondi su Chrome desktop.
+- [ ] Nessuna voce in Allerta prezzo senza avviso; nessun nome di fonte; carte giapponesi col nome inglese e "giapponese" accanto (D291).
+- [ ] METHOD (come nascono e si ordinano le idee), DATA_SOURCES, test verdi.
+
+## Stili (Oscar, 4/12: "il formato dei reel? i font, gli stili ecc? chi li decide? ... lo stile del reel che abbiamo visto mi piace abbastanza")
+- Lo stile è separato dal formato: ogni formato si può montare in ogni stile. Uno stile è un pacchetto di font, colori, sfondi, effetti sul testo e transizioni.
+- Gli stili li approva Oscar (sono il marchio); i creator scelgono tra gli stili approvati nello studio, come scelgono il formato.
+- Font solo con licenza libera per uso commerciale (Google Fonts, licenza OFL), caricati dal sito; nessun font di terzi copiato.
+- Per la beta tre stili: **Slabwise** (quello di oggi), **Poster** (ispirato al video visto: raggi e retini, scritte spesse con contorno e ombra, prezzo enorme, linea del tempo in alto, colori pieni; nostro, non una copia), **Notte** (scuro, sobrio). Anteprime della stessa scena nei tre stili da far scegliere a Oscar prima del codice.
+
+## Decisioni da Oscar
+1. Tempi: sì, motore delle idee, libreria di scene, 4 formati e lo studio che propone entro venerdì 11 (Oscar, 4/12: "ok").
+2. Prezzo grande: entrambi, come idee diverse: Slabprice e record d'asta con la data, solo vendite credute o confermate (D355).
+3. Valuta: solo euro.
+4. Per la beta le stesse idee per tutti i creator.
+5. Stili: da scegliere sulle anteprime (sopra).
+
+## Verifica (a lavoro chiuso)
