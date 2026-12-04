@@ -44,6 +44,33 @@ try:
     reels = dict(asof=r.get("asof"), eur_date=r.get("eur_rate_date"), stories=reels)
 except (OSError, KeyError, ValueError):
     reels = dict(stories=[])
+# spec 2026-12-reel-storie: the ideas of the day, with the site's own image of every card they show (the same files
+# prototype/v7/build.py --split writes to img/). Written next to the studio only in the site build.
+ideas = None
+try:
+    r = json.load(open(os.path.join(data, "real.json")))
+    ideas = r.get("reel_ideas")
+    if ideas:
+        by = {c["id"]: c for c in r["cards"]}
+        pics = {}
+        for i in ideas["ideas"]:
+            for k in i["cards"] + [it.get("card") for sc in i["scenes"] for it in (sc.get("items") or []) + [sc.get("a") or {}, sc.get("b") or {}, sc]]:
+                c = by.get(k) if k else None
+                if not c or k in pics:
+                    continue
+                fid = k.replace(":", "_").replace("/", "_")
+                for key, suf in (("img", ""), ("thumb", "_t")):
+                    v = c.get(key) or (c.get("img") if key == "thumb" else "") or ""
+                    ext = v[11:v.index(";")] if v.startswith("data:image/") else v.rsplit(".", 1)[1] if v.startswith("file:") else None
+                    if ext:
+                        pics.setdefault(k, {})[key] = f"/img/{fid}{suf if key == 'img' or c.get('thumb') else ''}.{ext}"
+                if k in pics:
+                    pics[k]["name"] = c["name"] + (" giapponese" if c.get("lang") == "ja" else "")
+                    pics[k]["set"] = c.get("set")
+        ideas["pics"] = pics
+except Exception as e:                      # the ideas never stop the studio's build
+    print("idee per i reel non lette:", e)
+    ideas = None
 # With an output folder (the site build), the images become separate files next to the page:
 # Cloudflare Pages refuses files over 25 MiB and the inlined images passed that on 8 Nov 2026.
 if len(sys.argv) > 1:
@@ -57,6 +84,9 @@ if len(sys.argv) > 1:
         open(os.path.join(folder, name), "wb").write(base64.b64decode(b64))
         urls[k] = "/studio-img/" + name        # the page is served at /studio, and /x/ is closed (functions/x)
     img = urls
+    if ideas:
+        json.dump(ideas, open(os.path.join(folder, "ideas.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+        print("idee per i reel:", ideas["n"], "→ /studio-img/ideas.json")
 out = (src.replace("__IMG__", json.dumps(img)).replace("__META__", json.dumps(meta, ensure_ascii=False))
        .replace("__REAL__", json.dumps(real, ensure_ascii=False))
        .replace("__REELS__", json.dumps(reels, ensure_ascii=False)).replace("__REELIMG__", json.dumps(reel_img)))

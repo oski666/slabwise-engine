@@ -18,6 +18,8 @@ Checks:
       any case here is a bug)
   C12 Pokémon Market Cap (D359): pokemon_cap of each Pokémon equals the sum recomputed from the cards with the same
       rule (slabwise.pokemon_cap), and every Pokémon with a counted grade is there
+  C13 reel ideas (spec 2026-12-reel-storie): every price of every idea is the card's Slabprice in euros at the day's
+      rate, on a grade not in Allerta prezzo and not off (slabwise.reel_ideas.price_mismatches)
 """
 import json
 import os
@@ -25,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from slabwise.pokemon_cap import cap_of  # noqa: E402
+from slabwise.reel_ideas import price_mismatches  # noqa: E402
 from slabwise.series import series_of  # noqa: E402
 
 D = json.load(open(sys.argv[1]))
@@ -102,9 +105,13 @@ if "pokemon_cap" in D:
         if want and (got is None or abs(got - want) > 1):          # 1 $: the order of the float sums
             add("C12", (p_, got, want))
 
+if D.get("reel_ideas"):
+    for m in price_mismatches(D["reel_ideas"], C):
+        add("C13", m)
+
 summary = {k: dict(n=len(v), examples=v[:12]) for k, v in sorted(rep.items())}
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 json.dump(dict(asof=D.get("asof"), cards=len(C), checks=summary), open(out, "w"), indent=1, ensure_ascii=False)
-for k in [f"C{i}" for i in range(1, 13)]:
+for k in [f"C{i}" for i in range(1, 14)]:
     v = rep.get(k, [])
     print(f"{k}: {len(v)}" + (f"  es. {v[:4]}" if v else ""))

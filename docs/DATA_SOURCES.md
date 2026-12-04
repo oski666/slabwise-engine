@@ -100,6 +100,8 @@ Dati sensibili: i nomi dei venditori non servono al motore e non si salvano. Ecc
 
 Le immagini si scaricano una volta (`scripts/fetch_missing_images.py`) e finiscono nella pagina come dati incorporati; nessuna spesa.
 
+**Date di uscita dei set** (4 dicembre 2026, scheda `docs/specs/2026-12-reel-storie.md`): da TCGdex, `releaseDate` della scheda del set (`/v2/<lingua>/sets/<set>`), solo per le linee del tempo dei reel; `scripts/set_dates.py` scrive `data/set_dates.json` e legge solo i set che mancano. Al 4/12: 203 set (tutti gli inglesi del catalogo, 66 giapponesi); i set giapponesi con il nome di tcgcharts non sono su TCGdex e restano senza data (nessun reel mostra una data che non abbiamo letto). Rischi: una data sbagliata di TCGdex finisce in un reel; nessun costo.
+
 ## Piano consigliato (da approvare: P19)
 
 | Fase | Spesa | Cosa facciamo | Cosa impariamo |

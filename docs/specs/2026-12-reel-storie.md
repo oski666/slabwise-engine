@@ -1,5 +1,5 @@
 # Reel Studio che propone i contenuti
-Stato: approvata (4 dicembre 2026), stili scelti (4/12)
+Stato: approvata (4 dicembre 2026), stili scelti (4/12); motore delle idee fatto (D360), studio in costruzione
 
 ## Perché
 Oscar, 4/12, dopo un video verticale giapponese (linea del tempo, un set per schermata, prezzi in grande, classifica finale): "il lavoro grosso non è copiare il tizio, ma prendere spunto e fare MOLTI contenuti di questo tipo... il reel studio deve essere abbastanza intelligente da proporci varie soluzioni a seconda di quello che vogliamo pubblicare". Oggi lo studio fa un reel alla volta, scelto a mano, e si esporta registrando lo schermo.

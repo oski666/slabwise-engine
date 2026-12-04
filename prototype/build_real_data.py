@@ -1168,7 +1168,19 @@ try:
     print("storie per i reel (D347):", [x["kind"] for x in pulse["reels"]], flush=True)
 except Exception as _e:
     print(f"storie per i reel non calcolate: {_e}", flush=True)
-res = dict(real=True, psa10_share=psa10_share, indexes_grade=indexes_grade, index_margin=index_margin, rarity_fit=rarity_fit, engine=ENGINE, deals_asof=deals_asof, deal_stats=deal_stats, ja_pending=ja_pending, indexes=indexes, index_history=index_history, index_all=index_all, index_sets=index_sets, index_pokemon=index_pokemon, pokemon_cap=pokemon_cap, pokemon_cap_since=pokemon_cap_since, index_base=(index_source["base"] if index_source else wk(index_base_w)), index_source=index_source, asof=str(asof), eur_rate=EUR, eur_rate_date=rate_date, cards=out_cards, rollups=rollups, pulse=pulse, slabmeter=slabmeter, tap=tap,
+# the ideas for the creators' reels, every build (spec docs/specs/2026-12-reel-storie.md, METHOD 8d); kept out of the
+# site's page by prototype/v7/build.py, written next to the studio by social/reel-studio/build.py
+reel_ideas = None
+try:
+    from slabwise import reel_ideas as _ri
+    _sd_p = os.path.join(HERE, "..", "data", "set_dates.json")
+    _ph_p = os.path.join(HERE, "..", "data", "raw", "gemrate", "pop_history.json")
+    reel_ideas = _ri.daily_ideas(out_cards, psa10_share, json.load(open(_ph_p)) if os.path.exists(_ph_p) else {}, pokemon_cap,
+                                 json.load(open(_sd_p)) if os.path.exists(_sd_p) else {}, EUR, asof)
+    print("idee per i reel:", reel_ideas["n"], "su", len({i["format"] for i in reel_ideas["ideas"]}), "formati", flush=True)
+except Exception as _e:
+    print(f"idee per i reel non calcolate: {_e}", flush=True)
+res = dict(real=True, psa10_share=psa10_share, reel_ideas=reel_ideas, indexes_grade=indexes_grade, index_margin=index_margin, rarity_fit=rarity_fit, engine=ENGINE, deals_asof=deals_asof, deal_stats=deal_stats, ja_pending=ja_pending, indexes=indexes, index_history=index_history, index_all=index_all, index_sets=index_sets, index_pokemon=index_pokemon, pokemon_cap=pokemon_cap, pokemon_cap_since=pokemon_cap_since, index_base=(index_source["base"] if index_source else wk(index_base_w)), index_source=index_source, asof=str(asof), eur_rate=EUR, eur_rate_date=rate_date, cards=out_cards, rollups=rollups, pulse=pulse, slabmeter=slabmeter, tap=tap,
            params={k: v for k, v in params.__dict__.items()}, n_sales=int(len(clean)), n_removed=int(len(removed)), venues=venues,
            venue_gaps={v: round(float(lvm.offs[k]), 4) for k, v in enumerate(("ebay", "auction", "fixed"))},
            note="Dati veri: vendite concluse eBay (anche tramite Alt e tcgcharts), Goldin e Fanatics Collect (dal 2023). "

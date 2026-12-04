@@ -1,0 +1,814 @@
+{
+ "en:base1": {
+  "date": "1999-01-09",
+  "name": "Base Set"
+ },
+ "en:base2": {
+  "date": "1999-06-16",
+  "name": "Jungle"
+ },
+ "en:base3": {
+  "date": "1999-10-10",
+  "name": "Fossil"
+ },
+ "en:base4": {
+  "date": "2000-02-24",
+  "name": "Base Set 2"
+ },
+ "en:base5": {
+  "date": "2000-04-24",
+  "name": "Team Rocket"
+ },
+ "en:basep": {
+  "date": "1999-07-01",
+  "name": "Wizards Black Star Promos"
+ },
+ "en:bw1": {
+  "date": "2011-04-25",
+  "name": "Black & White"
+ },
+ "en:bw10": {
+  "date": "2013-08-14",
+  "name": "Plasma Blast"
+ },
+ "en:bw11": {
+  "date": "2013-11-06",
+  "name": "Legendary Treasures"
+ },
+ "en:bw3": {
+  "date": "2011-11-16",
+  "name": "Noble Victories"
+ },
+ "en:bw4": {
+  "date": "2012-02-08",
+  "name": "Next Destinies"
+ },
+ "en:bw5": {
+  "date": "2012-05-09",
+  "name": "Dark Explorers"
+ },
+ "en:bw6": {
+  "date": "2012-08-15",
+  "name": "Dragons Exalted"
+ },
+ "en:bw7": {
+  "date": "2012-11-07",
+  "name": "Boundaries Crossed"
+ },
+ "en:bw8": {
+  "date": "2013-02-06",
+  "name": "Plasma Storm"
+ },
+ "en:bw9": {
+  "date": "2013-05-08",
+  "name": "Plasma Freeze"
+ },
+ "en:bwp": {
+  "date": "2011-04-26",
+  "name": "BW Black Star Promos"
+ },
+ "en:cel25": {
+  "date": "2021-10-08",
+  "name": "Celebrations"
+ },
+ "en:col1": {
+  "date": "2011-02-09",
+  "name": "Call of Legends"
+ },
+ "en:dc1": {
+  "date": "2015-03-25",
+  "name": "Double Crisis"
+ },
+ "en:dp1": {
+  "date": "2007-05-01",
+  "name": "Diamond & Pearl"
+ },
+ "en:dp2": {
+  "date": "2007-08-01",
+  "name": "Mysterious Treasures"
+ },
+ "en:dp3": {
+  "date": "2007-11-01",
+  "name": "Secret Wonders"
+ },
+ "en:dp4": {
+  "date": "2008-02-01",
+  "name": "Great Encounters"
+ },
+ "en:dp5": {
+  "date": "2008-05-01",
+  "name": "Majestic Dawn"
+ },
+ "en:dp6": {
+  "date": "2008-08-01",
+  "name": "Legends Awakened"
+ },
+ "en:dp7": {
+  "date": "2008-11-01",
+  "name": "Stormfront"
+ },
+ "en:dpp": {
+  "date": "2007-05-01",
+  "name": "DP Black Star Promos"
+ },
+ "en:ecard1": {
+  "date": "2002-09-15",
+  "name": "Expedition Base Set"
+ },
+ "en:ecard2": {
+  "date": "2003-01-15",
+  "name": "Aquapolis"
+ },
+ "en:ecard3": {
+  "date": "2003-05-12",
+  "name": "Skyridge"
+ },
+ "en:ex1": {
+  "date": "2003-07-01",
+  "name": "Ruby & Sapphire"
+ },
+ "en:ex10": {
+  "date": "2005-08-22",
+  "name": "Unseen Forces"
+ },
+ "en:ex11": {
+  "date": "2005-10-31",
+  "name": "Delta Species"
+ },
+ "en:ex12": {
+  "date": "2006-02-13",
+  "name": "Legend Maker"
+ },
+ "en:ex13": {
+  "date": "2006-05-03",
+  "name": "Holon Phantoms"
+ },
+ "en:ex14": {
+  "date": "2006-08-30",
+  "name": "Crystal Guardians"
+ },
+ "en:ex15": {
+  "date": "2006-11-08",
+  "name": "Dragon Frontiers"
+ },
+ "en:ex16": {
+  "date": "2007-02-17",
+  "name": "Power Keepers"
+ },
+ "en:ex2": {
+  "date": "2003-09-18",
+  "name": "Sandstorm"
+ },
+ "en:ex3": {
+  "date": "2003-11-24",
+  "name": "Dragon"
+ },
+ "en:ex4": {
+  "date": "2004-03-01",
+  "name": "Team Magma vs Team Aqua"
+ },
+ "en:ex5": {
+  "date": "2004-06-01",
+  "name": "Hidden Legends"
+ },
+ "en:ex5.5": {
+  "date": "2004-07-01",
+  "name": "Poké Card Creator Pack"
+ },
+ "en:ex6": {
+  "date": "2004-09-01",
+  "name": "FireRed & LeafGreen"
+ },
+ "en:ex7": {
+  "date": "2004-11-01",
+  "name": "Team Rocket Returns"
+ },
+ "en:ex8": {
+  "date": "2005-02-01",
+  "name": "Deoxys"
+ },
+ "en:ex9": {
+  "date": "2005-05-09",
+  "name": "Emerald"
+ },
+ "en:g1": {
+  "date": "2016-02-22",
+  "name": "Generations"
+ },
+ "en:gym1": {
+  "date": "2000-08-14",
+  "name": "Gym Heroes"
+ },
+ "en:gym2": {
+  "date": "2000-10-16",
+  "name": "Gym Challenge"
+ },
+ "en:hgss1": {
+  "date": "2010-02-10",
+  "name": "HeartGold SoulSilver"
+ },
+ "en:hgss2": {
+  "date": "2010-05-12",
+  "name": "Unleashed"
+ },
+ "en:hgss3": {
+  "date": "2010-08-18",
+  "name": "Undaunted"
+ },
+ "en:hgss4": {
+  "date": "2010-11-03",
+  "name": "Triumphant"
+ },
+ "en:hgssp": {
+  "date": "2010-02-11",
+  "name": "HGSS Black Star Promos"
+ },
+ "en:me01": {
+  "date": "2025-09-26",
+  "name": "Mega Evolution"
+ },
+ "en:me02": {
+  "date": "2025-11-14",
+  "name": "Phantasmal Flames"
+ },
+ "en:me02.5": {
+  "date": "2026-01-30",
+  "name": "Ascended Heroes"
+ },
+ "en:me03": {
+  "date": "2026-03-27",
+  "name": "Perfect Order"
+ },
+ "en:me04": {
+  "date": "2026-05-22",
+  "name": "Chaos Rising"
+ },
+ "en:me05": {
+  "date": "2026-07-17",
+  "name": "Pitch Black"
+ },
+ "en:neo1": {
+  "date": "2000-12-16",
+  "name": "Neo Genesis"
+ },
+ "en:neo2": {
+  "date": "2001-06-01",
+  "name": "Neo Discovery"
+ },
+ "en:neo3": {
+  "date": "2001-09-21",
+  "name": "Neo Revelation"
+ },
+ "en:neo4": {
+  "date": "2002-02-28",
+  "name": "Neo Destiny"
+ },
+ "en:np": {
+  "date": "2003-10-01",
+  "name": "Nintendo Black Star Promos"
+ },
+ "en:pl1": {
+  "date": "2009-02-11",
+  "name": "Platinum"
+ },
+ "en:pl2": {
+  "date": "2009-05-16",
+  "name": "Rising Rivals"
+ },
+ "en:pl3": {
+  "date": "2009-08-19",
+  "name": "Supreme Victors"
+ },
+ "en:pl4": {
+  "date": "2009-11-04",
+  "name": "Arceus"
+ },
+ "en:pop3": {
+  "date": "2006-04-01",
+  "name": "POP Series 3"
+ },
+ "en:ru1": {
+  "date": "2009-12-02",
+  "name": "Pokémon Rumble"
+ },
+ "en:si1": {
+  "date": "2001-07-31",
+  "name": "Southern Islands"
+ },
+ "en:sm1": {
+  "date": "2017-02-03",
+  "name": "Sun & Moon"
+ },
+ "en:sm10": {
+  "date": "2019-05-03",
+  "name": "Unbroken Bonds"
+ },
+ "en:sm11": {
+  "date": "2019-08-02",
+  "name": "Unified Minds"
+ },
+ "en:sm115": {
+  "date": "2019-08-23",
+  "name": "Hidden Fates"
+ },
+ "en:sm12": {
+  "date": "2019-11-01",
+  "name": "Cosmic Eclipse"
+ },
+ "en:sm3": {
+  "date": "2017-08-04",
+  "name": "Burning Shadows"
+ },
+ "en:sm3.5": {
+  "date": "2017-10-06",
+  "name": "Shining Legends"
+ },
+ "en:sm5": {
+  "date": "2018-02-02",
+  "name": "Ultra Prism"
+ },
+ "en:sm7": {
+  "date": "2018-08-03",
+  "name": "Celestial Storm"
+ },
+ "en:sm8": {
+  "date": "2018-11-02",
+  "name": "Lost Thunder"
+ },
+ "en:sm9": {
+  "date": "2019-01-31",
+  "name": "Team Up"
+ },
+ "en:sma": {
+  "date": "2019-08-23",
+  "name": "Hidden Fates Shiny Vault"
+ },
+ "en:smp": {
+  "date": "2017-02-03",
+  "name": "SM Black Star Promos"
+ },
+ "en:sv01": {
+  "date": "2023-03-31",
+  "name": "Scarlet & Violet"
+ },
+ "en:sv02": {
+  "date": "2023-06-09",
+  "name": "Paldea Evolved"
+ },
+ "en:sv03": {
+  "date": "2023-08-11",
+  "name": "Obsidian Flames"
+ },
+ "en:sv03.5": {
+  "date": "2023-09-22",
+  "name": "151"
+ },
+ "en:sv04": {
+  "date": "2023-11-03",
+  "name": "Paradox Rift"
+ },
+ "en:sv04.5": {
+  "date": "2024-01-26",
+  "name": "Paldean Fates"
+ },
+ "en:sv05": {
+  "date": "2024-03-22",
+  "name": "Temporal Forces"
+ },
+ "en:sv06": {
+  "date": "2024-05-24",
+  "name": "Twilight Masquerade"
+ },
+ "en:sv06.5": {
+  "date": "2024-08-02",
+  "name": "Shrouded Fable"
+ },
+ "en:sv07": {
+  "date": "2024-09-13",
+  "name": "Stellar Crown"
+ },
+ "en:sv08": {
+  "date": "2024-11-08",
+  "name": "Surging Sparks"
+ },
+ "en:sv08.5": {
+  "date": "2025-01-17",
+  "name": "Prismatic Evolutions"
+ },
+ "en:sv09": {
+  "date": "2025-03-28",
+  "name": "Journey Together"
+ },
+ "en:sv10": {
+  "date": "2025-05-30",
+  "name": "Destined Rivals"
+ },
+ "en:sv10.5b": {
+  "date": "2025-07-17",
+  "name": "Black Bolt"
+ },
+ "en:sv10.5w": {
+  "date": "2025-07-17",
+  "name": "White Flare"
+ },
+ "en:svp": {
+  "date": "2023-03-31",
+  "name": "SVP Black Star Promos"
+ },
+ "en:swsh1": {
+  "date": "2020-02-07",
+  "name": "Sword & Shield"
+ },
+ "en:swsh10": {
+  "date": "2022-05-27",
+  "name": "Astral Radiance"
+ },
+ "en:swsh10.5": {
+  "date": "2022-07-01",
+  "name": "Pokémon GO"
+ },
+ "en:swsh10tg": {
+  "date": "2022-05-27",
+  "name": "Astral Radiance Trainer Gallery"
+ },
+ "en:swsh11": {
+  "date": "2022-09-09",
+  "name": "Lost Origin"
+ },
+ "en:swsh11tg": {
+  "date": "2022-09-09",
+  "name": "Lost Origin Trainer Gallery"
+ },
+ "en:swsh12": {
+  "date": "2022-11-11",
+  "name": "Silver Tempest"
+ },
+ "en:swsh12.5": {
+  "date": "2023-01-20",
+  "name": "Crown Zenith"
+ },
+ "en:swsh12.5gg": {
+  "date": "2023-01-20",
+  "name": "Crown Zenith Galarian Gallery"
+ },
+ "en:swsh12tg": {
+  "date": "2022-11-11",
+  "name": "Silver Tempest Trainer Gallery"
+ },
+ "en:swsh3": {
+  "date": "2020-08-14",
+  "name": "Darkness Ablaze"
+ },
+ "en:swsh3.5": {
+  "date": "2020-09-25",
+  "name": "Champion's Path"
+ },
+ "en:swsh4": {
+  "date": "2020-11-13",
+  "name": "Vivid Voltage"
+ },
+ "en:swsh4.5sv": {
+  "date": "2021-02-19",
+  "name": "Shining Fates Shiny Vault"
+ },
+ "en:swsh5": {
+  "date": "2021-03-19",
+  "name": "Battle Styles"
+ },
+ "en:swsh6": {
+  "date": "2021-06-18",
+  "name": "Chilling Reign"
+ },
+ "en:swsh7": {
+  "date": "2021-08-27",
+  "name": "Evolving Skies"
+ },
+ "en:swsh8": {
+  "date": "2021-11-12",
+  "name": "Fusion Strike"
+ },
+ "en:swsh9": {
+  "date": "2022-02-25",
+  "name": "Brilliant Stars"
+ },
+ "en:swsh9tg": {
+  "date": "2022-02-25",
+  "name": "Brilliant Stars Trainer Gallery"
+ },
+ "en:swshp": {
+  "date": "2019-11-15",
+  "name": "SWSH Black Star Promos"
+ },
+ "en:xy1": {
+  "date": "2014-02-05",
+  "name": "XY"
+ },
+ "en:xy10": {
+  "date": "2016-05-02",
+  "name": "Fates Collide"
+ },
+ "en:xy11": {
+  "date": "2016-08-03",
+  "name": "Steam Siege"
+ },
+ "en:xy12": {
+  "date": "2016-11-02",
+  "name": "Evolutions"
+ },
+ "en:xy2": {
+  "date": "2014-05-07",
+  "name": "Flashfire"
+ },
+ "en:xy3": {
+  "date": "2014-08-13",
+  "name": "Furious Fists"
+ },
+ "en:xy4": {
+  "date": "2014-11-05",
+  "name": "Phantom Forces"
+ },
+ "en:xy6": {
+  "date": "2015-05-06",
+  "name": "Roaring Skies"
+ },
+ "en:xy7": {
+  "date": "2015-08-12",
+  "name": "Ancient Origins"
+ },
+ "en:xy8": {
+  "date": "2015-11-04",
+  "name": "BREAKthrough"
+ },
+ "en:xy9": {
+  "date": "2016-02-03",
+  "name": "BREAKpoint"
+ },
+ "en:xyp": {
+  "date": "2013-10-12",
+  "name": "XY Black Star Promos"
+ },
+ "ja:bw8a": {
+  "date": "2012-12-14",
+  "name": "ラセンフォース"
+ },
+ "ja:cp1": {
+  "date": "2015-01-30",
+  "name": "マグマ団VSアクア団 ダブルクライシス"
+ },
+ "ja:e2": {
+  "date": "2002-03-08",
+  "name": "地図にない町"
+ },
+ "ja:e3": {
+  "date": "2002-05-24",
+  "name": "海からの風"
+ },
+ "ja:e4": {
+  "date": "2002-08-23",
+  "name": "裂けた大地"
+ },
+ "ja:e5": {
+  "date": "2002-10-04",
+  "name": "神秘なる山"
+ },
+ "ja:m-p": {
+  "date": "2025-07-28",
+  "name": "メガ プロモカード"
+ },
+ "ja:m1l": {
+  "date": "2025-08-01",
+  "name": "メガブレイブ"
+ },
+ "ja:m1s": {
+  "date": "2025-08-01",
+  "name": "メガシンフォニア"
+ },
+ "ja:m2": {
+  "date": "2025-09-26",
+  "name": "インフェルノX"
+ },
+ "ja:m2a": {
+  "date": "2025-11-28",
+  "name": "MEGAドリームex"
+ },
+ "ja:m3": {
+  "date": "2026-01-23",
+  "name": "ムニキスゼロ"
+ },
+ "ja:m4": {
+  "date": "2026-03-13",
+  "name": "ニンジャスピナー"
+ },
+ "ja:m5": {
+  "date": "2026-05-22",
+  "name": "アビスアイ"
+ },
+ "ja:mc": {
+  "date": "2025-12-19",
+  "name": "スタートデッキ100 バトルコレクション"
+ },
+ "ja:pcg1": {
+  "date": "2004-04-09",
+  "name": "伝説の飛翔"
+ },
+ "ja:pcg3": {
+  "date": "2004-10-15",
+  "name": "ロケット団の逆襲"
+ },
+ "ja:pcg4": {
+  "date": "2005-04-08",
+  "name": "金の空、銀の海"
+ },
+ "ja:pcg5": {
+  "date": "2005-06-30",
+  "name": "まぼろしの森"
+ },
+ "ja:pcg6": {
+  "date": "2005-10-28",
+  "name": "ホロンの研究塔"
+ },
+ "ja:pcg7": {
+  "date": "2006-01-27",
+  "name": "ホロンの幻影"
+ },
+ "ja:pcg8": {
+  "date": "2006-03-10",
+  "name": "きせきの結晶"
+ },
+ "ja:pcg9": {
+  "date": "2006-06-29",
+  "name": "さいはての攻防"
+ },
+ "ja:s10a": {
+  "date": "2022-05-13",
+  "name": "ダークファンタズマ"
+ },
+ "ja:s11": {
+  "date": "2022-07-15",
+  "name": "ロストアビス"
+ },
+ "ja:s12": {
+  "date": "2022-10-21",
+  "name": "パラダイムトリガー"
+ },
+ "ja:s12a": {
+  "date": "2022-12-02",
+  "name": "VSTARユニバース"
+ },
+ "ja:s5i": {
+  "date": "2021-01-22",
+  "name": "一撃マスター"
+ },
+ "ja:s6a": {
+  "date": "2021-05-28",
+  "name": "イーブイヒーローズ"
+ },
+ "ja:s8": {
+  "date": "2021-09-24",
+  "name": "フュージョンアーツ"
+ },
+ "ja:s8b": {
+  "date": "2021-12-03",
+  "name": "VMAXクライマックス"
+ },
+ "ja:sm10": {
+  "date": "2019-03-01",
+  "name": "ダブルブレイズ"
+ },
+ "ja:sm10a": {
+  "date": "2019-04-05",
+  "name": "ジージーエンド"
+ },
+ "ja:sm10b": {
+  "date": "2019-04-26",
+  "name": "スカイレジェンド"
+ },
+ "ja:sm11": {
+  "date": "2019-05-31",
+  "name": "ミラクルツイン"
+ },
+ "ja:sm11a": {
+  "date": "2019-07-05",
+  "name": "リミックスバウト"
+ },
+ "ja:sm11b": {
+  "date": "2019-08-02",
+  "name": "ドリームリーグ"
+ },
+ "ja:sm12": {
+  "date": "2019-09-06",
+  "name": "オルタージェネシス"
+ },
+ "ja:sm12a": {
+  "date": "2019-10-04",
+  "name": "TAG TEAM GX タッグオールスターズ"
+ },
+ "ja:sm3h": {
+  "date": "2017-06-16",
+  "name": "闘う虹を見たか"
+ },
+ "ja:sm3p": {
+  "date": "2017-07-15",
+  "name": "ひかる伝説"
+ },
+ "ja:sm4p": {
+  "date": "2017-10-20",
+  "name": "GXバトルブースト"
+ },
+ "ja:sm5m": {
+  "date": "2017-12-08",
+  "name": "ウルトラムーン"
+ },
+ "ja:sm8": {
+  "date": "2018-09-07",
+  "name": "超爆インパクト"
+ },
+ "ja:sm8b": {
+  "date": "2018-10-05",
+  "name": "GXウルトラシャイニー"
+ },
+ "ja:sm9": {
+  "date": "2018-12-07",
+  "name": "タッグボルト"
+ },
+ "ja:sm9a": {
+  "date": "2019-01-11",
+  "name": "ナイトユニゾン"
+ },
+ "ja:sv-p": {
+  "date": "2022-11-29",
+  "name": "スカーレット&バイオレット プロモカード"
+ },
+ "ja:sv10": {
+  "date": "2025-04-18",
+  "name": "ロケット団の栄光"
+ },
+ "ja:sv11b": {
+  "date": "2025-06-06",
+  "name": "ブラックボルト"
+ },
+ "ja:sv11w": {
+  "date": "2025-06-06",
+  "name": "ホワイトフレア"
+ },
+ "ja:sv1a": {
+  "date": "2023-03-10",
+  "name": "トリプレットビート"
+ },
+ "ja:sv1v": {
+  "date": "2023-01-20",
+  "name": "バイオレットex"
+ },
+ "ja:sv2a": {
+  "date": "2023-06-16",
+  "name": "ポケモンカード151"
+ },
+ "ja:sv2d": {
+  "date": "2023-04-14",
+  "name": "クレイバースト"
+ },
+ "ja:sv3": {
+  "date": "2023-07-28",
+  "name": "黒炎の支配者"
+ },
+ "ja:sv3a": {
+  "date": "2023-09-22",
+  "name": "レイジングサーフ"
+ },
+ "ja:sv4a": {
+  "date": "2023-12-01",
+  "name": "シャイニートレジャーex"
+ },
+ "ja:sv5a": {
+  "date": "2024-03-22",
+  "name": "クリムゾンヘイズ"
+ },
+ "ja:sv5k": {
+  "date": "2024-01-26",
+  "name": "ワイルドフォース"
+ },
+ "ja:sv6a": {
+  "date": "2024-06-07",
+  "name": "ナイトワンダラー"
+ },
+ "ja:sv7": {
+  "date": "2024-07-19",
+  "name": "ステラミラクル"
+ },
+ "ja:sv8": {
+  "date": "2024-10-18",
+  "name": "超電ブレイカー"
+ },
+ "ja:sv8a": {
+  "date": "2024-12-06",
+  "name": "テラスタルフェスex"
+ },
+ "ja:sv9": {
+  "date": "2025-01-24",
+  "name": "バトルパートナーズ"
+ },
+ "ja:sv9a": {
+  "date": "2025-03-14",
+  "name": "熱風のアリーナ"
+ }
+}
