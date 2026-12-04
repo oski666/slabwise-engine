@@ -1,5 +1,5 @@
 # Ricerca globale e Market Cap dei Pokémon
-Stato: in corso. A online (in verifica); B in costruzione (D359). Approvate da Oscar il 4/12: A "con A partiamo", B "facciamo come dici tu".
+Stato: finita (4 dicembre 2026), verificata sul sito; da ricontrollare dopo la prossima pubblicazione due correzioni in avanti ("151" e la pagina degli indici). Approvate da Oscar il 4/12: A "con A partiamo", B "facciamo come dici tu".
 
 ## Perché
 Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre (piano "Slabwise · Piano di integrazione", 4/12): la ricerca in testata trova anche Pokémon, set e indici (A), e una pagina mette in classifica i Pokémon per Market Cap (B). Nessun dato nuovo nel motore, negli indici, in SlabRange o in Slabvalve.
@@ -36,11 +36,11 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 - [x] "slabdex" e "slabjap" portano ai loro indici.
 - [x] Ctrl+K e ⌘K aprono la ricerca, ma non mentre si scrive nel form contatti o nella ricerca delle richieste.
 - [x] Con un testo senza risultati Slabby propone ancora la richiesta.
-- [ ] Su `real.json` di produzione C12 = 0 e C1–C11 come prima.
-- [ ] Il primo Pokémon della classifica e la sua cifra coincidono con `pokemon_top` del RWND.
-- [ ] La cifra nell'elenco `#elenco-pokemon-<Nome>` coincide con quella in classifica.
-- [ ] `pytest` verde, compresi il test di `pokemon_caps` e quello del RWND invariato.
-- [ ] Controllo (telefono e computer) senza errori nuovi in console; la tabella si legge su telefono.
+- [x] Su `real.json` di produzione C12 = 0 e C1–C11 come prima.
+- [x] Il primo Pokémon della classifica e la sua cifra coincidono con `pokemon_top` del RWND.
+- [x] La cifra nell'elenco `#elenco-pokemon-<Nome>` coincide con quella in classifica.
+- [x] `pytest` verde, compresi il test di `pokemon_caps` e quello del RWND invariato.
+- [x] Controllo (telefono e computer) senza errori nuovi in console; la tabella si legge su telefono.
 
 ## Decisioni da Oscar
 1. Testi: approvati il 4/12 ("con A partiamo"; per B "facciamo come dici tu").
@@ -58,4 +58,13 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 5. Ctrl+K con il fuoco sulla pagina porta il fuoco nella ricerca (`#q`); dentro `#reqq` nella pagina `#richieste` il fuoco resta in `#reqq`. ✔ (⌘K non provato: il browser di prova non è un Mac.)
 6. "zzqx" e "zzqy": nessun risultato, dopo 1,2 s Slabby propone "non ce l'ho ancora. Vuoi che la chieda io?" con il pulsante visibile. ✔
 7. Console: nessun errore. ✔
+
+### Lavoro B, sul sito pubblicato (4 dicembre 2026, 19:15–19:35 UTC; Sito del dispatch delle 14:57 UTC, finito alle 18:00 con successo, real.json dell'artefatto)
+1. `pokemon_cap` con 64 Pokémon, `pokemon_cap_since` 2026-11-16; Charizard primo con 1.086.732.940 $. ✔
+2. Controlli di coerenza: C1–C6 = 0, C7 = 49 (come prima), C8–C11 = 0, **C12 = 0**, C13 = 0. ✔
+3. RWND (`slabwise.rwnd.compute`): `pokemon_top` = Charizard, 1.086.732.940 $, 137 carte, uguale al primo di `pokemon_cap`. ✔
+4. Istantanea delle popolazioni `data/raw/tcgcharts/pop_snapshots/2026-12-04.json` nei dati privati. ✔
+5. `#pokemon`: titolo "Market Cap dei Pokémon", 64 righe, Charizard primo ($1,1 mld, 137 carte, prime 3 al 13,7%, indice −9,9% in un mese); `#elenco-pokemon-Charizard` dice "137 carte · capitalizzazione PSA 7–10 $1,1 mld", stessa cifra. ✔ Chip "Classifica per Market Cap" in home e in `#indici-pokemon`. ✔
+6. Telefono (390×844): la tabella si legge, colonne ridotte a posizione, Pokémon, Market Cap e indice, niente sovrapposizioni. ✔
+7. Console: **un errore** aprendo direttamente una pagina degli indici: "Cannot access 'pct' before initialization" in `viewIndices`. Non viene da B: dal 22 novembre (D334) la funzione dichiarava un suo `pct` per la quota di PSA 10, che oscurava quello generale usato prima nella stessa funzione. Correzione in avanti: il nome locale è ora `pctS`. Da ricontrollare dopo la pubblicazione.
 
