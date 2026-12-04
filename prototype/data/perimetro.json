@@ -1,67 +1,67 @@
 {
- "data": "2026-12-03",
+ "data": "2026-12-04",
  "posizioni": 2000,
- "copertura": 0.9023,
+ "copertura": 0.903,
  "parti": {
   "EN variante": {
-   "carte": 286,
-   "dentro": 214,
-   "cap": 1793503474.3100016,
-   "cap_dentro": 1444197009.9900017,
-   "copertura": 0.8052
+   "carte": 287,
+   "dentro": 215,
+   "cap": 1790509357.890002,
+   "cap_dentro": 1441539142.500002,
+   "copertura": 0.8051
   },
   "EN": {
-   "carte": 857,
-   "dentro": 792,
-   "cap": 5552284054.109996,
-   "cap_dentro": 5241539623.849993,
-   "copertura": 0.944
+   "carte": 859,
+   "dentro": 794,
+   "cap": 5549817145.439994,
+   "cap_dentro": 5240889828.03999,
+   "copertura": 0.9443
   },
   "JA": {
    "carte": 657,
-   "dentro": 575,
-   "cap": 4116632053.840002,
-   "cap_dentro": 3748533639.549999,
-   "copertura": 0.9106
+   "dentro": 577,
+   "cap": 4109517940.860002,
+   "cap_dentro": 3747202777.870001,
+   "copertura": 0.9118
   },
   "JA variante": {
-   "carte": 120,
-   "dentro": 82,
-   "cap": 546273889.1,
-   "cap_dentro": 406065554.4799999,
-   "copertura": 0.7433
+   "carte": 117,
+   "dentro": 81,
+   "cap": 540696407.8199998,
+   "cap_dentro": 403201829.6799998,
+   "copertura": 0.7457
   },
   "altre varianti (fuori, da decidere)": {
    "carte": 49,
    "dentro": 2,
-   "cap": 159923453.97,
-   "cap_dentro": 6520966.12,
-   "copertura": 0.0408
+   "cap": 159766529.22,
+   "cap_dentro": 6510334.87,
+   "copertura": 0.0407
   },
   "ZH-CN": {
    "carte": 24,
    "dentro": 17,
-   "cap": 132746218.70999998,
-   "cap_dentro": 114780184.07999997,
+   "cap": 131851114.83999999,
+   "cap_dentro": 114015084.81999998,
    "copertura": 0.8647
   }
  },
  "mancanti": [
   {
-   "pos": 10,
+   "pos": 9,
    "lingua": "EN",
    "nome": "Charizard",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 83303012
+   "cap": 83301347
   },
   {
-   "pos": 38,
+   "pos": 40,
    "lingua": "EN",
    "nome": "Umbreon ☆",
    "set": "POP Series 5",
    "variante": null,
-   "cap": 40167877
+   "cap": 40032877
   },
   {
    "pos": 41,
@@ -72,7 +72,7 @@
    "cap": 40000750
   },
   {
-   "pos": 68,
+   "pos": 66,
    "lingua": "EN",
    "nome": "Espeon ☆",
    "set": "POP Series 5",
@@ -80,12 +80,12 @@
    "cap": 26720862
   },
   {
-   "pos": 73,
+   "pos": 75,
    "lingua": "JA",
    "nome": "Karen's Umbreon",
    "set": "Pokémon VS",
    "variante": null,
-   "cap": 24511625
+   "cap": 24592530
   },
   {
    "pos": 77,
@@ -96,20 +96,20 @@
    "cap": 23639974
   },
   {
-   "pos": 80,
+   "pos": 78,
    "lingua": "EN",
    "nome": "Charizard",
    "set": "Celebrations: Classic Collection",
    "variante": null,
-   "cap": 23332097
+   "cap": 23577301
   },
   {
-   "pos": 98,
+   "pos": 99,
    "lingua": "EN",
    "nome": "Eevee",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 20000708
+   "cap": 19938811
   },
   {
    "pos": 103,
@@ -120,12 +120,12 @@
    "cap": 19520000
   },
   {
-   "pos": 119,
+   "pos": 116,
    "lingua": "EN",
    "nome": "Gengar",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 18366343
+   "cap": 18463479
   },
   {
    "pos": 128,
@@ -133,10 +133,10 @@
    "nome": "Mewtwo",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 17772856
+   "cap": 17633171
   },
   {
-   "pos": 151,
+   "pos": 153,
    "lingua": "JA",
    "nome": "Dragonite",
    "set": "Base Expansion Pack",
@@ -144,7 +144,7 @@
    "cap": 15983436
   },
   {
-   "pos": 153,
+   "pos": 156,
    "lingua": "JA",
    "nome": "Rayquaza-EX",
    "set": "Black & White Promos",
@@ -152,20 +152,20 @@
    "cap": 15891808
   },
   {
-   "pos": 158,
+   "pos": 161,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Expansion Pack",
    "variante": "No Rarity Symbol",
-   "cap": 15692040
+   "cap": 15677334
   },
   {
-   "pos": 164,
+   "pos": 165,
    "lingua": "EN",
    "nome": "Dark Dragonite",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 15044996
+   "cap": 15031994
   },
   {
    "pos": 170,
@@ -176,15 +176,15 @@
    "cap": 14631674
   },
   {
-   "pos": 188,
+   "pos": 190,
    "lingua": "EN",
    "nome": "Special Delivery Charizard",
    "set": "SWSH Black Star Promos",
    "variante": null,
-   "cap": 13527140
+   "cap": 13347948
   },
   {
-   "pos": 192,
+   "pos": 191,
    "lingua": "EN",
    "nome": "Ancient Mew",
    "set": "Miscellaneous",
@@ -194,13 +194,21 @@
   {
    "pos": 196,
    "lingua": "JA",
+   "nome": "Gengar",
+   "set": "Pokémon Web",
+   "variante": "1st Edition",
+   "cap": 12988914
+  },
+  {
+   "pos": 197,
+   "lingua": "JA",
    "nome": "Mudkip (Art Academy, Daisuke Ochiai)",
    "set": "XY Promos",
    "variante": null,
    "cap": 12900000
   },
   {
-   "pos": 197,
+   "pos": 198,
    "lingua": "EN",
    "nome": "Dark Dragonite",
    "set": "Team Rocket Returns",
@@ -208,36 +216,28 @@
    "cap": 12882139
   },
   {
-   "pos": 202,
-   "lingua": "JA",
-   "nome": "Gengar",
-   "set": "Pokémon Web",
-   "variante": "1st Edition",
-   "cap": 12668420
-  },
-  {
-   "pos": 223,
+   "pos": 217,
    "lingua": "EN",
    "nome": "Mega Charizard X ex",
    "set": "Mega Evolution Black Star Promos",
    "variante": null,
-   "cap": 11047439
+   "cap": 11429442
   },
   {
-   "pos": 267,
+   "pos": 263,
    "lingua": "EN",
    "nome": "Gyarados",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 9529178
+   "cap": 9520347
   },
   {
-   "pos": 280,
+   "pos": 271,
    "lingua": "JA",
    "nome": "Giovanni's Scheme",
    "set": "XY Promos",
    "variante": null,
-   "cap": 9201433
+   "cap": 9268861
   },
   {
    "pos": 284,
@@ -248,23 +248,15 @@
    "cap": 9133905
   },
   {
-   "pos": 291,
-   "lingua": "EN",
-   "nome": "Umbreon ☆",
-   "set": "Celebrations: Classic Collection",
-   "variante": null,
-   "cap": 9012289
-  },
-  {
-   "pos": 297,
+   "pos": 295,
    "lingua": "EN",
    "nome": "_____'s Pikachu",
    "set": "Wizards Black Star Promos",
    "variante": null,
-   "cap": 8834917
+   "cap": 8792458
   },
   {
-   "pos": 304,
+   "pos": 305,
    "lingua": "JA",
    "nome": "Rayquaza",
    "set": "LEGEND Promos",
@@ -272,12 +264,20 @@
    "cap": 8590522
   },
   {
-   "pos": 316,
+   "pos": 315,
+   "lingua": "EN",
+   "nome": "Umbreon ☆",
+   "set": "Celebrations: Classic Collection",
+   "variante": null,
+   "cap": 8294728
+  },
+  {
+   "pos": 318,
    "lingua": "JA",
    "nome": "Mew",
    "set": "Base Expansion Pack",
    "variante": "1st Edition",
-   "cap": 8203073
+   "cap": 8195747
   },
   {
    "pos": 329,
@@ -288,7 +288,7 @@
    "cap": 7989927
   },
   {
-   "pos": 335,
+   "pos": 338,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Pokémon Card 151",
@@ -296,7 +296,7 @@
    "cap": 7845635
   },
   {
-   "pos": 337,
+   "pos": 339,
    "lingua": "JA",
    "nome": "Master's Scroll",
    "set": "LEGEND Promos",
@@ -304,23 +304,23 @@
    "cap": 7817204
   },
   {
-   "pos": 345,
+   "pos": 347,
    "lingua": "EN",
    "nome": "Charmander",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 7645773
+   "cap": 7652891
   },
   {
-   "pos": 351,
+   "pos": 350,
    "lingua": "ZH-CN",
    "nome": "Cubone",
    "set": "Gem Pack Vol. 3",
    "variante": null,
-   "cap": 7581883
+   "cap": 7579974
   },
   {
-   "pos": 365,
+   "pos": 360,
    "lingua": "JA",
    "nome": "Umbreon Prime",
    "set": "LEGEND Promos",
@@ -328,39 +328,23 @@
    "cap": 7442101
   },
   {
-   "pos": 400,
-   "lingua": "JA",
-   "nome": "Vaporeon ☆",
-   "set": "PLAY Promos",
-   "variante": null,
-   "cap": 6886580
-  },
-  {
-   "pos": 414,
-   "lingua": "EN",
-   "nome": "Togepi & Cleffa & Igglybuff-GX",
-   "set": "Cosmic Eclipse",
-   "variante": null,
-   "cap": 6698959
-  },
-  {
-   "pos": 425,
+   "pos": 416,
    "lingua": "EN",
    "nome": "Venusaur",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 6541751
+   "cap": 6544359
+  },
+  {
+   "pos": 427,
+   "lingua": "EN",
+   "nome": "Togepi & Cleffa & Igglybuff-GX",
+   "set": "Cosmic Eclipse",
+   "variante": null,
+   "cap": 6446431
   },
   {
    "pos": 434,
-   "lingua": "JA",
-   "nome": "Gengar",
-   "set": "Base Expansion Pack",
-   "variante": "1st Edition",
-   "cap": 6462910
-  },
-  {
-   "pos": 441,
    "lingua": "JA",
    "nome": "Mew",
    "set": "Southern Islands",
@@ -368,15 +352,23 @@
    "cap": 6366899
   },
   {
-   "pos": 442,
+   "pos": 435,
    "lingua": "EN",
    "nome": "Alakazam",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 6350158
+   "cap": 6365224
   },
   {
-   "pos": 453,
+   "pos": 449,
+   "lingua": "JA",
+   "nome": "Gengar",
+   "set": "Base Expansion Pack",
+   "variante": "1st Edition",
+   "cap": 6168923
+  },
+  {
+   "pos": 450,
    "lingua": "JA",
    "nome": "Here Comes Team Rocket!",
    "set": "XY Promos",
@@ -384,31 +376,23 @@
    "cap": 6162784
   },
   {
-   "pos": 456,
-   "lingua": "JA",
-   "nome": "Lance's Charizard",
-   "set": "Pokémon VS",
-   "variante": null,
-   "cap": 6140401
-  },
-  {
-   "pos": 465,
+   "pos": 454,
    "lingua": "EN",
    "nome": "_____'s Pikachu",
    "set": "Celebrations: Classic Collection",
    "variante": null,
-   "cap": 6013189
+   "cap": 6110883
   },
   {
-   "pos": 467,
-   "lingua": "EN",
-   "nome": "Machamp",
-   "set": "Base Set",
-   "variante": "1st Edition",
-   "cap": 6005862
+   "pos": 461,
+   "lingua": "JA",
+   "nome": "Vaporeon ☆",
+   "set": "PLAY Promos",
+   "variante": null,
+   "cap": 6028210
   },
   {
-   "pos": 469,
+   "pos": 463,
    "lingua": "JA",
    "nome": "Gengar",
    "set": "Pokémon Web",
@@ -416,15 +400,23 @@
    "cap": 5985020
   },
   {
-   "pos": 474,
+   "pos": 464,
+   "lingua": "EN",
+   "nome": "Machamp",
+   "set": "Base Set",
+   "variante": "1st Edition",
+   "cap": 5971025
+  },
+  {
+   "pos": 478,
    "lingua": "EN",
    "nome": "Psyduck",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 5847110
+   "cap": 5770070
   },
   {
-   "pos": 481,
+   "pos": 479,
    "lingua": "JA",
    "nome": "Umbreon ☆",
    "set": "PLAY Promos",
@@ -432,7 +424,7 @@
    "cap": 5761270
   },
   {
-   "pos": 483,
+   "pos": 482,
    "lingua": "EN",
    "nome": "Tyranitar",
    "set": "Expedition Base Set",
@@ -440,7 +432,7 @@
    "cap": 5694264
   },
   {
-   "pos": 486,
+   "pos": 485,
    "lingua": "JA",
    "nome": "Giratina-EX",
    "set": "Black & White Promos",
@@ -448,47 +440,63 @@
    "cap": 5666497
   },
   {
-   "pos": 513,
-   "lingua": "EN",
-   "nome": "Articuno",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 5313342
-  },
-  {
-   "pos": 545,
-   "lingua": "EN",
-   "nome": "Gengar",
-   "set": "Lost Origin Trainer Gallery",
+   "pos": 488,
+   "lingua": "JA",
+   "nome": "Lance's Charizard",
+   "set": "Pokémon VS",
    "variante": null,
-   "cap": 5084392
+   "cap": 5633943
   },
   {
-   "pos": 551,
+   "pos": 496,
    "lingua": "EN",
    "nome": "Squirtle",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 5036125
+   "cap": 5456575
   },
   {
-   "pos": 560,
+   "pos": 520,
+   "lingua": "EN",
+   "nome": "Articuno",
+   "set": "Legendary Collection",
+   "variante": "Reverse Foil",
+   "cap": 5297702
+  },
+  {
+   "pos": 549,
+   "lingua": "EN",
+   "nome": "Gengar",
+   "set": "Lost Origin Trainer Gallery",
+   "variante": null,
+   "cap": 5086833
+  },
+  {
+   "pos": 558,
    "lingua": "EN",
    "nome": "Feraligatr",
    "set": "Expedition Base Set",
    "variante": null,
-   "cap": 4969653
+   "cap": 4971619
+  },
+  {
+   "pos": 566,
+   "lingua": "JA",
+   "nome": "Pikachu",
+   "set": "Expansion Pack",
+   "variante": null,
+   "cap": 4910821
   },
   {
    "pos": 576,
-   "lingua": "JA",
-   "nome": "Morty's Gengar",
-   "set": "Pokémon VS",
+   "lingua": "EN",
+   "nome": "Blastoise",
+   "set": "Celebrations: Classic Collection",
    "variante": null,
-   "cap": 4834874
+   "cap": 4857264
   },
   {
-   "pos": 579,
+   "pos": 580,
    "lingua": "JA",
    "nome": "Raichu Prime",
    "set": "LEGEND Promos",
@@ -504,15 +512,23 @@
    "cap": 4759746
   },
   {
-   "pos": 593,
-   "lingua": "EN",
-   "nome": "Deoxys",
-   "set": "Call of Legends",
+   "pos": 586,
+   "lingua": "JA",
+   "nome": "Morty's Gengar",
+   "set": "Pokémon VS",
    "variante": null,
-   "cap": 4714656
+   "cap": 4750056
   },
   {
-   "pos": 594,
+   "pos": 590,
+   "lingua": "JA",
+   "nome": "Lugia",
+   "set": "Unnumbered Promos",
+   "variante": null,
+   "cap": 4728978
+  },
+  {
+   "pos": 595,
    "lingua": "JA",
    "nome": "Mewtwo",
    "set": "Base Expansion Pack",
@@ -520,55 +536,23 @@
    "cap": 4698035
   },
   {
-   "pos": 596,
+   "pos": 601,
    "lingua": "EN",
    "nome": "Dark Vaporeon",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 4680354
+   "cap": 4659729
   },
   {
-   "pos": 604,
+   "pos": 605,
    "lingua": "EN",
-   "nome": "Mew",
-   "set": "30th Celebration",
+   "nome": "Deoxys",
+   "set": "Call of Legends",
    "variante": null,
-   "cap": 4593239
+   "cap": 4629574
   },
   {
-   "pos": 610,
-   "lingua": "JA",
-   "nome": "Pikachu",
-   "set": "Expansion Pack",
-   "variante": null,
-   "cap": 4542570
-  },
-  {
-   "pos": 621,
-   "lingua": "EN",
-   "nome": "Blastoise",
-   "set": "Celebrations: Classic Collection",
-   "variante": null,
-   "cap": 4477591
-  },
-  {
-   "pos": 634,
-   "lingua": "JA",
-   "nome": "Lugia",
-   "set": "Unnumbered Promos",
-   "variante": null,
-   "cap": 4410480
-  },
-  {
-   "pos": 641,
-   "lingua": "EN",
-   "nome": "Entei",
-   "set": "Wizards Black Star Promos",
-   "variante": null,
-   "cap": 4366816
-  },
-  {
-   "pos": 645,
+   "pos": 642,
    "lingua": "EN",
    "nome": "Dark Raichu",
    "set": "Legendary Collection",
@@ -576,15 +560,23 @@
    "cap": 4315913
   },
   {
-   "pos": 649,
+   "pos": 644,
+   "lingua": "EN",
+   "nome": "Entei",
+   "set": "Wizards Black Star Promos",
+   "variante": null,
+   "cap": 4312671
+  },
+  {
+   "pos": 648,
    "lingua": "EN",
    "nome": "Rayquaza δ",
    "set": "Holon Phantoms",
    "variante": "Reverse Foil",
-   "cap": 4286609
+   "cap": 4290105
   },
   {
-   "pos": 657,
+   "pos": 658,
    "lingua": "EN",
    "nome": "Magikarp",
    "set": "Legendary Collection",
@@ -592,23 +584,23 @@
    "cap": 4251676
   },
   {
-   "pos": 661,
-   "lingua": "EN",
-   "nome": "Flareon",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 4212257
-  },
-  {
-   "pos": 662,
+   "pos": 663,
    "lingua": "EN",
    "nome": "Dark Dragonair",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 4208057
+   "cap": 4205223
   },
   {
-   "pos": 672,
+   "pos": 671,
+   "lingua": "EN",
+   "nome": "Flareon",
+   "set": "Legendary Collection",
+   "variante": "Reverse Foil",
+   "cap": 4135874
+  },
+  {
+   "pos": 673,
    "lingua": "JA",
    "nome": "Rayquaza",
    "set": "Dragon Blast",
@@ -616,7 +608,7 @@
    "cap": 4131322
   },
   {
-   "pos": 673,
+   "pos": 674,
    "lingua": "JA",
    "nome": "The Masked Royal",
    "set": "Sun & Moon Promos",
@@ -624,7 +616,7 @@
    "cap": 4129531
   },
   {
-   "pos": 715,
+   "pos": 714,
    "lingua": "JA",
    "nome": "Sableye (Art Academy, Iwaiya)",
    "set": "XY Promos",
@@ -632,15 +624,7 @@
    "cap": 3904000
   },
   {
-   "pos": 721,
-   "lingua": "EN",
-   "nome": "Pikachu",
-   "set": "Lost Origin Trainer Gallery",
-   "variante": null,
-   "cap": 3875592
-  },
-  {
-   "pos": 724,
+   "pos": 719,
    "lingua": "JA",
    "nome": "Dark Charizard",
    "set": "Pokémon Web",
@@ -648,23 +632,31 @@
    "cap": 3868093
   },
   {
-   "pos": 741,
+   "pos": 728,
    "lingua": "EN",
-   "nome": "Charmander",
-   "set": "Mega Evolution Black Star Promos",
+   "nome": "Pikachu",
+   "set": "Lost Origin Trainer Gallery",
    "variante": null,
-   "cap": 3780836
+   "cap": 3842779
   },
   {
-   "pos": 754,
+   "pos": 730,
+   "lingua": "EN",
+   "nome": "Mew",
+   "set": "30th Celebration",
+   "variante": null,
+   "cap": 3837559
+  },
+  {
+   "pos": 743,
    "lingua": "EN",
    "nome": "Charizard",
-   "set": "Pokémon TCG Classic - Charizard",
+   "set": "30th Celebration: Classic Collection",
    "variante": null,
-   "cap": 3720124
+   "cap": 3766194
   },
   {
-   "pos": 756,
+   "pos": 755,
    "lingua": "JA",
    "nome": "Mewtwo-EX (Battle Festa)",
    "set": "XY Promos",
@@ -672,15 +664,31 @@
    "cap": 3718500
   },
   {
-   "pos": 757,
+   "pos": 758,
    "lingua": "EN",
    "nome": "Charizard",
    "set": "Legendary Collection",
    "variante": null,
-   "cap": 3704284
+   "cap": 3705010
   },
   {
-   "pos": 761,
+   "pos": 762,
+   "lingua": "EN",
+   "nome": "Charmander",
+   "set": "Mega Evolution Black Star Promos",
+   "variante": null,
+   "cap": 3697793
+  },
+  {
+   "pos": 764,
+   "lingua": "EN",
+   "nome": "Charizard",
+   "set": "Pokémon TCG Classic - Charizard",
+   "variante": null,
+   "cap": 3696380
+  },
+  {
+   "pos": 766,
    "lingua": "EN",
    "nome": "Jolteon",
    "set": "Legendary Collection",
@@ -688,28 +696,20 @@
    "cap": 3691431
   },
   {
-   "pos": 772,
+   "pos": 777,
    "lingua": "JA",
    "nome": "Charizard",
    "set": "Intense Fight in the Destroyed Sky",
    "variante": "1st Edition",
-   "cap": 3643604
+   "cap": 3645394
   },
   {
-   "pos": 778,
+   "pos": 782,
    "lingua": "JA",
    "nome": "Mew (Battle Festa)",
    "set": "XY Promos",
    "variante": null,
    "cap": 3599278
-  },
-  {
-   "pos": 799,
-   "lingua": "EN",
-   "nome": "Mew",
-   "set": "30th Celebration",
-   "variante": null,
-   "cap": 3519704
   },
   {
    "pos": 802,
@@ -720,31 +720,15 @@
    "cap": 3504293
   },
   {
-   "pos": 805,
+   "pos": 813,
    "lingua": "EN",
    "nome": "Oricorio ex",
    "set": "Mega Evolution Black Star Promos",
    "variante": null,
-   "cap": 3476735
+   "cap": 3423926
   },
   {
-   "pos": 809,
-   "lingua": "EN",
-   "nome": "Charizard",
-   "set": "30th Celebration: Classic Collection",
-   "variante": null,
-   "cap": 3456339
-  },
-  {
-   "pos": 829,
-   "lingua": "EN",
-   "nome": "Zapdos",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 3372967
-  },
-  {
-   "pos": 830,
+   "pos": 826,
    "lingua": "JA",
    "nome": "Mewtwo-GX",
    "set": "Sun & Moon Promos",
@@ -752,15 +736,23 @@
    "cap": 3365869
   },
   {
+   "pos": 832,
+   "lingua": "EN",
+   "nome": "Zapdos",
+   "set": "Legendary Collection",
+   "variante": "Reverse Foil",
+   "cap": 3361918
+  },
+  {
    "pos": 836,
    "lingua": "EN",
    "nome": "Pichu",
    "set": "Wizards Black Star Promos",
    "variante": null,
-   "cap": 3339384
+   "cap": 3330416
   },
   {
-   "pos": 842,
+   "pos": 838,
    "lingua": "JA",
    "nome": "Poncho-wearing Pikachu",
    "set": "XY Promos",
@@ -768,7 +760,7 @@
    "cap": 3324696
   },
   {
-   "pos": 848,
+   "pos": 844,
    "lingua": "JA",
    "nome": "Jolteon ☆",
    "set": "World Champions Pack",
@@ -776,7 +768,7 @@
    "cap": 3296015
   },
   {
-   "pos": 850,
+   "pos": 849,
    "lingua": "JA",
    "nome": "Deoxys",
    "set": "LEGEND Promos",
@@ -784,15 +776,7 @@
    "cap": 3277898
   },
   {
-   "pos": 858,
-   "lingua": "EN",
-   "nome": "Moltres",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 3246030
-  },
-  {
-   "pos": 862,
+   "pos": 860,
    "lingua": "JA",
    "nome": "Sabrina's Gengar",
    "set": "Yamabuki City Gym",
@@ -800,7 +784,15 @@
    "cap": 3240829
   },
   {
-   "pos": 874,
+   "pos": 862,
+   "lingua": "EN",
+   "nome": "Venusaur",
+   "set": "Celebrations: Classic Collection",
+   "variante": null,
+   "cap": 3235455
+  },
+  {
+   "pos": 869,
    "lingua": "JA",
    "nome": "Gengar",
    "set": "Lost Link",
@@ -808,12 +800,20 @@
    "cap": 3206526
   },
   {
-   "pos": 895,
+   "pos": 870,
+   "lingua": "EN",
+   "nome": "Moltres",
+   "set": "Legendary Collection",
+   "variante": "Reverse Foil",
+   "cap": 3203815
+  },
+  {
+   "pos": 900,
    "lingua": "EN",
    "nome": "Mew",
    "set": "30th Celebration",
    "variante": null,
-   "cap": 3143602
+   "cap": 3128998
   },
   {
    "pos": 901,
@@ -821,34 +821,42 @@
    "nome": "Dark Alakazam",
    "set": "Team Rocket",
    "variante": "1st Edition",
-   "cap": 3130978
+   "cap": 3127728
+  },
+  {
+   "pos": 902,
+   "lingua": "EN",
+   "nome": "Pikachu δ",
+   "set": "Legend Maker",
+   "variante": null,
+   "cap": 3122059
   },
   {
    "pos": 921,
    "lingua": "EN",
+   "nome": "Lugia",
+   "set": "30th Celebration: Classic Collection",
+   "variante": null,
+   "cap": 3047945
+  },
+  {
+   "pos": 924,
+   "lingua": "EN",
    "nome": "Charizard",
    "set": "SM Black Star Promos",
    "variante": null,
-   "cap": 3052791
+   "cap": 3042536
   },
   {
-   "pos": 922,
-   "lingua": "JA",
-   "nome": "Charizard G LV.X",
-   "set": "Garchomp vs Charizard SP Deck Kit (Charizard)",
-   "variante": "1st Edition",
-   "cap": 3051188
-  },
-  {
-   "pos": 929,
+   "pos": 927,
    "lingua": "EN",
-   "nome": "Venusaur",
-   "set": "Celebrations: Classic Collection",
+   "nome": "Charizard",
+   "set": "Lost Origin Trainer Gallery",
    "variante": null,
-   "cap": 3021491
+   "cap": 3042010
   },
   {
-   "pos": 939,
+   "pos": 937,
    "lingua": "JA",
    "nome": "Ho-Oh",
    "set": "LEGEND Promos",
@@ -856,15 +864,7 @@
    "cap": 3002879
   },
   {
-   "pos": 941,
-   "lingua": "EN",
-   "nome": "Charizard",
-   "set": "Lost Origin Trainer Gallery",
-   "variante": null,
-   "cap": 3002338
-  },
-  {
-   "pos": 944,
+   "pos": 938,
    "lingua": "JA",
    "nome": "Acerola",
    "set": "Sun & Moon Promos",
@@ -872,7 +872,7 @@
    "cap": 2997450
   },
   {
-   "pos": 947,
+   "pos": 940,
    "lingua": "JA",
    "nome": "Lugia",
    "set": "LEGEND Promos",
@@ -880,7 +880,15 @@
    "cap": 2984171
   },
   {
-   "pos": 951,
+   "pos": 942,
+   "lingua": "JA",
+   "nome": "Charizard G LV.X",
+   "set": "Garchomp vs Charizard SP Deck Kit (Charizard)",
+   "variante": "1st Edition",
+   "cap": 2978014
+  },
+  {
+   "pos": 944,
    "lingua": "JA",
    "nome": "Suicune",
    "set": "LEGEND Promos",
@@ -888,23 +896,15 @@
    "cap": 2974965
   },
   {
-   "pos": 952,
-   "lingua": "EN",
-   "nome": "Squirtle",
-   "set": "Mega Evolution Black Star Promos",
-   "variante": null,
-   "cap": 2973853
-  },
-  {
-   "pos": 965,
+   "pos": 953,
    "lingua": "JA",
    "nome": "Misty's Tears",
    "set": "Leaders' Stadium",
    "variante": null,
-   "cap": 2930198
+   "cap": 2948970
   },
   {
-   "pos": 966,
+   "pos": 961,
    "lingua": "JA",
    "nome": "Goomy (Art Academy, Mio Muroi)",
    "set": "XY Promos",
@@ -912,15 +912,7 @@
    "cap": 2928000
   },
   {
-   "pos": 968,
-   "lingua": "JA",
-   "nome": "Poncho-wearing Pikachu",
-   "set": "XY Promos",
-   "variante": null,
-   "cap": 2921368
-  },
-  {
-   "pos": 970,
+   "pos": 963,
    "lingua": "EN",
    "nome": "Bulbasaur",
    "set": "Legendary Collection",
@@ -928,7 +920,7 @@
    "cap": 2918295
   },
   {
-   "pos": 973,
+   "pos": 965,
    "lingua": "JA",
    "nome": "Golem",
    "set": "Split Earth",
@@ -936,39 +928,31 @@
    "cap": 2917373
   },
   {
-   "pos": 977,
-   "lingua": "EN",
-   "nome": "Lugia",
-   "set": "30th Celebration: Classic Collection",
-   "variante": null,
-   "cap": 2904172
-  },
-  {
-   "pos": 990,
+   "pos": 986,
    "lingua": "EN",
    "nome": "Psyduck",
    "set": "Aquapolis",
    "variante": "Reverse Foil",
-   "cap": 2861136
+   "cap": 2864210
   },
   {
-   "pos": 998,
+   "pos": 996,
+   "lingua": "EN",
+   "nome": "Squirtle",
+   "set": "Mega Evolution Black Star Promos",
+   "variante": null,
+   "cap": 2839055
+  },
+  {
+   "pos": 997,
    "lingua": "EN",
    "nome": "Gengar",
    "set": "Legendary Collection",
    "variante": null,
-   "cap": 2838594
+   "cap": 2830434
   },
   {
-   "pos": 999,
-   "lingua": "EN",
-   "nome": "Pikachu δ",
-   "set": "Legend Maker",
-   "variante": null,
-   "cap": 2835750
-  },
-  {
-   "pos": 1002,
+   "pos": 1001,
    "lingua": "JA",
    "nome": "Psyduck (Pokémon Center Booster Pack)",
    "set": "XY Promos",
@@ -976,20 +960,28 @@
    "cap": 2824969
   },
   {
-   "pos": 1004,
+   "pos": 1002,
    "lingua": "EN",
    "nome": "Dratini",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 2819410
+   "cap": 2820178
   },
   {
-   "pos": 1025,
+   "pos": 1020,
+   "lingua": "JA",
+   "nome": "Tyranitar",
+   "set": "Base Expansion Pack",
+   "variante": "1st Edition",
+   "cap": 2778451
+  },
+  {
+   "pos": 1026,
    "lingua": "JA",
    "nome": "Blastoise",
    "set": "Base Expansion Pack",
    "variante": "1st Edition",
-   "cap": 2748409
+   "cap": 2739286
   },
   {
    "pos": 1037,
@@ -997,26 +989,18 @@
    "nome": "Umbreon",
    "set": "Reviving Legends",
    "variante": "1st Edition",
-   "cap": 2681321
+   "cap": 2687762
   },
   {
-   "pos": 1041,
+   "pos": 1038,
    "lingua": "EN",
    "nome": "Bulbasaur",
    "set": "Mega Evolution Black Star Promos",
    "variante": null,
-   "cap": 2671581
+   "cap": 2683308
   },
   {
-   "pos": 1050,
-   "lingua": "JA",
-   "nome": "Tyranitar",
-   "set": "Base Expansion Pack",
-   "variante": "1st Edition",
-   "cap": 2650561
-  },
-  {
-   "pos": 1056,
+   "pos": 1055,
    "lingua": "JA",
    "nome": "Mew-EX",
    "set": "Dragon Blast",
@@ -1024,15 +1008,15 @@
    "cap": 2626854
   },
   {
-   "pos": 1061,
+   "pos": 1057,
    "lingua": "EN",
    "nome": "Gengar",
    "set": "SWSH Black Star Promos",
    "variante": null,
-   "cap": 2621815
+   "cap": 2622179
   },
   {
-   "pos": 1066,
+   "pos": 1064,
    "lingua": "JA",
    "nome": "M Sachiko-EX",
    "set": "XY Promos",
@@ -1040,7 +1024,7 @@
    "cap": 2606546
   },
   {
-   "pos": 1084,
+   "pos": 1079,
    "lingua": "JA",
    "nome": "Zekrom-GX",
    "set": "Sun & Moon Promos",
@@ -1048,7 +1032,7 @@
    "cap": 2569241
   },
   {
-   "pos": 1088,
+   "pos": 1084,
    "lingua": "EN",
    "nome": "Lugia",
    "set": "Unseen Forces",
@@ -1056,15 +1040,23 @@
    "cap": 2558946
   },
   {
-   "pos": 1098,
+   "pos": 1097,
    "lingua": "EN",
    "nome": "Haunter",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 2532679
+   "cap": 2526984
   },
   {
-   "pos": 1104,
+   "pos": 1099,
+   "lingua": "EN",
+   "nome": "Mew",
+   "set": "30th Celebration",
+   "variante": null,
+   "cap": 2511950
+  },
+  {
+   "pos": 1103,
    "lingua": "JA",
    "nome": "Mew",
    "set": "Lost Link",
@@ -1072,7 +1064,7 @@
    "cap": 2495306
   },
   {
-   "pos": 1112,
+   "pos": 1113,
    "lingua": "EN",
    "nome": "Dark Wartortle",
    "set": "Legendary Collection",
@@ -1080,7 +1072,7 @@
    "cap": 2470762
   },
   {
-   "pos": 1139,
+   "pos": 1144,
    "lingua": "JA",
    "nome": "Squirtle",
    "set": "Rocket Gang",
@@ -1088,15 +1080,15 @@
    "cap": 2410111
   },
   {
-   "pos": 1145,
+   "pos": 1159,
    "lingua": "EN",
    "nome": "Charmeleon",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 2402023
+   "cap": 2375691
   },
   {
-   "pos": 1184,
+   "pos": 1183,
    "lingua": "EN",
    "nome": "Ivysaur",
    "set": "Legendary Collection",
@@ -1104,7 +1096,7 @@
    "cap": 2328848
   },
   {
-   "pos": 1185,
+   "pos": 1184,
    "lingua": "JA",
    "nome": "Dark Charizard",
    "set": "Pokémon Web",
@@ -1112,20 +1104,28 @@
    "cap": 2328221
   },
   {
-   "pos": 1207,
+   "pos": 1190,
+   "lingua": "EN",
+   "nome": "Squirtle",
+   "set": "FireRed & LeafGreen",
+   "variante": "Reverse Foil",
+   "cap": 2317636
+  },
+  {
+   "pos": 1203,
    "lingua": "EN",
    "nome": "Scyther",
    "set": "Jungle",
    "variante": "1st Edition",
-   "cap": 2281313
+   "cap": 2285805
   },
   {
-   "pos": 1222,
+   "pos": 1213,
    "lingua": "JA",
    "nome": "Umbreon",
    "set": "Terastal Festival ex",
    "variante": "Master Ball Reverse Holo",
-   "cap": 2247866
+   "cap": 2273738
   },
   {
    "pos": 1225,
@@ -1136,47 +1136,39 @@
    "cap": 2240187
   },
   {
-   "pos": 1231,
-   "lingua": "EN",
-   "nome": "Squirtle",
-   "set": "FireRed & LeafGreen",
-   "variante": "Reverse Foil",
-   "cap": 2226662
-  },
-  {
-   "pos": 1237,
+   "pos": 1234,
    "lingua": "EN",
    "nome": "Gastly",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 2210503
+   "cap": 2208903
   },
   {
-   "pos": 1240,
+   "pos": 1236,
    "lingua": "EN",
    "nome": "Pikachu",
    "set": "SWSH Black Star Promos",
    "variante": null,
-   "cap": 2202825
+   "cap": 2202795
   },
   {
-   "pos": 1246,
+   "pos": 1242,
    "lingua": "EN",
    "nome": "Pikachu on the Ball",
    "set": "Pokémon Futsal Collection",
    "variante": null,
-   "cap": 2187983
+   "cap": 2188089
   },
   {
-   "pos": 1248,
+   "pos": 1244,
    "lingua": "EN",
    "nome": "Slowpoke",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 2181901
+   "cap": 2184269
   },
   {
-   "pos": 1258,
+   "pos": 1251,
    "lingua": "JA",
    "nome": "Gyarados (Pokémon Center Hiroshima)",
    "set": "XY Promos",
@@ -1189,18 +1181,18 @@
    "nome": "Arcanine",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 2126381
+   "cap": 2124587
   },
   {
-   "pos": 1278,
+   "pos": 1283,
    "lingua": "ZH-CN",
    "nome": "Eevee",
    "set": "Gem Pack Vol. 2",
    "variante": null,
-   "cap": 2105475
+   "cap": 2105653
   },
   {
-   "pos": 1281,
+   "pos": 1287,
    "lingua": "JA",
    "nome": "Lugia LEGEND",
    "set": "SoulSilver Collection",
@@ -1208,15 +1200,15 @@
    "cap": 2101970
   },
   {
-   "pos": 1282,
+   "pos": 1293,
    "lingua": "EN",
    "nome": "M Rayquaza-EX",
    "set": "Celebrations: Classic Collection",
    "variante": null,
-   "cap": 2101712
+   "cap": 2088437
   },
   {
-   "pos": 1297,
+   "pos": 1300,
    "lingua": "JA",
    "nome": "Burned Tower",
    "set": "LEGEND Promos",
@@ -1232,7 +1224,7 @@
    "cap": 2006192
   },
   {
-   "pos": 1339,
+   "pos": 1340,
    "lingua": "JA",
    "nome": "Groudon",
    "set": "LEGEND Promos",
@@ -1240,23 +1232,15 @@
    "cap": 2002476
   },
   {
-   "pos": 1356,
-   "lingua": "EN",
-   "nome": "Mudkip",
-   "set": "Nintendo Black Star Promos",
+   "pos": 1380,
+   "lingua": "JA",
+   "nome": "Pikachu",
+   "set": "Scarlet & Violet Promos",
    "variante": null,
-   "cap": 1971098
+   "cap": 1926611
   },
   {
-   "pos": 1374,
-   "lingua": "ZH-CN",
-   "nome": "Sylveon",
-   "set": "Gem Pack Vol. 2",
-   "variante": null,
-   "cap": 1935665
-  },
-  {
-   "pos": 1385,
+   "pos": 1386,
    "lingua": "JA",
    "nome": "Charizard",
    "set": "Plasma Gale",
@@ -1264,28 +1248,28 @@
    "cap": 1919835
   },
   {
-   "pos": 1390,
-   "lingua": "JA",
-   "nome": "Rocket's Tyranitar",
-   "set": "Pokémon VS",
+   "pos": 1391,
+   "lingua": "ZH-CN",
+   "nome": "Sylveon",
+   "set": "Gem Pack Vol. 2",
    "variante": null,
-   "cap": 1913314
+   "cap": 1912742
   },
   {
-   "pos": 1394,
+   "pos": 1395,
    "lingua": "EN",
    "nome": "Deoxys",
    "set": "Deoxys",
    "variante": "Reverse Foil",
-   "cap": 1906424
+   "cap": 1907049
   },
   {
-   "pos": 1396,
-   "lingua": "JA",
-   "nome": "Pikachu",
-   "set": "Scarlet & Violet Promos",
+   "pos": 1397,
+   "lingua": "EN",
+   "nome": "Mudkip",
+   "set": "Nintendo Black Star Promos",
    "variante": null,
-   "cap": 1904313
+   "cap": 1904613
   },
   {
    "pos": 1398,
@@ -1304,15 +1288,7 @@
    "cap": 1899738
   },
   {
-   "pos": 1427,
-   "lingua": "JA",
-   "nome": "Mewtwo ex",
-   "set": "ADV Expansion Pack",
-   "variante": "1st Edition",
-   "cap": 1863602
-  },
-  {
-   "pos": 1428,
+   "pos": 1425,
    "lingua": "JA",
    "nome": "Moltres",
    "set": "Vending Machine Series 2 (Red)",
@@ -1320,39 +1296,31 @@
    "cap": 1862917
   },
   {
-   "pos": 1431,
-   "lingua": "EN",
-   "nome": "Mega Greninja ex",
-   "set": "Chaos Rising",
-   "variante": null,
-   "cap": 1857010
-  },
-  {
-   "pos": 1432,
+   "pos": 1427,
    "lingua": "EN",
    "nome": "Shining Magikarp",
    "set": "Celebrations: Classic Collection",
    "variante": null,
-   "cap": 1855706
+   "cap": 1860383
   },
   {
-   "pos": 1435,
+   "pos": 1428,
+   "lingua": "JA",
+   "nome": "Mewtwo ex",
+   "set": "ADV Expansion Pack",
+   "variante": "1st Edition",
+   "cap": 1859027
+  },
+  {
+   "pos": 1433,
    "lingua": "EN",
    "nome": "Ampharos",
    "set": "Neo Revelation",
    "variante": "1st Edition",
-   "cap": 1852017
+   "cap": 1852247
   },
   {
-   "pos": 1437,
-   "lingua": "EN",
-   "nome": "Butterfree",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 1848148
-  },
-  {
-   "pos": 1441,
+   "pos": 1436,
    "lingua": "JA",
    "nome": "Rayquaza ex",
    "set": "Rayquaza Constructed Starter Deck",
@@ -1360,31 +1328,23 @@
    "cap": 1845537
   },
   {
-   "pos": 1461,
-   "lingua": "EN",
-   "nome": "Torchic",
-   "set": "Holon Phantoms",
-   "variante": "Reverse Foil",
-   "cap": 1823215
-  },
-  {
-   "pos": 1462,
-   "lingua": "JA",
-   "nome": "Warm Pikachu",
-   "set": "XY Promos",
-   "variante": null,
-   "cap": 1822547
-  },
-  {
-   "pos": 1466,
+   "pos": 1454,
    "lingua": "EN",
    "nome": "Bill",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 1816625
+   "cap": 1814701
   },
   {
-   "pos": 1477,
+   "pos": 1455,
+   "lingua": "EN",
+   "nome": "Torchic",
+   "set": "Holon Phantoms",
+   "variante": "Reverse Foil",
+   "cap": 1814525
+  },
+  {
+   "pos": 1471,
    "lingua": "JA",
    "nome": "Mew δ",
    "set": "PCG Promos",
@@ -1392,7 +1352,7 @@
    "cap": 1784693
   },
   {
-   "pos": 1480,
+   "pos": 1475,
    "lingua": "EN",
    "nome": "Dark Slowbro",
    "set": "Legendary Collection",
@@ -1400,31 +1360,39 @@
    "cap": 1781771
   },
   {
-   "pos": 1488,
+   "pos": 1484,
+   "lingua": "EN",
+   "nome": "Mega Greninja ex",
+   "set": "Chaos Rising",
+   "variante": null,
+   "cap": 1771951
+  },
+  {
+   "pos": 1486,
    "lingua": "EN",
    "nome": "Mega Zygarde ex",
    "set": "Perfect Order",
    "variante": null,
-   "cap": 1765273
+   "cap": 1766667
   },
   {
-   "pos": 1503,
+   "pos": 1497,
    "lingua": "JA",
    "nome": "Mew",
    "set": "PCG Promos",
    "variante": null,
-   "cap": 1749866
+   "cap": 1749580
   },
   {
-   "pos": 1514,
+   "pos": 1506,
    "lingua": "ZH-CN",
    "nome": "Meowth",
    "set": "Gem Pack Vol. 3",
    "variante": null,
-   "cap": 1734844
+   "cap": 1734886
   },
   {
-   "pos": 1521,
+   "pos": 1515,
    "lingua": "JA",
    "nome": "Rayquaza δ",
    "set": "Holon Phantom",
@@ -1432,20 +1400,36 @@
    "cap": 1721306
   },
   {
-   "pos": 1523,
+   "pos": 1517,
    "lingua": "EN",
    "nome": "Charmeleon δ",
    "set": "Crystal Guardians",
    "variante": "Reverse Foil",
-   "cap": 1718540
+   "cap": 1720228
   },
   {
-   "pos": 1526,
+   "pos": 1521,
    "lingua": "JA",
    "nome": "Alakazam-EX",
    "set": "Awakening Psychic King",
    "variante": "1st Edition",
    "cap": 1718073
+  },
+  {
+   "pos": 1525,
+   "lingua": "JA",
+   "nome": "Rocket's Tyranitar",
+   "set": "Pokémon VS",
+   "variante": null,
+   "cap": 1710542
+  },
+  {
+   "pos": 1527,
+   "lingua": "EN",
+   "nome": "Butterfree",
+   "set": "Legendary Collection",
+   "variante": "Reverse Foil",
+   "cap": 1708648
   },
   {
    "pos": 1529,
@@ -1456,15 +1440,15 @@
    "cap": 1707027
   },
   {
-   "pos": 1568,
-   "lingua": "ZH-CN",
-   "nome": "Leafeon",
-   "set": "Gem Pack Vol. 2",
-   "variante": null,
-   "cap": 1651213
+   "pos": 1574,
+   "lingua": "EN",
+   "nome": "Meowth",
+   "set": "Legendary Collection",
+   "variante": "Reverse Foil",
+   "cap": 1649424
   },
   {
-   "pos": 1575,
+   "pos": 1577,
    "lingua": "JA",
    "nome": "Vaporeon ☆",
    "set": "World Champions Pack",
@@ -1472,31 +1456,23 @@
    "cap": 1643934
   },
   {
-   "pos": 1579,
+   "pos": 1580,
    "lingua": "EN",
    "nome": "Groudon-EX",
    "set": "Primal Clash",
    "variante": null,
-   "cap": 1638973
+   "cap": 1641310
   },
   {
-   "pos": 1592,
+   "pos": 1593,
    "lingua": "EN",
    "nome": "Lucario & Melmetal-GX",
    "set": "SM Black Star Promos",
    "variante": null,
-   "cap": 1623362
+   "cap": 1621832
   },
   {
-   "pos": 1595,
-   "lingua": "EN",
-   "nome": "Meowth",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 1619124
-  },
-  {
-   "pos": 1623,
+   "pos": 1620,
    "lingua": "EN",
    "nome": "Mew",
    "set": "Expedition Base Set",
@@ -1504,7 +1480,7 @@
    "cap": 1575424
   },
   {
-   "pos": 1630,
+   "pos": 1628,
    "lingua": "EN",
    "nome": "Kabutops",
    "set": "Legendary Collection",
@@ -1512,23 +1488,31 @@
    "cap": 1563264
   },
   {
-   "pos": 1635,
+   "pos": 1632,
    "lingua": "ZH-CN",
-   "nome": "Sylveon ex",
-   "set": "Terastal Gathering",
+   "nome": "Leafeon",
+   "set": "Gem Pack Vol. 2",
    "variante": null,
-   "cap": 1555721
+   "cap": 1556370
   },
   {
-   "pos": 1641,
+   "pos": 1638,
    "lingua": "EN",
    "nome": "Mega Lucario ex",
    "set": "Mega Evolution Black Star Promos",
    "variante": null,
-   "cap": 1552428
+   "cap": 1553050
   },
   {
-   "pos": 1649,
+   "pos": 1642,
+   "lingua": "ZH-CN",
+   "nome": "Sylveon ex",
+   "set": "Terastal Gathering",
+   "variante": null,
+   "cap": 1544626
+  },
+  {
+   "pos": 1645,
    "lingua": "JA",
    "nome": "Lugia LEGEND",
    "set": "SoulSilver Collection",
@@ -1536,7 +1520,7 @@
    "cap": 1543094
   },
   {
-   "pos": 1653,
+   "pos": 1649,
    "lingua": "JA",
    "nome": "Magikarp (Battle Festa)",
    "set": "XY Promos",
@@ -1544,7 +1528,7 @@
    "cap": 1539590
   },
   {
-   "pos": 1662,
+   "pos": 1655,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "LEGEND Promos",
@@ -1552,31 +1536,31 @@
    "cap": 1536454
   },
   {
-   "pos": 1673,
+   "pos": 1663,
    "lingua": "JA",
    "nome": "Charmander",
    "set": "Expansion Pack",
    "variante": "No Rarity Symbol",
-   "cap": 1526108
+   "cap": 1527263
   },
   {
-   "pos": 1675,
-   "lingua": "EN",
-   "nome": "Charizard",
-   "set": "SWSH Black Star Promos",
-   "variante": null,
-   "cap": 1523188
-  },
-  {
-   "pos": 1676,
+   "pos": 1664,
    "lingua": "EN",
    "nome": "Vaporeon",
    "set": "Brilliant Stars Trainer Gallery",
    "variante": null,
-   "cap": 1522341
+   "cap": 1526409
   },
   {
-   "pos": 1683,
+   "pos": 1669,
+   "lingua": "EN",
+   "nome": "Charizard",
+   "set": "SWSH Black Star Promos",
+   "variante": null,
+   "cap": 1523269
+  },
+  {
+   "pos": 1677,
    "lingua": "EN",
    "nome": "Torchic",
    "set": "Nintendo Black Star Promos",
@@ -1584,7 +1568,15 @@
    "cap": 1517079
   },
   {
-   "pos": 1691,
+   "pos": 1678,
+   "lingua": "EN",
+   "nome": "Haunter",
+   "set": "Mega Evolution Black Star Promos",
+   "variante": null,
+   "cap": 1516649
+  },
+  {
+   "pos": 1685,
    "lingua": "EN",
    "nome": "Gengar",
    "set": "SWSH Black Star Promos",
@@ -1592,15 +1584,7 @@
    "cap": 1509852
   },
   {
-   "pos": 1696,
-   "lingua": "EN",
-   "nome": "Haunter",
-   "set": "Mega Evolution Black Star Promos",
-   "variante": null,
-   "cap": 1504747
-  },
-  {
-   "pos": 1699,
+   "pos": 1694,
    "lingua": "EN",
    "nome": "Dark Vaporeon",
    "set": "Legendary Collection",
@@ -1608,39 +1592,23 @@
    "cap": 1501564
   },
   {
-   "pos": 1707,
-   "lingua": "JA",
-   "nome": "Venusaur",
-   "set": "P Promos",
-   "variante": null,
-   "cap": 1496291
-  },
-  {
-   "pos": 1711,
-   "lingua": "JA",
-   "nome": "Rocket's Entei",
-   "set": "Pokémon VS",
-   "variante": null,
-   "cap": 1491779
-  },
-  {
-   "pos": 1712,
+   "pos": 1703,
    "lingua": "EN",
    "nome": "Rhydon",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 1491123
+   "cap": 1494548
   },
   {
-   "pos": 1720,
+   "pos": 1713,
    "lingua": "JA",
-   "nome": "Rocket's Suicune",
-   "set": "Pokémon VS",
+   "nome": "Venusaur",
+   "set": "P Promos",
    "variante": null,
-   "cap": 1484149
+   "cap": 1481639
   },
   {
-   "pos": 1734,
+   "pos": 1726,
    "lingua": "JA",
    "nome": "M Charizard-EX",
    "set": "Wild Blaze",
@@ -1648,15 +1616,7 @@
    "cap": 1464283
   },
   {
-   "pos": 1735,
-   "lingua": "JA",
-   "nome": "Alakazam",
-   "set": "Base Expansion Pack",
-   "variante": "1st Edition",
-   "cap": 1462632
-  },
-  {
-   "pos": 1737,
+   "pos": 1729,
    "lingua": "JA",
    "nome": "Blastoise",
    "set": "P Promos",
@@ -1664,15 +1624,7 @@
    "cap": 1461672
   },
   {
-   "pos": 1738,
-   "lingua": "EN",
-   "nome": "Psyduck δ",
-   "set": "Holon Phantoms",
-   "variante": "Reverse Foil",
-   "cap": 1461333
-  },
-  {
-   "pos": 1745,
+   "pos": 1733,
    "lingua": "EN",
    "nome": "Machamp",
    "set": "Legendary Collection",
@@ -1680,7 +1632,7 @@
    "cap": 1456724
   },
   {
-   "pos": 1751,
+   "pos": 1740,
    "lingua": "EN",
    "nome": "Dark Blastoise",
    "set": "Legendary Collection",
@@ -1688,7 +1640,7 @@
    "cap": 1448368
   },
   {
-   "pos": 1752,
+   "pos": 1741,
    "lingua": "EN",
    "nome": "Mudkip",
    "set": "Crystal Guardians",
@@ -1696,7 +1648,7 @@
    "cap": 1447419
   },
   {
-   "pos": 1757,
+   "pos": 1744,
    "lingua": "JA",
    "nome": "Warm Pikachu",
    "set": "XY Promos",
@@ -1704,23 +1656,31 @@
    "cap": 1441574
   },
   {
-   "pos": 1760,
-   "lingua": "EN",
-   "nome": "Latias ex δ",
-   "set": "Dragon Frontiers",
-   "variante": null,
-   "cap": 1434201
+   "pos": 1750,
+   "lingua": "JA",
+   "nome": "Alakazam",
+   "set": "Base Expansion Pack",
+   "variante": "1st Edition",
+   "cap": 1432032
   },
   {
-   "pos": 1769,
+   "pos": 1754,
    "lingua": "JA",
    "nome": "Gyarados",
    "set": "LEGEND Promos",
    "variante": null,
-   "cap": 1427181
+   "cap": 1427445
   },
   {
-   "pos": 1771,
+   "pos": 1755,
+   "lingua": "JA",
+   "nome": "Lance's Dragonite",
+   "set": "Pokémon VS",
+   "variante": null,
+   "cap": 1426645
+  },
+  {
+   "pos": 1757,
    "lingua": "EN",
    "nome": "Dark Persian",
    "set": "Legendary Collection",
@@ -1728,7 +1688,7 @@
    "cap": 1425719
   },
   {
-   "pos": 1774,
+   "pos": 1760,
    "lingua": "EN",
    "nome": "Electrode",
    "set": "Legendary Collection",
@@ -1736,23 +1696,15 @@
    "cap": 1423666
   },
   {
-   "pos": 1775,
+   "pos": 1761,
    "lingua": "JA",
-   "nome": "Deoxys-EX",
-   "set": "Spiral Force",
-   "variante": "1st Edition",
-   "cap": 1423429
-  },
-  {
-   "pos": 1776,
-   "lingua": "JA",
-   "nome": "Lance's Dragonite",
+   "nome": "Rocket's Entei",
    "set": "Pokémon VS",
    "variante": null,
-   "cap": 1423008
+   "cap": 1423354
   },
   {
-   "pos": 1780,
+   "pos": 1767,
    "lingua": "JA",
    "nome": "Kyogre",
    "set": "LEGEND Promos",
@@ -1760,15 +1712,7 @@
    "cap": 1418930
   },
   {
-   "pos": 1785,
-   "lingua": "EN",
-   "nome": "Ledyba",
-   "set": "Southern Islands",
-   "variante": null,
-   "cap": 1413778
-  },
-  {
-   "pos": 1787,
+   "pos": 1775,
    "lingua": "JA",
    "nome": "Umbreon",
    "set": "Magma vs Aqua: Two Ambitions",
@@ -1776,39 +1720,39 @@
    "cap": 1412435
   },
   {
-   "pos": 1792,
-   "lingua": "JA",
-   "nome": "Pichu",
-   "set": "Base Expansion Pack",
-   "variante": "1st Edition",
-   "cap": 1409662
-  },
-  {
-   "pos": 1796,
+   "pos": 1783,
    "lingua": "ZH-CN",
    "nome": "Captain Pikachu",
    "set": "Gem Pack Vol. 5",
    "variante": null,
-   "cap": 1401233
+   "cap": 1401779
   },
   {
-   "pos": 1811,
+   "pos": 1785,
+   "lingua": "EN",
+   "nome": "Ledyba",
+   "set": "Southern Islands",
+   "variante": null,
+   "cap": 1400426
+  },
+  {
+   "pos": 1803,
    "lingua": "EN",
    "nome": "Umbreon",
    "set": "Skyridge",
    "variante": "Reverse Foil",
-   "cap": 1389652
+   "cap": 1386424
   },
   {
-   "pos": 1815,
+   "pos": 1804,
    "lingua": "JA",
-   "nome": "Misty's Tears",
-   "set": "Hanada City Gym",
-   "variante": null,
-   "cap": 1388039
+   "nome": "Pichu",
+   "set": "Base Expansion Pack",
+   "variante": "1st Edition",
+   "cap": 1385927
   },
   {
-   "pos": 1824,
+   "pos": 1808,
    "lingua": "JA",
    "nome": "Raichu",
    "set": "Base Expansion Pack",
@@ -1816,7 +1760,23 @@
    "cap": 1381894
   },
   {
-   "pos": 1829,
+   "pos": 1812,
+   "lingua": "JA",
+   "nome": "Misty's Tears",
+   "set": "Hanada City Gym",
+   "variante": null,
+   "cap": 1380225
+  },
+  {
+   "pos": 1813,
+   "lingua": "JA",
+   "nome": "Rocket's Suicune",
+   "set": "Pokémon VS",
+   "variante": null,
+   "cap": 1378451
+  },
+  {
+   "pos": 1818,
    "lingua": "EN",
    "nome": "Ninetales",
    "set": "Legendary Collection",
@@ -1824,7 +1784,15 @@
    "cap": 1375592
   },
   {
-   "pos": 1838,
+   "pos": 1824,
+   "lingua": "JA",
+   "nome": "Misty's Gyarados",
+   "set": "Leaders' Stadium",
+   "variante": null,
+   "cap": 1366301
+  },
+  {
+   "pos": 1825,
    "lingua": "EN",
    "nome": "Dark Tyranitar",
    "set": "Team Rocket Returns",
@@ -1832,7 +1800,7 @@
    "cap": 1366268
   },
   {
-   "pos": 1839,
+   "pos": 1827,
    "lingua": "JA",
    "nome": "Raikou",
    "set": "LEGEND Promos",
@@ -1840,23 +1808,7 @@
    "cap": 1365147
   },
   {
-   "pos": 1840,
-   "lingua": "EN",
-   "nome": "Pikachu",
-   "set": "SWSH Black Star Promos",
-   "variante": null,
-   "cap": 1364562
-  },
-  {
-   "pos": 1845,
-   "lingua": "JA",
-   "nome": "Misty's Gyarados",
-   "set": "Leaders' Stadium",
-   "variante": null,
-   "cap": 1360424
-  },
-  {
-   "pos": 1847,
+   "pos": 1834,
    "lingua": "JA",
    "nome": "Palkia",
    "set": "LEGEND Promos",
@@ -1864,7 +1816,15 @@
    "cap": 1354311
   },
   {
-   "pos": 1855,
+   "pos": 1837,
+   "lingua": "EN",
+   "nome": "Pikachu",
+   "set": "SWSH Black Star Promos",
+   "variante": null,
+   "cap": 1350779
+  },
+  {
+   "pos": 1845,
    "lingua": "EN",
    "nome": "Dark Scizor",
    "set": "Neo Destiny",
@@ -1872,7 +1832,15 @@
    "cap": 1343482
   },
   {
-   "pos": 1861,
+   "pos": 1847,
+   "lingua": "EN",
+   "nome": "Latias ex δ",
+   "set": "Dragon Frontiers",
+   "variante": null,
+   "cap": 1341265
+  },
+  {
+   "pos": 1850,
    "lingua": "EN",
    "nome": "Growlithe",
    "set": "Legendary Collection",
@@ -1880,7 +1848,7 @@
    "cap": 1338632
   },
   {
-   "pos": 1869,
+   "pos": 1858,
    "lingua": "EN",
    "nome": "Kyogre ex",
    "set": "Nintendo Black Star Promos",
@@ -1888,15 +1856,7 @@
    "cap": 1332218
   },
   {
-   "pos": 1872,
-   "lingua": "EN",
-   "nome": "Latios δ",
-   "set": "Delta Species",
-   "variante": "Reverse Foil",
-   "cap": 1330318
-  },
-  {
-   "pos": 1878,
+   "pos": 1865,
    "lingua": "JA",
    "nome": "Indigo Plateau",
    "set": "LEGEND Promos",
@@ -1904,15 +1864,15 @@
    "cap": 1325029
   },
   {
-   "pos": 1887,
-   "lingua": "JA",
-   "nome": "Hitmonchan",
-   "set": "Expansion Pack",
-   "variante": "No Rarity Symbol",
-   "cap": 1316740
+   "pos": 1878,
+   "lingua": "EN",
+   "nome": "Umbreon",
+   "set": "Skyridge",
+   "variante": null,
+   "cap": 1310058
   },
   {
-   "pos": 1894,
+   "pos": 1880,
    "lingua": "EN",
    "nome": "Pikachu",
    "set": "Power Keepers",
@@ -1920,23 +1880,15 @@
    "cap": 1309492
   },
   {
-   "pos": 1895,
+   "pos": 1886,
    "lingua": "EN",
-   "nome": "Umbreon",
-   "set": "Skyridge",
-   "variante": null,
-   "cap": 1307808
+   "nome": "Latios δ",
+   "set": "Delta Species",
+   "variante": "Reverse Foil",
+   "cap": 1303390
   },
   {
-   "pos": 1898,
-   "lingua": "EN",
-   "nome": "Mega Rayquaza ex",
-   "set": "Delta Reign",
-   "variante": null,
-   "cap": 1302200
-  },
-  {
-   "pos": 1907,
+   "pos": 1900,
    "lingua": "JA",
    "nome": "Pikachu (Pokémon With You Wagon)",
    "set": "XY Promos",
@@ -1944,23 +1896,23 @@
    "cap": 1296379
   },
   {
-   "pos": 1913,
+   "pos": 1901,
    "lingua": "EN",
    "nome": "Kyogre-EX",
    "set": "Primal Clash",
    "variante": null,
-   "cap": 1292761
+   "cap": 1296327
   },
   {
-   "pos": 1914,
-   "lingua": "JA",
-   "nome": "Rocket's Raikou",
-   "set": "Pokémon VS",
-   "variante": null,
-   "cap": 1291021
+   "pos": 1905,
+   "lingua": "EN",
+   "nome": "Magikarp",
+   "set": "Deoxys",
+   "variante": "Reverse Foil",
+   "cap": 1293745
   },
   {
-   "pos": 1915,
+   "pos": 1907,
    "lingua": "JA",
    "nome": "Mewtwo",
    "set": "Pokémon Card 151",
@@ -1968,7 +1920,7 @@
    "cap": 1289953
   },
   {
-   "pos": 1916,
+   "pos": 1908,
    "lingua": "JA",
    "nome": "Blastoise",
    "set": "Intro Pack (Squirtle)",
@@ -1976,7 +1928,7 @@
    "cap": 1289317
   },
   {
-   "pos": 1917,
+   "pos": 1909,
    "lingua": "JA",
    "nome": "Mewtwo-EX",
    "set": "Red Flash",
@@ -1984,15 +1936,7 @@
    "cap": 1288539
   },
   {
-   "pos": 1920,
-   "lingua": "EN",
-   "nome": "Magikarp",
-   "set": "Deoxys",
-   "variante": "Reverse Foil",
-   "cap": 1286650
-  },
-  {
-   "pos": 1926,
+   "pos": 1915,
    "lingua": "JA",
    "nome": "Pitch's Pikachu (J.League Soccer, 2nd Print)",
    "set": "XY Promos",
@@ -2000,15 +1944,7 @@
    "cap": 1281456
   },
   {
-   "pos": 1931,
-   "lingua": "EN",
-   "nome": "Snorlax",
-   "set": "FireRed & LeafGreen",
-   "variante": "Reverse Foil",
-   "cap": 1273696
-  },
-  {
-   "pos": 1936,
+   "pos": 1929,
    "lingua": "EN",
    "nome": "Kadabra",
    "set": "Base Set",
@@ -2016,7 +1952,23 @@
    "cap": 1272666
   },
   {
-   "pos": 1941,
+   "pos": 1930,
+   "lingua": "JA",
+   "nome": "Oricorio ex",
+   "set": "Inferno X",
+   "variante": null,
+   "cap": 1271372
+  },
+  {
+   "pos": 1934,
+   "lingua": "EN",
+   "nome": "Togetic",
+   "set": "Team Rocket Returns",
+   "variante": "Reverse Foil",
+   "cap": 1267517
+  },
+  {
+   "pos": 1935,
    "lingua": "EN",
    "nome": "Tyranitar",
    "set": "Mysterious Treasures",
@@ -2024,15 +1976,7 @@
    "cap": 1266869
   },
   {
-   "pos": 1942,
-   "lingua": "EN",
-   "nome": "Togetic",
-   "set": "Team Rocket Returns",
-   "variante": "Reverse Foil",
-   "cap": 1266767
-  },
-  {
-   "pos": 1945,
+   "pos": 1937,
    "lingua": "JA",
    "nome": "Magikarp",
    "set": "Pokémon Web",
@@ -2040,23 +1984,7 @@
    "cap": 1264681
   },
   {
-   "pos": 1950,
-   "lingua": "JA",
-   "nome": "Oricorio ex",
-   "set": "Inferno X",
-   "variante": null,
-   "cap": 1261520
-  },
-  {
-   "pos": 1951,
-   "lingua": "JA",
-   "nome": "Pikachu",
-   "set": "P Promos",
-   "variante": null,
-   "cap": 1260861
-  },
-  {
-   "pos": 1954,
+   "pos": 1946,
    "lingua": "JA",
    "nome": "Zekrom",
    "set": "EX Battle Boost",
@@ -2064,7 +1992,15 @@
    "cap": 1257717
   },
   {
-   "pos": 1959,
+   "pos": 1948,
+   "lingua": "JA",
+   "nome": "Rocket's Raikou",
+   "set": "Pokémon VS",
+   "variante": null,
+   "cap": 1253860
+  },
+  {
+   "pos": 1950,
    "lingua": "JA",
    "nome": "Lugia",
    "set": "LEGEND Promos",
@@ -2072,39 +2008,31 @@
    "cap": 1252477
   },
   {
-   "pos": 1962,
+   "pos": 1951,
    "lingua": "EN",
    "nome": "Jolteon ex",
    "set": "Delta Species",
    "variante": null,
-   "cap": 1249543
+   "cap": 1249941
   },
   {
-   "pos": 1966,
-   "lingua": "EN",
-   "nome": "Dark Alakazam",
-   "set": "Team Rocket",
-   "variante": null,
-   "cap": 1247370
-  },
-  {
-   "pos": 1970,
+   "pos": 1954,
    "lingua": "EN",
    "nome": "Nidoking",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 1243494
+   "cap": 1245691
   },
   {
-   "pos": 1977,
+   "pos": 1958,
    "lingua": "EN",
-   "nome": "Kabuto",
-   "set": "Fossil",
-   "variante": "1st Edition",
-   "cap": 1237765
+   "nome": "Dark Alakazam",
+   "set": "Team Rocket",
+   "variante": null,
+   "cap": 1242555
   },
   {
-   "pos": 1978,
+   "pos": 1964,
    "lingua": "JA",
    "nome": "Tyranitar",
    "set": "Reviving Legends",
@@ -2112,7 +2040,15 @@
    "cap": 1237613
   },
   {
-   "pos": 1982,
+   "pos": 1966,
+   "lingua": "EN",
+   "nome": "Kabuto",
+   "set": "Fossil",
+   "variante": "1st Edition",
+   "cap": 1236396
+  },
+  {
+   "pos": 1970,
    "lingua": "EN",
    "nome": "Mewtwo",
    "set": "Legends Awakened",
@@ -2120,7 +2056,23 @@
    "cap": 1233101
   },
   {
-   "pos": 1986,
+   "pos": 1973,
+   "lingua": "EN",
+   "nome": "Psyduck δ",
+   "set": "Holon Phantoms",
+   "variante": "Reverse Foil",
+   "cap": 1231783
+  },
+  {
+   "pos": 1977,
+   "lingua": "EN",
+   "nome": "Gyarados",
+   "set": "Base Set 2",
+   "variante": null,
+   "cap": 1228178
+  },
+  {
+   "pos": 1978,
    "lingua": "JA",
    "nome": "Espeon ☆",
    "set": "PLAY Promos",
@@ -2128,15 +2080,7 @@
    "cap": 1228000
   },
   {
-   "pos": 1988,
-   "lingua": "EN",
-   "nome": "Erika's Clefable",
-   "set": "Gym Heroes",
-   "variante": "1st Edition",
-   "cap": 1226452
-  },
-  {
-   "pos": 1996,
+   "pos": 1986,
    "lingua": "EN",
    "nome": "Primeape",
    "set": "Legendary Collection",
@@ -2144,7 +2088,7 @@
    "cap": 1218274
   },
   {
-   "pos": 1997,
+   "pos": 1988,
    "lingua": "EN",
    "nome": "Hypno",
    "set": "Legendary Collection",
@@ -2152,12 +2096,36 @@
    "cap": 1217441
   },
   {
-   "pos": 2000,
+   "pos": 1990,
    "lingua": "EN",
    "nome": "Mudkip",
    "set": "Emerald",
    "variante": "Reverse Foil",
-   "cap": 1214692
+   "cap": 1215652
+  },
+  {
+   "pos": 1993,
+   "lingua": "EN",
+   "nome": "Typhlosion",
+   "set": "Unseen Forces",
+   "variante": "Reverse Foil",
+   "cap": 1213585
+  },
+  {
+   "pos": 1997,
+   "lingua": "JA",
+   "nome": "Pikachu",
+   "set": "ADV Promos",
+   "variante": null,
+   "cap": 1212196
+  },
+  {
+   "pos": 1999,
+   "lingua": "EN",
+   "nome": "Magneton",
+   "set": "Neo Revelation",
+   "variante": "1st Edition",
+   "cap": 1211054
   }
  ]
 }
