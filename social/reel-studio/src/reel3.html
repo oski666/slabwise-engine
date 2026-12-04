@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slabwise Reels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Luckiest+Guy&family=Anton&family=DM+Serif+Display&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--ui-bg:#f3f3fb;--ui-panel:#fff;--ui-line:#dfe0f0;--ui-fg:#15172e;--ui-muted:#555a85;--ui-accent:#6a54f0;--ui-in:#f1f1fb}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ui-bg:#070812;--ui-panel:#141834;--ui-line:#272d5c;--ui-fg:#eef0ff;--ui-muted:#a3a8d4;--ui-accent:#9d8cff;--ui-in:#1b2045}}
@@ -70,6 +70,72 @@ body.story #segs{display:none}
 .slist button.on{border-color:#9d8cff}
 .slist .chk{color:#ffb020}
 #svoice{white-space:pre-wrap;font-size:13px;line-height:1.45}
+/* spec 2026-12-reel-storie: the ideas of the day, the new scenes and the five styles */
+.ilist{display:grid;gap:6px;max-height:420px;overflow:auto}
+.ilist button{text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--ui-line);background:var(--ui-in);color:var(--ui-fg);font:600 13px inherit;cursor:pointer;display:grid;gap:2px}
+.ilist button small{font:500 11px "JetBrains Mono";color:var(--ui-muted)}
+.ilist button.on{border-color:#9d8cff}
+.hooks{display:grid;gap:6px}
+.hooks button{text-align:left;font-weight:500}
+.hooks button.on{border-color:var(--ui-accent);box-shadow:inset 0 0 0 1px var(--ui-accent)}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 auto}
+#story .bgS{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:-1}
+#story>img{position:absolute}
+body.story #top{z-index:40}
+#story .row .nm.long{font-size:31px}
+#story .row{left:90px;right:90px;height:132px;display:flex!important;align-items:center;gap:26px;border-radius:22px;background:rgba(255,255,255,.07);padding:0 28px}
+#story .row *{position:relative!important}
+#story .row img{height:112px;border-radius:8px}
+#story .row .rk{font:900 54px "Inter Tight";width:70px;text-align:center}
+#story .row .nm{flex:1;font:800 38px "Inter Tight";line-height:1.1}
+#story .row .nm small{display:block;font:600 26px "JetBrains Mono";opacity:.65}
+#story .row .vl{font:900 50px "Inter Tight"}
+#story .ring{left:290px;top:420px;width:500px;height:500px;border-radius:50%}
+/* styles: the stage keeps its size, each style repaints the story layer */
+#st.s-poster #bleed,#st.s-poster #bgfx,#st.s-poster #grid,#st.s-slabwise #bleed,#st.s-slabwise #bgfx,#st.s-slabwise #grid,
+#st.s-retro #bleed,#st.s-retro #bgfx,#st.s-retro #grid,#st.s-notizia #grid{display:none!important}
+#st.s-poster #story{background:#ffd23f;color:#111;--arc:#e8242b}
+#st.s-poster #story .bgS{background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,255,255,.35) 0 6deg,transparent 6deg 18deg),radial-gradient(rgba(17,17,17,.22) 2px,transparent 2.4px) 0 0/22px 22px}
+#st.s-poster #story .big{font-family:"Luckiest Guy";font-weight:400;color:#fff;-webkit-text-stroke:10px #111;paint-order:stroke fill;text-shadow:10px 10px 0 #e8242b;letter-spacing:.01em}
+#st.s-poster #story .mono{color:#111}
+#st.s-poster #story .tag{background:#111;color:#ffd23f}
+#st.s-poster #story .row{background:#fff;box-shadow:8px 8px 0 #111;border:4px solid #111;color:#111}
+#st.s-poster #story :is(.up,.ac){color:#e8242b}#st.s-poster #story .dn{color:#1638b8}
+#st.s-poster #story .sbar i{background:rgba(0,0,0,.18)}#st.s-poster #story .sbar b{background:#111}
+#st.s-slabwise #story{background:#fff;color:#121214;--arc:#2257FF}
+#st.s-slabwise #story .bgS{background:linear-gradient(225deg,#2257FF 0 160px,transparent 160px),linear-gradient(45deg,#121214 0 120px,transparent 120px),radial-gradient(rgba(18,18,20,.12) 1.6px,transparent 1.9px) 0 0/16px 16px}
+#st.s-slabwise #story .big{font-family:"Luckiest Guy";font-weight:400;color:#FFEE33;-webkit-text-stroke:12px #2257FF;paint-order:stroke fill;letter-spacing:.01em;filter:drop-shadow(6px 6px 0 #FF2E9A)}
+#st.s-slabwise #story .mono{font-family:"Bricolage Grotesque";color:#55556a}
+#st.s-slabwise #story .tag{background:#FF2E9A;color:#fff;font-family:"Luckiest Guy";font-weight:400;border-radius:0}
+#st.s-slabwise #story .row{background:#fff;border:4px solid #121214;box-shadow:8px 8px 0 #121214;border-radius:0;color:#121214}
+#st.s-slabwise #story .row .vl{font-family:Anton;font-weight:400;color:#2257FF}
+#st.s-slabwise #story :is(.up,.ac){color:#2257FF}#st.s-slabwise #story .dn{color:#FF2E9A}
+#st.s-slabwise #story .sbar i{background:rgba(0,0,0,.12)}#st.s-slabwise #story .sbar b{background:#2257FF}
+#st.s-retro #story{background:#e0f8d0;color:#081820;font-family:"VT323",monospace;--arc:#081820}
+#st.s-retro #story .bgS{background:linear-gradient(rgba(8,24,32,.07) 2px,transparent 2px) 0 0/8px 8px,linear-gradient(90deg,rgba(8,24,32,.07) 2px,transparent 2px) 0 0/8px 8px}
+#st.s-retro #story .big{font-family:"Press Start 2P";font-weight:400;line-height:1.35;letter-spacing:0}
+#st.s-retro #story .mono{font-family:"VT323";color:#346856;font-size:1.4em}
+#st.s-retro #story .tag{background:#081820;color:#e0f8d0;border-radius:0;font-family:"Press Start 2P";font-weight:400}
+#st.s-retro #story .cimg,#st.s-retro #story .row img{filter:grayscale(1) contrast(1.5);mix-blend-mode:multiply;border-radius:0;border:8px solid #081820;box-shadow:none}
+#st.s-retro #story .row{background:#e0f8d0;border:8px solid #081820;box-shadow:inset 0 0 0 6px #e0f8d0,inset 0 0 0 12px #081820;border-radius:12px}
+#st.s-retro #story .row :is(.rk,.vl){font-family:"Press Start 2P";font-weight:400;font-size:34px}
+#st.s-retro #story .row .nm{font-family:"VT323";font-weight:400;font-size:42px}
+#st.s-retro #story .row .nm small{font-size:30px;font-family:"VT323"}
+#st.s-retro #story :is(.up,.dn,.ac){color:#081820}
+#st.s-retro #story .hb{background:#346856!important;border-radius:0}
+#st.s-retro #story .sbar i{background:#88c070;border-radius:0}#st.s-retro #story .sbar b{background:#081820}
+#st.s-notizia #story{color:#fff;--arc:#ffd84d}
+#st:is(.s-poster,.s-slabwise,.s-retro) #top{color:#111}#st.s-retro #top{color:#081820}#st.s-retro #logo{font-family:"Press Start 2P";font-size:30px}
+#st:is(.s-poster,.s-slabwise) #ep,#st.s-retro #ep{color:rgba(0,0,0,.6)}#st:is(.s-poster,.s-slabwise,.s-retro) #ep b{color:#111}
+#st:is(.s-poster,.s-slabwise,.s-retro) #logo .mk{border-color:#111}
+#st.s-slabwise #logo{font-family:"Luckiest Guy";font-weight:400;color:#FFEE33;-webkit-text-stroke:5px #2257FF;paint-order:stroke fill}
+#st.s-poster #logo{font-family:"Luckiest Guy";font-weight:400}
+#st.s-notizia #story .bgS{background:linear-gradient(180deg,rgba(16,17,20,.55),#101114 70%)}
+#st.s-notizia #story .bgS::after{content:"SLABWISE · SLABPRICE DI OGGI · NON È UN CONSIGLIO D'ACQUISTO";position:absolute;left:0;right:0;bottom:0;height:92px;background:#e8242b;font:800 30px "Inter Tight";display:flex;align-items:center;padding-left:40px;letter-spacing:.04em}
+#st.s-notizia #story .big{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:.98}
+#st.s-notizia #story .tag{background:#e8242b;color:#fff;border-radius:0}
+#st.s-notizia #story :is(.up,.ac){color:#ffd84d}#st.s-notizia #story .dn{color:#ff6b6b}
+#st.s-notizia #story .row{background:#fff;color:#101114;border-radius:0}
 /* record mode */
 body.rec .panel,body.rec .bar{display:none}
 body.rec{background:#000}
@@ -182,6 +248,25 @@ body.rec .vp{width:calc(100vh*9/16);max-width:100vw;border-radius:0;box-shadow:n
   <h1>Slabwise Reels</h1>
   <p class="note"><a href="/#settimana" target="_blank" rel="noopener">Storie e copioni della settimana →</a> (solo per noi, D185)</p>
   <p class="note"><a href="/studio/immagini" target="_blank" rel="noopener">Carica immagini del sito (Slabby, Slab-Meter, sticker) →</a></p>
+  <div class="imp" id="ideas">
+   <label for="iq">Cosa vuoi pubblicare?</label>
+   <input id="iq" type="search" placeholder="Carta, Pokémon, set o era (vuoto: le migliori di oggi)">
+   <div class="seg wrap" id="itone"><button data-v="" class="on">Tutto</button><button data-v="notizia">Notizia</button><button data-v="curiosità">Curiosità</button><button data-v="classifica">Classifica</button><button data-v="confronto">Confronto</button></div>
+   <div class="seg" id="idur"><button data-v="" class="on">Ogni durata</button><button data-v="15">15 s</button><button data-v="30">30 s</button><button data-v="45">45 s</button></div>
+   <div class="seg" id="ilang"><button data-v="" class="on">Tutte le carte</button><button data-v="en">Inglesi</button><button data-v="ja">Giapponesi</button></div>
+   <div class="ilist" id="ilist"><span class="note">Carico le idee di oggi…</span></div>
+   <button id="isurp">🎲 Sorpresa</button>
+   <div id="iinfo" class="hid">
+    <h2>Stile</h2>
+    <div class="seg wrap" id="istyle"><button data-v="studio" class="on">Studio</button><button data-v="poster">Poster</button><button data-v="slabwise">Slabwise</button><button data-v="retro">Retro</button><button data-v="notizia">Notizia</button></div>
+    <h2>Gancio</h2>
+    <div class="hooks" id="ihooks"></div>
+    <p class="note" id="iwarn"></p>
+    <button id="idl" class="pri">⬇ Scarica video</button>
+    <span class="note" id="idlmsg" role="status"></span>
+    <button id="icap">Copia didascalia</button> <button id="ivoice">Copia copione</button> <button id="iexit">Chiudi</button>
+   </div>
+  </div>
   <div class="imp">
    <label>Storie della settimana (D347)</label>
    <div class="slist" id="slist"></div>
@@ -598,7 +683,7 @@ function sPlay(i){clearTimeout(STM);if(!SCUR)return;SI=i;const box=$("#story");
  box.querySelectorAll(".sbar b").forEach((b,j)=>{b.style.transition="none";b.style.width=j<i?"100%":"0"});
  const d=SDUR[SCUR.scenes[i].t]||3.5,b=box.querySelectorAll(".sbar b")[i];void b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width="100%";
  STM=setTimeout(()=>sPlay((i+1)%SCUR.scenes.length),d*1000);}
-function sOpen(k){const st=REELS.stories[k];
+function sOpen(k){const st=REELS.stories[k];$("#st").className="";ICUR=null;
  if(st.check&&!confirm("Storia con un salto anomalo: va controllata a mano prima di pubblicarla. L'hai controllata?"))return;
  SCUR=st;document.body.classList.add("story");playing=false;
  $("#story").innerHTML=`<div class="sbar">${st.scenes.map(()=>"<i><b></b></i>").join("")}</div>`+st.scenes.map(sc=>`<div class="sx">${sScene(sc)}</div>`).join("");
@@ -615,6 +700,92 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.class
 vp.addEventListener("dblclick",()=>{if(document.body.classList.contains("rec")){document.body.classList.remove("rec");fit()}});
 function fit(){st.style.transform=`scale(${vp.clientWidth/1080})`}
 new ResizeObserver(fit).observe(vp);
+
+/* ===== spec 2026-12-reel-storie: the ideas of the day ===== */
+let IDEAS=null,ICUR=null,IHOOK=0,ISTYLE=(()=>{try{return localStorage.getItem("sw-style")||"studio"}catch(e){return "studio"}})();
+const IF={tone:"",dur:"",lang:""};
+Object.assign(SDUR,{hook:3.2,trio:5,countdown:8,timeline:8,gauge:4.2,cap:4,ladder:4.6});
+const FSCALE={studio:1,poster:.92,slabwise:.92,retro:.55,notizia:1.08};
+const IM=k=>REELIMG[k]||"";
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function rowH(it,top,d){return `<div class="row a d${d}" style="top:${top}px">${it.rank!=null?`<span class="rk">${it.rank}</span>`:""}${it.card&&IM(it.card)?`<img src="${IM(it.card)}" alt="">`:""}<span class="nm${String(it.label||"").length>18?" long":""}">${sesc(it.label||it.set||"")}${it.sub?`<small>${sesc(it.sub)}</small>`:""}</span><span class="vl up">${sesc(it.value||"")}</span></div>`}
+function iScene(sc){
+ if(sc.t==="hook") return `<div class="ctr a big" style="top:640px;font-size:${sc.text.length>70?76:sc.text.length>45?92:116}px">${sesc(sc.text)}</div>`;
+ if(sc.t==="trio"){const it=sc.items||[];const big=it[0];
+  return (big&&IM(big.card)?`<img class="cimg a" src="${IM(big.card)}" style="left:290px;top:260px;width:500px;height:698px">`:"")+
+   it.map((x,i)=>rowH(x,1010+i*160,Math.min(4,i+1))).join("");}
+ if(sc.t==="countdown"){const it=sc.items||[],n=it.length,h=n>6?128:150;
+  return it.map((x,i)=>rowH(x,260+i*(h+12),Math.min(4,1+Math.floor(i*4/n)))).join("");}
+ if(sc.t==="timeline"){const it=sc.items||[];
+  return it.map((x,i)=>rowH({rank:x.year,card:x.card,label:x.label,sub:x.set,value:x.value},260+i*172,Math.min(4,1+Math.floor(i*4/it.length)))).join("");}
+ if(sc.t==="gauge"){const v=Math.max(0,Math.min(1,+sc.value||0)),deg=Math.max(4,v*360);
+  return `<div class="ring a" style="background:conic-gradient(var(--arc,#4fe3a1) 0 ${deg}deg,rgba(128,128,128,.25) ${deg}deg 360deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)"></div>`+
+   `<div class="ctr a d1 big" style="top:600px;font-size:${sc.big.length>8?96:130}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:1040px;font-size:54px;font-weight:700">${sesc(sc.small||"")}</div>`;}
+ if(sc.t==="cap") return `<div class="ctr a mono" style="top:560px;font-size:40px">MARKET CAP</div><div class="ctr a d1 big up" style="top:660px;font-size:${sc.big.length>14?96:124}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:1000px;font-size:54px;font-weight:700">${sesc(sc.small||"")}</div>`;
+ if(sc.t==="ladder") return (IM(sc.card)?`<img class="cimg a" src="${IM(sc.card)}" style="left:330px;top:250px;width:420px;height:586px">`:"")+
+   (sc.items||[]).map((x,i)=>rowH({label:"PSA "+x.grade,value:x.value},900+i*170,Math.min(4,i+1))).join("");
+ return sScene(sc);
+}
+function scaled(html){const f=FSCALE[ISTYLE]||1;return f===1?html:html.replace(/font-size:(\d+)px/g,(m,n)=>`font-size:${n>=80?Math.round(n*f):n}px`)}
+function iRender(){if(!ICUR)return;
+ const scenes=[{t:"hook",text:ICUR.hooks[IHOOK]||ICUR.hooks[0]}].concat(ICUR.scenes);
+ SCUR={scenes,voice:ICUR.voice,check:ICUR.check};
+ $("#st").className="s-"+ISTYLE;
+ const bg=ISTYLE==="notizia"&&ICUR.cards[0]&&IM(ICUR.cards[0])?`<img src="${IM(ICUR.cards[0])}" alt="" style="left:-120px;top:120px;width:1320px;opacity:.3;z-index:-2">`:"";
+ $("#story").innerHTML=bg+`<div class="bgS"></div><div class="sbar">${scenes.map(()=>"<i><b></b></i>").join("")}</div>`+scenes.map(sc=>`<div class="sx">${scaled(iScene(sc))}</div>`).join("");
+ sPlay(0);}
+function iOpen(id){const x=IDEAS.ideas.find(i=>i.id===id);if(!x)return;
+ if(x.check&&!confirm("Idea con un salto anomalo: va controllata a mano prima di pubblicarla. L'hai controllata?"))return;
+ ICUR=x;IHOOK=0;document.body.classList.add("story");playing=false;
+ document.querySelectorAll("#ilist button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+ $("#iinfo").classList.remove("hid");$("#iwarn").textContent=x.check?"⚠ Da controllare a mano prima di pubblicare.":"";
+ $("#ihooks").innerHTML=x.hooks.map((h,i)=>`<button data-i="${i}" class="${i===0?"on":""}">${sesc(h)}</button>`).join("");
+ iRender();}
+function iList(){if(!IDEAS)return;
+ const q=norm($("#iq").value.trim()),seen=new Set(JSON.parse(localStorage.getItem("sw-done")||"[]"));
+ let xs=IDEAS.ideas.filter(i=>(!IF.tone||i.tone===IF.tone)&&(!IF.dur||String(i.dur)===IF.dur)&&(!IF.lang||i.lang===IF.lang)&&
+  (!q||q.split(/\s+/).every(w=>i.tags.some(t=>norm(t).includes(w))||norm(i.title).includes(w))));
+ xs=xs.filter(i=>!seen.has(i.id)).concat(xs.filter(i=>seen.has(i.id)));     // ideas already downloaded go last
+ const out=[],per={};for(const i of xs){if((per[i.format]||0)>=2&&xs.length>20)continue;per[i.format]=(per[i.format]||0)+1;out.push(i);if(out.length>=10)break}
+ $("#ilist").innerHTML=out.length?out.map(i=>`<button data-id="${sesc(i.id)}">${i.check?'<span class="chk">⚠ </span>':""}${sesc(i.hooks[0])}<small>${sesc(i.format_name)} · ${i.dur} s${seen.has(i.id)?" · già scaricata":""}</small></button>`).join(""):
+  `<span class="note">Nessuna idea per questa ricerca: prova un Pokémon, un set o un'era.</span>`;
+ return out;}
+fetch("/studio-img/ideas.json").then(r=>r.ok?r.json():null).then(d=>{IDEAS=d;
+ if(!d){$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`;return}
+ for(const[k,v]of Object.entries(d.pics||{}))if(v.img&&!REELIMG[k])REELIMG[k]=v.img;
+ REELS.asof=REELS.asof||d.asof;iList();}).catch(()=>{$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`});
+$("#iq").addEventListener("input",iList);
+[["#itone","tone"],["#idur","dur"],["#ilang","lang"]].forEach(([sel,k])=>$(sel).onclick=e=>{const b=e.target.closest("button");if(!b)return;IF[k]=b.dataset.v;
+ $(sel).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iList()});
+$("#ilist").onclick=e=>{const b=e.target.closest("button");if(b)iOpen(b.dataset.id)};
+$("#isurp").onclick=()=>{const xs=iList()||[];if(xs.length)iOpen(xs[Math.floor(Math.random()*xs.length)].id)};
+$("#ihooks").onclick=e=>{const b=e.target.closest("button");if(!b)return;IHOOK=+b.dataset.i;$("#ihooks").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iRender()};
+$("#istyle").onclick=e=>{const b=e.target.closest("button");if(!b)return;ISTYLE=b.dataset.v;try{localStorage.setItem("sw-style",ISTYLE)}catch(_){}
+ $("#istyle").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iRender()};
+document.querySelectorAll("#istyle button").forEach(x=>x.classList.toggle("on",x.dataset.v===ISTYLE));
+$("#icap").onclick=()=>{if(ICUR&&navigator.clipboard)navigator.clipboard.writeText(ICUR.caption.replace(ICUR.hooks[0],ICUR.hooks[IHOOK]));$("#icap").textContent="Copiata ✓";setTimeout(()=>$("#icap").textContent="Copia didascalia",1500)};
+$("#ivoice").onclick=()=>{if(ICUR&&navigator.clipboard)navigator.clipboard.writeText(ICUR.voice.replace(ICUR.hooks[0],ICUR.hooks[IHOOK]));$("#ivoice").textContent="Copiato ✓";setTimeout(()=>$("#ivoice").textContent="Copia copione",1500)};
+$("#iexit").onclick=()=>{ICUR=null;$("#st").className="";$("#iinfo").classList.add("hid");document.querySelectorAll("#ilist button").forEach(b=>b.classList.remove("on"));sExit()};
+/* "Scarica video": Chrome on a computer records this tab cut to the reel (Region Capture), the whole reel once */
+$("#idl").onclick=async()=>{const msg=$("#idlmsg");
+ if(!ICUR){msg.textContent="Scegli prima un'idea.";return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder){msg.textContent="Qui non si può: su telefono usa la registrazione dello schermo con «● Registra».";return}
+ let stream;
+ try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false,preferCurrentTab:true,selfBrowserSurface:"include"})}catch(e){msg.textContent="Registrazione annullata.";return}
+ const tr=stream.getVideoTracks()[0];
+ document.body.classList.add("rec");fit();await new Promise(r=>setTimeout(r,500));
+ try{if(window.CropTarget&&tr.cropTo)await tr.cropTo(await CropTarget.fromElement($("#vp")))}catch(e){}
+ const type=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+ const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];
+ rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ const total=SCUR.scenes.reduce((a,sc)=>a+(SDUR[sc.t]||3.5),0);
+ rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());document.body.classList.remove("rec");fit();
+  const blob=new Blob(chunks,{type}),a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`slabwise-${ICUR.id.replace(/[^a-z0-9]+/gi,"-")}.${type.includes("mp4")?"mp4":"webm"}`;a.click();
+  try{const d=new Set(JSON.parse(localStorage.getItem("sw-done")||"[]"));d.add(ICUR.id);localStorage.setItem("sw-done",JSON.stringify([...d]))}catch(_){}
+  msg.textContent=`Video scaricato (${Math.round(total)} s).`+(type.includes("webm")?" È in formato WebM: Instagram e TikTok lo accettano dal computer.":"");iList()};
+ clearTimeout(STM);sPlay(0);rec.start(500);msg.textContent=`Registro ${Math.round(total)} secondi…`;
+ setTimeout(()=>{clearTimeout(STM);rec.stop()},total*1000+400);};
 
 /* ---------- form ---------- */
 function syncForm(){
