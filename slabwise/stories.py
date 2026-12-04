@@ -317,7 +317,13 @@ def week_stories(cards, psa10_share, pop_history, rate, asof):
     1 Dec 2026: cards with a grade in doubt (doubtful) are left out of every story (H7)."""
     held = {c["id"] for c in cards if doubtful(c)}
     cards = [c for c in cards if c["id"] not in held]
-    allc = twin_gap(cards, rate) + era_share(psa10_share) + supply_price(cards, pop_history, rate, asof) + \
+    eras = era_share(psa10_share)
+    for st in eras:                       # 4 Dec 2026 (Oscar: every reel shows cards): the era's most valuable PSA 10 as its face
+        face = max((c for c in cards if c.get("series") == st.get("era") and c.get("lang") == "en" and (c.get("img") or c.get("thumb"))
+                    and _ok(_g(c), 3)), key=lambda c: _g(c)["value"], default=None)
+        if face:
+            st["cards"] = [face["id"]]
+    allc = twin_gap(cards, rate) + [st for st in eras if st["cards"]] + supply_price(cards, pop_history, rate, asof) + \
         jumps(cards, rate, asof) + new_highs(cards, rate, asof)
     allc.sort(key=lambda s: -s["score"])
     out, per, used = [], {}, set()

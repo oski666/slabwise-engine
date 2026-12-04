@@ -35,12 +35,23 @@ try:
     r = json.load(open(os.path.join(data, "real.json")))
     reels = (r.get("pulse") or {}).get("reels") or []
     by = {c["id"]: c for c in r["cards"]}
+
+    def _v10(c):
+        g = next((g for g in c["grades"] if g["grade"] == 10), None)
+        return g["value"] if g and g.get("value") and g.get("sales_all") and not g.get("off") and not g.get("alert") else 0
+    for st in reels:                    # a story with no card of its own (the PSA 10 share of an era) shows the era's top PSA 10
+        if not st.get("cards") and st.get("era"):
+            face = max((c for c in r["cards"] if c.get("series") == st["era"] and c.get("lang") == "en" and c.get("img")), key=_v10, default=None)
+            if face and _v10(face):
+                st["cards"] = [face["id"]]
     for st in reels:
         for sc in st.get("scenes", []):
-            for k in [x.get("card") for x in [sc.get("a") or {}, sc.get("b") or {}] + list(sc.get("items") or [])]:
+            for k in [x.get("card") for x in [sc, sc.get("a") or {}, sc.get("b") or {}] + list(sc.get("items") or [])] + list(st.get("cards") or []):
                 if k and k in by and by[k].get("img"):
-                    im = by[k]["img"]
-                    reel_img[k] = im if im.startswith(("http", "data:", "/")) else "/" + im
+                    im = by[k]["img"]           # 4 Dec 2026: the site's own image file, as prototype/v7/build.py --split writes it
+                    fid = k.replace(":", "_").replace("/", "_")
+                    ext = im[11:im.index(";")] if im.startswith("data:image/") else im.rsplit(".", 1)[1] if im.startswith(("file:", "img/")) else None
+                    reel_img[k] = f"/img/{fid}.{ext}" if ext else im
     reels = dict(asof=r.get("asof"), eur_date=r.get("eur_rate_date"), stories=reels)
 except (OSError, KeyError, ValueError):
     reels = dict(stories=[])
@@ -68,6 +79,19 @@ try:
                     pics[k]["name"] = c["name"] + (" giapponese" if c.get("lang") == "ja" else "")
                     pics[k]["set"] = c.get("set")
         ideas["pics"] = pics
+        # Oscar, 4 Dec 2026: every reel shows its cards. An idea with a card that has no picture is dropped here.
+        from_engine = len(ideas["ideas"])
+
+        def _shown(i):
+            out = set(i["cards"])
+            for sc in i["scenes"]:
+                for x in [sc] + list(sc.get("items") or []) + [sc.get("a") or {}, sc.get("b") or {}]:
+                    if isinstance(x, dict) and x.get("card"):
+                        out.add(x["card"])
+            return out
+        ideas["ideas"] = [i for i in ideas["ideas"] if _shown(i) and all((pics.get(k) or {}).get("img") for k in _shown(i))]
+        ideas["n"] = len(ideas["ideas"])
+        print(f"idee senza immagini tolte: {from_engine - ideas['n']}")
 except Exception as e:                      # the ideas never stop the studio's build
     print("idee per i reel non lette:", e)
     ideas = None

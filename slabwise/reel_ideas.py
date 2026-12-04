@@ -66,7 +66,7 @@ def share10(c):
 
 def priced(c, grade, held):
     """The grade's Slabprice as the reels may show it, or None."""
-    if c["id"] in held:
+    if c["id"] in held or not (c.get("img") or c.get("thumb")):    # a card with no picture never enters a reel
         return None
     g = S._g(c, grade)
     if not g or not g.get("value") or not g.get("sales_all") or g.get("off") or g.get("stale") or g.get("alert"):
@@ -376,7 +376,7 @@ def hardest_ideas(cards, held, rate):
     groups = {}
     for c in cards:
         s = share10(c)
-        if s is None or (c.get("psa_total") or 0) < MIN_PSA_HARD or c["id"] in held:
+        if s is None or (c.get("psa_total") or 0) < MIN_PSA_HARD or c["id"] in held or not (c.get("img") or c.get("thumb")):
             continue
         lang = "giapponesi" if c.get("lang") == "ja" else "inglesi" if c.get("lang") == "en" else None
         if not lang:
@@ -504,9 +504,20 @@ def hidden_gem_ideas(cards, held, rate):
 
 
 def duel_ideas(cards, caps, held, rate):
+    by = {c["id"]: c for c in cards}
+
+    def face(p):                                  # the Pokémon's heaviest slab with a picture and a price
+        for t in p.get("top3") or []:
+            c = by.get(t["id"])
+            if c and priced(c, t["grade"], held):
+                return c
+        return None
     out = []
     ranked = sorted((caps or {}).items(), key=lambda x: x[1]["rank"])[:20]
     for (a, pa), (b, pb) in zip(ranked, ranked[1:]):
+        ca, cb = face(pa), face(pb)
+        if not (ca and cb):
+            continue
         ta, tb = eur(pa["usd"], rate), eur(pb["usd"], rate)
         gap = pa["usd"] / pb["usd"]
         close = f"Chi è il numero {pa['rank']} tra un anno?"
@@ -514,12 +525,13 @@ def duel_ideas(cards, caps, held, rate):
                          [f"{a} contro {b}: chi vale di più in slab PSA?",
                           f"N.{pa['rank']} e n.{pb['rank']} per Market Cap: {a} e {b}.",
                           f"Tra {a} e {b} ci sono {eur(pa['usd'] - pb['usd'], rate)} di differenza."],
-                         [dict(t="statement", big=f"{a} contro {b}", small="Market Cap delle slab PSA"),
-                          dict(t="bars", title="Market Cap", items=[dict(label=a, value=round(pa["usd"] * rate), text=ta),
-                                                                   dict(label=b, value=round(pb["usd"] * rate), text=tb)]),
-                          dict(t="statement", big=f"{pa['cards']} contro {pb['cards']}", small="carte nel catalogo"),
-                          dict(t="question", text=close)],
-                         [], [], 3 - math.log(gap) - math.log10(pa["rank"]), [a, b, "pokemon"], "mix",
+                         [dict(t="vs", a=dict(card=ca["id"], label=a, sub=f"n.{pa['rank']}", value=ta),
+                               b=dict(card=cb["id"], label=b, sub=f"n.{pb['rank']}", value=tb), tag="Market Cap delle slab PSA"),
+                          dict(t="bars", title="Market Cap", items=[dict(label=a, value=round(pa["usd"] * rate), text=ta, card=ca["id"]),
+                                                                   dict(label=b, value=round(pb["usd"] * rate), text=tb, card=cb["id"])]),
+                          dict(t="statement", big=f"{pa['cards']} contro {pb['cards']}", small="carte nel catalogo", card=ca["id"]),
+                          dict(t="question", text=close, card=cb["id"])],
+                         [ca["id"], cb["id"]], [], 3 - math.log(gap) - math.log10(pa["rank"]), [a, b, "pokemon"], "mix",
                          f"{a}: {ta}, {pa['cards']} carte. {b}: {tb}, {pb['cards']} carte.", close))
     return out
 
@@ -542,8 +554,7 @@ def story_ideas(cards, psa10_share, pop_history, rate, asof):
     tags = lambda st: [t for k in st["cards"] if k in by for t in _card_tags(by[k])]
     for st in S.twin_gap(cards, rate):
         out.append(_from_story(st, "duel", "twin:" + ":".join(st["cards"]), tags(st) + ["giapponese", "inglese"]))
-    for st in S.era_share(psa10_share or {}):
-        out.append(_from_story(st, "psa_share", "era", ["psa 10", "gem rate"] + list((psa10_share or {}).get("eras", {}))))
+    # the PSA 10 share by era is told era by era by psa_share_ideas, each with the era's card
     for st in S.supply_price(cards, pop_history or {}, rate, asof):
         out.append(_from_story(st, "supply", ":".join(st["cards"]), tags(st) + ["popolazione"]))
     for st in S.jumps(cards, rate, asof) + S.new_highs(cards, rate, asof):
@@ -553,16 +564,22 @@ def story_ideas(cards, psa10_share, pop_history, rate, asof):
         i["prices"] = [[k, g["grade"], eur(g["value"], rate)] for k in i["cards"] if k in by
                        for g in by[k]["grades"] if g.get("value") and eur(g["value"], rate) in text]
     # a story showing a price in Allerta prezzo (D349) stays out, like every other idea
-    return [i for i in out if not any(S._g(by[k], gr).get("alert") or S._g(by[k], gr).get("off") for k, gr, _ in i["prices"])]
+    return [i for i in out if not any(S._g(by[k], gr).get("alert") or S._g(by[k], gr).get("off") for k, gr, _ in i["prices"])
+            and all(by.get(k, {}).get("img") or by.get(k, {}).get("thumb") for k in i["cards"])]
 
 
-def psa_share_ideas(psa10_share):
-    """One idea per era (the weekly story keeps only the era that lost the most)."""
+def psa_share_ideas(psa10_share, cards=(), held=()):
+    """One idea per era (the weekly story keeps only the era that lost the most); the era's most valuable PSA 10 as its face."""
     eras = (psa10_share or {}).get("eras") or {}
     out = []
     for e, v in eras.items():
         if not v.get("now") or not v.get("y1"):
             continue
+        tops = sorted(((g["value"], c) for c in cards if c.get("series") == e and c.get("lang") == "en"
+                       for g in [priced(c, 10, held)] if g), key=lambda x: -x[0])
+        if not tops:
+            continue
+        face = tops[0][1]["id"]
         ch = v["now"] / v["y1"] - 1
         more = ch > 0
         one = max(1, round(1 / v["now"]))
@@ -572,9 +589,9 @@ def psa_share_ideas(psa10_share):
                          [f"Era {e}: oggi PSA dà 10 a 1 carta su {one}.",
                           f"Un anno fa {art(p1(v['y1']))}, oggi {art(p1(v['now']))}: PSA è {'più generoso' if more else 'più severo'} sull'era {e}.",
                           f"Quante carte dell'era {e} prendono 10 oggi?"],
-                         [dict(t="gauge", big=f"1 su {one}", value=v["now"], small=f"prende PSA 10 oggi · era {e}"),
-                          dict(t="bars", title=f"Quota di PSA 10 · {e}", items=items), dict(t="question", text=close)],
-                         [], [], abs(math.log(v["now"] / v["y1"])) * 3 + 1, [e, "era", "psa 10", "gem rate"], "mix",
+                         [dict(t="gauge", big=f"1 su {one}", value=v["now"], small=f"prende PSA 10 oggi · era {e}", card=face),
+                          dict(t="bars", title=f"Quota di PSA 10 · {e}", items=items, card=face), dict(t="question", text=close, card=face)],
+                         [face], [], abs(math.log(v["now"] / v["y1"])) * 3 + 1, [e, "era", "psa 10", "gem rate"], "mix",
                          f"Era {e}: tra gli slab PSA nuovi degli ultimi sei mesi {art(p1(v['now']))} è PSA 10; un anno prima {art(p1(v['y1']))}"
                          + (f", all'inizio {art(p1(v['start']))}." if v.get("start") else "."), close))
     return out
@@ -593,7 +610,7 @@ def daily_ideas(cards, psa10_share=None, pop_history=None, pokemon_cap=None, set
     ideas = (set_ideas(groups, set_dates or {}, rate) + era_ideas(groups, set_dates or {}, rate) + top10_ideas(cards, bad, rate)
              + pokemon_ideas(cards, pokemon_cap, bad, rate) + set_concentration(groups, rate) + gem_ideas(cards, bad, rate)
              + hardest_ideas(cards, bad, rate) + grade_jump_ideas(cards, bad, rate) + worth_ideas(cards, bad, rate)
-             + hidden_gem_ideas(cards, bad, rate) + duel_ideas(cards, pokemon_cap, bad, rate) + psa_share_ideas(psa10_share))
+             + hidden_gem_ideas(cards, bad, rate) + duel_ideas(cards, pokemon_cap, bad, rate) + psa_share_ideas(psa10_share, cards, bad))
     try:
         ideas += story_ideas([c for c in cards if c["id"] not in bad], psa10_share, pop_history, rate, asof)
     except Exception as e:                       # a story that fails does not stop the catalogue
@@ -616,6 +633,16 @@ def daily_ideas(cards, psa10_share=None, pop_history=None, pokemon_cap=None, set
     out.sort(key=lambda i: (rank[i["id"]], -FORMAT_WEIGHT[i["format"]]))
     return dict(asof=str(asof), rate=rate, n=len(out), formats={k: dict(name=v[0], tone=v[1], analysis=v[2]) for k, v in FORMATS.items()},
                 ideas=out)
+
+
+def scene_cards(idea):
+    """Every card an idea shows, in its list and in its scenes."""
+    out = set(idea["cards"])
+    for sc in idea["scenes"]:
+        for x in [sc] + list(sc.get("items") or []) + [sc.get("a") or {}, sc.get("b") or {}]:
+            if isinstance(x, dict) and x.get("card"):
+                out.add(x["card"])
+    return out
 
 
 def price_mismatches(catalogue, cards):

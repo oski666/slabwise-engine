@@ -14,7 +14,7 @@ def _g(grade, value, pop, sales90=12, **kw):
 
 def _card(i, set_id="base1", set_name="Base Set", value=1000.0, pop10=100, total=1000, lang="en", pokemon=None, series="Vintage"):
     pre = "ja:" if lang == "ja" else ""
-    return dict(id=f"{pre}{set_id}-{i}", name=f"Carta {i}", set=set_name, series=series, lang=lang, tot=102, pokemon=pokemon,
+    return dict(id=f"{pre}{set_id}-{i}", name=f"Carta {i}", img=f"img/{set_id}-{i}.webp", set=set_name, series=series, lang=lang, tot=102, pokemon=pokemon,
                 psa_total=total, grades=[_g(10, value, pop10), _g(9, value / 4, pop10 * 5), _g(8, value / 8, pop10 * 6)])
 
 
@@ -107,3 +107,14 @@ def test_era_timeline_in_date_order():
     for e in eras:
         tl = next(s for s in e["scenes"] if s["t"] == "timeline")["items"]
         assert [x["date"] for x in tl] == sorted(x["date"] for x in tl)
+
+
+def test_every_reel_shows_cards_with_pictures():
+    cs = _cards()
+    cs[3].pop("img")                                   # a card with no picture never enters a reel
+    cat = R.daily_ideas(cs, None, {}, None, DATES, RATE)
+    pics = {c["id"] for c in cs if c.get("img")}
+    for i in cat["ideas"]:
+        shown = R.scene_cards(i)
+        assert shown, i["id"]
+        assert shown <= pics, (i["id"], shown - pics)

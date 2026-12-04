@@ -668,7 +668,7 @@ function sScene(sc){
   return im(sc.a.card).replace("LEFT","left:90px")+im(sc.b.card).replace("LEFT","left:570px").replace("cimg a","cimg a d2")+
   `<div class="a d1" style="left:90px;width:420px;top:960px;text-align:center;font-size:42px;font-weight:800">${sesc(sc.a.label)}<br><span class="mono" style="font-size:28px">${sesc(sc.a.sub)}</span></div>`+
   `<div class="a d2" style="left:570px;width:420px;top:960px;text-align:center;font-size:42px;font-weight:800">${sesc(sc.b.label)}<br><span class="mono" style="font-size:28px">${sesc(sc.b.sub)}</span></div>`+
-  `<div class="a d3 big up" style="left:60px;width:480px;top:1150px;text-align:center;font-size:96px">${sesc(sc.a.value)}</div><div class="a d4 big ac" style="left:540px;width:480px;top:1150px;text-align:center;font-size:96px">${sesc(sc.b.value)}</div>`+
+  `<div class="a d3 big up" style="left:60px;width:480px;top:1150px;text-align:center;font-size:${sc.a.value.length>12?56:sc.a.value.length>9?72:96}px">${sesc(sc.a.value)}</div><div class="a d4 big ac" style="left:540px;width:480px;top:1150px;text-align:center;font-size:${sc.b.value.length>12?56:sc.b.value.length>9?72:96}px">${sesc(sc.b.value)}</div>`+
   (sc.tag?`<div class="ctr a d4" style="top:1420px"><span class="tag">${sesc(sc.tag)}</span></div>`:"");}
  if(sc.t==="bars"){const mx=Math.max(...sc.items.map(x=>x.value))||1,n=sc.items.length,w=n>2?240:300,gap=(940-n*w)/(n+1);
   return `<div class="ctr a mono" style="top:300px;font-size:40px">${sesc(sc.title.toUpperCase())}</div>`+sc.items.map((x,i)=>{const h=Math.max(30,900*x.value/mx),l=70+gap+(w+gap)*i,col=["#4fe3a1","#9d8cff","#ff6b81"][i%3];
@@ -693,7 +693,7 @@ function sOpen(k){const st=REELS.stories[k];ICUR=null;SK=k;
  $("#sinfo").classList.remove("hid");$("#swarn").textContent=st.check?"⚠ Da controllare a mano prima di pubblicarla.":"";
  $("#svoice").textContent=st.voice;sPlay(0);}
 function sDraw(){const st=REELS.stories[SK];$("#st").className="s-"+ISTYLE;
- $("#story").innerHTML=`<div class="bgS"></div><div class="sbar">${st.scenes.map(()=>"<i><b></b></i>").join("")}</div>`+st.scenes.map(sc=>`<div class="sx">${scaled(iScene(sc))}</div>`).join("");}
+ $("#story").innerHTML=`<div class="bgS"></div><div class="sbar">${st.scenes.map(()=>"<i><b></b></i>").join("")}</div>`+st.scenes.map(sc=>`<div class="sx">${scaled(iScene(sc,(st.cards||[])[0]))}</div>`).join("");}
 function sExit(){clearTimeout(STM);SCUR=null;SK=null;$("#st").className="";document.body.classList.remove("story");$("#sinfo").classList.add("hid");document.querySelectorAll("#slist button").forEach(b=>b.classList.remove("on"));playing=true;t0=performance.now();}
 $("#slist").innerHTML=(REELS.stories||[]).length?REELS.stories.map((s,i)=>`<button>${s.check?'<span class="chk">⚠ </span>':""}${sesc(s.title)} · ${sesc(s.hook.slice(0,70))}${s.hook.length>70?"…":""}</button>`).join(""):'<span class="note">Nessuna storia questa settimana.</span>';
 document.querySelectorAll("#slist button").forEach((b,i)=>b.onclick=()=>sOpen(i));
@@ -712,21 +712,36 @@ Object.assign(SDUR,{hook:3.2,trio:5,countdown:8,timeline:8,gauge:4.2,cap:4,ladde
 const FSCALE={studio:1,poster:.92,slabwise:.92,retro:.55,notizia:1.08};
 const IM=k=>REELIMG[k]||"";
 const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-function rowH(it,top,d){return `<div class="row a d${d}" style="top:${top}px">${it.rank!=null?`<span class="rk">${it.rank}</span>`:""}${it.card&&IM(it.card)?`<img src="${IM(it.card)}" alt="">`:""}<span class="nm${String(it.label||"").length>18?" long":""}">${sesc(it.label||it.set||"")}${it.sub?`<small>${sesc(it.sub)}</small>`:""}</span><span class="vl up">${sesc(it.value||"")}</span></div>`}
-function iScene(sc){
- if(sc.t==="hook") return `<div class="ctr a big" style="top:640px;font-size:${sc.text.length>70?76:sc.text.length>45?92:116}px">${sesc(sc.text)}</div>`;
+function rowH(it,top,d){return `<div class="row a d${d}" style="top:${top}px">${it.rank!=null?`<span class="rk">${it.rank}</span>`:""}${it.card&&IM(it.card)?`<img src="${IM(it.card)}" alt="" onerror="this.style.visibility='hidden'">`:""}<span class="nm${String(it.label||"").length>18?" long":""}">${sesc(it.label||it.set||"")}${it.sub?`<small>${sesc(it.sub)}</small>`:""}</span><span class="vl up">${sesc(it.value||"")}</span></div>`}
+/* spec: every scene about a card shows the card; scenes with only words show the reel's main card (Oscar, 4 Dec:
+   "ogni reel abbia immagini delle carte, e le mostri correttamente SEMPRE nelle sequenze in cui sono inserite") */
+const CI=(k,css,cls="a")=>IM(k)?`<img class="cimg ${cls}" src="${IM(k)}" alt="" onerror="this.style.visibility='hidden'" style="${css}">`:"";
+function iScene(sc,main){
+ const k=sc.card||main;
+ if(sc.t==="hook") return CI(k,"left:290px;top:250px;width:500px;height:698px")+`<div class="ctr a d1 big" style="top:1010px;font-size:${sc.text.length>70?70:sc.text.length>45?84:104}px">${sesc(sc.text)}</div>`;
+ if(sc.t==="statement"&&IM(k)) return CI(k,"left:340px;top:240px;width:400px;height:558px")+`<div class="ctr a d1 big" style="top:860px;font-size:${sc.big.length>22?84:sc.big.length>14?104:136}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:1240px;font-size:52px;font-weight:700">${sesc(sc.small||"")}</div>`;
+ if(sc.t==="question"&&IM(k)) return CI(k,"left:390px;top:260px;width:300px;height:419px")+`<div class="ctr a d1 big" style="top:820px;font-size:100px">${sesc(sc.text)}</div><div class="ctr a d3" style="top:1320px"><span class="tag">💬 Scrivilo sotto</span></div><div class="ctr a d4 mono" style="top:1700px;font-size:28px">valori Slabwise al ${sesc(REELS.asof||"")} · vendite reali · euro al cambio del ${sesc(REELS.eur_date||"")}</div>`;
+ if(sc.t==="bars"){const its=sc.items||[],withCards=its.some(x=>x.card&&IM(x.card));
+  if(withCards||IM(k)){const mx=Math.max(...its.map(x=>x.value))||1,n=its.length,w=n>2?240:300,gap=(940-n*w)/(n+1);
+   return (withCards?"":CI(k,"left:420px;top:230px;width:240px;height:335px"))+`<div class="ctr a mono" style="top:${withCards?240:600}px;font-size:40px">${sesc((sc.title||"").toUpperCase())}</div>`+its.map((x,i)=>{const h=Math.max(30,(withCards?560:620)*x.value/mx),l=70+gap+(w+gap)*i,col=["#4fe3a1","#9d8cff","#ff6b81"][i%3];
+    return (x.card?CI(x.card,`left:${l+w/2-110}px;top:320px;width:220px;height:307px`,`a d${Math.min(4,i+1)}`):"")+`<div class="hb" style="left:${l}px;top:${1500-h}px;width:${w}px;height:${h}px;background:${col};transition-delay:${.2+.4*i}s"></div><div class="a d${Math.min(4,i+2)}" style="left:${l-50}px;width:${w+100}px;top:1530px;text-align:center;font-size:40px;font-weight:800">${sesc(x.label)}<br><span class="big" style="position:relative;font-size:58px">${sesc(x.text||"")}</span></div>`}).join("");}}
+ if(sc.t==="beforeafter"&&(sc.items||[]).length>1) return sc.items.map((it,i)=>{const y=200+i*840;
+   return CI(it.card,`left:90px;top:${y}px;width:300px;height:419px`,`a d${i?2:1}`)+`<div class="a d${i?2:1}" style="left:430px;right:70px;top:${y+10}px;font-size:50px;font-weight:800">${sesc(it.label)}</div>`+
+   `<div class="a d${i?3:2}" style="left:430px;width:260px;top:${y+170}px"><div class="mono" style="position:relative;font-size:28px">${sesc(it.a.label.toUpperCase())}</div><div class="big" style="position:relative;font-size:${it.a.val.length>8?66:84}px">${sesc(it.a.val)}</div></div>`+
+   `<div class="a d${i?4:3}" style="left:710px;width:300px;top:${y+170}px"><div class="mono" style="position:relative;font-size:28px">${sesc(it.b.label.toUpperCase())}</div><div class="big ${/^[−-]/.test(it.b.val)?"dn":"up"}" style="position:relative;font-size:${it.b.val.length>8?66:84}px">${sesc(it.b.val)}</div></div>`}).join("");
  if(sc.t==="trio"){const it=sc.items||[];const big=it[0];
-  return (big&&IM(big.card)?`<img class="cimg a" src="${IM(big.card)}" style="left:290px;top:260px;width:500px;height:698px">`:"")+
+  return (big?CI(big.card,"left:290px;top:260px;width:500px;height:698px"):"")+
    it.map((x,i)=>rowH(x,1010+i*160,Math.min(4,i+1))).join("");}
  if(sc.t==="countdown"){const it=sc.items||[],n=it.length,h=n>6?128:150;
   return it.map((x,i)=>rowH(x,260+i*(h+12),Math.min(4,1+Math.floor(i*4/n)))).join("");}
  if(sc.t==="timeline"){const it=sc.items||[];
   return it.map((x,i)=>rowH({rank:x.year,card:x.card,label:x.label,sub:x.set,value:x.value},260+i*172,Math.min(4,1+Math.floor(i*4/it.length)))).join("");}
- if(sc.t==="gauge"){const v=Math.max(0,Math.min(1,+sc.value||0)),deg=Math.max(4,v*360);
-  return `<div class="ring a" style="background:conic-gradient(var(--arc,#4fe3a1) 0 ${deg}deg,rgba(128,128,128,.25) ${deg}deg 360deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)"></div>`+
-   `<div class="ctr a d1 big" style="top:600px;font-size:${sc.big.length>8?96:130}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:1040px;font-size:54px;font-weight:700">${sesc(sc.small||"")}</div>`;}
- if(sc.t==="cap") return `<div class="ctr a mono" style="top:560px;font-size:40px">MARKET CAP</div><div class="ctr a d1 big up" style="top:660px;font-size:${sc.big.length>14?96:124}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:1000px;font-size:54px;font-weight:700">${sesc(sc.small||"")}</div>`;
- if(sc.t==="ladder") return (IM(sc.card)?`<img class="cimg a" src="${IM(sc.card)}" style="left:330px;top:250px;width:420px;height:586px">`:"")+
+ if(sc.t==="gauge"){const v=Math.max(0,Math.min(1,+sc.value||0)),deg=Math.max(4,v*360),c=!!IM(k),ry=c?720:420;
+  return (c?CI(k,"left:390px;top:220px;width:300px;height:419px"):"")+`<div class="ring a" style="top:${ry}px;background:conic-gradient(var(--arc,#4fe3a1) 0 ${deg}deg,rgba(128,128,128,.25) ${deg}deg 360deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)"></div>`+
+   `<div class="ctr a d1 big" style="top:${ry+180}px;font-size:${sc.big.length>8?96:130}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:${ry+620}px;font-size:54px;font-weight:700">${sesc(sc.small||"")}</div>`;}
+ if(sc.t==="cap"){const c=!!IM(k),y=c?820:560;
+  return (c?CI(k,"left:340px;top:220px;width:400px;height:558px"):"")+`<div class="ctr a mono" style="top:${y}px;font-size:40px">MARKET CAP</div><div class="ctr a d1 big up" style="top:${y+100}px;font-size:${sc.big.length>14?96:124}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:${y+440}px;font-size:54px;font-weight:700">${sesc(sc.small||"")}</div>`;}
+ if(sc.t==="ladder") return CI(sc.card||k,"left:330px;top:250px;width:420px;height:586px")+
    (sc.items||[]).map((x,i)=>rowH({label:"PSA "+x.grade,value:x.value},900+i*170,Math.min(4,i+1))).join("");
  return sScene(sc);
 }
@@ -736,7 +751,7 @@ function iRender(){if(!ICUR)return;
  SCUR={scenes,voice:ICUR.voice,check:ICUR.check};
  $("#st").className="s-"+ISTYLE;
  const bg=ISTYLE==="notizia"&&ICUR.cards[0]&&IM(ICUR.cards[0])?`<img src="${IM(ICUR.cards[0])}" alt="" style="left:-120px;top:120px;width:1320px;opacity:.3;z-index:-2">`:"";
- $("#story").innerHTML=bg+`<div class="bgS"></div><div class="sbar">${scenes.map(()=>"<i><b></b></i>").join("")}</div>`+scenes.map(sc=>`<div class="sx">${scaled(iScene(sc))}</div>`).join("");
+ $("#story").innerHTML=bg+`<div class="bgS"></div><div class="sbar">${scenes.map(()=>"<i><b></b></i>").join("")}</div>`+scenes.map(sc=>`<div class="sx">${scaled(iScene(sc,ICUR.cards[0]))}</div>`).join("");
  sPlay(0);}
 function iOpen(id){const x=IDEAS.ideas.find(i=>i.id===id);if(!x)return;
  if(x.check&&!confirm("Idea con un salto anomalo: va controllata a mano prima di pubblicarla. L'hai controllata?"))return;
