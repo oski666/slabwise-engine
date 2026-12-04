@@ -30,12 +30,13 @@ Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e gi
 - Lo stile è separato dal formato: ogni formato si può montare in ogni stile. Uno stile è un pacchetto di font, colori, sfondi, effetti sul testo e transizioni.
 - Gli stili li approva Oscar (sono il marchio); i creator scelgono tra gli stili approvati nello studio, come scelgono il formato.
 - Font solo con licenza libera per uso commerciale (Google Fonts, licenza OFL), caricati dal sito; nessun font di terzi copiato.
-- Per la beta quattro stili (Oscar, 4/12: "lo stile dei reel che abbiamo tuttora in reel studio va tenuto"; poi "teniamo anche poster e slabwise... bello il retro pixel"):
+- Per la beta cinque stili (Oscar, 4/12: "lo stile dei reel che abbiamo tuttora in reel studio va tenuto"; poi "teniamo anche poster e slabwise... bello il retro pixel"):
   - **Studio**: quello di oggi del Reel Studio (scuro, retino, bagliore, slab in vetro; Inter Tight, Unbounded, JetBrains Mono).
   - **Poster**: ispirato al video visto (raggi e retini, scritte spesse con contorno e ombra, prezzo enorme, linea del tempo in alto, colori pieni); nostro, non una copia.
   - **Slabwise**: come il sito (riquadro a fumetto con retino e tinta blu, titolo adesivo giallo con contorno blu inclinato, due nastri di prezzi incrociati, righe con ombra piena, marchio slab/wise; Luckiest Guy, Anton, DM Serif Display, Bricolage Grotesque).
   - **Retro Game Boy**: quattro verdi da console portatile, font a pixel (Press Start 2P), riquadri di testo a doppio bordo con ▼, voto PSA come livello (:L10), barre di valore proporzionali; richiama i giochi dell'epoca senza copiarne grafica, font o personaggi.
-- Restano sulla tela come proposte non approvate: Notte, Catalogo d'asta (candidato per le idee con record d'asta), Notizia.
+  - **Notizia** (Oscar, 4/12: "notizia è super ok, quindi mettiamolo!"): foto della carta sullo sfondo, titolo enorme in Anton maiuscolo, etichetta rossa della sezione, prezzo giallo, striscia rossa in basso con il marchio; per salti, cadute e Allerta prezzo.
+- Restano sulla tela come proposte non approvate: Notte, Catalogo d'asta (candidato per le idee con record d'asta).
 - Anteprime: tela "Slabwise · Stili dei reel" (https://claude.ai/artifact/Cwyqi9hbSQTYmDArH1GM14).
 
 ## Decisioni da Oscar
@@ -43,6 +44,6 @@ Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e gi
 2. Prezzo grande: entrambi, come idee diverse: Slabprice e record d'asta con la data, solo vendite credute o confermate (D355).
 3. Valuta: solo euro.
 4. Per la beta le stesse idee per tutti i creator.
-5. Stili per la beta: Studio, Poster, Slabwise, Retro Game Boy (Oscar, 4/12; anteprime riviste di Slabwise e Retro da confermare).
+5. Stili per la beta: Studio, Poster, Slabwise, Retro Game Boy, Notizia (Oscar, 4/12; anteprime riviste di Slabwise e Retro da confermare).
 
 ## Verifica (a lavoro chiuso)
