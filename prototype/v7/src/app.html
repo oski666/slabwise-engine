@@ -2128,7 +2128,7 @@ function animateIn() {
       hits.push({href: "#c-" + c.id, img: c.thumb || c.img, title: esc(c.name), sub: `${esc(c.set)} · ${usdV(gradeOf(c, 10))} ${tx("in PSA 10", "in PSA 10")}`}));
     // spec 2026-12-ricerca-pokemon, A: after the cards, up to 3 Pokémon, sets and indices (no accents, lower case)
     const n = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if ((n.match(/\p{L}/gu) || []).length >= 2) {
+    if ((n.match(/\p{L}/gu) || []).length >= 2 || /^\d{2,4}$/.test(n)) {      // also a set named by a number, like 151
       const has = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(n);
       const group = (label, list) => list.slice(0, 3).forEach((x, i) => hits.push({...x, group: i === 0 ? label : ""}));
       group(tx("Pokémon", "Pokémon"), Object.entries(D.index_pokemon || {}).filter(([k]) => has(k)).map(([k, v]) => ({

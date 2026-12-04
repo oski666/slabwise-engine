@@ -8,7 +8,7 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 **A. Ricerca** (solo `prototype/v7/src/app.html`, blocco IIFE della ricerca in fondo, e le stringhe `search_ph`/`search_aria` di riga 85; al massimo qualche riga in `comic.css`)
 - Ctrl+K e ⌘K aprono la ricerca come `/`; non scattano se il fuoco è in un altro campo di testo (form contatti, `#reqq`).
 - Segnaposto: "Cerca carta, Pokémon, set o cert ( / )", in inglese "Search card, Pokémon, set or cert ( / )".
-- Prima restano cert e carte come oggi (massimo 7, stessa regola, stesso ordine). Poi, con almeno 2 lettere, al massimo 3 risultati per gruppo: **Pokémon** (chiavi di `D.index_pokemon`, link all'indice, sottotitolo con numero di carte e variazione a 30 giorni dell'indice), **Set** (valori di `c.set`, link `listHref("set", …)`, numero di carte), **Indici ed ere** (SlabDex, SlabJap, Cina se c'è, ere di `D.indexes`, set di `D.index_sets`, cercati per `ixName`). Confronto in minuscolo e senza accenti solo per i gruppi nuovi.
+- Prima restano cert e carte come oggi (massimo 7, stessa regola, stesso ordine). Poi, con almeno 2 lettere o con un numero di 2–4 cifre (un set come 151; dal 5 cifre in su è un cert), al massimo 3 risultati per gruppo: **Pokémon** (chiavi di `D.index_pokemon`, link all'indice, sottotitolo con numero di carte e variazione a 30 giorni dell'indice), **Set** (valori di `c.set`, link `listHref("set", …)`, numero di carte), **Indici ed ere** (SlabDex, SlabJap, Cina se c'è, ere di `D.indexes`, set di `D.index_sets`, cercati per `ixName`). Confronto in minuscolo e senza accenti solo per i gruppi nuovi.
 - I gruppi nuovi entrano nello stesso `hits` prima del controllo di Slabby: Slabby propone la richiesta solo se non c'è nessun risultato (`!hits.length`, come oggi). L'ultima riga resta il rimando a Richieste.
 - Frecce, Invio ed Esc come oggi; un titoletto di gruppo non cliccabile che non entra in `hits`.
 
@@ -30,12 +30,12 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 - C (Slab-Meter dei set), D (avvisi) ed E (link affiliati) non si fanno.
 
 ## Finito quando
-- [ ] "char" mostra le carte Charizard come oggi, poi "Charizard" tra i Pokémon con il link al suo indice.
-- [ ] Un numero di cert dà lo stesso risultato di oggi.
+- [x] "char" mostra le carte Charizard come oggi, poi "Charizard" tra i Pokémon con il link al suo indice.
+- [x] Un numero di cert dà lo stesso risultato di oggi.
 - [ ] "151" o il nome di un set del catalogo porta all'elenco del set con la capitalizzazione già mostrata oggi.
-- [ ] "slabdex" e "slabjap" portano ai loro indici.
-- [ ] Ctrl+K e ⌘K aprono la ricerca, ma non mentre si scrive nel form contatti o nella ricerca delle richieste.
-- [ ] Con un testo senza risultati Slabby propone ancora la richiesta.
+- [x] "slabdex" e "slabjap" portano ai loro indici.
+- [x] Ctrl+K e ⌘K aprono la ricerca, ma non mentre si scrive nel form contatti o nella ricerca delle richieste.
+- [x] Con un testo senza risultati Slabby propone ancora la richiesta.
 - [ ] Su `real.json` di produzione C12 = 0 e C1–C11 come prima.
 - [ ] Il primo Pokémon della classifica e la sua cifra coincidono con `pokemon_top` del RWND.
 - [ ] La cifra nell'elenco `#elenco-pokemon-<Nome>` coincide con quella in classifica.
@@ -49,3 +49,13 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 4. La colonna "Capitalizzazione" delle righe dell'elenco resta `capPSA` (regola leggermente diversa); la cifra in alto dell'elenco del Pokémon è quella della classifica.
 
 ## Verifica (a lavoro chiuso)
+
+### Lavoro A, sul sito pubblicato (4 dicembre 2026, 17:35–17:55 UTC; Sito del push delle 14:10 UTC finito con successo, home con "Cerca carta, Pokémon, set o cert ( / )"; browser di Claude, computer)
+1. "char": le 7 carte di prima (Charizard Base Set in testa), poi gruppo Pokémon con Charizard (137 carte, link `#indice-pk%3ACharizard`) e Charmander, poi gruppo Set con i tre mazzi Charizard. ✔
+2. Cert 10043512 (una copia di Charizard Base Set): una riga "Cert 10043512 · cerca la storia di questa copia", link `#cert-10043512`, come prima. ✔
+3. "Neo Genesis": carte del set, poi gruppo Set con "Neo Genesis · 32 carte nel catalogo" (`#elenco-set-Neo%20Genesis`). ✔ **"151": solo le carte, nessun gruppo Set** ✘: la regola "almeno 2 lettere" escludeva un nome di set fatto di cifre. Correzione in avanti: i gruppi compaiono anche con un numero di 2–4 cifre (da 5 cifre in su resta un cert); regola aggiornata sopra. Da ricontrollare dopo la prossima pubblicazione.
+4. "slabdex" → SlabDex (`#indice-tutto`); "slabjap" → SlabJap (`#indice-Giappone`). ✔ Anche "pokemon" senza accento trova le carte.
+5. Ctrl+K con il fuoco sulla pagina porta il fuoco nella ricerca (`#q`); dentro `#reqq` nella pagina `#richieste` il fuoco resta in `#reqq`. ✔ (⌘K non provato: il browser di prova non è un Mac.)
+6. "zzqx" e "zzqy": nessun risultato, dopo 1,2 s Slabby propone "non ce l'ho ancora. Vuoi che la chieda io?" con il pulsante visibile. ✔
+7. Console: nessun errore. ✔
+
