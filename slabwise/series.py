@@ -4,18 +4,19 @@ general indices (is_promo)."""
 import re
 
 ERAS = ["Vintage", "Classica", "Di mezzo", "Moderna", "Spada e Scudo", "Scarlatto e Violetto"]   # D255: Contemporanea split
-SERIES = [("basep", "Vintage"), ("base", "Vintage"), ("gym", "Vintage"), ("neo", "Vintage"), ("si", "Vintage"), ("bog", "Vintage"),
+SERIES = [("basep", "Vintage"), ("base", "Vintage"), ("gym", "Vintage"), ("neo", "Vintage"), ("si", "Vintage"), ("bog", "Vintage"), ("lc", "Vintage"),
           ("ecard", "Classica"), ("ex", "Classica"), ("pop", "Classica"), ("np", "Classica"),
-          ("dp", "Di mezzo"), ("pl", "Di mezzo"), ("hgss", "Di mezzo"), ("col", "Di mezzo"), ("bw", "Di mezzo"), ("ru1", "Di mezzo"),
+          ("dp", "Di mezzo"), ("pl", "Di mezzo"), ("hgss", "Di mezzo"), ("col", "Di mezzo"), ("bw", "Di mezzo"), ("ru1", "Di mezzo"), ("dv1", "Di mezzo"),
           ("xy", "Moderna"), ("g1", "Moderna"), ("dc", "Moderna"), ("sm", "Moderna"),
-          ("swsh", "Spada e Scudo"), ("cel", "Spada e Scudo"), ("sv", "Scarlatto e Violetto"), ("me", "Scarlatto e Violetto")]
+          ("swsh", "Spada e Scudo"), ("cel", "Spada e Scudo"), ("sv", "Scarlatto e Violetto"), ("me", "Scarlatto e Violetto"),
+          ("30th", "Scarlatto e Violetto")]   # D361: Legendary Collection, Dragon Vault, 30th Celebration
 # D211: Japanese printings follow the era of their English counterparts. Modern Japanese set codes are short codes
 # (sv2a, m2a, s6a, sm11b, xy8, bw7); the vintage sets have names in our ids (expansion-pack, jungle, mystery-of-the-fossils,
 # gold-silver-to-a-new-world, challenge-from-the-darkness...): Vintage. Until D211 every Japanese printing that was not
 # "ja:sm" was labelled "Contemporanea", vintage ones included.
 JA_SERIES = ((r"^ja:sv(?:\d|-p-)", "Scarlatto e Violetto"), (r"^ja:m(?:\d|-p-)", "Scarlatto e Violetto"), (r"^ja:s(?:\d|-p-)", "Spada e Scudo"),   # D255
              (r"^ja:sm(?:\d|-p-)", "Moderna"), (r"^ja:xy(?:\d|-p-)", "Moderna"), (r"^ja:bw(?:\d|-p-)", "Di mezzo"),
-             (r"^ja:dp(?:\d|-p-)", "Di mezzo"))   # D231: the promo series (sv-p, m-p, s-p, sm-p, xy-p, bw-p, dp-p) too
+             (r"^ja:dp(?:\d|-p-)", "Di mezzo"), (r"^ja:l-p-", "Di mezzo"))   # D361: LEGEND Promos   # D231: the promo series (sv-p, m-p, s-p, sm-p, xy-p, bw-p, dp-p) too
 
 
 # D269: Japanese cards of modern expansions with no English twin have the set's tcgcharts name in their id

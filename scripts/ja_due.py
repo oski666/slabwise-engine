@@ -30,7 +30,10 @@ _en = {c["id"] for c in json.load(open(os.path.join(DATA, "cards.json")))}
 # 20 Nov (Oscar: "dobbiamo tirare dentro carte che ancora non ne hanno di gemelle in modo prioritario assolutamente"):
 # first the twins of English cards with no Japanese twin on the site yet, then the other twins, then the rest
 _twinned = {c.get("en") for c in json.load(open(os.path.join(DATA, "cards_ja.json"))) if not c.get("pending") and c.get("en")}
-ids.sort(key=lambda k: (0 if q[k].get("en") in _en and q[k].get("en") not in _twinned else 1 if q[k].get("en") in _en else 2,
+# 4 Dec 2026 (D358, Oscar: "procediamo con tutto"): right after those twins, the cards of the perimeter (first 2.000
+# positions of the ranking), so the coverage reaches 100% before the rest of the Japanese queue
+ids.sort(key=lambda k: (0 if q[k].get("en") in _en and q[k].get("en") not in _twinned else
+                        1 if (q[k].get("rank") or 1e9) <= 2000 else 2 if q[k].get("en") in _en else 3,
                         q[k].get("rank") or 1e9))
 for i in range(0, len(ids), 8):
     print(" ".join(ids[i:i + 8]))

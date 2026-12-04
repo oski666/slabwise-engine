@@ -74,7 +74,7 @@ RANK_JA = []                                          # D231: Japanese cards met
 RANK_ALL = []                                         # D336: every position read, for the perimeter coverage
 RANK_ZH = []                                          # D336: Chinese (simplified) cards met in the ranking; their catalogue is still to be built
 JA_PROMO_CODE = {"XY": "xy-p", "Sun & Moon": "sm-p", "Sword & Shield": "s-p", "Scarlet & Violet": "sv-p", "Mega Evolution": "m-p",
-                 "Black & White": "bw-p", "Diamond & Pearl": "dp-p"}
+                 "Black & White": "bw-p", "Diamond & Pearl": "dp-p", "HeartGold & SoulSilver": "l-p"}   # D361: LEGEND Promos (L-P)
 JA_OLD_SERIES = {"Original", "Neo", "Gym", "E-Card", "VS", "PCG", "Vending", "Other"}   # vintage: our ids from the set's name (D158)
 
 
@@ -123,6 +123,11 @@ def ranking(top=None):
                 lst = RANK_JA if lang == "JA" else RANK_ZH
                 if c["id"] not in {x["id"] for x in lst}:
                     lst.append(c)
+            elif lang == "JA" and c.get("variantType") in ("1st Edition", "No Rarity Symbol", "Master Ball Reverse Holo"):
+                # 4 Dec 2026 (D337, perimeter): a Japanese printing ranks but its base card does not; the base enters the
+                # queue like the English ones (via_variant), then scripts/tc_variants.py maps the printing on the base
+                if ("v", c["id"]) not in {("v", x.get("via_id")) for x in RANK_JA}:
+                    RANK_JA.append(dict(c, variantType=None, via_variant=c["variantType"], via_id=c["id"]))
             if c.get("languageCode") != "EN":
                 continue
             if not c.get("variantType"):
@@ -308,9 +313,25 @@ def main():
     known_tc = {str(r.get("tc_id")) for r in queue.values() if r.get("tc_id")}
     known_tc |= {str(v.get("tc_id")) for v in cr_load(os.path.join(ROOT, "data", "raw", "tcgcharts", "cards.json"), {}).values()}
     have_all_ja = {c["id"] for c in cr_load(os.path.join(DATA, "cards_ja.json"), [])}
-    n_ja = 0
+    n_ja, n_base, no_key = 0, 0, []
     for c in RANK_JA:
+        if c.get("via_variant"):                          # the base card's own page and id, from the variant's address
+            st_, sl, vs = c.get("set") or {}, c.get("slug") or "", c.get("variantSlug") or ""
+            if not (st_.get("slug") and sl) or n_base >= 25:
+                continue
+            base_url = f"/pokemon/{st_['slug']}/{sl.replace('-' + vs, '') if vs else sl}"
+            try:
+                n_base += 1
+                cd = cr.get(cr.TCG + base_url.replace("/pokemon/", "/api/pokemon/card-detail/", 1)).get("card", {})
+            except Exception as e:
+                print(f"  base della variante {c['name']} ({st_.get('name')}): errore {str(e)[:60]}", flush=True)
+                continue
+            if cd.get("variantType") or not cd.get("id"):
+                continue
+            c = dict(c, id=cd["id"], cardNumber=cd.get("cardNumber") or c.get("cardNumber"), slug=base_url.rsplit("/", 1)[1])
         key = ja_only_key(c)
+        if not key and (c.get("pos") or 1e9) <= TOP:
+            no_key.append((c.get("pos"), c.get("name"), (c.get("set") or {}).get("name"), (c.get("set") or {}).get("series"), c.get("cardNumber")))
         if not key or str(c["id"]) in known_tc or key in queue or key in have_all_ja:
             continue
         set_name = c["set"].get("name")
@@ -322,6 +343,8 @@ def main():
                           status="in_valutazione", detail="solo giapponese, dalla classifica (D231): si controllano le vendite", checked=today)
         n_ja += 1
     print(f"giapponesi senza gemella inglese messe in coda: {n_ja}", flush=True)
+    if no_key:                                             # 4 Dec 2026: perimeter cards that get no id, to be looked at
+        print(f"giapponesi del perimetro senza id ({len(no_key)}):", no_key[:40], flush=True)
     n_zh = 0                                               # D338: the Chinese cards of the perimeter, as the Japanese-only ones
     zh_cat = {c["id"]: c for c in cr_load(os.path.join(DATA, "cards_zh.json"), [])}
     for c in RANK_ZH:
