@@ -886,6 +886,37 @@ for _c in out_cards:                                       # D324: the page list
     _p = _pk_name.get(_c["id"].split("/")[0])
     if _p in index_pokemon:
         _c["pokemon"] = _p
+# D359: the Market Cap of each Pokémon, computed once here (slabwise/pokemon_cap.py) and read by the RWND, the creator
+# pack and the #pokemon page. P16: the 30-day change is split between prices and new slabs with the PSA populations of
+# about 30 days ago, kept as a weekly snapshot in the private data (data/raw/tcgcharts/pop_snapshots/<date>.json)
+from slabwise.pokemon_cap import pokemon_caps  # noqa: E402
+_snap_dir = os.path.join(HERE, "..", "data", "raw", "tcgcharts", "pop_snapshots")
+_pop_then = None
+pokemon_cap_since = None
+try:
+    _snaps = sorted(f[:-5] for f in os.listdir(_snap_dir) if f.endswith(".json")) if os.path.isdir(_snap_dir) else []
+    _old = [d_ for d_ in _snaps if 14 <= (asof - pd.Timestamp(d_).date()).days <= 45]   # the page names the date
+    if _old:
+        _best = min(_old, key=lambda d_: abs((asof - pd.Timestamp(d_).date()).days - 30))
+        _pop_then = json.load(open(os.path.join(_snap_dir, _best + ".json")))
+        pokemon_cap_since = _best
+        print("Market Cap dei Pokémon (D359): popolazioni del", _best)
+    if not _snaps or (asof - pd.Timestamp(_snaps[-1]).date()).days >= 7:
+        os.makedirs(_snap_dir, exist_ok=True)
+        json.dump({k_: v_ for k_, v_ in POP.items() if v_}, open(os.path.join(_snap_dir, f"{asof}.json"), "w"), separators=(",", ":"))
+except (OSError, ValueError) as _e:
+    print("Market Cap dei Pokémon (D359): istantanea delle popolazioni non letta:", _e)
+_pop_read = {}
+try:
+    for _k, _m in json.load(open(tc_cards)).items():
+        if _m.get("pop_at"):
+            _ts = _m["pop_at"] / 1000 if _m["pop_at"] > 1e11 else _m["pop_at"]
+            _pop_read[_k] = pd.Timestamp(_ts, unit="s").strftime("%Y-%m-%d")
+except (OSError, ValueError, TypeError):
+    pass
+pokemon_cap = pokemon_caps(out_cards, _pop_then, pokemon_cap_since, _pop_read)
+print("Market Cap dei Pokémon (D359):", len(pokemon_cap), "Pokémon; primo",
+      next((k_ for k_, v_ in pokemon_cap.items() if v_["rank"] == 1), None))
 rollups = [dict(series=r_["series"], n=r_["n"], sales=r_["sales"], ch30=round(float(np.median(r_["ch30"])), 4) if r_["ch30"] else None, cap=None, top3=None)
            for r_ in sorted(roll.values(), key=lambda x: ERAS.index(x["series"]) if x["series"] in ERAS else 99)]   # D154: in time order
 
@@ -1137,7 +1168,7 @@ try:
     print("storie per i reel (D347):", [x["kind"] for x in pulse["reels"]], flush=True)
 except Exception as _e:
     print(f"storie per i reel non calcolate: {_e}", flush=True)
-res = dict(real=True, psa10_share=psa10_share, indexes_grade=indexes_grade, index_margin=index_margin, rarity_fit=rarity_fit, engine=ENGINE, deals_asof=deals_asof, deal_stats=deal_stats, ja_pending=ja_pending, indexes=indexes, index_history=index_history, index_all=index_all, index_sets=index_sets, index_pokemon=index_pokemon, index_base=(index_source["base"] if index_source else wk(index_base_w)), index_source=index_source, asof=str(asof), eur_rate=EUR, eur_rate_date=rate_date, cards=out_cards, rollups=rollups, pulse=pulse, slabmeter=slabmeter, tap=tap,
+res = dict(real=True, psa10_share=psa10_share, indexes_grade=indexes_grade, index_margin=index_margin, rarity_fit=rarity_fit, engine=ENGINE, deals_asof=deals_asof, deal_stats=deal_stats, ja_pending=ja_pending, indexes=indexes, index_history=index_history, index_all=index_all, index_sets=index_sets, index_pokemon=index_pokemon, pokemon_cap=pokemon_cap, pokemon_cap_since=pokemon_cap_since, index_base=(index_source["base"] if index_source else wk(index_base_w)), index_source=index_source, asof=str(asof), eur_rate=EUR, eur_rate_date=rate_date, cards=out_cards, rollups=rollups, pulse=pulse, slabmeter=slabmeter, tap=tap,
            params={k: v for k, v in params.__dict__.items()}, n_sales=int(len(clean)), n_removed=int(len(removed)), venues=venues,
            venue_gaps={v: round(float(lvm.offs[k]), 4) for k, v in enumerate(("ebay", "auction", "fixed"))},
            note="Dati veri: vendite concluse eBay (anche tramite Alt e tcgcharts), Goldin e Fanatics Collect (dal 2023). "

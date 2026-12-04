@@ -8,6 +8,8 @@ import math
 from collections import defaultdict
 from datetime import date
 
+from slabwise.pokemon_cap import pokemon_caps
+
 MIN_VALUE = 500          # screens 4 and 6: grades worth at least 500 $ ...
 MIN_SALES = 10           # ... with at least 10 sales in the year
 MIN_START = 100          # and a starting value of at least 100 $ (a 16 $ start is not a real "card of the year")
@@ -124,25 +126,26 @@ def compute(real, sales_csv=None, year=None, held=frozenset()):
                                    now=round(r[2]["value"]), since=r[3]["since"], times=round(r[0], 1), state=r[3]["state"])
 
     # 8. the Pokémon worth the most (Slabprice x PSA population, as in the card pack) and the one that rose the most
-    cap, cap0, capq = defaultdict(float), defaultdict(float), defaultdict(float)
+    # D359: the Market Cap itself comes from the one function the site and the creator pack read (slabwise/pokemon_cap.py)
+    caps = pokemon_caps(cards)
+    cap0, capq = defaultdict(float), defaultdict(float)
     for c in cards:
         if not c.get("pokemon"):
             continue
         for g in c.get("grades") or []:
             if g.get("value") and g.get("pop") and not g.get("off") and not g.get("stale"):
-                cap[c["pokemon"]] += g["value"] * g["pop"]
                 if not g.get("alert"):
                     capq[c["pokemon"]] += g["value"] * g["pop"]
                 a = _at([r for r in (g.get("history") or []) if r[1]], start)
                 if a and not g.get("alert"):
                     cap0[c["pokemon"]] += a[1] * g["pop"]
-    if cap:
-        k = max(cap, key=cap.get)
-        out["pokemon_top"] = dict(name=k, usd=round(cap[k]), cards=sum(1 for c in cards if c.get("pokemon") == k))
-        rise = [(capq[p] / cap0[p] - 1, p) for p in cap if cap0.get(p) and capq[p] >= 1e6]
+    if caps:
+        k = next(p for p, v in caps.items() if v["rank"] == 1)
+        out["pokemon_top"] = dict(name=k, usd=caps[k]["usd"], cards=caps[k]["cards"])
+        rise = [(capq[p] / cap0[p] - 1, p) for p in caps if cap0.get(p) and capq[p] >= 1e6]
         if rise:
             ch, p = max(rise)
-            out["pokemon_rise"] = dict(name=p, ch=round(ch, 4), usd=round(cap[p]))
+            out["pokemon_rise"] = dict(name=p, ch=round(ch, 4), usd=caps[p]["usd"])
 
     # 9 and 10. the era of the year; Japanese against the SlabDex
     eras = []

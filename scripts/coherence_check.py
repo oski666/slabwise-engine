@@ -16,12 +16,15 @@ Checks:
   C10 stories: the change written in a story equals the change on the card's page
   C11 SlabRange: slo <= value <= shi for every grade with a value (D304; the build falls back to the D224 range, so
       any case here is a bug)
+  C12 Pokémon Market Cap (D359): pokemon_cap of each Pokémon equals the sum recomputed from the cards with the same
+      rule (slabwise.pokemon_cap), and every Pokémon with a counted grade is there
 """
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from slabwise.pokemon_cap import cap_of  # noqa: E402
 from slabwise.series import series_of  # noqa: E402
 
 D = json.load(open(sys.argv[1]))
@@ -91,9 +94,17 @@ for s in ((D.get("pulse") or {}).get("stories") or []):
         if shown is not None and abs(shown - s["change"]) > 0.005:
             add("C10", (c["id"], s["grade"], s["change"], shown))
 
+if "pokemon_cap" in D:
+    pc = D.get("pokemon_cap") or {}
+    for p_ in sorted({c["pokemon"] for c in C if c.get("pokemon")}):
+        want = round(cap_of(C, p_))
+        got = (pc.get(p_) or {}).get("usd")
+        if want and (got is None or abs(got - want) > 1):          # 1 $: the order of the float sums
+            add("C12", (p_, got, want))
+
 summary = {k: dict(n=len(v), examples=v[:12]) for k, v in sorted(rep.items())}
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 json.dump(dict(asof=D.get("asof"), cards=len(C), checks=summary), open(out, "w"), indent=1, ensure_ascii=False)
-for k in [f"C{i}" for i in range(1, 12)]:
+for k in [f"C{i}" for i in range(1, 13)]:
     v = rep.get(k, [])
     print(f"{k}: {len(v)}" + (f"  es. {v[:4]}" if v else ""))

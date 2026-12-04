@@ -1,5 +1,5 @@
 # Ricerca globale e Market Cap dei Pokémon
-Stato: in corso: A approvata e in costruzione (Oscar, 4/12: "con A partiamo"); B da ristudiare partendo da quello che abbiamo già (pacchetto creator e RWND), per ottimizzarla per i creator
+Stato: in corso. A online (in verifica); B in costruzione (D359). Approvate da Oscar il 4/12: A "con A partiamo", B "facciamo come dici tu".
 
 ## Perché
 Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre (piano "Slabwise · Piano di integrazione", 4/12): la ricerca in testata trova anche Pokémon, set e indici (A), e una pagina mette in classifica i Pokémon per Market Cap (B). Nessun dato nuovo nel motore, negli indici, in SlabRange o in Slabvalve.
@@ -13,14 +13,14 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 - Frecce, Invio ed Esc come oggi; un titoletto di gruppo non cliccabile che non entra in `hits`.
 
 **B. Market Cap dei Pokémon**
-- `slabwise/pokemon_cap.py`, `pokemon_caps(cards)` → `{nome: {"usd": int, "cards": int}}`, con la regola identica al punto 8 di `slabwise/rwnd.py`: per ogni carta con `pokemon`, per ogni voto con `value` e `pop`, senza `off` e senza `stale`, somma `value * pop`; `cards` = carte con quel `pokemon` (come `pokemon_top.cards`). Arrotondamento solo alla fine.
+- `slabwise/pokemon_cap.py`, `pokemon_caps(cards, …)` → `{nome: {"usd", "cards", "rank", "top3", "top3_share", e quando le popolazioni sono rilette "ch", "ch_price", "ch_slabs"}}` (D359), con la regola identica al punto 8 di `slabwise/rwnd.py`: per ogni carta con `pokemon`, per ogni voto con `value` e `pop`, senza `off` e senza `stale`, somma `value * pop`; `cards` = carte con quel `pokemon` (come `pokemon_top.cards`). Arrotondamento solo alla fine.
 - `rwnd.py` usa la funzione per `cap`; `cap0` e `capq` restano come sono. Test: `pokemon_top` e `pokemon_rise` identici a prima.
 - `build_real_data.py`: dopo il ciclo D324 (righe 885–888) `pokemon_cap = pokemon_caps(out_cards)`, aggiunto a `res` (riga 1140).
 - Pagina `#pokemon` (`viewPokemonRank`, ramo in `route()` con `nav = "mercato"`): tabella come `.ixcmp` con posizione, Pokémon, Market Cap (`usdK`), carte, variazione dell'indice in 1 mese (`returns.w4` con `ixShown`); ordinata per Market Cap; il nome apre l'indice, un secondo link l'elenco delle carte.
 - `LIST_KIND.pokemon`; in `viewList`, per `k === "pokemon"` la cifra del sottotitolo viene da `D.pokemon_cap[v].usd` e non da `capPSA`.
 - Ingressi: chip "Classifica per Market Cap" in `#indici-pokemon` e accanto al chip Pokémon in home (riga 432).
 - C12 in `scripts/coherence_check.py`: `pokemon_cap` uguale alla somma ricalcolata da `real.json`.
-- Testi: titolo "Market Cap dei Pokémon"; sotto "Quanto valgono in tutto le carte PSA di ogni Pokémon che seguiamo: Slabprice per numero di copie gradate. Ci sono i Pokémon con più di 10 carte nel catalogo, inglesi e giapponesi." (vedi decisione 2). I voti pubblicati sono solo PSA 7–10 (controllato sulla home del 4/12: 7, 8, 9, 10), quindi "PSA" basta e "7–10" si può scrivere.
+- Testi: titolo "Market Cap dei Pokémon"; sotto "Quanto valgono in tutto le carte PSA di ogni Pokémon che seguiamo: Slabprice per numero di copie gradate. Ci sono i Pokémon con più di 10 carte nel catalogo, inglesi, giapponesi e cinesi.". I voti pubblicati sono solo PSA 7–10 (controllato sulla home del 4/12: 7, 8, 9, 10), quindi "PSA" basta e "7–10" si può scrivere.
 - Voce in `docs/DECISIONS.md` (D359) e una riga in `docs/METHOD.md`.
 
 ## Cosa non fa
@@ -43,9 +43,9 @@ Due lavori di sola presentazione prima del congelamento di venerdì 11 dicembre 
 - [ ] Controllo (telefono e computer) senza errori nuovi in console; la tabella si legge su telefono.
 
 ## Decisioni da Oscar
-1. Testi: il segnaposto della ricerca e titolo e sottotitolo di `#pokemon` (sopra).
-2. **Cinesi.** Il piano dice che il Market Cap conta inglesi, giapponesi e cinesi "come negli indici per Pokémon", ma nel codice gli indici per Pokémon e il campo `c.pokemon` usano solo il catalogo inglese e giapponese (`build_real_data.py` righe 853–858: `catalog` e `catalog_ja`; le 21 carte cinesi non hanno `pokemon`). Proposta: scrivere "inglesi e giapponesi" e lasciare il perimetro com'è (aggiungere le cinesi cambierebbe gli indici per Pokémon, che non si toccano).
-3. **Pilastro P16.** P16 chiede che ogni Market Cap mostri la concentrazione (peso delle prime 3 carte), la copertura (quante carte del gruppo seguiamo) e separi la crescita dovuta ai prezzi da quella dovuta ai nuovi slab. La tabella del piano non ha nessuna di queste tre cose. Proposta: aggiungere a `pokemon_caps` il peso delle prime 3 carte (`top3`, una colonna o un sottotitolo) e dire nella riga sotto il titolo che si contano solo le carte del catalogo; la separazione prezzi/nuovi slab non c'è nemmeno nel RWND, quindi o si aggiunge (dati della popolazione di un mese fa) o si registra un'eccezione a P16 con una voce in DECISIONS.
-4. Nota: la colonna "Capitalizzazione" dell'elenco carte (`capPSA`) usa una regola un po' diversa (esclude i voti senza vendite proprie, `noOwn`, e non esclude `stale`): la cifra in alto dell'elenco del Pokémon sarà quella della classifica, ma la somma delle righe può differire di poco. Va bene così, o la cifra in alto dell'elenco del Pokémon resta `capPSA` e la classifica spiega la differenza?
+1. Testi: approvati il 4/12 ("con A partiamo"; per B "facciamo come dici tu").
+2. Cinesi: **correzione mia del 4/12**. Avevo scritto che le carte cinesi non hanno `pokemon`: è sbagliato. Il catalogo principale contiene anche le cinesi, e sul `real.json` del 4/12 hanno il Pokémon 983 giapponesi, 790 inglesi e 12 cinesi. Il piano aveva ragione: il perimetro è inglesi, giapponesi e cinesi.
+3. P16 e creator (Oscar, 4/12: "facciamo come dici tu"), D359: una funzione sola in Python letta da RWND, pacchetto creator e pagina; con il Market Cap la posizione, il numero di carte, le 3 voci che pesano di più e la loro quota; la scomposizione prezzi/nuovi slab solo quando le popolazioni sono state rilette (oggi no). Il pacchetto creator legge `D.pokemon_cap` invece di calcolare nel browser; il riquadro "Quanto vale…?" aggiunge la posizione e la quota delle prime 3.
+4. La colonna "Capitalizzazione" delle righe dell'elenco resta `capPSA` (regola leggermente diversa); la cifra in alto dell'elenco del Pokémon è quella della classifica.
 
 ## Verifica (a lavoro chiuso)
