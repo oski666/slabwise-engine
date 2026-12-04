@@ -72,10 +72,13 @@ jobs:
         run: |
           git config user.name "slabwise-bot"
           git config user.email "slabwise-bot@users.noreply.github.com"
-          git add prototype/data/requests_status.json 2>/dev/null || true
+          # 4 Dec 2026: card_requests.py writes requests_live.json too (D358); left out of the commit, it made the pull fail
+          # and the morning collection was not saved: both files, and --autostash for anything else left behind
+          git add prototype/data/requests_status.json prototype/data/requests_live.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "tcgcharts: raccolta del $(date -u +%F)"
-          git pull --rebase -q && git push
+          git pull --rebase --autostash -q && git push
       - name: Save the private data (D163)
+        if: success() || failure()          # 4 Dec 2026: the collected sales are saved even if the step above fails
         uses: ./.github/actions/private-data
         with:
           mode: push
