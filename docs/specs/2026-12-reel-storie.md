@@ -11,6 +11,15 @@ Tre pezzi, che insieme fanno da "regia":
 2. **I formati sono combinazioni di scene, non video fatti a mano.** Lo studio ha una libreria di scene riusabili (quelle di oggi più: linea del tempo, tris di slab, classifica a scalare, testa a testa, mappa dei voti, contatore del Market Cap). Un formato è una scaletta di scene: un formato nuovo è una riga di configurazione, non un video da programmare. Formati iniziali: storia di un'era, storia di un Pokémon, top 10 a scalare, testa a testa (due carte o due Pokémon), giapponese contro inglese, il salto di voto (quanto vale il 10 sul 9), la carta della settimana, Market Cap in gara, "quanto vale il tuo…".
 3. **Lo studio chiede "cosa vuoi pubblicare?" e propone.** In alto una ricerca come quella del sito (carta, Pokémon, set, era) e pochi filtri: tono (notizia, curiosità, classifica, confronto), durata (15/30/45 s), lingua delle carte. Lo studio mostra le 5–10 idee migliori per quella richiesta, con anteprima, e una "sorpresa" se non chiedi niente. Scegli, cambi gancio con un clic, scarichi il video (pulsante "Scarica video" su computer; su telefono la registrazione schermo di oggi) e copi didascalia e copione. Le idee già scaricate da quel creator scendono in fondo, così non escono sempre le stesse.
 
+**Formati dalle nostre analisi** (Oscar, 4/12: "non solo reel generici su prezzi, ma anche quanto è difficile prendere 10 e tutte quelle cose che abbiamo già visto"). Usano solo numeri già calcolati per il sito, ognuno con la sua regola di METHOD:
+- *Quanto è difficile fare 10*: Gem Rate della carta contro quello del suo set (D211), con il prezzo del 9 e del 10 accanto ("1 su N prende 10, e il 10 vale X volte il 9").
+- *Le più difficili da gradare*: classifica a scalare per Gem Rate più basso in un set, un'era o un Pokémon; solo carte con almeno 300 slab PSA (soglia fissata qui, prima di vedere i risultati).
+- *PSA dà più 10 di prima?*: la quota di PSA 10 per era di oggi contro un anno fa e il primo periodo (D334).
+- *Gemma nascosta*: carte che valgono meno di quanto direbbe la loro rarità in PSA 10 (D209).
+- *Più copie, che succede al prezzo?*: offerta contro prezzo dalle letture settimanali delle popolazioni e i nuovi PSA 10 della settimana (Slabvalve, copie nuove; D309).
+- *Tre carte fanno il set*: la concentrazione, quota del valore delle prime 3 carte di un set o di un Pokémon (D359).
+- In più le storie della settimana che esistono già (D347: giapponese contro inglese, il PSA 10 per era, offerta contro prezzo, il salto e la caduta, nuovo massimo storico) diventano idee del motore con il loro formato.
+
 Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e giapponesi del catalogo, registrata in DATA_SOURCES) per le linee del tempo.
 
 ## Cosa non fa
@@ -19,7 +28,7 @@ Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e gi
 - Non tocca motore, indici, SlabRange, Slabvalve; i numeri dei video sono quelli delle pagine (nessun calcolo nello studio).
 
 ## Finito quando
-- [ ] Il motore scrive ogni giorno almeno 200 idee su almeno 6 formati, con punteggio, ganci, didascalia e copione.
+- [ ] Il motore scrive ogni giorno almeno 200 idee su almeno 6 formati, di cui almeno 3 dei formati dalle nostre analisi, con punteggio, ganci, didascalia e copione.
 - [ ] Ogni prezzo di ogni idea, convertito, è lo Slabprice della pagina della carta (controllo automatico su tutte le idee).
 - [ ] Nello studio: per "Charizard", "Base Set", "Vintage giapponese" e senza richiesta escono almeno 5 idee diverse, con anteprima.
 - [ ] Ogni formato si scarica come video di 15–45 secondi su Chrome desktop.
