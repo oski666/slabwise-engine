@@ -39,8 +39,13 @@ jobs:
                   return True
               return v.get("status") not in ("aggiunta", "pronta") and (now.date() - dt.date.fromisoformat(v.get("checked", "2000-01-01"))).days >= 7
           todo = [r for r in live.get("requests", []) if due(r)]
-          # D358: the ready cards join the catalogue once a day, all together, with one engine check (the 03:41 UTC run)
-          ready = [k for k, v in st.items() if v.get("status") == "pronta"] if now.hour == 3 else []
+          # D358: the ready cards join the catalogue once a day, all together, with one engine check: the first run from
+          # 03:41 UTC that is not held back by the queue (4 Dec: the 03:41 run waited behind the Japanese batch and was
+          # replaced by the morning collection, so the day is kept in requests_added.txt instead of a fixed hour)
+          import subprocess
+          last = subprocess.run(["gh", "api", f"repos/{__import__('os').environ['GITHUB_REPOSITORY']}/contents/prototype/data/requests_added.txt",
+                                 "-H", "Accept: application/vnd.github.raw"], capture_output=True, text=True).stdout.strip()[:10]
+          ready = [k for k, v in st.items() if v.get("status") == "pronta"] if now.hour >= 3 and last != now.date().isoformat() else []
           print("go=" + ("true" if todo or ready else "false"))
           PY
           # 19 Nov 2026 (D330): GitHub keeps one waiting run per queue; an hourly request run joining the tcgcharts queue
@@ -105,10 +110,11 @@ jobs:
           PYTHONPATH=. python scripts/card_requests.py prototype/data/requests_status.json
           # D358: the additions once a day, all together with one engine check (scripts/add_batch.py), in the 03:41 UTC
           # run; the Japanese and Chinese ready cards too (from the queue, D134, D338)
-          if [ "$(date -u +%H)" = "03" ] || [ "${{ github.event.inputs.aggiungi }}" = "true" ]; then
+          if { [ "$(date -u +%H)" -ge 3 ] && [ "$(cat prototype/data/requests_added.txt 2>/dev/null | cut -c1-10)" != "$(date -u +%F)" ]; } || [ "${{ github.event.inputs.aggiungi }}" = "true" ]; then
+            date -u +%F > prototype/data/requests_added.txt
             ids=$(python3 -c "import json; st=json.load(open('prototype/data/requests_status.json')); print(' '.join(k[3:] if k.startswith('en:') else k for k, v in st.items() if v.get('status') == 'pronta'))")
             if [ -n "$ids" ]; then PYTHONPATH=. python scripts/add_batch.py $ids; else echo "nessuna carta pronta"; fi
-          else echo "aggiunte rinviate al giro delle 03:41 UTC"; fi
+          else echo "aggiunte di oggi già fatte (o prima delle 03:41 UTC)"; fi
       - name: Save the private data (D163)
         uses: ./.github/actions/private-data
         with:
@@ -121,7 +127,7 @@ jobs:
         run: |
           git config user.name "slabwise-bot"
           git config user.email "slabwise-bot@users.noreply.github.com"
-          git add prototype/data/requests_status.json prototype/data/requests_live.json prototype/data/cards.json prototype/data/cards_ja.json prototype/data/images.json prototype/data/hires.json data/catalogue_extra.json data/catalogue_ja_extra.json 2>/dev/null || true
+          git add prototype/data/requests_status.json prototype/data/requests_live.json prototype/data/requests_added.txt prototype/data/cards.json prototype/data/cards_ja.json prototype/data/images.json prototype/data/hires.json data/catalogue_extra.json data/catalogue_ja_extra.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Richieste: controllo del $(date -u '+%F %H:%M')"
             git pull --rebase --autostash -q && git push

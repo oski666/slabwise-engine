@@ -91,4 +91,9 @@ jobs:
             wait=$((wait + n))
           done
           if [ "$wait" -gt 0 ]; then echo "un lavoro della coda tcgcharts aspetta: la catena riparte dopo di lui"; exit 0; fi
+          # 4 Dec 2026: a batch started at 03:00 UTC ran until after 07:00 and kept the morning collection (04:11) waiting;
+          # from 23:00 to 04:00 UTC no new batch starts here (a batch lasts up to 4.5 hours): Richieste restarts the
+          # chain after the collection
+          h=$(date -u +%H)
+          if [ "$h" -ge 23 ] || [ "$h" -lt 4 ]; then echo "notte: la catena riparte dopo la raccolta del mattino"; exit 0; fi
           if [ "$left" -gt 0 ]; then gh workflow run prezzi-giapponesi.yml -R "$GITHUB_REPOSITORY"; fi
