@@ -1,23 +1,296 @@
 [
- {"kind": "set", "key": "en:Base Set", "gancio": "In Giappone il Base Set è uscito più di due anni prima che da noi.", "testo": "Il primo set in assoluto è uscito in Giappone il 20 ottobre 1996 come «Expansion Pack»; in inglese è arrivato solo il 9 gennaio 1999. E le prime carte in assoluto non erano in una busta: erano una Pikachu e una Jigglypuff promo da staccare dalla rivista CoroCoro, cinque giorni prima dell'uscita."},
- {"kind": "set", "key": "en:Base Set", "gancio": "Le prime due carte Pokémon della storia si staccavano da una rivista.", "testo": "Prima ancora del Base Set, i lettori giapponesi di CoroCoro trovavano una Pikachu e una Jigglypuff promo da staccare dalla rivista: era il modo per farti sentire che la collezione era già cominciata."},
- {"kind": "set", "key": "en:Evolving Skies", "gancio": "Evolving Skies in Giappone non esiste: lì erano due set diversi.", "testo": "In Giappone uscirono il 9 luglio 2021 due set gemelli, Skyscraping Perfection e Blue Sky Stream; in inglese diventarono un solo set, Evolving Skies, il 27 agosto 2021, con dentro anche carte di Eevee Heroes. Al centro: Rayquaza e Duraludon, e il ritorno dei Pokémon Drago."},
- {"kind": "set", "key": "en:Skyridge", "gancio": "Skyridge costa tanto per un motivo semplice: è stato stampato una volta sola.", "testo": "Skyridge è l'ultimo set fatto da Wizards of the Coast prima di perdere la licenza: per questo ebbe una sola tiratura, e i prezzi sono esplosi. È uscito in inglese il 12 maggio 2003; in Giappone era diviso in due set, Split Earth e Mysterious Mountains, nel 2002."},
- {"kind": "set", "key": "en:Skyridge", "gancio": "In Skyridge le carte olografiche hanno una numerazione tutta loro.", "testo": "Come Aquapolis, Skyridge numera a parte le Rare Holo, con una H davanti al numero: per questo le holo di Skyridge si riconoscono subito dal numero."},
- {"kind": "set", "key": "en:Neo Destiny", "gancio": "Neo Destiny ha inventato i Pokémon «di luce».", "testo": "Ultimo set della serie Neo (in inglese il 28 febbraio 2002, in Giappone quasi un anno prima), Neo Destiny introdusse i Light Pokémon: cornice bianca e oro, più PS e attacchi che aiutano gli altri Pokémon. Il contrario dei Dark Pokémon di Team Rocket."},
- {"kind": "set", "key": "en:Team Rocket Returns", "gancio": "Team Rocket Returns è il set in cui sono nate le carte ☆.", "testo": "EX Team Rocket Returns (8 novembre 2004) introdusse i Pokémon ☆: colori diversi dal solito, il Pokémon che esce dalla cornice e il simbolo di rarità in oro. In Giappone si chiamava «Rocket Gang Strikes Back»."},
- {"kind": "set", "key": "en:151", "gancio": "In 151 le carte seguono il numero del Pokédex, non il tipo.", "testo": "151 contiene solo i primi 151 Pokémon e, a differenza di quasi tutti i set, li mette in fila nell'ordine del Pokédex nazionale. In Giappone è uscito il 16 giugno 2023, da noi il 22 settembre 2023."},
- {"kind": "set", "key": "en:Aquapolis", "gancio": "Aquapolis ha le carte che cambiano tipo a seconda dell'Energia.", "testo": "Aquapolis (15 gennaio 2003) introdusse i Pokémon Cristallo: diventano del tipo dell'Energia che gli attacchi, e lo sfondo della carta mostra i colori possibili. Anche qui le holo hanno una numerazione con la H."},
- {"kind": "set", "key": "en:Dragon Frontiers", "gancio": "Dragon Frontiers è ambientato su un'isola lontanissima.", "testo": "EX Dragon Frontiers (8 novembre 2006) è ambientato su un'isola lontana dove vivono in natura i Pokémon Delta, quelli con un tipo diverso dal solito. In Giappone si chiamava «Offense and Defense of the Furthest Ends»."},
- {"kind": "set", "key": "en:Team Rocket", "gancio": "Team Rocket è il set dei primi Pokémon «oscuri».", "testo": "Team Rocket (24 aprile 2000 in inglese, 21 novembre 1997 in Giappone) introdusse i Dark Pokémon: cornice marrone e nera, attacchi più forti e meno PS, come ci si aspetta dai Pokémon di un'organizzazione criminale."},
- {"kind": "set", "key": "en:Team Up", "gancio": "Team Up è il set in cui due Pokémon sono diventati una carta sola.", "testo": "Team Up (1 febbraio 2019) introdusse le carte TAG TEAM: due Pokémon dello stesso tipo sulla stessa carta, più PS e, se vengono messe KO, tre carte Premio all'avversario invece di due. In Giappone si chiamava Tag Bolt."},
- {"kind": "set", "key": "en:Fossil", "gancio": "Fossil è l'ultimo set con l'olografico «a stelle».", "testo": "Fossil (10 ottobre 1999) è stato l'ultimo set con l'olografico Starlight; dal Base Set 2 in poi si passò al cosmos. In Giappone era uscito già il 21 giugno 1997 come «Mystery of the Fossils»."},
- {"kind": "set", "key": "en:Holon Phantoms", "gancio": "Holon Phantoms è ambientato vicino a un lago, nella regione di Holon.", "testo": "EX Holon Phantoms (3 maggio 2006) è ambientato a Holon, su un lago a sud della città di EX Delta Species: lo stesso mondo dei Pokémon Delta, con tipi diversi dal solito."},
- {"kind": "set", "key": "en:Neo Revelation", "gancio": "Neo Revelation è il set che ha inventato i Pokémon «Shining».", "testo": "Neo Revelation (21 settembre 2001) introdusse i Shining Pokémon: colori diversi dal solito e uno solo per nome nel mazzo. In Giappone era «Awakening Legends», il primo set fatto da The Pokémon Company."},
- {"kind": "set", "key": "en:Unseen Forces", "gancio": "Le Reverse di Unseen Forces hanno le Poké Ball in rilievo.", "testo": "In EX Unseen Forces (22 agosto 2005) la Reverse Holo ha un motivo di Poké Ball in 3D. In Giappone il set si chiamava «Golden Sky, Silvery Ocean»."},
- {"kind": "set", "key": "en:Paldean Fates", "gancio": "Le buste di Paldean Fates non si potevano comprare da sole.", "testo": "Paldean Fates (26 gennaio 2024) ha portato i Pokémon cromatici in Scarlatto e Violetto, ma le sue buste si trovavano solo dentro altri prodotti, mai sfuse. In Giappone era «Shiny Treasure ex»."},
- {"kind": "set", "key": "en:Expedition Base Set", "gancio": "Expedition è uscito il giorno prima di un lettore di carte Nintendo.", "testo": "Expedition (15 settembre 2002) arrivò un giorno prima dell'e-Reader di Nintendo, che leggeva le strisce stampate sulle carte. In Giappone il set e il lettore erano usciti lo stesso giorno, il 1 dicembre 2001."},
- {"kind": "set", "key": "en:Prismatic Evolutions", "gancio": "In Prismatic Evolutions la stessa carta può avere tre olografici diversi.", "testo": "Prismatic Evolutions (17 gennaio 2025) è il set di Eevee e delle sue evoluzioni; molte carte esistono in tre versioni: olografico normale, con la Poké Ball e con la Master Ball sullo sfondo."},
- {"kind": "set", "key": "ja:Eevee Heroes", "gancio": "Eevee Heroes in inglese non è mai uscito come set a sé.", "testo": "Eevee Heroes è uscito in Giappone il 28 maggio 2021, con tutte le evoluzioni di Eevee come Pokémon V; in inglese le sue carte sono finite dentro Evolving Skies."},
- {"kind": "set", "key": "en:Phantasmal Flames", "gancio": "Phantasmal Flames ha un protagonista chiaro: Mega Charizard X.", "testo": "Phantasmal Flames (14 novembre 2025) gira attorno a Mega Charizard X ex e ai tipi Fuoco e Oscurità; in Giappone le sue carte venivano dal set Inferno X."}
+ {
+  "kind": "set",
+  "key": "en:Base Set",
+  "gancio": "In Giappone il Base Set è uscito più di due anni prima che da noi.",
+  "testo": "Il primo set in assoluto è uscito in Giappone il 20 ottobre 1996 come «Expansion Pack»; in inglese è arrivato solo il 9 gennaio 1999. E le prime carte in assoluto non erano in una busta: erano una Pikachu e una Jigglypuff promo da staccare dalla rivista CoroCoro, cinque giorni prima dell'uscita."
+ },
+ {
+  "kind": "set",
+  "key": "en:Base Set",
+  "gancio": "Le prime due carte Pokémon della storia si staccavano da una rivista.",
+  "testo": "Prima ancora del Base Set, i lettori giapponesi di CoroCoro trovavano una Pikachu e una Jigglypuff promo da staccare dalla rivista: era il modo per farti sentire che la collezione era già cominciata."
+ },
+ {
+  "kind": "set",
+  "key": "en:Evolving Skies",
+  "gancio": "Evolving Skies in Giappone non esiste: lì erano due set diversi.",
+  "testo": "In Giappone uscirono il 9 luglio 2021 due set gemelli, Skyscraping Perfection e Blue Sky Stream; in inglese diventarono un solo set, Evolving Skies, il 27 agosto 2021, con dentro anche carte di Eevee Heroes. Al centro: Rayquaza e Duraludon, e il ritorno dei Pokémon Drago."
+ },
+ {
+  "kind": "set",
+  "key": "en:Skyridge",
+  "gancio": "Skyridge costa tanto per un motivo semplice: è stato stampato una volta sola.",
+  "testo": "Skyridge è l'ultimo set fatto da Wizards of the Coast prima di perdere la licenza: per questo ebbe una sola tiratura, e i prezzi sono esplosi. È uscito in inglese il 12 maggio 2003; in Giappone era diviso in due set, Split Earth e Mysterious Mountains, nel 2002."
+ },
+ {
+  "kind": "set",
+  "key": "en:Skyridge",
+  "gancio": "In Skyridge le carte olografiche hanno una numerazione tutta loro.",
+  "testo": "Come Aquapolis, Skyridge numera a parte le Rare Holo, con una H davanti al numero: per questo le holo di Skyridge si riconoscono subito dal numero."
+ },
+ {
+  "kind": "set",
+  "key": "en:Neo Destiny",
+  "gancio": "Neo Destiny ha inventato i Pokémon «di luce».",
+  "testo": "Ultimo set della serie Neo (in inglese il 28 febbraio 2002, in Giappone quasi un anno prima), Neo Destiny introdusse i Light Pokémon: cornice bianca e oro, più PS e attacchi che aiutano gli altri Pokémon. Il contrario dei Dark Pokémon di Team Rocket."
+ },
+ {
+  "kind": "set",
+  "key": "en:Team Rocket Returns",
+  "gancio": "Team Rocket Returns è il set in cui sono nate le carte ☆.",
+  "testo": "EX Team Rocket Returns (8 novembre 2004) introdusse i Pokémon ☆: colori diversi dal solito, il Pokémon che esce dalla cornice e il simbolo di rarità in oro. In Giappone si chiamava «Rocket Gang Strikes Back»."
+ },
+ {
+  "kind": "set",
+  "key": "en:151",
+  "gancio": "In 151 le carte seguono il numero del Pokédex, non il tipo.",
+  "testo": "151 contiene solo i primi 151 Pokémon e, a differenza di quasi tutti i set, li mette in fila nell'ordine del Pokédex nazionale. In Giappone è uscito il 16 giugno 2023, da noi il 22 settembre 2023."
+ },
+ {
+  "kind": "set",
+  "key": "en:Aquapolis",
+  "gancio": "Aquapolis ha le carte che cambiano tipo a seconda dell'Energia.",
+  "testo": "Aquapolis (15 gennaio 2003) introdusse i Pokémon Cristallo: diventano del tipo dell'Energia che gli attacchi, e lo sfondo della carta mostra i colori possibili. Anche qui le holo hanno una numerazione con la H."
+ },
+ {
+  "kind": "set",
+  "key": "en:Dragon Frontiers",
+  "gancio": "Dragon Frontiers è ambientato su un'isola lontanissima.",
+  "testo": "EX Dragon Frontiers (8 novembre 2006) è ambientato su un'isola lontana dove vivono in natura i Pokémon Delta, quelli con un tipo diverso dal solito. In Giappone si chiamava «Offense and Defense of the Furthest Ends»."
+ },
+ {
+  "kind": "set",
+  "key": "en:Team Rocket",
+  "gancio": "Team Rocket è il set dei primi Pokémon «oscuri».",
+  "testo": "Team Rocket (24 aprile 2000 in inglese, 21 novembre 1997 in Giappone) introdusse i Dark Pokémon: cornice marrone e nera, attacchi più forti e meno PS, come ci si aspetta dai Pokémon di un'organizzazione criminale."
+ },
+ {
+  "kind": "set",
+  "key": "en:Team Up",
+  "gancio": "Team Up è il set in cui due Pokémon sono diventati una carta sola.",
+  "testo": "Team Up (1 febbraio 2019) introdusse le carte TAG TEAM: due Pokémon dello stesso tipo sulla stessa carta, più PS e, se vengono messe KO, tre carte Premio all'avversario invece di due. In Giappone si chiamava Tag Bolt."
+ },
+ {
+  "kind": "set",
+  "key": "en:Fossil",
+  "gancio": "Fossil è l'ultimo set con l'olografico «a stelle».",
+  "testo": "Fossil (10 ottobre 1999) è stato l'ultimo set con l'olografico Starlight; dal Base Set 2 in poi si passò al cosmos. In Giappone era uscito già il 21 giugno 1997 come «Mystery of the Fossils»."
+ },
+ {
+  "kind": "set",
+  "key": "en:Holon Phantoms",
+  "gancio": "Holon Phantoms è ambientato vicino a un lago, nella regione di Holon.",
+  "testo": "EX Holon Phantoms (3 maggio 2006) è ambientato a Holon, su un lago a sud della città di EX Delta Species: lo stesso mondo dei Pokémon Delta, con tipi diversi dal solito."
+ },
+ {
+  "kind": "set",
+  "key": "en:Neo Revelation",
+  "gancio": "Neo Revelation è il set che ha inventato i Pokémon «Shining».",
+  "testo": "Neo Revelation (21 settembre 2001) introdusse i Shining Pokémon: colori diversi dal solito e uno solo per nome nel mazzo. In Giappone era «Awakening Legends», il primo set fatto da The Pokémon Company."
+ },
+ {
+  "kind": "set",
+  "key": "en:Unseen Forces",
+  "gancio": "Le Reverse di Unseen Forces hanno le Poké Ball in rilievo.",
+  "testo": "In EX Unseen Forces (22 agosto 2005) la Reverse Holo ha un motivo di Poké Ball in 3D. In Giappone il set si chiamava «Golden Sky, Silvery Ocean»."
+ },
+ {
+  "kind": "set",
+  "key": "en:Paldean Fates",
+  "gancio": "Le buste di Paldean Fates non si potevano comprare da sole.",
+  "testo": "Paldean Fates (26 gennaio 2024) ha portato i Pokémon cromatici in Scarlatto e Violetto, ma le sue buste si trovavano solo dentro altri prodotti, mai sfuse. In Giappone era «Shiny Treasure ex»."
+ },
+ {
+  "kind": "set",
+  "key": "en:Expedition Base Set",
+  "gancio": "Expedition è uscito il giorno prima di un lettore di carte Nintendo.",
+  "testo": "Expedition (15 settembre 2002) arrivò un giorno prima dell'e-Reader di Nintendo, che leggeva le strisce stampate sulle carte. In Giappone il set e il lettore erano usciti lo stesso giorno, il 1 dicembre 2001."
+ },
+ {
+  "kind": "set",
+  "key": "en:Prismatic Evolutions",
+  "gancio": "In Prismatic Evolutions la stessa carta può avere tre olografici diversi.",
+  "testo": "Prismatic Evolutions (17 gennaio 2025) è il set di Eevee e delle sue evoluzioni; molte carte esistono in tre versioni: olografico normale, con la Poké Ball e con la Master Ball sullo sfondo."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Eevee Heroes",
+  "gancio": "Eevee Heroes in inglese non è mai uscito come set a sé.",
+  "testo": "Eevee Heroes è uscito in Giappone il 28 maggio 2021, con tutte le evoluzioni di Eevee come Pokémon V; in inglese le sue carte sono finite dentro Evolving Skies."
+ },
+ {
+  "kind": "set",
+  "key": "en:Phantasmal Flames",
+  "gancio": "Phantasmal Flames ha un protagonista chiaro: Mega Charizard X.",
+  "testo": "Phantasmal Flames (14 novembre 2025) gira attorno a Mega Charizard X ex e ai tipi Fuoco e Oscurità; in Giappone le sue carte venivano dal set Inferno X."
+ },
+ {
+  "kind": "set",
+  "key": "en:Jungle",
+  "gancio": "Jungle in Giappone aveva 48 carte, da noi 64.",
+  "testo": "In Giappone il set si fermava a 48 carte; Wizards of the Coast ne aggiunse 16 rifacendo le holo anche in versione non olografica, così ogni busta non garantiva più una holo. Uscito in inglese il 16 giugno 1999, in Giappone il 5 marzo 1997."
+ },
+ {
+  "kind": "set",
+  "key": "en:Jungle",
+  "gancio": "Dentro le buste di Jungle 1ª edizione c'era per errore una promo rarissima.",
+  "testo": "La prima tiratura di Jungle conteneva per sbaglio la Pikachu promo con il simbolo della 1ª edizione: una delle carte più rare dell'epoca Wizards."
+ },
+ {
+  "kind": "set",
+  "key": "en:Jungle",
+  "gancio": "Tutte le holo di Jungle esistono anche con un errore di stampa.",
+  "testo": "Nella tiratura Unlimited in inglese, tutte le holo di Jungle furono stampate anche senza il simbolo del set: sono le famose carte «no symbol»."
+ },
+ {
+  "kind": "set",
+  "key": "ja:MEGA Dream ex",
+  "gancio": "MEGA Dream ex ha inventato una rarità nuova: la Mega attack rare.",
+  "testo": "In MEGA Dream ex le Mega Evoluzioni full art hanno l'attacco scritto in grande sopra l'illustrazione, in stile pop art: è la rarità «MA», Mega attack rare. Nel set ci sono anche olografici con Poké Ball diverse: Friend, Love, Dusk e Quick Ball."
+ },
+ {
+  "kind": "set",
+  "key": "en:Ascended Heroes",
+  "gancio": "Nelle Mega attack rare inglesi l'attacco è scritto in giapponese.",
+  "testo": "Ascended Heroes porta in inglese le Mega attack rare: illustrazioni in stile pop art con il nome dell'attacco scritto in grande. Sulle carte inglesi la scritta è in giapponese, su quelle giapponesi è il contrario."
+ },
+ {
+  "kind": "set",
+  "key": "ja:VSTAR Universe",
+  "gancio": "Le buste di Crown Zenith non si potevano comprare da sole.",
+  "testo": "VSTAR Universe è uscito in Giappone il 2 dicembre 2022; da noi è diventato Crown Zenith (20 gennaio 2023), l'ultimo set speciale di Spada e Scudo. Come Celebrations, le sue buste si trovavano solo dentro altri prodotti."
+ },
+ {
+  "kind": "set",
+  "key": "en:Fusion Strike",
+  "gancio": "Le buste di Fusion Strike sono state le prime con il codice per il gioco online nuovo.",
+  "testo": "Fusion Strike (12 novembre 2021) gira attorno a Mew, in versione V e VMAX, ed è stato il primo set con le buste che contenevano il codice per Pokémon TCG Live. In Giappone si chiamava Fusion Arts."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Inferno X",
+  "gancio": "Inferno X è il set giapponese di Mega Charizard X.",
+  "testo": "Inferno X è uscito in Giappone il 26 settembre 2025 con al centro Mega Charizard X ex e carte di tipo Fuoco e Oscurità; da noi le sue carte sono finite in Phantasmal Flames."
+ },
+ {
+  "kind": "set",
+  "key": "en:Call of Legends",
+  "gancio": "In Call of Legends le Energie base esistono solo in versione Reverse.",
+  "testo": "Call of Legends (9 febbraio 2011) raccoglie i Pokémon leggendari della serie HeartGold SoulSilver, con versioni cromatiche segrete nate dalle promo giapponesi L-P; molte carte hanno illustrazioni che in Giappone non esistono."
+ },
+ {
+  "kind": "set",
+  "key": "en:Neo Destiny",
+  "gancio": "Neo Destiny è l'ultimo set inglese con il simbolo della 1ª edizione.",
+  "testo": "Dopo Neo Destiny, nel 2002, nessun set inglese ha più avuto il simbolo della 1ª edizione: per questo le 1ª edizione si fermano lì."
+ },
+ {
+  "kind": "set",
+  "key": "en:FireRed & LeafGreen",
+  "gancio": "In Giappone FireRed & LeafGreen era il primo set di un'era nuova.",
+  "testo": "EX FireRed & LeafGreen (30 agosto 2004) in Giappone si chiamava Flight of Legends ed è stato il primo set dell'era PCG, il 9 aprile 2004. Riporta i Pokémon di Kanto, come i videogiochi di cui porta il nome."
+ },
+ {
+  "kind": "set",
+  "key": "en:Shining Legends",
+  "gancio": "Shining Legends in Giappone era uscito per il ventesimo film Pokémon.",
+  "testo": "In Giappone il set era uscito il 15 luglio 2017, insieme al ventesimo film, con molti dei leggendari visti al cinema; da noi le buste si trovavano solo dentro altri prodotti, dal 6 ottobre 2017."
+ },
+ {
+  "kind": "set",
+  "key": "en:Crystal Guardians",
+  "gancio": "Crystal Guardians è l'ultimo set con i Pokémon Delta a doppio tipo.",
+  "testo": "EX Crystal Guardians (30 agosto 2006) è ambientato su un'isola lontana da Holon dove crescono cristalli che darebbero poteri speciali. È l'ultimo set con Pokémon Delta di due tipi. In Giappone si chiamava Miracle Crystal."
+ },
+ {
+  "kind": "set",
+  "key": "en:Evolutions",
+  "gancio": "Evolutions è il Base Set rifatto per i 20 anni dei Pokémon.",
+  "testo": "Evolutions (2 novembre 2016) ristampa le carte del Base Set con l'aspetto di allora ma le regole di oggi, per i vent'anni dei Pokémon. In Giappone si chiamava Expansion Pack 20th Anniversary."
+ },
+ {
+  "kind": "set",
+  "key": "en:Neo Discovery",
+  "gancio": "Neo Discovery è il set degli Unown e delle Rovine d'Alfa.",
+  "testo": "Neo Discovery (1 giugno 2001) è dedicato agli Unown e alle Rovine d'Alfa di Pokémon Oro e Argento. In Giappone si chiamava «Crossing the Ruins...» ed era uscito quasi un anno prima."
+ },
+ {
+  "kind": "set",
+  "key": "en:Lost Origin",
+  "gancio": "Lost Origin si riconosce dall'aura di Giratina.",
+  "testo": "In Lost Origin (9 settembre 2022) le carte legate alla Zona Perduta hanno un'aura scura viola, rosa e turchese attorno al Pokémon. Al centro c'è Giratina nella forma Origine. In Giappone si chiamava Lost Abyss."
+ },
+ {
+  "kind": "set",
+  "key": "en:Team Rocket Returns",
+  "gancio": "Team Rocket Returns ha le ex con gli aculei.",
+  "testo": "Le Pokémon-ex del Team Rocket in Team Rocket Returns hanno il bordo con le punte, per distinguerle dalle altre ex. Il set è uscito in Giappone il 15 ottobre 2004, in inglese l'8 novembre."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Charizard",
+  "gancio": "Il nome giapponese di Charizard nasce da «lizard», lucertola.",
+  "testo": "In Giappone Charizard si chiama Lizardon: da «lizard», lucertola, e da una terminazione tipica dei nomi dei dinosauri. In inglese invece «char» vuol dire bruciare."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Charizard",
+  "gancio": "Charizard ha le stesse statistiche di Typhlosion, numero per numero.",
+  "testo": "Charizard e Typhlosion, insieme alle loro linee evolutive, hanno esattamente le stesse statistiche base, distribuite allo stesso modo."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Pikachu",
+  "gancio": "Il nome Pikachu è fatto di due suoni giapponesi.",
+  "testo": "Pikachu viene da «pikapika», il suono di qualcosa che scintilla, e «chūchū», lo squittio del topo. È il numero 25 del Pokédex."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Umbreon",
+  "gancio": "Fino al 2023 il nome giapponese ufficiale di Umbreon era «Blacky».",
+  "testo": "La traslitterazione ufficiale del nome giapponese di Umbreon è stata «Blacky» fino al 2023, quando è diventata «Bracky». Umbreon viene dal latino «umbra», ombra."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Gengar",
+  "gancio": "Gengar viene da «doppelgänger», il doppio spettrale.",
+  "testo": "Il nome di Gengar ricorda i «-gänger» del tedesco, come il doppelgänger, il doppio fantasma di una persona viva. Insieme a Nidorino è stato uno dei primi due Pokémon a combattere nella sigla dei giochi e nel primo episodio."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Mewtwo",
+  "gancio": "Mewtwo viene prima di Mew nel Pokédex, anche se ne è il clone.",
+  "testo": "Mewtwo è stato creato dal DNA di Mew, ma nel Pokédex ha il numero 150, uno prima di Mew. E pur essendo il clone di un Pokémon misterioso, è classificato come leggendario."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Mew",
+  "gancio": "Mew è stato disegnato più semplice per occupare meno spazio nella cartuccia.",
+  "testo": "Secondo il suo autore, Shigeki Morimoto, Mew è nato dal disegno di Mewtwo, semplificato apposta per pesare meno nella memoria della cartuccia di Rosso e Blu."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Lugia",
+  "gancio": "Lugia potrebbe venire dal greco antico per «argento».",
+  "testo": "Il nome di Lugia potrebbe venire da «árguros», argento in greco antico, come la versione Argento di cui è la mascotte. Ha la Difesa Speciale più alta tra i Pokémon del suo tipo."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Rayquaza",
+  "gancio": "Il nome di Rayquaza viene da una parola giapponese: «squarciare il cielo».",
+  "testo": "Rayquaza viene da «rekkū», squarciare il cielo, e da «za», trono o costellazione. Come si pronuncia? Secondo The Pokémon Company: «Rei-quei-za»."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Dragonite",
+  "gancio": "Dragonite ha esattamente il doppio delle statistiche di Dratini.",
+  "testo": "La somma delle statistiche base di Dragonite è esattamente il doppio di quella di Dratini. In giapponese si chiama Kairyu, il drago del mare."
+ },
+ {
+  "kind": "pokemon",
+  "key": "Gyarados",
+  "gancio": "Il nome di Gyarados, secondo Ken Sugimori, non vuol dire niente.",
+  "testo": "Ken Sugimori ha detto che il nome di Gyarados non ha un'origine precisa: è stato scelto solo perché suonava potente. La sua storia invece richiama la leggenda cinese della carpa che risale la cascata e diventa drago."
+ }
 ]
