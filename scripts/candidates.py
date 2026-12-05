@@ -54,7 +54,11 @@ ALIASES = {norm("Scarlet & Violet Black Star Promos"): "svp", norm("Sword & Shie
            # D150: tcgcharts writes the HGSS sets with an "HS—" prefix
            norm("HS—Unleashed"): "hgss2", norm("HS—Undaunted"): "hgss3", norm("HS—Triumphant"): "hgss4",
            norm("HeartGold & SoulSilver"): "hgss1", norm("HGSS Black Star Promos"): "hgssp",
-           norm("Mega Evolution Black Star Promos"): "mep"}     # D320: these promos never entered the queue
+           norm("Mega Evolution Black Star Promos"): "mep",     # D320: these promos never entered the queue
+           # D366: sets tcgcharts names differently from TCGdex
+           norm("Celebrations: Classic Collection"): "cel25cc", norm("30th Celebration: Classic Collection"): "30th-c",
+           norm("Pokémon Futsal Collection"): "fut2020", norm("Miscellaneous"): "miscp"}
+BY_NAME = {"cel25cc", "30th-c"}     # D366: tcgcharts keeps the reprint's original number (Umbreon ☆ #17), TCGdex its own (CC015)
 sets = {norm(s["name"]): s["id"] for s in cr.get(f"{cr.TCGDEX}/en/sets")}
 sets.update(ALIASES)
 set_cards = {}
@@ -71,7 +75,22 @@ def tcgdex_id(card):
             set_cards[sid] = []
     num = cr.num_key(card.get("cardNumber"))
     hits = [c["id"] for c in set_cards[sid] if cr.num_key(c.get("localId")) == num]
+    if not hits and (sid in BY_NAME or (not num and len(set_cards[sid]) == 1)):     # D366: same name, only one in the set
+        nm = re.sub(r"[^a-z0-9]", "", re.sub(r"\s*#\S+$", "", card.get("name") or "").lower())
+        hits = [c["id"] for c in set_cards[sid] if re.sub(r"[^a-z0-9]", "", (c.get("name") or "").lower()) == nm]
     return hits[0] if len(hits) == 1 else None
+
+
+def tc_item(c):
+    """D366: the tcgcharts card of a ranking position, for the sales check (a base card only: a variant's base has
+    another id)."""
+    try:
+        if c.get("via_variant") or c.get("variantType") or int(c["id"]) <= 0:
+            return None
+        return dict(id=int(c["id"]), cardType="base", url=f"/pokemon/{(c.get('set') or {}).get('slug')}/{c.get('slug')}",
+                    set=(c.get("set") or {}).get("name"), cardNumber=c.get("cardNumber"))
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 RANK_JA = []                                          # D231: Japanese cards met in the ranking, in market-cap order
@@ -271,7 +290,9 @@ def main():
         if row.get("lang") in ("ja", "zh"):                 # D338: a Chinese printing is checked like a Japanese one
             st = cr.check_ja(cid, {"id": row["tc_id"], "cardType": row["tc_type"], "set": row.get("tc_set"), "url": row["tc_url"]}, row["entry"])
             return dict(row, **{k: v for k, v in st.items() if k in ("status", "detail", "recognised", "share", "n")}, checked=today)
-        st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank")}, have)
+        it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no")) \
+            if row.get("tc_id") and row.get("tc_url") and (row.get("tc_type") or "base") == "base" else None
+        st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank")}, have, it)   # D366
         return dict(row, **{k: v for k, v in st.items() if k in ("status", "detail", "recognised", "share", "n")}, checked=today)
 
     for cid, r in sorted(queue.items(), key=lambda kv: kv[1].get("rank") or 9999):     # the waiting ones, once a week
@@ -296,12 +317,21 @@ def main():
         if not cid:
             unmapped += 1
             continue
+        it = tc_item(c)
         if cid in have or cid in queue:
             if cid in queue and not c.get("via_variant"):
                 queue[cid]["rank"] = rank
+                if it and not queue[cid].get("tc_url"):
+                    queue[cid].update(tc_id=it["id"], tc_type="base", tc_url=it["url"], tc_set=it["set"], tc_no=it["cardNumber"])
+                if it and queue[cid]["status"] == "non_trovata":   # D366: the search missed it, the ranking has its id
+                    try:
+                        queue[cid] = check(cid, queue[cid])
+                        print(f"  #{rank} {cid} con l'id della classifica: {queue[cid]['status']} {queue[cid].get('detail', '')}", flush=True)
+                    except Exception as e:
+                        print(f"  {cid}: errore {str(e)[:80]}")
             continue
         row = dict(id=cid, name=c["name"], set=c["set"]["name"], no=c.get("cardNumber"), rank=rank,
-                   pop10=c.get("psaGrade10"), pop9=c.get("psaGrade9"))
+                   pop10=c.get("psaGrade10"), pop9=c.get("psaGrade9"), **(dict(tc_id=it["id"], tc_type="base", tc_url=it["url"], tc_set=it["set"], tc_no=it["cardNumber"]) if it else {}))
         if status.get(f"en:{cid}", {}).get("status") == "attesa_motore":      # already stopped by the engine gate
             queue[cid] = dict(row, status="attesa_motore", checked=today,
                               detail="i controlli del motore non tornano ancora: si riprova ogni settimana (D157)")
@@ -508,11 +538,20 @@ def perimeter_report(path):
             if v.get("tc_id") is not None}
     queue = cr_load(os.path.join(DATA, "candidates_queue.json"), {})
     live = cr_load(os.path.join(DATA, "requests_status.json"), {})
-    by_rank = {}
+    by_tc = {}                       # the queue row of a position: by its tcgcharts id, else (English) by our TCGdex id
     for k, v in queue.items():
-        st = (live.get(k) or {}).get("status") or v.get("status")
-        if v.get("rank"):
-            by_rank.setdefault(v["rank"], []).append((st, v.get("detail") or ""))
+        if v.get("tc_id") and (v.get("tc_type") or "base") == "base":
+            by_tc[str(abs(int(v["tc_id"])))] = k
+
+    def row_of(c):
+        k = by_tc.get(str(abs(int(c["id"]))))
+        if not k and (c.get("languageCode") or "").upper() == "EN":
+            try:
+                k = tcgdex_id(c)
+            except Exception:
+                k = None
+        v = queue.get(k) if k else None
+        return ((live.get(k) or {}).get("status") or v.get("status"), v.get("detail") or "") if v else None
     RULE_OUT = {"attesa_vendite": "poche vendite PSA (D97)", "scartata": "scartata dai controlli"}
     by, missing, out, counted = {}, [], [], 0
     for c in RANK_ALL:
@@ -524,13 +563,12 @@ def perimeter_report(path):
         part = lang if not c.get("variantType") else (f"{lang} variante" if c["variantType"] in ("1st Edition", "Shadowless", "Reverse Foil", "No Rarity Symbol", "Master Ball Reverse Holo") else None)   # D337
         cap = float(c.get("marketCap") or 0)
         inside = str(abs(int(c["id"]))) in have
-        rows = by_rank.get(c.get("pos")) or []
         why = None
         if not inside and part and not c.get("variantType"):
-            sts = {s for s, _ in rows}
-            if sts and sts <= set(RULE_OUT):
-                why = RULE_OUT[sorted(sts)[0]] + "".join(f" · {d}" for s, d in rows[:1] if d)
-            elif not rows and c.get("pos") in NO_ID:
+            r = row_of(c)
+            if r and r[0] in RULE_OUT:
+                why = RULE_OUT[r[0]] + (f" · {r[1]}" if r[1] else "")
+            elif not r and c.get("pos") in NO_ID:
                 why = NO_ID[c["pos"]]
         if why:
             out.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), cap=round(cap), perche=why))

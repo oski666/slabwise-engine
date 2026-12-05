@@ -105,7 +105,7 @@ def add(cid, st):
         name = cr.name_re(info["name"])
         setre = cr.at.set_re(info["set"])                      # D153
         yrs = [info["year"], info["year"] + 1] if info["year"] else list(range(1999, date.today().year + 1))
-        extra[cid] = [name, setre, cr.at.card_no(info["no"]), yrs]
+        extra[cid] = [name, setre, cr.at.card_no(st.get("tc_no") or info["no"]), yrs]   # D366: the printed number
         save(extra_p, extra, indent=1)
         tcc = load(tcc_p, {})
         det = cr.get(cr.TCG + st["tc_url"].replace(cr.TCG, "").replace("/pokemon/", "/api/pokemon/card-detail/", 1))

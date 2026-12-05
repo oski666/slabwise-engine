@@ -9,7 +9,8 @@ SERIES = [("basep", "Vintage"), ("base", "Vintage"), ("gym", "Vintage"), ("neo",
           ("dp", "Di mezzo"), ("pl", "Di mezzo"), ("hgss", "Di mezzo"), ("col", "Di mezzo"), ("bw", "Di mezzo"), ("ru1", "Di mezzo"), ("dv1", "Di mezzo"),
           ("xy", "Moderna"), ("g1", "Moderna"), ("dc", "Moderna"), ("sm", "Moderna"),
           ("swsh", "Spada e Scudo"), ("cel", "Spada e Scudo"), ("sv", "Scarlatto e Violetto"), ("me", "Scarlatto e Violetto"),
-          ("30th", "Scarlatto e Violetto")]   # D361: Legendary Collection, Dragon Vault, 30th Celebration
+          ("30th", "Scarlatto e Violetto"),
+          ("miscp", "Vintage"), ("fut", "Spada e Scudo")]   # D366: Ancient Mew, Pokémon Futsal; D361: Legendary Collection, Dragon Vault, 30th Celebration
 # D211: Japanese printings follow the era of their English counterparts. Modern Japanese set codes are short codes
 # (sv2a, m2a, s6a, sm11b, xy8, bw7); the vintage sets have names in our ids (expansion-pack, jungle, mystery-of-the-fossils,
 # gold-silver-to-a-new-world, challenge-from-the-darkness...): Vintage. Until D211 every Japanese printing that was not

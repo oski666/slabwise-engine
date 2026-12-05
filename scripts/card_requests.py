@@ -135,7 +135,7 @@ def temp_entry(card, lang, key):
         at.CATALOGUE[key] = (name, setre, at.card_no(card["no"]), yrs)
 
 
-def check(req, catalogue_ids):
+def check(req, catalogue_ids, it=None):
     lang, cid = req["lang"], req["id"]
     ours = ("ja:" + cid.lower()) if lang == "ja" else cid
     if ours in catalogue_ids:
@@ -147,13 +147,17 @@ def check(req, catalogue_ids):
             en = tcgdex("en", cid)
         except Exception:
             en = None
-    it = tc_find(card, lang, en and en.get("name"), en and en.get("set"))
+    # D366: a card of the ranking comes with its tcgcharts id; the search by name and number is only for the others
+    # (it missed promos written "SWSH075", the Trainer Gallery, the gold stars, the Classic Collection)
+    it = it or tc_find(card, lang, en and en.get("name"), en and en.get("set"))
     if not it:
         return dict(status="non_trovata", detail="")
+    if it.get("cardNumber") and lang == "en" and num_key(it["cardNumber"]) != num_key(card["no"]) and re.fullmatch(r"\d+", str(it["cardNumber"])):
+        card = dict(card, no=str(it["cardNumber"]))      # D366: titles write the printed number (Classic Collection: #17, not CC015)
     key = ours                                            # WOTC 1st edition / shadowless titles get a suffix and do not count
     temp_entry(card, lang, key)
     grail = bool(req.get("rank")) and req["rank"] <= GRAIL_RANK            # D150
-    return measure(it, key, GRAIL_MIN_SALES if grail else MIN_SALES)
+    return dict(measure(it, key, GRAIL_MIN_SALES if grail else MIN_SALES), tc_no=card["no"])   # D366: the number titles carry
 
 
 JA_SET_ALIAS = {"expansion pack": r"base\W*set|basic|拡張パック", "jungle": r"jungle|ジャングル", "mystery fossils": r"fossil|化石の秘密",

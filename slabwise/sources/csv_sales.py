@@ -58,6 +58,7 @@ def load_sales_csv(path: str, start: str | None = None) -> tuple[pd.DataFrame, l
 PREFIX_ERA = (("ja:mystery-of-the-fossils", "wotc"),                       # D183: vintage Japanese set names before "ja:m"
               ("ja:sv", "sv"), ("ja:sm", "sm_swsh"), ("ja:xy", "sm_swsh"), ("ja:bw", "sm_swsh"),
               ("ja:m", "sv"), ("ja:s", "sm_swsh"),        # Japanese printings follow their English era
+              ("miscp", "wotc"), ("fut", "sm_swsh"),         # D366: Ancient Mew (2000), Pokémon Futsal (2020)
               ("base", "wotc"), ("gym", "wotc"), ("neo", "wotc"), ("swsh", "sm_swsh"), ("sm", "sm_swsh"),
               ("svp", "sv"), ("sv", "sv"), ("me", "sv"),
               # D117: older eras without their own pool join the nearest one; the R1/E2 gate of each card decides
