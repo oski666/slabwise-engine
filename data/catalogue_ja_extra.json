@@ -13156,5 +13156,17 @@
   36,
   55,
   "\\badv\\W*expansion\\W*pack\\b"
+ ],
+ "ja:gold-silver-to-a-new-world-152": [
+  "chikorita",
+  152,
+  -1,
+  "(?:\\b(?:neo\\W*genesis|neo\\W*1|gold\\W*silver|gold\\W*silver\\W*to\\W*a\\W*new\\W*world)\\b|金、?・?銀、?・?新世界へ)"
+ ],
+ "ja:pokekyun-collection-4": [
+  "charmeleon",
+  4,
+  -1,
+  "\\bpok\\W*kyun\\W*collection\\b"
  ]
 }
