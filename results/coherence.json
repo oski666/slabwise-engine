@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-04",
- "cards": 3467,
+ "cards": 3469,
  "checks": {
   "C7": {
-   "n": 48,
+   "n": 49,
    "examples": [
     [
      "swsh3.5-79",
@@ -23,7 +23,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 163 < PSA 7 198"
+     "PSA 8 163 < PSA 7 197"
     ],
     [
      "sv03.5-202",
@@ -43,7 +43,7 @@
     [
      "sv10.5w-172",
      "Victini",
-     "PSA 9 453 < PSA 8 453"
+     "PSA 9 452 < PSA 8 453"
     ],
     [
      "sv03-228",
@@ -58,12 +58,20 @@
     [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 219 < PSA 7 221"
+     "PSA 8 218 < PSA 7 220"
     ],
     [
      "me02.5-277",
      "Pikachu ex",
      "PSA 9 211 < PSA 8 221"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 1,
+   "examples": [
+    [
+     "ja:crossing-the-ruins-235"
     ]
    ]
   }
