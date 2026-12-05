@@ -450,7 +450,7 @@ def ebay_rows(records, site="ebay.com"):
 
 # D258 (protocol §56): a sale that tcgcharts' providers already assigned to a card is kept unless the title contradicts it.
 _SETWORDS = ((r"celebrations|classic collection", ("cel",)), (r"(?<!prismatic )(?<!mega )evolutions", ("xy12",)),
-             (r"expedition", ("ecard1",)), (r"base set 2|base set ii\b|base ii\b", ("base4",)), (r"legendary collection", ("base6",)))
+             (r"expedition", ("ecard1",)), (r"base set 2|base set ii\b|base ii\b", ("base4",)), (r"legendary collection", ("base6", "lc")))   # D363: TCGdex calls the set "lc"
 _JA_SIGN = re.compile(r"\b(?:japanese|japan|jpn|jp|jap|jpn\.)\b")
 # Protocol §70: the listing format of the Japanese stores (and of SNKRDUNK's English pages), as in
 # 'Mewtwo VSTAR SAR[s12a 221/172](High Class Pack "VSTAR Universe")': the Japanese set code with number/total in square
