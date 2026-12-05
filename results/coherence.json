@@ -1,80 +1,77 @@
 {
- "asof": "2026-12-04",
- "cards": 3469,
+ "asof": "2026-12-05",
+ "cards": 3472,
  "checks": {
   "C7": {
-   "n": 47,
+   "n": 48,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 177 < PSA 8 199"
+     "PSA 9 178 < PSA 8 199"
     ],
     [
      "swsh7-212",
      "Sylveon VMAX",
-     "PSA 9 263 < PSA 8 276"
+     "PSA 9 264 < PSA 8 277"
     ],
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 73 < PSA 7 82"
+     "PSA 8 72 < PSA 7 81"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 161 < PSA 7 195"
+     "PSA 8 159 < PSA 7 193"
     ],
     [
      "sv03.5-202",
      "Zapdos ex",
-     "PSA 8 60 < PSA 7 65"
+     "PSA 8 59 < PSA 7 65"
     ],
     [
      "me03-094",
      "Clefairy",
-     "PSA 8 15 < PSA 7 18"
+     "PSA 8 15 < PSA 7 17"
     ],
     [
      "smp-SM163",
      "Mimikyu",
-     "PSA 8 75 < PSA 7 79"
+     "PSA 8 75 < PSA 7 80"
     ],
     [
      "sv10.5w-172",
      "Victini",
-     "PSA 9 448 < PSA 8 448"
+     "PSA 9 443 < PSA 8 443"
     ],
     [
      "sv03-228",
      "Charizard ex",
-     "PSA 8 42 < PSA 7 47"
+     "PSA 8 42 < PSA 7 46"
     ],
     [
      "me02-109",
      "Mega Charizard X ex",
-     "PSA 9 32 < PSA 8 32"
+     "PSA 9 31 < PSA 8 32"
+    ],
+    [
+     "me01-188",
+     "Mega Lucario ex",
+     "PSA 8 213 < PSA 7 215"
     ],
     [
      "me02.5-277",
      "Pikachu ex",
-     "PSA 9 208 < PSA 8 218"
-    ],
-    [
-     "me02.5-281",
-     "Team Rocket's Mewtwo ex",
-     "PSA 9 168 < PSA 8 170"
+     "PSA 9 205 < PSA 8 215"
     ]
    ]
   },
   "C9": {
-   "n": 2,
+   "n": 1,
    "examples": [
     [
-     "ja:scarlet-ex-100"
-    ],
-    [
-     "ja:mcdonalds-pokemon-e-minimum-pack-9"
+     "ja:miracle-twin-107"
     ]
    ]
   }
