@@ -45,12 +45,12 @@ jobs:
         run: |
           pip install -q numpy pandas scipy pillow
           export SLABWISE_TC_HIST=data/raw/tcgcharts/hist_waiting.json   # D345: the year of the waiting cards, from the owner's tab
-          PYTHONPATH=. python scripts/candidates.py /tmp/cand --top 2000 --checks ${{ github.event.inputs.checks || '40' }} --fill 0
+          PYTHONPATH=. python scripts/candidates.py /tmp/cand --top 2400 --perimeter 2000 --checks ${{ github.event.inputs.checks || '40' }} --fill 0
       - name: Variants of the ranking into the mapping (protocol §77c, D337)
         continue-on-error: true
         run: |
           [ -s /tmp/cand/ranking_variants.json ] || { echo "nessuna variante letta"; exit 0; }
-          PYTHONPATH=. python scripts/tc_variants.py /tmp/cand/ranking_variants.json data/raw/tcgcharts/cards.json --top 2000
+          PYTHONPATH=. python scripts/tc_variants.py /tmp/cand/ranking_variants.json data/raw/tcgcharts/cards.json --top 2400
       - name: One issue for the owner
         env:
           GH_TOKEN: ${{ github.token }}

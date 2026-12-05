@@ -32,6 +32,10 @@ DATA = os.path.join(ROOT, "prototype", "data")
 HIRES = json.load(open(os.path.join(DATA, "hires.json"))) if os.path.exists(os.path.join(DATA, "hires.json")) else {}
 out_dir = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else os.path.join(ROOT, "candidates_out")  # D299: also imported
 TOP = int(sys.argv[sys.argv.index("--top") + 1]) if "--top" in sys.argv else 400
+# D365: the perimeter counts the first PERIM positions that can enter; a position the rules keep out (too few sales,
+# rejected, no possible id) is written down with its reason and the next position takes its place
+PERIM = int(sys.argv[sys.argv.index("--perimeter") + 1]) if "--perimeter" in sys.argv else TOP
+NO_ID = {}                                          # position -> why it has no id (filled while the queue is built)
 CHECKS = int(sys.argv[sys.argv.index("--checks") + 1]) if "--checks" in sys.argv else 40
 FILL = int(sys.argv[sys.argv.index("--fill") + 1]) if "--fill" in sys.argv else 0      # D139, off since D154: no filling of eras
 FILL_TOP, FILL_TARGET = 3000, 12                 # D139: ranking read for the thin eras; cards wanted per era
@@ -330,6 +334,8 @@ def main():
                 continue
             c = dict(c, id=cd["id"], cardNumber=cd.get("cardNumber") or c.get("cardNumber"), slug=base_url.rsplit("/", 1)[1])
         key = ja_only_key(c)
+        if not key and c.get("pos"):
+            NO_ID[c["pos"]] = "nessun id possibile (promo senza numero o serie senza codice)"
         if not key and (c.get("pos") or 1e9) <= TOP:
             no_key.append((c.get("pos"), c.get("name"), (c.get("set") or {}).get("name"), (c.get("set") or {}).get("series"), c.get("cardNumber")))
         if not key or str(c["id"]) in known_tc or key in queue or key in have_all_ja:
@@ -490,35 +496,63 @@ def zh_key(c):
 
 
 def perimeter_report(path):
-    """D336: market-cap coverage of the perimeter, the first TOP positions of the ranking in English, Japanese and
+    """D336: market-cap coverage of the perimeter, the first positions of the ranking in English, Japanese and
     simplified Chinese (base cards, 1st Edition and Shadowless). A position is covered when its tcgcharts card is in
-    data/raw/tcgcharts/cards.json (the catalogue's links). The live start of the indices waits for 100%."""
+    data/raw/tcgcharts/cards.json (the catalogue's links). The live start of the indices waits for 100%.
+    D365 (Oscar, 5 Dec: "facciamo entrare altre carte allora e quelle annotiamocele"): a position the rules keep out
+    (fewer sales than D97 asks, rejected, no possible id) is listed in "fuori" with its reason and does not count; the
+    perimeter is the first PERIM positions that remain. A card that later passes the rules comes back by itself."""
     if not RANK_ALL:
         return
     have = {str(abs(int(v["tc_id"]))) for v in cr_load(os.path.join(ROOT, "data", "raw", "tcgcharts", "cards.json"), {}).values()
             if v.get("tc_id") is not None}
-    by, missing = {}, []
-    for c in RANK_ALL[:TOP]:
+    queue = cr_load(os.path.join(DATA, "candidates_queue.json"), {})
+    live = cr_load(os.path.join(DATA, "requests_status.json"), {})
+    by_rank = {}
+    for k, v in queue.items():
+        st = (live.get(k) or {}).get("status") or v.get("status")
+        if v.get("rank"):
+            by_rank.setdefault(v["rank"], []).append((st, v.get("detail") or ""))
+    RULE_OUT = {"attesa_vendite": "poche vendite PSA (D97)", "scartata": "scartata dai controlli"}
+    by, missing, out, counted = {}, [], [], 0
+    for c in RANK_ALL:
+        if counted >= PERIM:
+            break
         lang = (c.get("languageCode") or "").upper()
         if lang not in ("EN", "JA", "ZH-CN"):
             continue
         part = lang if not c.get("variantType") else (f"{lang} variante" if c["variantType"] in ("1st Edition", "Shadowless", "Reverse Foil", "No Rarity Symbol", "Master Ball Reverse Holo") else None)   # D337
         cap = float(c.get("marketCap") or 0)
+        inside = str(abs(int(c["id"]))) in have
+        rows = by_rank.get(c.get("pos")) or []
+        why = None
+        if not inside and part and not c.get("variantType"):
+            sts = {s for s, _ in rows}
+            if sts and sts <= set(RULE_OUT):
+                why = RULE_OUT[sorted(sts)[0]] + "".join(f" · {d}" for s, d in rows[:1] if d)
+            elif not rows and c.get("pos") in NO_ID:
+                why = NO_ID[c["pos"]]
+        if why:
+            out.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), cap=round(cap), perche=why))
+            continue
+        if part:
+            counted += 1
         k = part or "altre varianti (fuori, da decidere)"
         a = by.setdefault(k, dict(carte=0, dentro=0, cap=0.0, cap_dentro=0.0))
         a["carte"] += 1
         a["cap"] += cap
-        if str(abs(int(c["id"]))) in have:
+        if inside:
             a["dentro"] += 1
             a["cap_dentro"] += cap
         elif part:
             missing.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), variante=c.get("variantType"), cap=round(cap)))
     inside = [a for k, a in by.items() if not k.startswith("altre")]
     tot, cov = sum(a["cap"] for a in inside), sum(a["cap_dentro"] for a in inside)
-    json.dump(dict(data=date.today().isoformat(), posizioni=TOP, copertura=round(cov / tot, 4) if tot else None,
+    json.dump(dict(data=date.today().isoformat(), posizioni=PERIM, ultima_posizione=c.get("pos"), copertura=round(cov / tot, 4) if tot else None,
                    parti={k: dict(a, copertura=round(a["cap_dentro"] / a["cap"], 4) if a["cap"] else None) for k, a in by.items()},
-                   mancanti=missing), open(path, "w"), ensure_ascii=False, indent=1)
-    print(f"perimetro (D336): prime {TOP} posizioni, capitalizzazione coperta {cov / tot:.1%}, mancano {len(missing)}", flush=True)
+                   mancanti=missing, fuori=out), open(path, "w"), ensure_ascii=False, indent=1)
+    print(f"perimetro (D336, D365): {PERIM} posizioni fino alla {c.get('pos')}, capitalizzazione coperta {cov / tot:.1%}, "
+          f"mancano {len(missing)}, fuori per regola {len(out)}", flush=True)
 
 
 def cr_load(p, default):
