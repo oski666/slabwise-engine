@@ -74,8 +74,8 @@ RANK_JA = []                                          # D231: Japanese cards met
 RANK_ALL = []                                         # D336: every position read, for the perimeter coverage
 RANK_ZH = []                                          # D336: Chinese (simplified) cards met in the ranking; their catalogue is still to be built
 JA_PROMO_CODE = {"XY": "xy-p", "Sun & Moon": "sm-p", "Sword & Shield": "s-p", "Scarlet & Violet": "sv-p", "Mega Evolution": "m-p",
-                 "Black & White": "bw-p", "Diamond & Pearl": "dp-p", "HeartGold & SoulSilver": "l-p"}   # D361: LEGEND Promos (L-P)
-JA_OLD_SERIES = {"Original", "Neo", "Gym", "E-Card", "VS", "PCG", "Vending", "Other"}   # vintage: our ids from the set's name (D158)
+                 "Black & White": "bw-p", "Diamond & Pearl": "dp-p", "LEGEND": "l-p"}   # D361: LEGEND Promos (L-P; tcgcharts series "LEGEND")
+JA_OLD_SERIES = {"Original", "Neo", "Gym", "E-Card", "VS", "PCG", "Vending", "Other", "Web"}   # D361: Pokémon Web (2000-01)   # vintage: our ids from the set's name (D158)
 
 
 def ja_only_key(c):

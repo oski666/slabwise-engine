@@ -25,7 +25,7 @@ concurrency:
 jobs:
   prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +47,7 @@ jobs:
           key: calib-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: calib-
       - name: Check and add, one batch and one engine gate (D231)
-        timeout-minutes: 270
+        timeout-minutes: 335
         run: |
           pip install -q numpy pandas scipy pillow
           ids=$( (echo "${{ inputs.first }}"; python scripts/ja_due.py ${{ inputs.recheck && '--recheck' || '' }}) | tr ' ' '\n' | sed '/^$/d' | awk '!s[$0]++' | head -n 40 | tr '\n' ' ')   # 12 Nov 2026: about 300 cards in one batch overran 270 minutes before the engine gate; 18 Nov: 90 at 2 s a request (D321); 21 Nov: 60, a batch of 90 overran 270 minutes
