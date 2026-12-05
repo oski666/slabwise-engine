@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
+TITLES = {}
 API = "https://bulbapedia.bulbagarden.net/w/api.php"
 UA = "SlabwiseBot/1.0 (https://slabwise.pages.dev; encyclopedia for our own reels, 1 request/s)"
 
@@ -37,7 +38,20 @@ def clean(name):
     return re.sub(r"\s*\([^)]*\)\s*$", "", name or "").strip()
 
 
-def targets(cards):
+def set_card_titles(folder):
+    """(our set key, card number) -> the card's page title, from the set lists ({{TCG ID|Set|Name|number}})."""
+    path = os.path.join(folder, "sets.json.gz")
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for key, p in json.load(gzip.open(path, "rt", encoding="utf-8")).items():
+        for m in re.finditer(r"\{\{TCG ID\|([^|}]+)\|([^|}]+)\|([^|}]+)", p["text"]):
+            st, name, no = (x.strip() for x in m.groups())
+            out.setdefault((key, no.lstrip("0") or "0"), f"{name} ({st} {no})")
+    return out
+
+
+def targets(cards, folder=None):
     """Our key -> list of candidate page titles, for each kind."""
     sets, mons, ills, crd = {}, {}, {}, {}
     for c in cards:
@@ -49,8 +63,10 @@ def targets(cards):
             mons.setdefault(c["pokemon"], [f"{c['pokemon']} (Pokémon)"])
         if c.get("illustrator"):
             ills.setdefault(c["illustrator"], [c["illustrator"]])
-        if lang == "en" and st and c.get("no"):
-            crd.setdefault(c["id"].split("/")[0], [f"{clean(c['name'])} ({st} {c['no']})"])
+        if st and c.get("no"):
+            no = str(c["no"]).split("/")[0].lstrip("0") or "0"
+            t = TITLES.get((f"{lang}:{st}", no))
+            crd.setdefault(c["id"].split("/")[0], ([t] if t else []) + ([f"{clean(c['name'])} ({st} {c['no']})"] if lang == "en" else []))
     return dict(sets=sets, pokemon=mons, illustratori=ills, carte=crd)
 
 
@@ -80,10 +96,17 @@ def main():
     kinds = sys.argv[sys.argv.index("--kinds") + 1].split(",") if "--kinds" in sys.argv else ["sets", "pokemon", "illustratori", "carte"]
     folder = os.path.join(data, "data", "raw", "bulbapedia")
     os.makedirs(folder, exist_ok=True)
+    TITLES.update(set_card_titles(folder))
     tg = targets(json.load(open(real))["cards"])
     today = str(date.today())
     for kind in kinds:
         path = os.path.join(folder, f"{kind}.json.gz")
+        if kind == "pokemon" and os.path.exists(os.path.join(folder, "carte.json.gz")):   # every species named on a card page
+            for p in json.load(gzip.open(os.path.join(folder, "carte.json.gz"), "rt", encoding="utf-8")).values():
+                for sp in re.findall(r"^\|species=([^\n|]+)", p["text"], re.M):
+                    sp = sp.strip()
+                    if sp and not sp.startswith("{"):
+                        tg["pokemon"].setdefault(sp, [f"{sp} (Pokémon)"])
         have = json.load(gzip.open(path, "rt", encoding="utf-8")) if os.path.exists(path) else {}
         todo = [(k, t) for k, ts in tg[kind].items() if k not in have for t in ts]
         print(f"{kind}: {len(tg[kind])} soggetti, {len(have)} già letti, {len(todo)} titoli da provare", flush=True)

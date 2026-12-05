@@ -1176,7 +1176,8 @@ try:
     _sd_p = os.path.join(HERE, "..", "data", "set_dates.json")
     _ph_p = os.path.join(HERE, "..", "data", "raw", "gemrate", "pop_history.json")
     reel_ideas = _ri.daily_ideas(out_cards, psa10_share, json.load(open(_ph_p)) if os.path.exists(_ph_p) else {}, pokemon_cap,
-                                 json.load(open(_sd_p)) if os.path.exists(_sd_p) else {}, EUR, asof)
+                                 json.load(open(_sd_p)) if os.path.exists(_sd_p) else {}, EUR, asof,
+                                 _ri.load_encyclopedia(os.path.join(HERE, "..", "data", "enciclopedia")))
     print("idee per i reel:", reel_ideas["n"], "su", len({i["format"] for i in reel_ideas["ideas"]}), "formati", flush=True)
 except Exception as _e:
     print(f"idee per i reel non calcolate: {_e}", flush=True)

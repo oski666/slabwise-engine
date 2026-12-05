@@ -1,5 +1,5 @@
 # Enciclopedia per i reel (set, Pokémon, illustratori, carte)
-Stato: proposta (4 dicembre 2026), raccolta già avviata su richiesta di Oscar ("implementazione subito")
+Stato: approvata (Oscar, 4/12: "Va benissimo!"), in costruzione: raccolta fatta, fatti delle schede e tre formati nel motore (D364), curiosità scritte: i primi 21 (set)
 
 ## Perché
 Oscar, 4/12: "abbiamo bulbapedia come fonte, implementazione subito delle informazioni prese da lì per la scrittura di reel.. ogni set, ogni pokémon deve avere curiosità da scrivere per esso.. ma anche illustratore o altre robe, dobbiamo avere proprio un'enciclopedia di materiale! ... dobbiamo avere TUTTE le informazioni per fare reel di qualità, anche il linguaggio… meno robotico". Oggi le idee del motore (D360) sanno solo prezzi, popolazioni e date: tante varianti dello stesso schema, scritte a stampo.
@@ -27,7 +27,7 @@ Oscar, 4/12: "abbiamo bulbapedia come fonte, implementazione subito delle inform
 - [ ] DATA_SOURCES (Bulbapedia), METHOD 8d, test verdi.
 
 ## Decisioni da Oscar
-1. Un repository a parte per lo studio: per ora no (raccolta nei dati privati, enciclopedia nel motore); se lo studio cresce lo spostiamo. Ok?
-2. Fonte nei reel: nessuna menzione di Bulbapedia nei video (sono parole nostre); nella pagina dell'enciclopedia per noi il link c'è sempre. Ok?
+1. Un repository a parte per lo studio: per ora no (raccolta nei dati privati, enciclopedia nel motore); se lo studio cresce lo spostiamo. **Ok** (Oscar, 4/12).
+2. Fonte nei reel: nessuna menzione di Bulbapedia nei video (sono parole nostre); nella pagina dell'enciclopedia per noi il link c'è sempre. **Ok** (Oscar, 4/12).
 
 ## Verifica (a lavoro chiuso)

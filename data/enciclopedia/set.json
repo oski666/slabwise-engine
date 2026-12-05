@@ -1,0 +1,4839 @@
+{
+ "en:151": {
+  "title": "151 (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/151_(TCG)",
+  "ja_name": "強化拡張パック ポケモンカード",
+  "ja_name_en": "Enhanced Expansion Pack: Pokémon Card 151",
+  "en_release": "2023-09-22",
+  "ja_release": "2023-06-16",
+  "en_cards": 207,
+  "ja_cards": 210,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Ancient Origins": {
+  "title": "Ancient Origins (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ancient_Origins_(TCG)",
+  "ja_name": "バンデットリング",
+  "ja_name_en": "Bandit Ring",
+  "en_release": "2015-08-12",
+  "ja_release": "2015-06-20",
+  "en_cards": 100,
+  "ja_cards": 97,
+  "decks": [
+   "Iron Tide",
+   "Stone Heart"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Aquapolis": {
+  "title": "Aquapolis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Aquapolis_(TCG)",
+  "ja_name": "地図にない町 • 海からの風",
+  "ja_name_en": "The Town on No Map • Wind from the Sea",
+  "en_release": "2003-01-15",
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Rock Garden",
+   "Abyss"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Arceus": {
+  "title": "Arceus (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Arceus_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Ascended Heroes": {
+  "title": "Ascended Heroes (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ascended_Heroes_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Astral Radiance": {
+  "title": "Astral Radiance (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Astral_Radiance_(TCG)",
+  "ja_name": "タイムゲイザー・スペースジャグラー",
+  "ja_name_en": "Time Gazer • Space Juggler",
+  "en_release": "2022-05-27",
+  "ja_release": "2022-04-08",
+  "en_cards": 246,
+  "ja_cards": 176,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:BREAKpoint": {
+  "title": "BREAKpoint (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/BREAKpoint_(TCG)",
+  "ja_name": "破天の怒り",
+  "ja_name_en": "Rage of the Broken Heavens",
+  "en_release": "2016-02-03",
+  "ja_release": "2015-12-11",
+  "en_cards": 123,
+  "ja_cards": 89,
+  "decks": [
+   "Wave Slasher",
+   "Electric Eye"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:BREAKthrough": {
+  "title": "BREAKthrough (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/BREAKthrough_(TCG)",
+  "ja_name": "青い衝撃 • 赤い閃光",
+  "ja_name_en": "Blue Shock • Red Flash",
+  "en_release": "2015-11-04",
+  "ja_release": "2015-09-26",
+  "en_cards": 164,
+  "ja_cards": null,
+  "decks": [
+   "Burning Spark",
+   "Night Striker"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:BW Black Star Promos": {
+  "title": "BW Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/BW_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Base Set": {
+  "title": "Base Set (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Base_Set_(TCG)",
+  "ja_name": "拡張パック",
+  "ja_name_en": "Expansion Pack",
+  "en_release": "1999-01-09",
+  "ja_release": "1996-10-20",
+  "en_cards": 102,
+  "ja_cards": 102,
+  "decks": [
+   "Overgrowth",
+   "Zap!",
+   "Brushfire",
+   "Blackout"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Base Set 2": {
+  "title": "Base Set 2 (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Base_Set_2_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Grass Chopper",
+   "Hot Water",
+   "Lightning Bug",
+   "Psych Out"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Battle Styles": {
+  "title": "Battle Styles (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Styles_(TCG)",
+  "ja_name": "一撃マスター • 連撃マスター",
+  "ja_name_en": "Single Strike Master • Rapid Strike Master",
+  "en_release": "2021-03-19",
+  "ja_release": "2021-01-22",
+  "en_cards": 183,
+  "ja_cards": 182,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Black & White": {
+  "title": "Black & White (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_&_White_(TCG)",
+  "ja_name": "ブラックコレクション • ホワイトコレクション",
+  "ja_name_en": "Black Collection • White Collection",
+  "en_release": "2011-04-25",
+  "ja_release": "2010-12-17",
+  "en_cards": 115,
+  "ja_cards": null,
+  "decks": [
+   "Green Tornado",
+   "Red Frenzy",
+   "Blue Assault"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Black Bolt": {
+  "title": "Black Bolt & White Flare (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_Bolt_&_White_Flare_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Boundaries Crossed": {
+  "title": "Boundaries Crossed (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Boundaries_Crossed_(TCG)",
+  "ja_name": "フリーズボルト • コールドフレア",
+  "ja_name_en": "Freeze Bolt • Cold Flare",
+  "en_release": "2012-11-07",
+  "ja_release": "2012-07-13",
+  "en_cards": 153,
+  "ja_cards": null,
+  "decks": [
+   "Cold Fire",
+   "Ice Shock"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Brilliant Stars": {
+  "title": "Brilliant Stars (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Brilliant_Stars_(TCG)",
+  "ja_name": "スターバース",
+  "ja_name_en": "Star Birth",
+  "en_release": "2022-02-25",
+  "ja_release": "2022-01-14",
+  "en_cards": 216,
+  "ja_cards": 127,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Burning Shadows": {
+  "title": "Burning Shadows (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Burning_Shadows_(TCG)",
+  "ja_name": "闘う虹を見たか • 光を喰らう闇",
+  "ja_name_en": "To Have Seen the Battle Rainbow • Darkness that Consumes Light",
+  "en_release": "2017-08-04",
+  "ja_release": "2017-06-16",
+  "en_cards": 169,
+  "ja_cards": null,
+  "decks": [
+   "Rock Steady",
+   "Luminous Frost"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Call of Legends": {
+  "title": "Call of Legends (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Call_of_Legends_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Recon",
+   "Retort"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Celebrations": {
+  "title": "Celebrations (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Celebrations_(TCG)",
+  "ja_name": "25th ANNIVERSARY COLLECTION",
+  "ja_name_en": "25th Anniversary Collection",
+  "en_release": "2021-10-08",
+  "ja_release": "2021-10-22",
+  "en_cards": 50,
+  "ja_cards": 30,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Celestial Storm": {
+  "title": "Celestial Storm (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Celestial_Storm_(TCG)",
+  "ja_name": "裂空のカリスマ",
+  "ja_name_en": "Sky-Splitting Charisma",
+  "en_release": "2018-08-03",
+  "ja_release": "2018-06-01",
+  "en_cards": 183,
+  "ja_cards": 112,
+  "decks": [
+   "Leaf Charge",
+   "Hydro Fury"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Champion's Path": {
+  "title": "Champion's Path (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Champion's_Path_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Chaos Rising": {
+  "title": "Chaos Rising (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Chaos_Rising_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Chilling Reign": {
+  "title": "Chilling Reign (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Chilling_Reign_(TCG)",
+  "ja_name": "白銀のランス•漆黒のガイスト",
+  "ja_name_en": "Silver Lance • Jet-Black Spirit",
+  "en_release": "2021-06-18",
+  "ja_release": "2021-04-23",
+  "en_cards": 233,
+  "ja_cards": 190,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Cosmic Eclipse": {
+  "title": "Cosmic Eclipse (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Cosmic_Eclipse_(TCG)",
+  "ja_name": "オルタージェネシス",
+  "ja_name_en": "Alter Genesis",
+  "en_release": "2019-11-01",
+  "ja_release": "2019-09-06",
+  "en_cards": 271,
+  "ja_cards": 117,
+  "decks": [
+   "Towering Heights",
+   "Unseen Depths"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Crown Zenith": {
+  "title": "Crown Zenith (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Crown_Zenith_(TCG)",
+  "ja_name": "ハイクラスパック VSTARユニバース",
+  "ja_name_en": "High Class Pack VSTAR Universe",
+  "en_release": "2023-01-20",
+  "ja_release": "2022-12-02",
+  "en_cards": 230,
+  "ja_cards": 262,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Crystal Guardians": {
+  "title": "EX Crystal Guardians (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Crystal_Guardians_(TCG)",
+  "ja_name": "きせきの結晶",
+  "ja_name_en": "Miracle Crystal",
+  "en_release": "2006-08-30",
+  "ja_release": "2006-03-10",
+  "en_cards": 100,
+  "ja_cards": 75,
+  "decks": [
+   "Green Cyclone",
+   "Storm Surge",
+   "Earth Shower"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:DP Black Star Promos": {
+  "title": "DP Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/DP_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Dark Explorers": {
+  "title": "Dark Explorers (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dark_Explorers_(TCG)",
+  "ja_name": "ダークラッシュ",
+  "ja_name_en": "Dark Rush",
+  "en_release": "2012-05-09",
+  "ja_release": "2011-12-16",
+  "en_cards": 111,
+  "ja_cards": 76,
+  "decks": [
+   "Shadows",
+   "Raiders"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Darkness Ablaze": {
+  "title": "Darkness Ablaze (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Darkness_Ablaze_(TCG)",
+  "ja_name": "ムゲンゾーン",
+  "ja_name_en": "Infinity Zone",
+  "en_release": "2020-08-14",
+  "ja_release": "2020-06-05",
+  "en_cards": 201,
+  "ja_cards": 119,
+  "decks": [
+   "Galarian Darmanitan Theme Deck",
+   "Galarian Sirfetch'd Theme Deck"
+  ],
+  "trivia": 1,
+  "fetched": "2026-12-04"
+ },
+ "en:Delta Species": {
+  "title": "Δ Delta Species (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Δ_Delta_Species_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Deoxys": {
+  "title": "Deoxys (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Deoxys_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Destined Rivals": {
+  "title": "Destined Rivals (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Destined_Rivals_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Diamond & Pearl": {
+  "title": "Diamond & Pearl (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Diamond_&_Pearl_(TCG)",
+  "ja_name": "時空の創造",
+  "ja_name_en": "Space-Time Creation",
+  "en_release": "2007-05-23",
+  "ja_release": "2006-11-30",
+  "en_cards": 130,
+  "ja_cards": 122,
+  "decks": [
+   "Terra Firma",
+   "Inferno Zone",
+   "Royal Frost"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Double Crisis": {
+  "title": "Double Crisis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Double_Crisis_(TCG)",
+  "ja_name": "コンセプトパック マグマ団VSアクア団 ダブルクライシス",
+  "ja_name_en": "Magma Gang VS Aqua Gang: Double Crisis",
+  "en_release": "2015-03-25",
+  "ja_release": "2015-01-30",
+  "en_cards": 34,
+  "ja_cards": 34,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Dragon": {
+  "title": "Dragon (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dragon_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 1,
+  "fetched": "2026-12-04"
+ },
+ "en:Dragon Frontiers": {
+  "title": "EX Dragon Frontiers (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Dragon_Frontiers_(TCG)",
+  "ja_name": "さいはての攻防",
+  "ja_name_en": "Offense and Defense of the Furthest Ends",
+  "en_release": "2006-11-08",
+  "ja_release": "2006-06-29",
+  "en_cards": 101,
+  "ja_cards": 68,
+  "decks": [
+   "Shadow Blaze",
+   "Power Wave"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Dragons Exalted": {
+  "title": "Dragons Exalted (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dragons_Exalted_(TCG)",
+  "ja_name": "リューズブラスト • リューノブレード",
+  "ja_name_en": "Dragon Blast • Dragon Blade",
+  "en_release": "2012-08-15",
+  "ja_release": "2012-03-16",
+  "en_cards": 128,
+  "ja_cards": null,
+  "decks": [
+   "DragonSpeed",
+   "DragonSnarl"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Emerald": {
+  "title": "EX Emerald (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Emerald_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Hydrobloom",
+   "Wildfire"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Evolutions": {
+  "title": "Evolutions (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Evolutions_(TCG)",
+  "ja_name": "コンセプトパック ポケットモンスターカードゲーム 拡張パック 20th Anniversary",
+  "ja_name_en": "Expansion Pack 20th Anniversary",
+  "en_release": "2016-11-02",
+  "ja_release": "2016-09-16",
+  "en_cards": 113,
+  "ja_cards": 103,
+  "decks": [
+   "Mewtwo Mayhem",
+   "Pikachu Power"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Evolving Skies": {
+  "title": "Evolving Skies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Evolving_Skies_(TCG)",
+  "ja_name": "摩天パーフェクト•蒼空ストリーム",
+  "ja_name_en": "Skyscraping Perfection • Blue Sky Stream",
+  "en_release": "2021-08-27",
+  "ja_release": "2021-07-09",
+  "en_cards": 237,
+  "ja_cards": 180,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Expedition Base Set": {
+  "title": "Expedition (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Expedition_(TCG)",
+  "ja_name": "基本拡張パック",
+  "ja_name_en": "Base Expansion Pack",
+  "en_release": "2002-09-15",
+  "ja_release": "2001-12-01",
+  "en_cards": 165,
+  "ja_cards": 128,
+  "decks": [
+   "Echo",
+   "Electric Garden"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Fates Collide": {
+  "title": "Fates Collide (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fates_Collide_(TCG)",
+  "ja_name": "めざめる超王",
+  "ja_name_en": "Awakening Psychic King",
+  "en_release": "2016-05-02",
+  "ja_release": "2016-03-18",
+  "en_cards": 125,
+  "ja_cards": 88,
+  "decks": [
+   "Sky Guardian",
+   "Battle Ruler"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:FireRed & LeafGreen": {
+  "title": "EX FireRed & LeafGreen (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_FireRed_&_LeafGreen_(TCG)",
+  "ja_name": "伝説の飛翔",
+  "ja_name_en": "Flight of Legends",
+  "en_release": "2004-08-30",
+  "ja_release": "2004-04-09",
+  "en_cards": 116,
+  "ja_cards": 82,
+  "decks": [
+   "FireRed",
+   "LeafGreen"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Flashfire": {
+  "title": "Flashfire (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Flashfire_(TCG)",
+  "ja_name": "ワイルドブレイズ",
+  "ja_name_en": "Wild Blaze",
+  "en_release": "2014-05-07",
+  "ja_release": "2014-03-15",
+  "en_cards": 109,
+  "ja_cards": 90,
+  "decks": [
+   "Mystic Typhoon",
+   "Brilliant Thunder"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Fossil": {
+  "title": "Fossil (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fossil_(TCG)",
+  "ja_name": "化石の秘密",
+  "ja_name_en": "Mystery of the Fossils",
+  "en_release": "1999-10-10",
+  "ja_release": "1997-06-21",
+  "en_cards": 62,
+  "ja_cards": 48,
+  "decks": [
+   "BodyGuard",
+   "LockDown"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Furious Fists": {
+  "title": "Furious Fists (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Furious_Fists_(TCG)",
+  "ja_name": "ライジングフィスト",
+  "ja_name_en": "Rising Fist",
+  "en_release": "2014-08-13",
+  "ja_release": "2014-06-14",
+  "en_cards": 113,
+  "ja_cards": 105,
+  "decks": [
+   "Dark Hammer",
+   "Enchanted Echo"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Fusion Strike": {
+  "title": "Fusion Strike (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fusion_Strike_(TCG)",
+  "ja_name": "フュージョンアーツ",
+  "ja_name_en": "Fusion Arts",
+  "en_release": "2021-11-12",
+  "ja_release": "2021-09-24",
+  "en_cards": 284,
+  "ja_cards": 129,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Generations": {
+  "title": "Generations (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Generations_(TCG)",
+  "ja_name": "スターターパック",
+  "ja_name_en": "Starter Pack",
+  "en_release": "2016-02-22",
+  "ja_release": "2016-02-27",
+  "en_cards": 115,
+  "ja_cards": 77,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Great Encounters": {
+  "title": "Great Encounters (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Great_Encounters_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Eternal Time",
+   "Infinite Space",
+   "Endless Night"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Gym Challenge": {
+  "title": "Gym Challenge (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Gym_Challenge_(TCG)",
+  "ja_name": "闇からの挑戦",
+  "ja_name_en": "Challenge from the Darkness",
+  "en_release": "2000-10-16",
+  "ja_release": "1999-06-25",
+  "en_cards": 132,
+  "ja_cards": 98,
+  "decks": [
+   "Sabrina",
+   "Koga",
+   "Blaine",
+   "Giovanni"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Gym Heroes": {
+  "title": "Gym Heroes (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Gym_Heroes_(TCG)",
+  "ja_name": "リーダーズスタジアム",
+  "ja_name_en": "Leaders' Stadium",
+  "en_release": "2000-08-14",
+  "ja_release": "1998-10-24",
+  "en_cards": 132,
+  "ja_cards": 96,
+  "decks": [
+   "Brock",
+   "Misty",
+   "Lt. Surge",
+   "Erika"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:HGSS Black Star Promos": {
+  "title": "HGSS Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/HGSS_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Hidden Fates": {
+  "title": "Hidden Fates (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Hidden_Fates_(TCG)",
+  "ja_name": "ハイクラスパック GXウルトラシャイニー",
+  "ja_name_en": "GX Ultra Shiny",
+  "en_release": "2019-08-23",
+  "ja_release": "2018-11-02",
+  "en_cards": 163,
+  "ja_cards": 250,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Hidden Legends": {
+  "title": "EX Hidden Legends (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Hidden_Legends_(TCG)",
+  "ja_name": "とかれた封印",
+  "ja_name_en": "Undone Seal",
+  "en_release": "2004-06-14",
+  "ja_release": "2004-01-16",
+  "en_cards": 102,
+  "ja_cards": 83,
+  "decks": [
+   "Forest Guardian",
+   "Wish Maker"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Holon Phantoms": {
+  "title": "EX Holon Phantoms (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Holon_Phantoms_(TCG)",
+  "ja_name": "ホロンの幻影",
+  "ja_name_en": "Holon Phantom",
+  "en_release": "2006-05-03",
+  "ja_release": "2006-01-27",
+  "en_cards": 111,
+  "ja_cards": 52,
+  "decks": [
+   "FireMist",
+   "FloodRush"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Journey Together": {
+  "title": "Journey Together (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Journey_Together_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Jungle": {
+  "title": "Jungle (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Jungle_(TCG)",
+  "ja_name": "ポケモンジャングル",
+  "ja_name_en": "Pokémon Jungle",
+  "en_release": "1999-06-16",
+  "ja_release": "1997-03-05",
+  "en_cards": 64,
+  "ja_cards": 48,
+  "decks": [
+   "Power Reserve",
+   "Water Blast"
+  ],
+  "trivia": 1,
+  "fetched": "2026-12-04"
+ },
+ "en:Legend Maker": {
+  "title": "EX Legend Maker (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Legend_Maker_(TCG)",
+  "ja_name": "まぼろしの森",
+  "ja_name_en": "Mirage Forest",
+  "en_release": "2006-02-13",
+  "ja_release": "2005-06-30",
+  "en_cards": 93,
+  "ja_cards": 86,
+  "decks": [
+   "Groundbreaker",
+   "Shadowquake"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Legendary Treasures": {
+  "title": "Legendary Treasures (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legendary_Treasures_(TCG)",
+  "ja_name": "コンセプトパック EXバトルブースト",
+  "ja_name_en": "EX Battle Boost",
+  "en_release": "2013-11-06",
+  "ja_release": "2013-07-13",
+  "en_cards": 140,
+  "ja_cards": 99,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Legends Awakened": {
+  "title": "Legends Awakened (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legends_Awakened_(TCG)",
+  "ja_name": "秘境の叫び • 怒りの神殿",
+  "ja_name_en": "Cry from the Mysterious • Temple of Anger",
+  "en_release": "2008-08-20",
+  "ja_release": "2008-03-14",
+  "en_cards": 146,
+  "ja_cards": null,
+  "decks": [
+   "Metal Surge",
+   "Bombardment"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Lost Origin": {
+  "title": "Lost Origin (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Lost_Origin_(TCG)",
+  "ja_name": "ロストアビス",
+  "ja_name_en": "Lost Abyss",
+  "en_release": "2022-09-09",
+  "ja_release": "2022-07-15",
+  "en_cards": 247,
+  "ja_cards": 127,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Lost Thunder": {
+  "title": "Lost Thunder (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Lost_Thunder_(TCG)",
+  "ja_name": "超爆インパクト",
+  "ja_name_en": "Super-Burst Impact",
+  "en_release": "2018-11-02",
+  "ja_release": "2018-09-07",
+  "en_cards": 236,
+  "ja_cards": 111,
+  "decks": [
+   "Blazing Volcano",
+   "Storm Caller"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Majestic Dawn": {
+  "title": "Majestic Dawn (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Majestic_Dawn_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Polar Frost",
+   "Forest Force"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Mega Evolution": {
+  "title": "Mega Evolution (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Mysterious Treasures": {
+  "title": "Mysterious Treasures (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Mysterious_Treasures_(TCG)",
+  "ja_name": "湖の秘密",
+  "ja_name_en": "Secret of the Lakes",
+  "en_release": "2007-08-22",
+  "ja_release": "2007-03-02",
+  "en_cards": 124,
+  "ja_cards": 123,
+  "decks": [
+   "Skull Charge",
+   "Armor Fortress"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Neo Destiny": {
+  "title": "Neo Destiny (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Destiny_(TCG)",
+  "ja_name": "闇、そして光へ...",
+  "ja_name_en": "Darkness, and to Light...",
+  "en_release": "2002-02-28",
+  "ja_release": "2001-04-20",
+  "en_cards": 113,
+  "ja_cards": 113,
+  "decks": [
+   "Dark",
+   "Light"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Neo Discovery": {
+  "title": "Neo Discovery (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Discovery_(TCG)",
+  "ja_name": "遺跡をこえて...",
+  "ja_name_en": "Crossing the Ruins...",
+  "en_release": "2001-06-01",
+  "ja_release": "2000-07-07",
+  "en_cards": 75,
+  "ja_cards": 56,
+  "decks": [
+   "Brain Wave",
+   "Wallop"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Neo Genesis": {
+  "title": "Neo Genesis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Genesis_(TCG)",
+  "ja_name": "金、銀、新世界へ...",
+  "ja_name_en": "Gold, Silver, to a New World...",
+  "en_release": "2000-12-16",
+  "ja_release": "2000-02-04",
+  "en_cards": 111,
+  "ja_cards": 96,
+  "decks": [
+   "Hotfoot",
+   "Cold Fusion"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Neo Revelation": {
+  "title": "Neo Revelation (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Revelation_(TCG)",
+  "ja_name": "めざめる伝説",
+  "ja_name_en": "Awakening Legends",
+  "en_release": "2001-09-21",
+  "ja_release": "2000-11-23",
+  "en_cards": 66,
+  "ja_cards": 57,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Next Destinies": {
+  "title": "Next Destinies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Next_Destinies_(TCG)",
+  "ja_name": "サイコドライブ • ヘイルブリザード",
+  "ja_name_en": "Psycho Drive • Hail Blizzard",
+  "en_release": "2012-02-08",
+  "ja_release": "2011-09-16",
+  "en_cards": 103,
+  "ja_cards": null,
+  "decks": [
+   "Explosive Edge",
+   "Voltage Vortex"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Nintendo Black Star Promos": {
+  "title": "Nintendo Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Nintendo_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Noble Victories": {
+  "title": "Noble Victories (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Noble_Victories_(TCG)",
+  "ja_name": "レッドコレクション",
+  "ja_name_en": "Red Collection",
+  "en_release": "2011-11-16",
+  "ja_release": "2011-07-15",
+  "en_cards": 102,
+  "ja_cards": 72,
+  "decks": [
+   "Fast Daze",
+   "Furious Knights"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Obsidian Flames": {
+  "title": "Obsidian Flames (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Obsidian_Flames_(TCG)",
+  "ja_name": "黒炎の支配者",
+  "ja_name_en": "Ruler of the Black Flame",
+  "en_release": "2023-08-11",
+  "ja_release": "2023-07-28",
+  "en_cards": 230,
+  "ja_cards": 141,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:POP Series 3": {
+  "title": "POP Series 3 (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/POP_Series_3_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 3,
+  "fetched": "2026-12-04"
+ },
+ "en:Paldea Evolved": {
+  "title": "Paldea Evolved (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paldea_Evolved_(TCG)",
+  "ja_name": "スノーハザード・クレイバースト",
+  "ja_name_en": "Snow Hazard • Clay Burst",
+  "en_release": "2023-06-09",
+  "ja_release": "2023-04-14",
+  "en_cards": 279,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Paldean Fates": {
+  "title": "Paldean Fates (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paldean_Fates_(TCG)",
+  "ja_name": "ハイクラスパック シャイニートレジャーex",
+  "ja_name_en": "High Class Pack: Shiny Treasure ex",
+  "en_release": "2024-01-26",
+  "ja_release": "2023-12-01",
+  "en_cards": 245,
+  "ja_cards": 360,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Paradox Rift": {
+  "title": "Paradox Rift (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Rift_(TCG)",
+  "ja_name": "古代の咆哮•未来の一閃",
+  "ja_name_en": "Ancient Roar • Future Flash",
+  "en_release": "2023-11-03",
+  "ja_release": "2023-10-27",
+  "en_cards": 266,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Perfect Order": {
+  "title": "Perfect Order (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Perfect_Order_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Phantasmal Flames": {
+  "title": "Phantasmal Flames (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Phantasmal_Flames_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Phantom Forces": {
+  "title": "Phantom Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Phantom_Forces_(TCG)",
+  "ja_name": "ファントムゲート",
+  "ja_name_en": "Phantom Gate",
+  "en_release": "2014-11-05",
+  "ja_release": "2014-09-13",
+  "en_cards": 122,
+  "ja_cards": 97,
+  "decks": [
+   "Burning Winds",
+   "Bolt Twister"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Pitch Black": {
+  "title": "Pitch Black (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pitch_Black_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Plasma Blast": {
+  "title": "Plasma Blast (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Blast_(TCG)",
+  "ja_name": "メガロキャノン",
+  "ja_name_en": "Megalo Cannon",
+  "en_release": "2013-08-14",
+  "ja_release": "2013-03-15",
+  "en_cards": 105,
+  "ja_cards": 86,
+  "decks": [
+   "Mind Wipe",
+   "Solar Strike"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Plasma Freeze": {
+  "title": "Plasma Freeze (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Freeze_(TCG)",
+  "ja_name": "ラセンフォース • ライデンナックル",
+  "ja_name_en": "Spiral Force • Thunder Knuckle",
+  "en_release": "2013-05-08",
+  "ja_release": "2012-12-14",
+  "en_cards": 122,
+  "ja_cards": null,
+  "decks": [
+   "Frost Ray",
+   "Psy Crusher"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Plasma Storm": {
+  "title": "Plasma Storm (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Storm_(TCG)",
+  "ja_name": "プラズマゲイル",
+  "ja_name_en": "Plasma Gale",
+  "en_release": "2013-02-06",
+  "ja_release": "2012-09-14",
+  "en_cards": 138,
+  "ja_cards": 79,
+  "decks": [
+   "Plasma Claw",
+   "Plasma Shadow"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Platinum": {
+  "title": "Platinum (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Platinum_(TCG)",
+  "ja_name": "ギンガの覇道",
+  "ja_name_en": "Galactic's Conquest",
+  "en_release": "2009-02-11",
+  "ja_release": "2008-10-10",
+  "en_cards": 133,
+  "ja_cards": 96,
+  "decks": [
+   "Flourish",
+   "Rebellion"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Poké Card Creator Pack": {
+  "title": "Poké Card Creator Pack (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Poké_Card_Creator_Pack_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Pokémon GO": {
+  "title": "Pokémon GO (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pokémon_GO_(TCG)",
+  "ja_name": "強化拡張パック Pokémon GO",
+  "ja_name_en": "Enhanced Expansion Pack: Pokémon GO",
+  "en_release": "2022-07-01",
+  "ja_release": "2022-06-17",
+  "en_cards": 88,
+  "ja_cards": 101,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Pokémon Rumble": {
+  "title": "Pokémon Rumble (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pokémon_Rumble_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Power Keepers": {
+  "title": "EX Power Keepers (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Power_Keepers_(TCG)",
+  "ja_name": "ワールドチャンピオンズパック",
+  "ja_name_en": "World Champions Pack",
+  "en_release": "2007-02-14",
+  "ja_release": "2007-07-05",
+  "en_cards": 108,
+  "ja_cards": 108,
+  "decks": [
+   "Dark Blast",
+   "Mind Game"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Prismatic Evolutions": {
+  "title": "Prismatic Evolutions (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Prismatic_Evolutions_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Rising Rivals": {
+  "title": "Rising Rivals (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Rising_Rivals_(TCG)",
+  "ja_name": "時の果ての絆",
+  "ja_name_en": "Bonds to the End of Time",
+  "en_release": "2009-05-16",
+  "ja_release": "2008-12-26",
+  "en_cards": 120,
+  "ja_cards": 90,
+  "decks": [
+   "Cutting Edge",
+   "Drill Point"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Roaring Skies": {
+  "title": "Roaring Skies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Roaring_Skies_(TCG)",
+  "ja_name": "エメラルドブレイク",
+  "ja_name_en": "Emerald Break",
+  "en_release": "2015-05-06",
+  "ja_release": "2015-03-14",
+  "en_cards": 110,
+  "ja_cards": 91,
+  "decks": [
+   "Aurora Blast",
+   "Storm Rider"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Ruby & Sapphire": {
+  "title": "EX Ruby & Sapphire (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Ruby_&_Sapphire_(TCG)",
+  "ja_name": "拡張パック",
+  "ja_name_en": "Expansion Pack",
+  "en_release": "2003-06-18",
+  "ja_release": "2003-01-31",
+  "en_cards": 109,
+  "ja_cards": 55,
+  "decks": [
+   "Ruby",
+   "Sapphire"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:SM Black Star Promos": {
+  "title": "SM Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/SM_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:SVP Black Star Promos": {
+  "title": "SVP Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/SVP_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:SWSH Black Star Promos": {
+  "title": "SWSH Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/SWSH_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Sandstorm": {
+  "title": "EX Sandstorm (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Sandstorm_(TCG)",
+  "ja_name": "砂漠のきせき",
+  "ja_name_en": "Miracle of the Desert",
+  "en_release": "2003-09-18",
+  "ja_release": "2003-04-18",
+  "en_cards": 100,
+  "ja_cards": 53,
+  "decks": [
+   "Caravan",
+   "Oasis"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Scarlet & Violet": {
+  "title": "Scarlet & Violet (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Scarlet_&_Violet_(TCG)",
+  "ja_name": "スカーレットex • バイオレットex",
+  "ja_name_en": "Scarlet ex • Violet ex",
+  "en_release": "2023-03-31",
+  "ja_release": "2023-01-20",
+  "en_cards": 258,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Secret Wonders": {
+  "title": "Secret Wonders (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Secret_Wonders_(TCG)",
+  "ja_name": "ひかる闇",
+  "ja_name_en": "Shining Darkness",
+  "en_release": "2007-11-07",
+  "ja_release": "2007-07-05",
+  "en_cards": 132,
+  "ja_cards": 119,
+  "decks": [
+   "Lavaflow",
+   "Powerhouse"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Shining Legends": {
+  "title": "Shining Legends (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Shining_Legends_(TCG)",
+  "ja_name": "強化拡張パック ひかる伝説",
+  "ja_name_en": "Shining Legends",
+  "en_release": "2017-10-06",
+  "ja_release": "2017-07-15",
+  "en_cards": 78,
+  "ja_cards": 82,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Shrouded Fable": {
+  "title": "Shrouded Fable (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Shrouded_Fable_(TCG)",
+  "ja_name": "強化拡張パック ナイトワンダラー",
+  "ja_name_en": "Enhanced Expansion Pack: Night Wanderer",
+  "en_release": "2024-08-02",
+  "ja_release": "2024-06-07",
+  "en_cards": 99,
+  "ja_cards": 94,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Silver Tempest": {
+  "title": "Silver Tempest (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Silver_Tempest_(TCG)",
+  "ja_name": "パラダイムトリガー",
+  "ja_name_en": "Paradigm Trigger",
+  "en_release": "2022-11-11",
+  "ja_release": "2022-10-21",
+  "en_cards": 245,
+  "ja_cards": 125,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Skyridge": {
+  "title": "Skyridge (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Skyridge_(TCG)",
+  "ja_name": "裂けた大地 • 神秘なる山",
+  "ja_name_en": "Split Earth • Mysterious Mountains",
+  "en_release": "2003-05-12",
+  "ja_release": null,
+  "en_cards": 182,
+  "ja_cards": null,
+  "decks": [
+   "Eeveelution",
+   "Mind Machine"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Southern Islands": {
+  "title": "Southern Islands Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Southern_Islands_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 4,
+  "fetched": "2026-12-04"
+ },
+ "en:Steam Siege": {
+  "title": "Steam Siege (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Steam_Siege_(TCG)",
+  "ja_name": "爆熱の闘士 • 冷酷の反逆者",
+  "ja_name_en": "Fever-Burst Fighter • Cruel Traitor",
+  "en_release": "2016-08-03",
+  "ja_release": "2016-06-17",
+  "en_cards": 116,
+  "ja_cards": null,
+  "decks": [
+   "Gears of Fire",
+   "Ring of Lightning"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Stellar Crown": {
+  "title": "Stellar Crown (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Stellar_Crown_(TCG)",
+  "ja_name": "ステラミラクル",
+  "ja_name_en": "Stellar Miracle",
+  "en_release": "2024-09-13",
+  "ja_release": "2024-07-19",
+  "en_cards": 175,
+  "ja_cards": 135,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Stormfront": {
+  "title": "Stormfront (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Stormfront_(TCG)",
+  "ja_name": "破空の激闘",
+  "ja_name_en": "Intense Fight in the Destroyed Sky",
+  "en_release": "2008-11-05",
+  "ja_release": "2008-07-10",
+  "en_cards": 106,
+  "ja_cards": 92,
+  "decks": [
+   "Raging Sea",
+   "Dark Rampage"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Sun & Moon": {
+  "title": "Sun & Moon (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sun_&_Moon_(TCG)",
+  "ja_name": "コレクションサン • コレクションムーン",
+  "ja_name_en": "Collection Sun • Collection Moon",
+  "en_release": "2017-02-03",
+  "ja_release": "2016-12-09",
+  "en_cards": 163,
+  "ja_cards": null,
+  "decks": [
+   "Forest Shadow",
+   "Roaring Heat",
+   "Bright Tide"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Supreme Victors": {
+  "title": "Supreme Victors (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Supreme_Victors_(TCG)",
+  "ja_name": "フロンティアの鼓動",
+  "ja_name_en": "Beat of the Frontier",
+  "en_release": "2009-08-19",
+  "ja_release": "2009-03-06",
+  "en_cards": 153,
+  "ja_cards": 100,
+  "decks": [
+   "Ignition",
+   "Overflow"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Surging Sparks": {
+  "title": "Surging Sparks (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Surging_Sparks_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": "2024-11-08",
+  "ja_release": null,
+  "en_cards": 252,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Sword & Shield": {
+  "title": "Sword & Shield (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sword_&_Shield_(TCG)",
+  "ja_name": "ソード • シールド",
+  "ja_name_en": "Sword • Shield",
+  "en_release": "2020-02-07",
+  "ja_release": "2019-12-06",
+  "en_cards": 216,
+  "ja_cards": 150,
+  "decks": [
+   "Rillaboom Theme Deck",
+   "Cinderace Theme Deck",
+   "Inteleon Theme Deck"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Team Magma vs Team Aqua": {
+  "title": "EX Team Magma vs Team Aqua (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Team_Magma_vs_Team_Aqua_(TCG)",
+  "ja_name": "強化拡張パックex1 マグマVSアクア ふたつの野望",
+  "ja_name_en": "Magma VS Aqua: Two Ambitions",
+  "en_release": "2004-03-15",
+  "ja_release": "2003-10-24",
+  "en_cards": 97,
+  "ja_cards": 80,
+  "decks": [
+   "Team Magma",
+   "Team Aqua"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Team Rocket": {
+  "title": "Team Rocket (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Team_Rocket_(TCG)",
+  "ja_name": "ロケット団",
+  "ja_name_en": "Rocket Gang",
+  "en_release": "2000-04-24",
+  "ja_release": "1997-11-21",
+  "en_cards": 83,
+  "ja_cards": 65,
+  "decks": [
+   "Devastation",
+   "Trouble"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Team Rocket Returns": {
+  "title": "EX Team Rocket Returns (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Team_Rocket_Returns_(TCG)",
+  "ja_name": "ロケット団の逆襲",
+  "ja_name_en": "Rocket Gang Strikes Back",
+  "en_release": "2004-11-08",
+  "ja_release": "2004-10-15",
+  "en_cards": 111,
+  "ja_cards": 85,
+  "decks": [
+   "Jessie",
+   "James"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Team Up": {
+  "title": "Team Up (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Team_Up_(TCG)",
+  "ja_name": "タッグボルト",
+  "ja_name_en": "Tag Bolt",
+  "en_release": "2019-02-01",
+  "ja_release": "2018-12-07",
+  "en_cards": 196,
+  "ja_cards": 118,
+  "decks": [
+   "Relentless Flame",
+   "Torrential Cannon"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Temporal Forces": {
+  "title": "Temporal Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Temporal_Forces_(TCG)",
+  "ja_name": "ワイルドフォース•サイバージャッジ",
+  "ja_name_en": "Wild Force • Cyber Judge",
+  "en_release": "2024-03-22",
+  "ja_release": "2024-01-26",
+  "en_cards": 218,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Triumphant": {
+  "title": "Triumphant (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Triumphant_(TCG)",
+  "ja_name": "頂上大激突",
+  "ja_name_en": "Clash at the Summit",
+  "en_release": "2010-11-03",
+  "ja_release": "2010-07-08",
+  "en_cards": 103,
+  "ja_cards": 81,
+  "decks": [
+   "Royal Guard",
+   "Verdant Frost"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Twilight Masquerade": {
+  "title": "Twilight Masquerade (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Twilight_Masquerade_(TCG)",
+  "ja_name": "変幻の仮面",
+  "ja_name_en": "Transformation Mask",
+  "en_release": "2024-05-24",
+  "ja_release": "2024-04-26",
+  "en_cards": 226,
+  "ja_cards": 133,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Ultra Prism": {
+  "title": "Ultra Prism (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Prism_(TCG)",
+  "ja_name": "ウルトラサン • ウルトラムーン",
+  "ja_name_en": "Ultra Sun • Ultra Moon",
+  "en_release": "2018-02-02",
+  "ja_release": "2017-12-08",
+  "en_cards": 173,
+  "ja_cards": null,
+  "decks": [
+   "Imperial Command",
+   "Mach Strike"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Unbroken Bonds": {
+  "title": "Unbroken Bonds (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Unbroken_Bonds_(TCG)",
+  "ja_name": "ダブルブレイズ",
+  "ja_name_en": "Double Blaze",
+  "en_release": "2019-05-03",
+  "ja_release": "2019-03-01",
+  "en_cards": 234,
+  "ja_cards": 116,
+  "decks": [
+   "Lightning Loop",
+   "Battle Mind"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Undaunted": {
+  "title": "Undaunted (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Undaunted_(TCG)",
+  "ja_name": "よみがえる伝説",
+  "ja_name_en": "Reviving Legends",
+  "en_release": "2010-08-18",
+  "ja_release": "2010-02-11",
+  "en_cards": 91,
+  "ja_cards": 81,
+  "decks": [
+   "Nightfall",
+   "Daybreak"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Unified Minds": {
+  "title": "Unified Minds (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Unified_Minds_(TCG)",
+  "ja_name": "ミラクルツイン",
+  "ja_name_en": "Miracle Twin",
+  "en_release": "2019-08-02",
+  "ja_release": "2019-05-31",
+  "en_cards": 258,
+  "ja_cards": 115,
+  "decks": [
+   "Soaring Storm",
+   "Laser Focus"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Unleashed": {
+  "title": "Unleashed (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Unleashed_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Chaos Control",
+   "Steel Sentinel"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Unseen Forces": {
+  "title": "EX Unseen Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Unseen_Forces_(TCG)",
+  "ja_name": "金の空、銀の海",
+  "ja_name_en": "Golden Sky, Silvery Ocean",
+  "en_release": "2005-08-22",
+  "ja_release": "2005-04-08",
+  "en_cards": 145,
+  "ja_cards": 106,
+  "decks": [
+   "Golden Sky",
+   "Silvery Ocean"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Vivid Voltage": {
+  "title": "Vivid Voltage (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Vivid_Voltage_(TCG)",
+  "ja_name": "仰天のボルテッカー",
+  "ja_name_en": "Amazing Volt Tackle",
+  "en_release": "2020-11-13",
+  "ja_release": "2020-09-18",
+  "en_cards": 203,
+  "ja_cards": 121,
+  "decks": [
+   "Charizard Theme Deck",
+   "Drednaw Theme Deck"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:White Flare": {
+  "title": "Black Bolt & White Flare (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_Bolt_&_White_Flare_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:Wizards Black Star Promos": {
+  "title": "Wizards Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Wizards_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 2,
+  "fetched": "2026-12-04"
+ },
+ "en:XY": {
+  "title": "XY (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/XY_(TCG)",
+  "ja_name": "コレクションX • コレクションY",
+  "ja_name_en": "Collection X • Collection Y",
+  "en_release": "2014-02-05",
+  "ja_release": "2013-12-13",
+  "en_cards": 146,
+  "ja_cards": 126,
+  "decks": [
+   "Resilient Life",
+   "Destruction Rush"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "en:XY Black Star Promos": {
+  "title": "XY Black Star Promos (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/XY_Black_Star_Promos_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:10th Movie Commemoration Set": {
+  "title": "10th Movie Commemoration Set (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/10th_Movie_Commemoration_Set_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 3,
+  "fetched": "2026-12-04"
+ },
+ "ja:11th Movie Commemoration Set": {
+  "title": "11th Movie Commemoration Set (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/11th_Movie_Commemoration_Set_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 2,
+  "fetched": "2026-12-04"
+ },
+ "ja:25th Anniversary Collection": {
+  "title": "Celebrations (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Celebrations_(TCG)",
+  "ja_name": "25th ANNIVERSARY COLLECTION",
+  "ja_name_en": "25th Anniversary Collection",
+  "en_release": "2021-10-08",
+  "ja_release": "2021-10-22",
+  "en_cards": 50,
+  "ja_cards": 30,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:25th Anniversary Golden Box": {
+  "title": "25th Anniversary Golden Box (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/25th_Anniversary_Golden_Box_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:30th Celebration": {
+  "title": "30th Celebration (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:ADV Expansion Pack": {
+  "title": "EX Ruby & Sapphire (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Ruby_&_Sapphire_(TCG)",
+  "ja_name": "拡張パック",
+  "ja_name_en": "Expansion Pack",
+  "en_release": "2003-06-18",
+  "ja_release": "2003-01-31",
+  "en_cards": 109,
+  "ja_cards": 55,
+  "decks": [
+   "Ruby",
+   "Sapphire"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Abyss Eye": {
+  "title": "Abyss Eye (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Abyss_Eye_(TCG)",
+  "ja_name": "アビスアイ",
+  "ja_name_en": "Abyss Eye",
+  "en_release": null,
+  "ja_release": "2026-05-22",
+  "en_cards": null,
+  "ja_cards": 81,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Advent of Arceus": {
+  "title": "Platinum: Arceus (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Platinum:_Arceus_(TCG)",
+  "ja_name": "アルセウス光臨",
+  "ja_name_en": "Advent of Arceus",
+  "en_release": "2009-11-04",
+  "ja_release": "2009-07-08",
+  "en_cards": 111,
+  "ja_cards": 90,
+  "decks": [
+   "Flamemaster",
+   "Stormshaper"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Alolan Moonlight": {
+  "title": "Guardians Rising (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Guardians_Rising_(TCG)",
+  "ja_name": "キミを待つ島々 • アローラの月光",
+  "ja_name_en": "Islands Await You • Alolan Moonlight",
+  "en_release": "2017-05-05",
+  "ja_release": "2017-03-17",
+  "en_cards": 169,
+  "ja_cards": null,
+  "decks": [
+   "Steel Sun",
+   "Hidden Moon"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Alter Genesis": {
+  "title": "Cosmic Eclipse (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Cosmic_Eclipse_(TCG)",
+  "ja_name": "オルタージェネシス",
+  "ja_name_en": "Alter Genesis",
+  "en_release": "2019-11-01",
+  "ja_release": "2019-09-06",
+  "en_cards": 271,
+  "ja_cards": 117,
+  "decks": [
+   "Towering Heights",
+   "Unseen Depths"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Amazing Volt Tackle": {
+  "title": "Vivid Voltage (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Vivid_Voltage_(TCG)",
+  "ja_name": "仰天のボルテッカー",
+  "ja_name_en": "Amazing Volt Tackle",
+  "en_release": "2020-11-13",
+  "ja_release": "2020-09-18",
+  "en_cards": 203,
+  "ja_cards": 121,
+  "decks": [
+   "Charizard Theme Deck",
+   "Drednaw Theme Deck"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ancient Roar": {
+  "title": "Paradox Rift (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Rift_(TCG)",
+  "ja_name": "古代の咆哮•未来の一閃",
+  "ja_name_en": "Ancient Roar • Future Flash",
+  "en_release": "2023-11-03",
+  "ja_release": "2023-10-27",
+  "en_cards": 266,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Arceus LV.X Deck: Lightning & Psychic": {
+  "title": "Arceus LV.X Deck: Lightning & Psychic (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Arceus_LV.X_Deck:_Lightning_&_Psychic_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ash vs Team Rocket Deck Kit": {
+  "title": "Ash vs Team Rocket Deck Kit (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ash_vs_Team_Rocket_Deck_Kit_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Awakened Heroes": {
+  "title": "Crimson Invasion (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Crimson_Invasion_(TCG)",
+  "ja_name": "覚醒の勇者 • 超次元の暴獣",
+  "ja_name_en": "Awakened Heroes • Ultradimensional Beasts",
+  "en_release": "2017-11-03",
+  "ja_release": "2017-09-15",
+  "en_cards": 124,
+  "ja_cards": null,
+  "decks": [
+   "Destruction Fang",
+   "Clanging Thunder"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Awakening Legends": {
+  "title": "Neo Revelation (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Revelation_(TCG)",
+  "ja_name": "めざめる伝説",
+  "ja_name_en": "Awakening Legends",
+  "en_release": "2001-09-21",
+  "ja_release": "2000-11-23",
+  "en_cards": 66,
+  "ja_cards": 57,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Awakening Psychic King": {
+  "title": "Fates Collide (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fates_Collide_(TCG)",
+  "ja_name": "めざめる超王",
+  "ja_name_en": "Awakening Psychic King",
+  "en_release": "2016-05-02",
+  "ja_release": "2016-03-18",
+  "en_cards": 125,
+  "ja_cards": 88,
+  "decks": [
+   "Sky Guardian",
+   "Battle Ruler"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:BREAK Starter Pack": {
+  "title": "Generations (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Generations_(TCG)",
+  "ja_name": "スターターパック",
+  "ja_name_en": "Starter Pack",
+  "en_release": "2016-02-22",
+  "ja_release": "2016-02-27",
+  "en_cards": 115,
+  "ja_cards": 77,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Bandit Ring": {
+  "title": "Ancient Origins (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ancient_Origins_(TCG)",
+  "ja_name": "バンデットリング",
+  "ja_name_en": "Bandit Ring",
+  "en_release": "2015-08-12",
+  "ja_release": "2015-06-20",
+  "en_cards": 100,
+  "ja_cards": 97,
+  "decks": [
+   "Iron Tide",
+   "Stone Heart"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Base Expansion Pack": {
+  "title": "Expedition (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Expedition_(TCG)",
+  "ja_name": "基本拡張パック",
+  "ja_name_en": "Base Expansion Pack",
+  "en_release": "2002-09-15",
+  "ja_release": "2001-12-01",
+  "en_cards": 165,
+  "ja_cards": 128,
+  "decks": [
+   "Echo",
+   "Electric Garden"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Battle Partners": {
+  "title": "Battle Partners (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Partners_(TCG)",
+  "ja_name": "バトルパートナーズ",
+  "ja_name_en": "Battle Partners",
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Battle Region": {
+  "title": "Battle Region (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Region_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Beat of the Frontier": {
+  "title": "Supreme Victors (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Supreme_Victors_(TCG)",
+  "ja_name": "フロンティアの鼓動",
+  "ja_name_en": "Beat of the Frontier",
+  "en_release": "2009-08-19",
+  "ja_release": "2009-03-06",
+  "en_cards": 153,
+  "ja_cards": 100,
+  "decks": [
+   "Ignition",
+   "Overflow"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Black Bolt": {
+  "title": "Black Bolt & White Flare (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_Bolt_&_White_Flare_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Black Collection": {
+  "title": "Black & White (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_&_White_(TCG)",
+  "ja_name": "ブラックコレクション • ホワイトコレクション",
+  "ja_name_en": "Black Collection • White Collection",
+  "en_release": "2011-04-25",
+  "ja_release": "2010-12-17",
+  "en_cards": 115,
+  "ja_cards": null,
+  "decks": [
+   "Green Tornado",
+   "Red Frenzy",
+   "Blue Assault"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Black Deck Kit": {
+  "title": "Black Deck Kit (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_Deck_Kit_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 2,
+  "fetched": "2026-12-04"
+ },
+ "ja:Blue Shock": {
+  "title": "BREAKthrough (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/BREAKthrough_(TCG)",
+  "ja_name": "青い衝撃 • 赤い閃光",
+  "ja_name_en": "Blue Shock • Red Flash",
+  "en_release": "2015-11-04",
+  "ja_release": "2015-09-26",
+  "en_cards": 164,
+  "ja_cards": null,
+  "decks": [
+   "Burning Spark",
+   "Night Striker"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Blue Sky Stream": {
+  "title": "Evolving Skies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Evolving_Skies_(TCG)",
+  "ja_name": "摩天パーフェクト•蒼空ストリーム",
+  "ja_name_en": "Skyscraping Perfection • Blue Sky Stream",
+  "en_release": "2021-08-27",
+  "ja_release": "2021-07-09",
+  "en_cards": 237,
+  "ja_cards": 180,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Bonds to the End of Time": {
+  "title": "Rising Rivals (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Rising_Rivals_(TCG)",
+  "ja_name": "時の果ての絆",
+  "ja_name_en": "Bonds to the End of Time",
+  "en_release": "2009-05-16",
+  "ja_release": "2008-12-26",
+  "en_cards": 120,
+  "ja_cards": 90,
+  "decks": [
+   "Cutting Edge",
+   "Drill Point"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Challenge from the Darkness": {
+  "title": "Gym Challenge (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Gym_Challenge_(TCG)",
+  "ja_name": "闇からの挑戦",
+  "ja_name_en": "Challenge from the Darkness",
+  "en_release": "2000-10-16",
+  "ja_release": "1999-06-25",
+  "en_cards": 132,
+  "ja_cards": 98,
+  "decks": [
+   "Sabrina",
+   "Koga",
+   "Blaine",
+   "Giovanni"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Champion Road": {
+  "title": "Champion Road (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Champion_Road_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Charizard VSTAR vs Rayquaza VMAX Special Deck Set": {
+  "title": "Charizard VSTAR vs Rayquaza VMAX Special Deck Set (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Charizard_VSTAR_vs_Rayquaza_VMAX_Special_Deck_Set_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Clash of the Blue Sky": {
+  "title": "EX Deoxys (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Deoxys_(TCG)",
+  "ja_name": "蒼空の激突",
+  "ja_name_en": "Clash of the Blue Sky",
+  "en_release": "2005-02-14",
+  "ja_release": "2004-07-01",
+  "en_cards": 108,
+  "ja_cards": 82,
+  "decks": [
+   "Starcharge",
+   "Jetstream"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Clay Burst": {
+  "title": "Paldea Evolved (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paldea_Evolved_(TCG)",
+  "ja_name": "スノーハザード・クレイバースト",
+  "ja_name_en": "Snow Hazard • Clay Burst",
+  "en_release": "2023-06-09",
+  "ja_release": "2023-04-14",
+  "en_cards": 279,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Cold Flare": {
+  "title": "Boundaries Crossed (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Boundaries_Crossed_(TCG)",
+  "ja_name": "フリーズボルト • コールドフレア",
+  "ja_name_en": "Freeze Bolt • Cold Flare",
+  "en_release": "2012-11-07",
+  "ja_release": "2012-07-13",
+  "en_cards": 153,
+  "ja_cards": null,
+  "decks": [
+   "Cold Fire",
+   "Ice Shock"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Collection Moon": {
+  "title": "Sun & Moon (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sun_&_Moon_(TCG)",
+  "ja_name": "コレクションサン • コレクションムーン",
+  "ja_name_en": "Collection Sun • Collection Moon",
+  "en_release": "2017-02-03",
+  "ja_release": "2016-12-09",
+  "en_cards": 163,
+  "ja_cards": null,
+  "decks": [
+   "Forest Shadow",
+   "Roaring Heat",
+   "Bright Tide"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Collection X": {
+  "title": "XY (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/XY_(TCG)",
+  "ja_name": "コレクションX • コレクションY",
+  "ja_name_en": "Collection X • Collection Y",
+  "en_release": "2014-02-05",
+  "ja_release": "2013-12-13",
+  "en_cards": 146,
+  "ja_cards": 126,
+  "decks": [
+   "Resilient Life",
+   "Destruction Rush"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Collection Y": {
+  "title": "XY (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/XY_(TCG)",
+  "ja_name": "コレクションX • コレクションY",
+  "ja_name_en": "Collection X • Collection Y",
+  "en_release": "2014-02-05",
+  "ja_release": "2013-12-13",
+  "en_cards": 146,
+  "ja_cards": 126,
+  "decks": [
+   "Resilient Life",
+   "Destruction Rush"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Crimson Haze": {
+  "title": "Crimson Haze (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Crimson_Haze_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Crossing the Ruins...": {
+  "title": "Neo Discovery (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Discovery_(TCG)",
+  "ja_name": "遺跡をこえて...",
+  "ja_name_en": "Crossing the Ruins...",
+  "en_release": "2001-06-01",
+  "ja_release": "2000-07-07",
+  "en_cards": 75,
+  "ja_cards": 56,
+  "decks": [
+   "Brain Wave",
+   "Wallop"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Cry from the Mysterious": {
+  "title": "Legends Awakened (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legends_Awakened_(TCG)",
+  "ja_name": "秘境の叫び • 怒りの神殿",
+  "ja_name_en": "Cry from the Mysterious • Temple of Anger",
+  "en_release": "2008-08-20",
+  "ja_release": "2008-03-14",
+  "en_cards": 146,
+  "ja_cards": null,
+  "decks": [
+   "Metal Surge",
+   "Bombardment"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Cyber Judge": {
+  "title": "Temporal Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Temporal_Forces_(TCG)",
+  "ja_name": "ワイルドフォース•サイバージャッジ",
+  "ja_name_en": "Wild Force • Cyber Judge",
+  "en_release": "2024-03-22",
+  "ja_release": "2024-01-26",
+  "en_cards": 218,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dark Order": {
+  "title": "Dark Order (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dark_Order_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dark Phantasma": {
+  "title": "Dark Phantasma (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dark_Phantasma_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dark Rush": {
+  "title": "Dark Explorers (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dark_Explorers_(TCG)",
+  "ja_name": "ダークラッシュ",
+  "ja_name_en": "Dark Rush",
+  "en_release": "2012-05-09",
+  "ja_release": "2011-12-16",
+  "en_cards": 111,
+  "ja_cards": 76,
+  "decks": [
+   "Shadows",
+   "Raiders"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Darkness that Consumes Light": {
+  "title": "Burning Shadows (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Burning_Shadows_(TCG)",
+  "ja_name": "闘う虹を見たか • 光を喰らう闇",
+  "ja_name_en": "To Have Seen the Battle Rainbow • Darkness that Consumes Light",
+  "en_release": "2017-08-04",
+  "ja_release": "2017-06-16",
+  "en_cards": 169,
+  "ja_cards": null,
+  "decks": [
+   "Rock Steady",
+   "Luminous Frost"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Darkness, and to Light...": {
+  "title": "Neo Destiny (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Destiny_(TCG)",
+  "ja_name": "闇、そして光へ...",
+  "ja_name_en": "Darkness, and to Light...",
+  "en_release": "2002-02-28",
+  "ja_release": "2001-04-20",
+  "en_cards": 113,
+  "ja_cards": 113,
+  "decks": [
+   "Dark",
+   "Light"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dawn Dash": {
+  "title": "Moonlit Pursuit/Dawn Dash (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Moonlit_Pursuit/Dawn_Dash_(TCG)",
+  "ja_name": null,
+  "ja_name_en": "Moonlit Pursuit • Dawn Dash",
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Double Blaze": {
+  "title": "Unbroken Bonds (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Unbroken_Bonds_(TCG)",
+  "ja_name": "ダブルブレイズ",
+  "ja_name_en": "Double Blaze",
+  "en_release": "2019-05-03",
+  "ja_release": "2019-03-01",
+  "en_cards": 234,
+  "ja_cards": 116,
+  "decks": [
+   "Lightning Loop",
+   "Battle Mind"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dragon Blade": {
+  "title": "Dragons Exalted (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dragons_Exalted_(TCG)",
+  "ja_name": "リューズブラスト • リューノブレード",
+  "ja_name_en": "Dragon Blast • Dragon Blade",
+  "en_release": "2012-08-15",
+  "ja_release": "2012-03-16",
+  "en_cards": 128,
+  "ja_cards": null,
+  "decks": [
+   "DragonSpeed",
+   "DragonSnarl"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dragon Blast": {
+  "title": "Dragons Exalted (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dragons_Exalted_(TCG)",
+  "ja_name": "リューズブラスト • リューノブレード",
+  "ja_name_en": "Dragon Blast • Dragon Blade",
+  "en_release": "2012-08-15",
+  "ja_release": "2012-03-16",
+  "en_cards": 128,
+  "ja_cards": null,
+  "decks": [
+   "DragonSpeed",
+   "DragonSnarl"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dragon Selection": {
+  "title": "Dragon Vault (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dragon_Vault_(TCG)",
+  "ja_name": "拡張パック ドラゴンセレクション",
+  "ja_name_en": "Dragon Selection",
+  "en_release": "2012-10-05",
+  "ja_release": "2012-01-27",
+  "en_cards": 21,
+  "ja_cards": 20,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dragon Storm": {
+  "title": "Dragon Majesty (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dragon_Majesty_(TCG)",
+  "ja_name": "強化拡張パック ドラゴンストーム",
+  "ja_name_en": "Dragon Storm",
+  "en_release": "2018-09-07",
+  "ja_release": "2018-04-06",
+  "en_cards": 78,
+  "ja_cards": 66,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Dream League": {
+  "title": "Dream League (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Dream_League_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:EX Battle Boost": {
+  "title": "Legendary Treasures (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legendary_Treasures_(TCG)",
+  "ja_name": "コンセプトパック EXバトルブースト",
+  "ja_name_en": "EX Battle Boost",
+  "en_release": "2013-11-06",
+  "ja_release": "2013-07-13",
+  "en_cards": 140,
+  "ja_cards": 99,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Earth's Groudon ex Constructed Starter Deck": {
+  "title": "Earth's Groudon ex Constructed Starter Deck (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Earth's_Groudon_ex_Constructed_Starter_Deck_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Eevee Heroes": {
+  "title": "Eevee Heroes (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Eevee_Heroes_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Emerald Break": {
+  "title": "Roaring Skies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Roaring_Skies_(TCG)",
+  "ja_name": "エメラルドブレイク",
+  "ja_name_en": "Emerald Break",
+  "en_release": "2015-05-06",
+  "ja_release": "2015-03-14",
+  "en_cards": 110,
+  "ja_cards": 91,
+  "decks": [
+   "Aurora Blast",
+   "Storm Rider"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Everyone's Exciting Battle": {
+  "title": "Everyone's Exciting Battle (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Everyone's_Exciting_Battle_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Expansion Pack": {
+  "title": "Base Set (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Base_Set_(TCG)",
+  "ja_name": "拡張パック",
+  "ja_name_en": "Expansion Pack",
+  "en_release": "1999-01-09",
+  "ja_release": "1996-10-20",
+  "en_cards": 102,
+  "ja_cards": 102,
+  "decks": [
+   "Overgrowth",
+   "Zap!",
+   "Brushfire",
+   "Blackout"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Expansion Pack 20th Anniversary": {
+  "title": "Evolutions (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Evolutions_(TCG)",
+  "ja_name": "コンセプトパック ポケットモンスターカードゲーム 拡張パック 20th Anniversary",
+  "ja_name_en": "Expansion Pack 20th Anniversary",
+  "en_release": "2016-11-02",
+  "ja_release": "2016-09-16",
+  "en_cards": 113,
+  "ja_cards": 103,
+  "decks": [
+   "Mewtwo Mayhem",
+   "Pikachu Power"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Facing a New Trial": {
+  "title": "Facing a New Trial (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Facing_a_New_Trial_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Fairy Rise": {
+  "title": "Fairy Rise (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fairy_Rise_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Feraligatr Constructed Starter Deck": {
+  "title": "Feraligatr Constructed Starter Deck (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Feraligatr_Constructed_Starter_Deck_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Flight of Legends": {
+  "title": "EX FireRed & LeafGreen (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_FireRed_&_LeafGreen_(TCG)",
+  "ja_name": "伝説の飛翔",
+  "ja_name_en": "Flight of Legends",
+  "en_release": "2004-08-30",
+  "ja_release": "2004-04-09",
+  "en_cards": 116,
+  "ja_cards": 82,
+  "decks": [
+   "FireRed",
+   "LeafGreen"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Forbidden Light": {
+  "title": "Forbidden Light (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Forbidden_Light_(TCG)",
+  "ja_name": "禁断の光",
+  "ja_name_en": "Forbidden Light",
+  "en_release": "2018-05-04",
+  "ja_release": "2018-03-02",
+  "en_cards": 146,
+  "ja_cards": 110,
+  "decks": [
+   "Tropical Takedown",
+   "Twilight Rogue"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Freeze Bolt": {
+  "title": "Boundaries Crossed (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Boundaries_Crossed_(TCG)",
+  "ja_name": "フリーズボルト • コールドフレア",
+  "ja_name_en": "Freeze Bolt • Cold Flare",
+  "en_release": "2012-11-07",
+  "ja_release": "2012-07-13",
+  "en_cards": 153,
+  "ja_cards": null,
+  "decks": [
+   "Cold Fire",
+   "Ice Shock"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Full Metal Wall": {
+  "title": "Full Metal Wall (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Full_Metal_Wall_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Fusion Arts": {
+  "title": "Fusion Strike (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fusion_Strike_(TCG)",
+  "ja_name": "フュージョンアーツ",
+  "ja_name_en": "Fusion Arts",
+  "en_release": "2021-11-12",
+  "ja_release": "2021-09-24",
+  "en_cards": 284,
+  "ja_cards": 129,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Future Flash": {
+  "title": "Paradox Rift (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paradox_Rift_(TCG)",
+  "ja_name": "古代の咆哮•未来の一閃",
+  "ja_name_en": "Ancient Roar • Future Flash",
+  "en_release": "2023-11-03",
+  "ja_release": "2023-10-27",
+  "en_cards": 266,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:GG End": {
+  "title": "GG End (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/GG_End_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:GX Battle Boost": {
+  "title": "GX Battle Boost (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/GX_Battle_Boost_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:GX Ultra Shiny": {
+  "title": "Hidden Fates (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Hidden_Fates_(TCG)",
+  "ja_name": "ハイクラスパック GXウルトラシャイニー",
+  "ja_name_en": "GX Ultra Shiny",
+  "en_release": "2019-08-23",
+  "ja_release": "2018-11-02",
+  "en_cards": 163,
+  "ja_cards": 250,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Galactic's Conquest": {
+  "title": "Platinum (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Platinum_(TCG)",
+  "ja_name": "ギンガの覇道",
+  "ja_name_en": "Galactic's Conquest",
+  "en_release": "2009-02-11",
+  "ja_release": "2008-10-10",
+  "en_cards": 133,
+  "ja_cards": 96,
+  "decks": [
+   "Flourish",
+   "Rebellion"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Generations Start Decks": {
+  "title": "Generations Start Decks (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Generations_Start_Decks_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Gengar VMAX High-Class Deck": {
+  "title": "High-Class Decks (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/High-Class_Decks_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Glory of Team Rocket": {
+  "title": "Glory of the Rocket Gang (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Glory_of_the_Rocket_Gang_(TCG)",
+  "ja_name": "ロケット団の栄光",
+  "ja_name_en": "Glory of the Rocket Gang",
+  "en_release": null,
+  "ja_release": "2025-04-18",
+  "en_cards": null,
+  "ja_cards": 98,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Gold, Silver, to a New World...": {
+  "title": "Neo Genesis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_Genesis_(TCG)",
+  "ja_name": "金、銀、新世界へ...",
+  "ja_name_en": "Gold, Silver, to a New World...",
+  "en_release": "2000-12-16",
+  "ja_release": "2000-02-04",
+  "en_cards": 111,
+  "ja_cards": 96,
+  "decks": [
+   "Hotfoot",
+   "Cold Fusion"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Golden Sky, Silvery Ocean": {
+  "title": "EX Unseen Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Unseen_Forces_(TCG)",
+  "ja_name": "金の空、銀の海",
+  "ja_name_en": "Golden Sky, Silvery Ocean",
+  "en_release": "2005-08-22",
+  "ja_release": "2005-04-08",
+  "en_cards": 145,
+  "ja_cards": 106,
+  "decks": [
+   "Golden Sky",
+   "Silvery Ocean"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Great Detective Pikachu": {
+  "title": "Detective Pikachu (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Detective_Pikachu_(TCG)",
+  "ja_name": "ムービースペシャルパック 名探偵ピカチュウ",
+  "ja_name_en": "Great Detective Pikachu",
+  "en_release": "2019-03-29",
+  "ja_release": "2019-04-26",
+  "en_cards": 18,
+  "ja_cards": 25,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Hail Blizzard": {
+  "title": "Next Destinies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Next_Destinies_(TCG)",
+  "ja_name": "サイコドライブ • ヘイルブリザード",
+  "ja_name_en": "Psycho Drive • Hail Blizzard",
+  "en_release": "2012-02-08",
+  "ja_release": "2011-09-16",
+  "en_cards": 103,
+  "ja_cards": null,
+  "decks": [
+   "Explosive Edge",
+   "Voltage Vortex"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Holon Phantom": {
+  "title": "EX Holon Phantoms (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Holon_Phantoms_(TCG)",
+  "ja_name": "ホロンの幻影",
+  "ja_name_en": "Holon Phantom",
+  "en_release": "2006-05-03",
+  "ja_release": "2006-01-27",
+  "en_cards": 111,
+  "ja_cards": 52,
+  "decks": [
+   "FireMist",
+   "FloodRush"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Holon Research Tower": {
+  "title": "EX Delta Species (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Delta_Species_(TCG)",
+  "ja_name": "ホロンの研究塔",
+  "ja_name_en": "Holon Research Tower",
+  "en_release": "2005-10-31",
+  "ja_release": "2005-10-28",
+  "en_cards": 114,
+  "ja_cards": 86,
+  "decks": [
+   "Breakthrough",
+   "Steeplechase"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Hot Air Arena": {
+  "title": "Hot Wind Arena (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Hot_Wind_Arena_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Incandescent Arcana": {
+  "title": "Incandescent Arcana (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Incandescent_Arcana_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Inferno X": {
+  "title": "Inferno X (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Inferno_X_(TCG)",
+  "ja_name": "インフェルノX",
+  "ja_name_en": "Inferno X",
+  "en_release": null,
+  "ja_release": "2025-09-26",
+  "en_cards": null,
+  "ja_cards": 116,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Inteleon VMAX High-Class Deck": {
+  "title": "High-Class Decks (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/High-Class_Decks_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Intense Fight in the Destroyed Sky": {
+  "title": "Stormfront (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Stormfront_(TCG)",
+  "ja_name": "破空の激闘",
+  "ja_name_en": "Intense Fight in the Destroyed Sky",
+  "en_release": "2008-11-05",
+  "ja_release": "2008-07-10",
+  "en_cards": 106,
+  "ja_cards": 92,
+  "decks": [
+   "Raging Sea",
+   "Dark Rampage"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Jet-Black Spirit": {
+  "title": "Chilling Reign (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Chilling_Reign_(TCG)",
+  "ja_name": "白銀のランス•漆黒のガイスト",
+  "ja_name_en": "Silver Lance • Jet-Black Spirit",
+  "en_release": "2021-06-18",
+  "ja_release": "2021-04-23",
+  "en_cards": 233,
+  "ja_cards": 190,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Jungle": {
+  "title": "Jungle (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Jungle_(TCG)",
+  "ja_name": "ポケモンジャングル",
+  "ja_name_en": "Pokémon Jungle",
+  "en_release": "1999-06-16",
+  "ja_release": "1997-03-05",
+  "en_cards": 64,
+  "ja_cards": 48,
+  "decks": [
+   "Power Reserve",
+   "Water Blast"
+  ],
+  "trivia": 1,
+  "fetched": "2026-12-04"
+ },
+ "ja:Leaders' Stadium": {
+  "title": "Gym Heroes (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Gym_Heroes_(TCG)",
+  "ja_name": "リーダーズスタジアム",
+  "ja_name_en": "Leaders' Stadium",
+  "en_release": "2000-08-14",
+  "ja_release": "1998-10-24",
+  "en_cards": 132,
+  "ja_cards": 96,
+  "decks": [
+   "Brock",
+   "Misty",
+   "Lt. Surge",
+   "Erika"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Legendary Heartbeat": {
+  "title": "Legendary Heartbeat (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legendary_Heartbeat_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Legendary Shine Collection": {
+  "title": "Legendary Shine Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legendary_Shine_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Lost Abyss": {
+  "title": "Lost Origin (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Lost_Origin_(TCG)",
+  "ja_name": "ロストアビス",
+  "ja_name_en": "Lost Abyss",
+  "en_release": "2022-09-09",
+  "ja_release": "2022-07-15",
+  "en_cards": 247,
+  "ja_cards": 127,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Lost Link": {
+  "title": "Lost Link (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Lost_Link_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:M Charizard-EX Mega Battle Deck": {
+  "title": "M Charizard-EX Mega Battle Deck (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/M_Charizard-EX_Mega_Battle_Deck_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:M Master Deck Build Box Power Style": {
+  "title": "M Master Deck Build Box Power Style (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/M_Master_Deck_Build_Box_Power_Style_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:M Rayquaza-EX Mega Battle Deck": {
+  "title": "M Rayquaza-EX Mega Battle Deck (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/M_Rayquaza-EX_Mega_Battle_Deck_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:MEGA Dream ex": {
+  "title": "MEGA Dream ex (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/MEGA_Dream_ex_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Magma Gang VS Aqua Gang: Double Crisis": {
+  "title": "Double Crisis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Double_Crisis_(TCG)",
+  "ja_name": "コンセプトパック マグマ団VSアクア団 ダブルクライシス",
+  "ja_name_en": "Magma Gang VS Aqua Gang: Double Crisis",
+  "en_release": "2015-03-25",
+  "ja_release": "2015-01-30",
+  "en_cards": 34,
+  "ja_cards": 34,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:McDonald's Pokémon-e Minimum Pack": {
+  "title": "McDonald's Pokémon-e Minimum Pack (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/McDonald's_Pokémon-e_Minimum_Pack_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Mega Brave": {
+  "title": "Mega Brave/Mega Symphonia (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Mega_Brave/Mega_Symphonia_(TCG)",
+  "ja_name": "メガブレイブ•メガシンフォニア",
+  "ja_name_en": "Mega Brave • Mega Symphonia",
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Mega Symphonia": {
+  "title": "Mega Brave/Mega Symphonia (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Mega_Brave/Mega_Symphonia_(TCG)",
+  "ja_name": "メガブレイブ•メガシンフォニア",
+  "ja_name_en": "Mega Brave • Mega Symphonia",
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Megalo Cannon": {
+  "title": "Plasma Blast (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Blast_(TCG)",
+  "ja_name": "メガロキャノン",
+  "ja_name_en": "Megalo Cannon",
+  "en_release": "2013-08-14",
+  "ja_release": "2013-03-15",
+  "en_cards": 105,
+  "ja_cards": 86,
+  "decks": [
+   "Mind Wipe",
+   "Solar Strike"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Melee! Pokemon Scramble": {
+  "title": "Pokémon Rumble",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pokémon_Rumble",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 1,
+  "fetched": "2026-12-04"
+ },
+ "ja:Miracle Crystal": {
+  "title": "EX Crystal Guardians (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Crystal_Guardians_(TCG)",
+  "ja_name": "きせきの結晶",
+  "ja_name_en": "Miracle Crystal",
+  "en_release": "2006-08-30",
+  "ja_release": "2006-03-10",
+  "en_cards": 100,
+  "ja_cards": 75,
+  "decks": [
+   "Green Cyclone",
+   "Storm Surge",
+   "Earth Shower"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Miracle Twin": {
+  "title": "Unified Minds (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Unified_Minds_(TCG)",
+  "ja_name": "ミラクルツイン",
+  "ja_name_en": "Miracle Twin",
+  "en_release": "2019-08-02",
+  "ja_release": "2019-05-31",
+  "en_cards": 258,
+  "ja_cards": 115,
+  "decks": [
+   "Soaring Storm",
+   "Laser Focus"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Miracle of the Desert": {
+  "title": "EX Sandstorm (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Sandstorm_(TCG)",
+  "ja_name": "砂漠のきせき",
+  "ja_name_en": "Miracle of the Desert",
+  "en_release": "2003-09-18",
+  "ja_release": "2003-04-18",
+  "en_cards": 100,
+  "ja_cards": 53,
+  "decks": [
+   "Caravan",
+   "Oasis"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Mirage Forest": {
+  "title": "EX Legend Maker (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Legend_Maker_(TCG)",
+  "ja_name": "まぼろしの森",
+  "ja_name_en": "Mirage Forest",
+  "en_release": "2006-02-13",
+  "ja_release": "2005-06-30",
+  "en_cards": 93,
+  "ja_cards": 86,
+  "decks": [
+   "Groundbreaker",
+   "Shadowquake"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Moonlit Pursuit": {
+  "title": "Moonlit Pursuit/Dawn Dash (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Moonlit_Pursuit/Dawn_Dash_(TCG)",
+  "ja_name": null,
+  "ja_name_en": "Moonlit Pursuit • Dawn Dash",
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Mysterious Mountains": {
+  "title": "Skyridge (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Skyridge_(TCG)",
+  "ja_name": "裂けた大地 • 神秘なる山",
+  "ja_name_en": "Split Earth • Mysterious Mountains",
+  "en_release": "2003-05-12",
+  "ja_release": null,
+  "en_cards": 182,
+  "ja_cards": null,
+  "decks": [
+   "Eeveelution",
+   "Mind Machine"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Mystery of the Fossils": {
+  "title": "Fossil (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Fossil_(TCG)",
+  "ja_name": "化石の秘密",
+  "ja_name_en": "Mystery of the Fossils",
+  "en_release": "1999-10-10",
+  "ja_release": "1997-06-21",
+  "en_cards": 62,
+  "ja_cards": 48,
+  "decks": [
+   "BodyGuard",
+   "LockDown"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Mythical & Legendary Dream Shine Collection": {
+  "title": "Mythical & Legendary Dream Shine Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Mythical_&_Legendary_Dream_Shine_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Neo Premium File 1": {
+  "title": "Neo TCG Era merchandise",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_TCG_Era_merchandise",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Neo Premium File 2": {
+  "title": "Neo TCG Era merchandise",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_TCG_Era_merchandise",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Neo Premium File 3": {
+  "title": "Neo TCG Era merchandise",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Neo_TCG_Era_merchandise",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Night Unison": {
+  "title": "Night Unison (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Night_Unison_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Night Wanderer": {
+  "title": "Shrouded Fable (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Shrouded_Fable_(TCG)",
+  "ja_name": "強化拡張パック ナイトワンダラー",
+  "ja_name_en": "Enhanced Expansion Pack: Night Wanderer",
+  "en_release": "2024-08-02",
+  "ja_release": "2024-06-07",
+  "en_cards": 99,
+  "ja_cards": 94,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Nihil Zero": {
+  "title": "Nihil Zero (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Nihil_Zero_(TCG)",
+  "ja_name": "ムニキスゼロ",
+  "ja_name_en": "Munikisu Zero",
+  "en_release": null,
+  "ja_release": "2026-01-23",
+  "en_cards": null,
+  "ja_cards": 117,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ninja Spinner": {
+  "title": "Ninja Spinner (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ninja_Spinner_(TCG)",
+  "ja_name": "ニンジャスピナー",
+  "ja_name_en": "Ninja Spinner",
+  "en_release": null,
+  "ja_release": "2026-03-13",
+  "en_cards": null,
+  "ja_cards": 83,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ocean's Kyogre ex Constructed Starter Deck": {
+  "title": "Ocean's Kyogre ex Constructed Starter Deck (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ocean's_Kyogre_ex_Constructed_Starter_Deck_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Offense and Defense of the Furthest Ends": {
+  "title": "EX Dragon Frontiers (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Dragon_Frontiers_(TCG)",
+  "ja_name": "さいはての攻防",
+  "ja_name_en": "Offense and Defense of the Furthest Ends",
+  "en_release": "2006-11-08",
+  "ja_release": "2006-06-29",
+  "en_cards": 101,
+  "ja_cards": 68,
+  "decks": [
+   "Shadow Blaze",
+   "Power Wave"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Paradigm Trigger": {
+  "title": "Silver Tempest (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Silver_Tempest_(TCG)",
+  "ja_name": "パラダイムトリガー",
+  "ja_name_en": "Paradigm Trigger",
+  "en_release": "2022-11-11",
+  "ja_release": "2022-10-21",
+  "en_cards": 245,
+  "ja_cards": 125,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Paradise Dragona": {
+  "title": "Paradise Dragona (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paradise_Dragona_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Peerless Fighters": {
+  "title": "Peerless Fighters (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Peerless_Fighters_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Phantom Gate": {
+  "title": "Phantom Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Phantom_Forces_(TCG)",
+  "ja_name": "ファントムゲート",
+  "ja_name_en": "Phantom Gate",
+  "en_release": "2014-11-05",
+  "ja_release": "2014-09-13",
+  "en_cards": 122,
+  "ja_cards": 97,
+  "decks": [
+   "Burning Winds",
+   "Bolt Twister"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Pikachu's New Friends": {
+  "title": "Pikachu's New Friends (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pikachu's_New_Friends_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Plasma Gale": {
+  "title": "Plasma Storm (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Storm_(TCG)",
+  "ja_name": "プラズマゲイル",
+  "ja_name_en": "Plasma Gale",
+  "en_release": "2013-02-06",
+  "ja_release": "2012-09-14",
+  "en_cards": 138,
+  "ja_cards": 79,
+  "decks": [
+   "Plasma Claw",
+   "Plasma Shadow"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:PokéKyun Collection": {
+  "title": "PokéKyun Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/PokéKyun_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:PokéPark Blue": {
+  "title": "PokéPark Premium Files (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/PokéPark_Premium_Files_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Pokémon Card 151": {
+  "title": "151 (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/151_(TCG)",
+  "ja_name": "強化拡張パック ポケモンカード",
+  "ja_name_en": "Enhanced Expansion Pack: Pokémon Card 151",
+  "en_release": "2023-09-22",
+  "ja_release": "2023-06-16",
+  "en_cards": 207,
+  "ja_cards": 210,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Pokémon GO": {
+  "title": "Pokémon GO (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pokémon_GO_(TCG)",
+  "ja_name": "強化拡張パック Pokémon GO",
+  "ja_name_en": "Enhanced Expansion Pack: Pokémon GO",
+  "en_release": "2022-07-01",
+  "ja_release": "2022-06-17",
+  "en_cards": 88,
+  "ja_cards": 101,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Pokémon VS": {
+  "title": "Pokémon VS (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pokémon_VS_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Pokémon Web": {
+  "title": "Pokémon Web (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pokémon_Web_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Premium Champion Pack": {
+  "title": "Premium Champion Pack (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Premium_Champion_Pack_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Promo Card Pack 25th Anniversary Edition": {
+  "title": "Promo Card Pack 25th Anniversary Edition (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Promo_Card_Pack_25th_Anniversary_Edition_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Psycho Drive": {
+  "title": "Next Destinies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Next_Destinies_(TCG)",
+  "ja_name": "サイコドライブ • ヘイルブリザード",
+  "ja_name_en": "Psycho Drive • Hail Blizzard",
+  "en_release": "2012-02-08",
+  "ja_release": "2011-09-16",
+  "en_cards": 103,
+  "ja_cards": null,
+  "decks": [
+   "Explosive Edge",
+   "Voltage Vortex"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rage of the Broken Heavens": {
+  "title": "BREAKpoint (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/BREAKpoint_(TCG)",
+  "ja_name": "破天の怒り",
+  "ja_name_en": "Rage of the Broken Heavens",
+  "en_release": "2016-02-03",
+  "ja_release": "2015-12-11",
+  "en_cards": 123,
+  "ja_cards": 89,
+  "decks": [
+   "Wave Slasher",
+   "Electric Eye"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Raging Surf": {
+  "title": "Raging Surf (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Raging_Surf_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Raichu BREAK Evolution Pack": {
+  "title": "Raichu BREAK Evolution Pack (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Raichu_BREAK_Evolution_Pack_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rapid Strike Master": {
+  "title": "Battle Styles (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Styles_(TCG)",
+  "ja_name": "一撃マスター • 連撃マスター",
+  "ja_name_en": "Single Strike Master • Rapid Strike Master",
+  "en_release": "2021-03-19",
+  "ja_release": "2021-01-22",
+  "en_cards": 183,
+  "ja_cards": 182,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rebellion Crash": {
+  "title": "Rebel Clash (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Rebel_Clash_(TCG)",
+  "ja_name": "反逆クラッシュ",
+  "ja_name_en": "Rebellion Crash",
+  "en_release": "2020-05-01",
+  "ja_release": "2020-03-06",
+  "en_cards": 209,
+  "ja_cards": 115,
+  "decks": [
+   "Zacian Theme Deck",
+   "Zamazenta Theme Deck"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Red Collection": {
+  "title": "Noble Victories (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Noble_Victories_(TCG)",
+  "ja_name": "レッドコレクション",
+  "ja_name_en": "Red Collection",
+  "en_release": "2011-11-16",
+  "ja_release": "2011-07-15",
+  "en_cards": 102,
+  "ja_cards": 72,
+  "decks": [
+   "Fast Daze",
+   "Furious Knights"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Remix Bout": {
+  "title": "Remix Bout (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Remix_Bout_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rising Fist": {
+  "title": "Furious Fists (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Furious_Fists_(TCG)",
+  "ja_name": "ライジングフィスト",
+  "ja_name_en": "Rising Fist",
+  "en_release": "2014-08-13",
+  "ja_release": "2014-06-14",
+  "en_cards": 113,
+  "ja_cards": 105,
+  "decks": [
+   "Dark Hammer",
+   "Enchanted Echo"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rocket Gang": {
+  "title": "Team Rocket (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Team_Rocket_(TCG)",
+  "ja_name": "ロケット団",
+  "ja_name_en": "Rocket Gang",
+  "en_release": "2000-04-24",
+  "ja_release": "1997-11-21",
+  "en_cards": 83,
+  "ja_cards": 65,
+  "decks": [
+   "Devastation",
+   "Trouble"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rocket Gang Strikes Back": {
+  "title": "EX Team Rocket Returns (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Team_Rocket_Returns_(TCG)",
+  "ja_name": "ロケット団の逆襲",
+  "ja_name_en": "Rocket Gang Strikes Back",
+  "en_release": "2004-11-08",
+  "ja_release": "2004-10-15",
+  "en_cards": 111,
+  "ja_cards": 85,
+  "decks": [
+   "Jessie",
+   "James"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ruler of the Black Flame": {
+  "title": "Obsidian Flames (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Obsidian_Flames_(TCG)",
+  "ja_name": "黒炎の支配者",
+  "ja_name_en": "Ruler of the Black Flame",
+  "en_release": "2023-08-11",
+  "ja_release": "2023-07-28",
+  "en_cards": 230,
+  "ja_cards": 141,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ruler of the Black Flame Deck Build Box": {
+  "title": "Ruler of the Black Flame Deck Build Box (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ruler_of_the_Black_Flame_Deck_Build_Box_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Rulers of the Heavens": {
+  "title": "EX Dragon (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Dragon_(TCG)",
+  "ja_name": "天空の覇者",
+  "ja_name_en": "Rulers of the Heavens",
+  "en_release": "2003-11-24",
+  "ja_release": "2003-06-25",
+  "en_cards": 100,
+  "ja_cards": 54,
+  "decks": [
+   "FireFang",
+   "WindBlast"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Scarlet ex": {
+  "title": "Scarlet & Violet (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Scarlet_&_Violet_(TCG)",
+  "ja_name": "スカーレットex • バイオレットex",
+  "ja_name_en": "Scarlet ex • Violet ex",
+  "en_release": "2023-03-31",
+  "ja_release": "2023-01-20",
+  "en_cards": 258,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Secret of the Lakes": {
+  "title": "Mysterious Treasures (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Mysterious_Treasures_(TCG)",
+  "ja_name": "湖の秘密",
+  "ja_name_en": "Secret of the Lakes",
+  "en_release": "2007-08-22",
+  "ja_release": "2007-03-02",
+  "en_cards": 124,
+  "ja_cards": 123,
+  "decks": [
+   "Skull Charge",
+   "Armor Fortress"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Shield": {
+  "title": "Sword & Shield (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sword_&_Shield_(TCG)",
+  "ja_name": "ソード • シールド",
+  "ja_name_en": "Sword • Shield",
+  "en_release": "2020-02-07",
+  "ja_release": "2019-12-06",
+  "en_cards": 216,
+  "ja_cards": 150,
+  "decks": [
+   "Rillaboom Theme Deck",
+   "Cinderace Theme Deck",
+   "Inteleon Theme Deck"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Shining Darkness": {
+  "title": "Secret Wonders (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Secret_Wonders_(TCG)",
+  "ja_name": "ひかる闇",
+  "ja_name_en": "Shining Darkness",
+  "en_release": "2007-11-07",
+  "ja_release": "2007-07-05",
+  "en_cards": 132,
+  "ja_cards": 119,
+  "decks": [
+   "Lavaflow",
+   "Powerhouse"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Shining Legends": {
+  "title": "Shining Legends (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Shining_Legends_(TCG)",
+  "ja_name": "強化拡張パック ひかる伝説",
+  "ja_name_en": "Shining Legends",
+  "en_release": "2017-10-06",
+  "ja_release": "2017-07-15",
+  "en_cards": 78,
+  "ja_cards": 82,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Shiny Collection": {
+  "title": "Shiny Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Shiny_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Shiny Star V": {
+  "title": "Shining Fates (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Shining_Fates_(TCG)",
+  "ja_name": "ハイクラスパック シャイニースターV",
+  "ja_name_en": "High Class Pack Shiny Star V",
+  "en_release": "2021-02-19",
+  "ja_release": "2020-11-20",
+  "en_cards": 195,
+  "ja_cards": 330,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Shiny Treasure ex": {
+  "title": "Paldean Fates (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paldean_Fates_(TCG)",
+  "ja_name": "ハイクラスパック シャイニートレジャーex",
+  "ja_name_en": "High Class Pack: Shiny Treasure ex",
+  "en_release": "2024-01-26",
+  "ja_release": "2023-12-01",
+  "en_cards": 245,
+  "ja_cards": 360,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Silver Deck Kit": {
+  "title": "Silver Deck Kit (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Silver_Deck_Kit_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Silver Lance": {
+  "title": "Chilling Reign (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Chilling_Reign_(TCG)",
+  "ja_name": "白銀のランス•漆黒のガイスト",
+  "ja_name_en": "Silver Lance • Jet-Black Spirit",
+  "en_release": "2021-06-18",
+  "ja_release": "2021-04-23",
+  "en_cards": 233,
+  "ja_cards": 190,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Single Strike Master": {
+  "title": "Battle Styles (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Styles_(TCG)",
+  "ja_name": "一撃マスター • 連撃マスター",
+  "ja_name_en": "Single Strike Master • Rapid Strike Master",
+  "en_release": "2021-03-19",
+  "ja_release": "2021-01-22",
+  "en_cards": 183,
+  "ja_cards": 182,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Sky Legend": {
+  "title": "Sky Legend (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sky_Legend_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Sky-Splitting Charisma": {
+  "title": "Celestial Storm (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Celestial_Storm_(TCG)",
+  "ja_name": "裂空のカリスマ",
+  "ja_name_en": "Sky-Splitting Charisma",
+  "en_release": "2018-08-03",
+  "ja_release": "2018-06-01",
+  "en_cards": 183,
+  "ja_cards": 112,
+  "decks": [
+   "Leaf Charge",
+   "Hydro Fury"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Skyscraping Perfection": {
+  "title": "Evolving Skies (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Evolving_Skies_(TCG)",
+  "ja_name": "摩天パーフェクト•蒼空ストリーム",
+  "ja_name_en": "Skyscraping Perfection • Blue Sky Stream",
+  "en_release": "2021-08-27",
+  "ja_release": "2021-07-09",
+  "en_cards": 237,
+  "ja_cards": 180,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Snow Hazard": {
+  "title": "Paldea Evolved (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Paldea_Evolved_(TCG)",
+  "ja_name": "スノーハザード・クレイバースト",
+  "ja_name_en": "Snow Hazard • Clay Burst",
+  "en_release": "2023-06-09",
+  "ja_release": "2023-04-14",
+  "en_cards": 279,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Southern Islands": {
+  "title": "Southern Islands Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Southern_Islands_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 4,
+  "fetched": "2026-12-04"
+ },
+ "ja:Space Juggler": {
+  "title": "Astral Radiance (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Astral_Radiance_(TCG)",
+  "ja_name": "タイムゲイザー・スペースジャグラー",
+  "ja_name_en": "Time Gazer • Space Juggler",
+  "en_release": "2022-05-27",
+  "ja_release": "2022-04-08",
+  "en_cards": 246,
+  "ja_cards": 176,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Spiral Force": {
+  "title": "Plasma Freeze (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Freeze_(TCG)",
+  "ja_name": "ラセンフォース • ライデンナックル",
+  "ja_name_en": "Spiral Force • Thunder Knuckle",
+  "en_release": "2013-05-08",
+  "ja_release": "2012-12-14",
+  "en_cards": 122,
+  "ja_cards": null,
+  "decks": [
+   "Frost Ray",
+   "Psy Crusher"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Split Earth": {
+  "title": "Skyridge (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Skyridge_(TCG)",
+  "ja_name": "裂けた大地 • 神秘なる山",
+  "ja_name_en": "Split Earth • Mysterious Mountains",
+  "en_release": "2003-05-12",
+  "ja_release": null,
+  "en_cards": 182,
+  "ja_cards": null,
+  "decks": [
+   "Eeveelution",
+   "Mind Machine"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Star Birth": {
+  "title": "Brilliant Stars (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Brilliant_Stars_(TCG)",
+  "ja_name": "スターバース",
+  "ja_name_en": "Star Birth",
+  "en_release": "2022-02-25",
+  "ja_release": "2022-01-14",
+  "en_cards": 216,
+  "ja_cards": 127,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Start Deck 100": {
+  "title": "Start Deck 100 (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Start_Deck_100_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Start Deck 100 Battle Collection": {
+  "title": "Start Deck 100 Battle Collection (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Start_Deck_100_Battle_Collection_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Start Deck 100 Battle Collection CoroCiao Version": {
+  "title": "Start Deck 100 Battle Collection CoroCiao Version (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Start_Deck_100_Battle_Collection_CoroCiao_Version_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Start Deck 100 CoroCoro Comic Version": {
+  "title": "Start Deck 100 CoroCoro Comic Version (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Start_Deck_100_CoroCoro_Comic_Version_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Stellar Miracle": {
+  "title": "Stellar Crown (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Stellar_Crown_(TCG)",
+  "ja_name": "ステラミラクル",
+  "ja_name_en": "Stellar Miracle",
+  "en_release": "2024-09-13",
+  "ja_release": "2024-07-19",
+  "en_cards": 175,
+  "ja_cards": 135,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Stellar Miracle Deck Build Box": {
+  "title": "Stellar Miracle Deck Build Box (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Stellar_Miracle_Deck_Build_Box_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Storm Emeralda": {
+  "title": "Storm Emeralda (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Storm_Emeralda_(TCG)",
+  "ja_name": "ストームエメラルダ",
+  "ja_name_en": "Storm Emeralda",
+  "en_release": null,
+  "ja_release": "2026-07-31",
+  "en_cards": null,
+  "ja_cards": 76,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Super Electric Breaker": {
+  "title": "Super Electric Breaker (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Super_Electric_Breaker_(TCG)",
+  "ja_name": "超電ブレイカー",
+  "ja_name_en": "Super Electric Breaker",
+  "en_release": null,
+  "ja_release": "2024-10-18",
+  "en_cards": null,
+  "ja_cards": 138,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Super Legend Set: Xerneas-EX & Yveltal-EX": {
+  "title": "Super Legend Set: Xerneas-EX & Yveltal-EX (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Super_Legend_Set:_Xerneas-EX_&_Yveltal-EX_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Super-Burst Impact": {
+  "title": "Lost Thunder (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Lost_Thunder_(TCG)",
+  "ja_name": "超爆インパクト",
+  "ja_name_en": "Super-Burst Impact",
+  "en_release": "2018-11-02",
+  "ja_release": "2018-09-07",
+  "en_cards": 236,
+  "ja_cards": 111,
+  "decks": [
+   "Blazing Volcano",
+   "Storm Caller"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Sword": {
+  "title": "Sword & Shield (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sword_&_Shield_(TCG)",
+  "ja_name": "ソード • シールド",
+  "ja_name_en": "Sword • Shield",
+  "en_release": "2020-02-07",
+  "ja_release": "2019-12-06",
+  "en_cards": 216,
+  "ja_cards": 150,
+  "decks": [
+   "Rillaboom Theme Deck",
+   "Cinderace Theme Deck",
+   "Inteleon Theme Deck"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Tag Bolt": {
+  "title": "Team Up (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Team_Up_(TCG)",
+  "ja_name": "タッグボルト",
+  "ja_name_en": "Tag Bolt",
+  "en_release": "2019-02-01",
+  "ja_release": "2018-12-07",
+  "en_cards": 196,
+  "ja_cards": 118,
+  "decks": [
+   "Relentless Flame",
+   "Torrential Cannon"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Team Plasma Battle Gift Set": {
+  "title": "Team Plasma Battle Gift Set (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Team_Plasma_Battle_Gift_Set_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:The Best of XY": {
+  "title": "The Best of XY (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/The_Best_of_XY_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:The Town on No Map": {
+  "title": "Aquapolis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Aquapolis_(TCG)",
+  "ja_name": "地図にない町 • 海からの風",
+  "ja_name_en": "The Town on No Map • Wind from the Sea",
+  "en_release": "2003-01-15",
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Rock Garden",
+   "Abyss"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Theater Limited VS Pack": {
+  "title": "Theater Limited VS Pack (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Theater_Limited_VS_Pack_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 2,
+  "fetched": "2026-12-04"
+ },
+ "ja:Thunder Knuckle": {
+  "title": "Plasma Freeze (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Plasma_Freeze_(TCG)",
+  "ja_name": "ラセンフォース • ライデンナックル",
+  "ja_name_en": "Spiral Force • Thunder Knuckle",
+  "en_release": "2013-05-08",
+  "ja_release": "2012-12-14",
+  "en_cards": 122,
+  "ja_cards": null,
+  "decks": [
+   "Frost Ray",
+   "Psy Crusher"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Thunderclap Spark": {
+  "title": "Thunderclap Spark (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Thunderclap_Spark_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Tidal Storm": {
+  "title": "Primal Clash (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Primal_Clash_(TCG)",
+  "ja_name": "ガイアボルケーノ • タイダルストーム",
+  "ja_name_en": "Gaia Volcano • Tidal Storm",
+  "en_release": "2015-02-04",
+  "ja_release": "2014-12-13",
+  "en_cards": 164,
+  "ja_cards": null,
+  "decks": [
+   "Earth's Pulse",
+   "Ocean's Core"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Time Gazer": {
+  "title": "Astral Radiance (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Astral_Radiance_(TCG)",
+  "ja_name": "タイムゲイザー・スペースジャグラー",
+  "ja_name_en": "Time Gazer • Space Juggler",
+  "en_release": "2022-05-27",
+  "ja_release": "2022-04-08",
+  "en_cards": 246,
+  "ja_cards": 176,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:To Have Seen the Battle Rainbow": {
+  "title": "Burning Shadows (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Burning_Shadows_(TCG)",
+  "ja_name": "闘う虹を見たか • 光を喰らう闇",
+  "ja_name_en": "To Have Seen the Battle Rainbow • Darkness that Consumes Light",
+  "en_release": "2017-08-04",
+  "ja_release": "2017-06-16",
+  "en_cards": 169,
+  "ja_cards": null,
+  "decks": [
+   "Rock Steady",
+   "Luminous Frost"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Triplet Beat": {
+  "title": "Triplet Beat (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Triplet_Beat_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ultra Moon": {
+  "title": "Ultra Prism (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Prism_(TCG)",
+  "ja_name": "ウルトラサン • ウルトラムーン",
+  "ja_name_en": "Ultra Sun • Ultra Moon",
+  "en_release": "2018-02-02",
+  "ja_release": "2017-12-08",
+  "en_cards": 173,
+  "ja_cards": null,
+  "decks": [
+   "Imperial Command",
+   "Mach Strike"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ultra Sun": {
+  "title": "Ultra Prism (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Ultra_Prism_(TCG)",
+  "ja_name": "ウルトラサン • ウルトラムーン",
+  "ja_name_en": "Ultra Sun • Ultra Moon",
+  "en_release": "2018-02-02",
+  "ja_release": "2017-12-08",
+  "en_cards": 173,
+  "ja_cards": null,
+  "decks": [
+   "Imperial Command",
+   "Mach Strike"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Ultradimensional Beasts": {
+  "title": "Crimson Invasion (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Crimson_Invasion_(TCG)",
+  "ja_name": "覚醒の勇者 • 超次元の暴獣",
+  "ja_name_en": "Awakened Heroes • Ultradimensional Beasts",
+  "en_release": "2017-11-03",
+  "ja_release": "2017-09-15",
+  "en_cards": 124,
+  "ja_cards": null,
+  "decks": [
+   "Destruction Fang",
+   "Clanging Thunder"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Undone Seal": {
+  "title": "EX Hidden Legends (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/EX_Hidden_Legends_(TCG)",
+  "ja_name": "とかれた封印",
+  "ja_name_en": "Undone Seal",
+  "en_release": "2004-06-14",
+  "ja_release": "2004-01-16",
+  "en_cards": 102,
+  "ja_cards": 83,
+  "decks": [
+   "Forest Guardian",
+   "Wish Maker"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:VMAX Climax": {
+  "title": "VMAX Climax (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/VMAX_Climax_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:VMAX Rising": {
+  "title": "VMAX Rising (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/VMAX_Rising_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:VSTAR Universe": {
+  "title": "Crown Zenith (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Crown_Zenith_(TCG)",
+  "ja_name": "ハイクラスパック VSTARユニバース",
+  "ja_name_en": "High Class Pack VSTAR Universe",
+  "en_release": "2023-01-20",
+  "ja_release": "2022-12-02",
+  "en_cards": 230,
+  "ja_cards": 262,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Violet ex": {
+  "title": "Scarlet & Violet (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Scarlet_&_Violet_(TCG)",
+  "ja_name": "スカーレットex • バイオレットex",
+  "ja_name_en": "Scarlet ex • Violet ex",
+  "en_release": "2023-03-31",
+  "ja_release": "2023-01-20",
+  "en_cards": 258,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Water Quick Construction Pack": {
+  "title": "Quick Construction Packs (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Quick_Construction_Packs_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:White Collection": {
+  "title": "Black & White (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_&_White_(TCG)",
+  "ja_name": "ブラックコレクション • ホワイトコレクション",
+  "ja_name_en": "Black Collection • White Collection",
+  "en_release": "2011-04-25",
+  "ja_release": "2010-12-17",
+  "en_cards": 115,
+  "ja_cards": null,
+  "decks": [
+   "Green Tornado",
+   "Red Frenzy",
+   "Blue Assault"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:White Flare": {
+  "title": "Black Bolt & White Flare (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Black_Bolt_&_White_Flare_(TCG)",
+  "ja_name": null,
+  "ja_name_en": null,
+  "en_release": null,
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Wild Blaze": {
+  "title": "Flashfire (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Flashfire_(TCG)",
+  "ja_name": "ワイルドブレイズ",
+  "ja_name_en": "Wild Blaze",
+  "en_release": "2014-05-07",
+  "ja_release": "2014-03-15",
+  "en_cards": 109,
+  "ja_cards": 90,
+  "decks": [
+   "Mystic Typhoon",
+   "Brilliant Thunder"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Wild Force": {
+  "title": "Temporal Forces (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Temporal_Forces_(TCG)",
+  "ja_name": "ワイルドフォース•サイバージャッジ",
+  "ja_name_en": "Wild Force • Cyber Judge",
+  "en_release": "2024-03-22",
+  "ja_release": "2024-01-26",
+  "en_cards": 218,
+  "ja_cards": null,
+  "decks": [],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ },
+ "ja:Wind from the Sea": {
+  "title": "Aquapolis (TCG)",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Aquapolis_(TCG)",
+  "ja_name": "地図にない町 • 海からの風",
+  "ja_name_en": "The Town on No Map • Wind from the Sea",
+  "en_release": "2003-01-15",
+  "ja_release": null,
+  "en_cards": null,
+  "ja_cards": null,
+  "decks": [
+   "Rock Garden",
+   "Abyss"
+  ],
+  "trivia": 0,
+  "fetched": "2026-12-04"
+ }
+}

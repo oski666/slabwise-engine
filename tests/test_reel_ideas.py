@@ -118,3 +118,18 @@ def test_every_reel_shows_cards_with_pictures():
         shown = R.scene_cards(i)
         assert shown, i["id"]
         assert shown <= pics, (i["id"], shown - pics)
+
+
+def test_encyclopedia_formats():
+    cs = _cards()
+    enc = dict(set={"en:Base Set": dict(en_release="1999-01-09", ja_release="1996-10-20", ja_name_en="Expansion Pack", url="u")},
+               carte={c["id"]: dict(illustrator="Mitsuhiro Arita") for c in cs[:6]}, illustratori={"Mitsuhiro Arita": dict(born="1970-01-12")},
+               curiosita=[dict(kind="set", key="en:Base Set", gancio="Un gancio di prova abbastanza lungo.", testo="Un testo di prova " * 5)])
+    cat = R.daily_ideas(cs, None, {}, None, DATES, RATE, enc=enc)
+    fm = {i["format"] for i in cat["ideas"]}
+    assert {"sapevi", "giappone", "illustratore"} <= fm
+    assert R.price_mismatches(cat, cs) == []
+    g = next(i for i in cat["ideas"] if i["format"] == "giappone")
+    assert "2 anni e 3 mesi" in g["hooks"][0]
+    ill = next(i for i in cat["ideas"] if i["format"] == "illustratore")
+    assert len({k.split("/")[0] for k in ill["cards"]}) == 3

@@ -79,6 +79,7 @@ try:
                     pics[k]["name"] = c["name"] + (" giapponese" if c.get("lang") == "ja" else "")
                     pics[k]["set"] = c.get("set")
         ideas["pics"] = pics
+        ideas["eur_date"] = r.get("eur_rate_date")
         # Oscar, 4 Dec 2026: every reel shows its cards. An idea with a card that has no picture is dropped here.
         from_engine = len(ideas["ideas"])
 

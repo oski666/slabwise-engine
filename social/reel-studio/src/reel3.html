@@ -708,7 +708,7 @@ new ResizeObserver(fit).observe(vp);
 /* ===== spec 2026-12-reel-storie: the ideas of the day ===== */
 let IDEAS=null,ICUR=null,IHOOK=0,ISTYLE=(()=>{try{return localStorage.getItem("sw-style")||"studio"}catch(e){return "studio"}})();
 const IF={tone:"",dur:"",lang:""};
-Object.assign(SDUR,{hook:3.2,trio:5,countdown:8,timeline:8,gauge:4.2,cap:4,ladder:4.6});
+Object.assign(SDUR,{hook:3.2,trio:5,countdown:8,timeline:8,gauge:4.2,cap:4,ladder:4.6,text:7});
 const FSCALE={studio:1,poster:.92,slabwise:.92,retro:.55,notizia:1.08};
 const IM=k=>REELIMG[k]||"";
 const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -719,6 +719,7 @@ const CI=(k,css,cls="a")=>IM(k)?`<img class="cimg ${cls}" src="${IM(k)}" alt="" 
 function iScene(sc,main){
  const k=sc.card||main;
  if(sc.t==="hook") return CI(k,"left:290px;top:250px;width:500px;height:698px")+`<div class="ctr a d1 big" style="top:1010px;font-size:${sc.text.length>70?70:sc.text.length>45?84:104}px">${sesc(sc.text)}</div>`;
+ if(sc.t==="text") return CI(k,"left:390px;top:230px;width:300px;height:419px")+`<div class="ctr a d1" style="top:${IM(k)?720:420}px;left:90px;right:90px;font-size:${sc.text.length>260?44:sc.text.length>170?50:58}px;font-weight:700;line-height:1.3">${sesc(sc.text)}</div>`;
  if(sc.t==="statement"&&IM(k)) return CI(k,"left:340px;top:240px;width:400px;height:558px")+`<div class="ctr a d1 big" style="top:860px;font-size:${sc.big.length>22?84:sc.big.length>14?104:136}px">${sesc(sc.big)}</div><div class="ctr a d2" style="top:1240px;font-size:52px;font-weight:700">${sesc(sc.small||"")}</div>`;
  if(sc.t==="question"&&IM(k)) return CI(k,"left:390px;top:260px;width:300px;height:419px")+`<div class="ctr a d1 big" style="top:820px;font-size:100px">${sesc(sc.text)}</div><div class="ctr a d3" style="top:1320px"><span class="tag">💬 Scrivilo sotto</span></div><div class="ctr a d4 mono" style="top:1700px;font-size:28px">valori Slabwise al ${sesc(REELS.asof||"")} · vendite reali · euro al cambio del ${sesc(REELS.eur_date||"")}</div>`;
  if(sc.t==="bars"){const its=sc.items||[],withCards=its.some(x=>x.card&&IM(x.card));
@@ -772,7 +773,7 @@ function iList(){if(!IDEAS)return;
 fetch("/studio-img/ideas.json").then(r=>r.ok?r.json():null).then(d=>{IDEAS=d;
  if(!d){$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`;return}
  for(const[k,v]of Object.entries(d.pics||{}))if(v.img&&!REELIMG[k])REELIMG[k]=v.img;
- REELS.asof=REELS.asof||d.asof;iList();}).catch(()=>{$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`});
+ REELS.asof=REELS.asof||d.asof;REELS.eur_date=REELS.eur_date||d.eur_date;iList();}).catch(()=>{$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`});
 $("#iq").addEventListener("input",iList);
 [["#itone","tone"],["#idur","dur"],["#ilang","lang"]].forEach(([sel,k])=>$(sel).onclick=e=>{const b=e.target.closest("button");if(!b)return;IF[k]=b.dataset.v;
  $(sel).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iList()});

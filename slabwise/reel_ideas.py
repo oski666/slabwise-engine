@@ -41,9 +41,13 @@ FORMATS = {
     "supply": ("Più copie, che succede al prezzo?", "notizia", True),
     "concentration": ("Tre carte fanno il set", "curiosità", True),
     "news": ("La notizia della settimana", "notizia", False),
+    "sapevi": ("Lo sapevi?", "curiosità", False),
+    "giappone": ("In Giappone prima", "curiosità", False),
+    "illustratore": ("L'illustratore", "curiosità", False),
 }
 FORMAT_WEIGHT = {"news": 1.2, "supply": 1.1, "psa_share": 1.1, "duel": 1.05, "gem": 1.0, "hardest": 1.0, "top10": 1.0,
-                 "set": 0.95, "era": 1.0, "pokemon": 1.0, "concentration": 0.9, "hidden_gem": 0.95, "grade_jump": 0.9, "worth": 0.8}
+                 "set": 0.95, "era": 1.0, "pokemon": 1.0, "concentration": 0.9, "hidden_gem": 0.95, "grade_jump": 0.9, "worth": 0.8,
+                 "sapevi": 1.15, "giappone": 0.95, "illustratore": 1.05}
 TAGS = "#pokemon #pokemoncards #psa #slabwise"
 
 
@@ -597,9 +601,141 @@ def psa_share_ideas(psa10_share, cards=(), held=()):
     return out
 
 
+# ---------- the encyclopedia (spec docs/specs/2026-12-enciclopedia-reel.md) ----------
+
+def _it_date_any(d):
+    return _it_date(d) if d and len(d) == 10 else d[:4] if d else ""
+
+
+def _faces(cards, held):
+    """set key ("en:Base Set") -> its PSA 10s with a price, most valuable first."""
+    out = {}
+    for c in cards:
+        g = priced(c, 10, held)
+        if g:
+            out.setdefault(f"{c.get('lang') or 'en'}:{c['set']}", []).append((g["value"], c, g))
+    for k in out:
+        out[k].sort(key=lambda x: -x[0])
+    return out
+
+
+def sapevi_ideas(enc, cards, held, rate):
+    """One idea per curiosity we wrote: the hook, the card, the fact in our words, a question."""
+    faces = _faces(cards, held)
+    by = {c["id"]: c for c in cards}
+    out = []
+    for n, cu in enumerate(enc.get("curiosita") or []):
+        if cu["kind"] == "set":
+            fs = faces.get(cu["key"]) or []
+            if not fs:
+                continue
+            v, c, g = fs[0]
+            subj, tags = cu["key"].split(":", 1)[1], [cu["key"].split(":", 1)[1], "set"]
+        elif cu["kind"] == "carta":
+            c = by.get(cu["key"])
+            g = priced(c, 10, held) if c else None
+            if not g:
+                continue
+            subj, tags = NM(c), _card_tags(c)
+        elif cu["kind"] in ("pokemon", "illustratore"):
+            pool = [(gg["value"], cc, gg) for cc in cards for gg in [priced(cc, 10, held)] if gg and
+                    (cc.get("pokemon") == cu["key"] if cu["kind"] == "pokemon" else
+                     ((enc.get("carte") or {}).get(cc["id"].split("/")[0]) or {}).get("illustrator") == cu["key"])]
+            if not pool:
+                continue
+            v, c, g = max(pool, key=lambda x: x[0])
+            subj, tags = cu["key"], [cu["key"], cu["kind"]]
+        else:
+            continue
+        close = "Lo sapevi?"
+        scenes = [dict(t="text", text=cu["testo"], card=c["id"]),
+                  dict(t="statement", big=eur(g["value"], rate), small=f"{NM(c)} · PSA 10 oggi", card=c["id"]),
+                  dict(t="question", text=close, card=c["id"])]
+        out.append(_idea("sapevi", f"{cu['kind']}:{cu['key']}:{n}", dict(kind=cu["kind"], name=subj), f"Lo sapevi? {subj}",
+                         [cu["gancio"], f"Una cosa che pochi sanno su {subj}.", f"{subj}: la storia dietro la carta."], scenes,
+                         [c["id"]], [[c["id"], 10, eur(g["value"], rate)]], 3 + math.log10(g["value"]),
+                         tags + _card_tags(c), c.get("lang"), cu["testo"], close))
+    return out
+
+
+def giappone_ideas(enc, cards, held, rate):
+    """Sets that came out in Japan long before the English release (Bulbapedia's dates)."""
+    faces = _faces(cards, held)
+    out = []
+    for key, st in (enc.get("set") or {}).items():
+        en, ja = st.get("en_release"), st.get("ja_release")
+        if not (key.startswith("en:") and en and ja and len(en) == 10 and len(ja) == 10):
+            continue
+        days = (date.fromisoformat(en) - date.fromisoformat(ja)).days
+        fs = faces.get(key) or []
+        if days < 120 or not fs:
+            continue
+        v, c, g = fs[0]
+        name = key[3:]
+        gap = f"{days // 365} anni e {round(days % 365 / 30.4)} mesi" if days >= 730 else f"{round(days / 30.4)} mesi"
+        jn = st.get("ja_name_en")
+        if jn and (name.lower() in jn.lower() or jn.lower() in name.lower()):
+            jn = None
+        close = "Tu li compravi in inglese o in giapponese?"
+        scenes = [dict(t="beforeafter", items=[dict(card=c["id"], label=name, a=dict(label="Giappone", val=_it_date(ja)),
+                                                    b=dict(label="Inglese", val=_it_date(en)))]),
+                  dict(t="statement", big=gap, small="di attesa per i collezionisti fuori dal Giappone", card=c["id"]),
+                  dict(t="statement", big=eur(g["value"], rate), small=f"{NM(c)} · PSA 10 oggi", card=c["id"]),
+                  dict(t="question", text=close, card=c["id"])]
+        out.append(_idea("giappone", key, dict(kind="set", name=name), f"In Giappone prima: {name}",
+                         [f"{name} è uscito in Giappone {gap} prima che da noi.",
+                          f"In Giappone {name} si chiamava {jn}." if jn and jn != name else f"{name}: in Giappone c'era già dal {ja[:4]}.",
+                          f"Quando {name} arrivò in inglese, in Giappone era già vecchio."],
+                         scenes, [c["id"]], [[c["id"], 10, eur(g["value"], rate)]], days / 365 + math.log10(v) / 2,
+                         [name, "set", "giappone"] + _card_tags(c), "en",
+                         f"{name}: in Giappone il {_it_date(ja)}" + (f" come {jn}" if jn and jn != name else "") +
+                         f", in inglese il {_it_date(en)}. Oggi il suo {NM(c)} in PSA 10 vale {eur(g['value'], rate)}.", close))
+    return out
+
+
+def illustratore_ideas(enc, cards, held, rate):
+    """An illustrator's most valuable cards in PSA 10 (the illustrator from Bulbapedia's card pages)."""
+    carte, ills = enc.get("carte") or {}, enc.get("illustratori") or {}
+    who = {}
+    for c in cards:
+        a = (carte.get(c["id"].split("/")[0]) or {}).get("illustrator")
+        g = priced(c, 10, held)
+        if a and g:
+            who.setdefault(a, []).append((g["value"], c, g))
+    out = []
+    for a, rows in who.items():
+        if len(rows) < 3:
+            continue
+        rows.sort(key=lambda x: -x[0])
+        seen, top = set(), []                     # one printing per card: Charizard 1st edition, not also its Shadowless
+        for r in rows:
+            b = r[1]["id"].split("/")[0]
+            if b not in seen:
+                seen.add(b)
+                top.append(r)
+        if len(top) < 3:
+            continue
+        top = top[:3]
+        born = (ills.get(a) or {}).get("born")
+        close = "Qual è la tua carta preferita di questo illustratore?"
+        scenes = [dict(t="statement", big=a, small=(f"nato nel {born[:4]} · " if born else "") + f"{len(rows)} carte nel nostro catalogo", card=top[0][1]["id"]),
+                  dict(t="trio", items=[dict(card=c["id"], rank=i + 1, label=NM(c), sub=f"{S._set(c)} · PSA 10", value=eur(g["value"], rate))
+                                        for i, (v, c, g) in enumerate(top)]),
+                  dict(t="question", text=close, card=top[1][1]["id"])]
+        out.append(_idea("illustratore", a, dict(kind="illustratore", name=a), f"L'illustratore: {a}",
+                         [f"Le carte più care disegnate da {a}.", f"Conosci {a}? Hai quasi sicuramente una sua carta.",
+                          f"{NM(top[0][1])} l'ha disegnata {a}. E non è l'unica che vale tanto."],
+                         scenes, [c["id"] for _, c, _ in top], [[c["id"], 10, eur(g["value"], rate)] for _, c, g in top],
+                         math.log10(top[0][0]) + len(rows) / 40, [a, "illustratore"] + [t for _, c, _ in top for t in _card_tags(c)],
+                         _lang([c for _, c, _ in top]),
+                         f"{a}" + (f", nato nel {born[:4]}," if born else "") + " ha disegnato " +
+                         ", ".join(f"{NM(c)} ({eur(g['value'], rate)} in PSA 10)" for _, c, g in top) + ".", close))
+    return out
+
+
 # ---------- the daily catalogue ----------
 
-def daily_ideas(cards, psa10_share=None, pop_history=None, pokemon_cap=None, set_dates=None, rate=0.92, asof=None):
+def daily_ideas(cards, psa10_share=None, pop_history=None, pokemon_cap=None, set_dates=None, rate=0.92, asof=None, enc=None):
     asof = asof or date.today()
     bad = {c["id"] for c in cards if S.doubtful(c)}
     groups = {}
@@ -611,6 +747,8 @@ def daily_ideas(cards, psa10_share=None, pop_history=None, pokemon_cap=None, set
              + pokemon_ideas(cards, pokemon_cap, bad, rate) + set_concentration(groups, rate) + gem_ideas(cards, bad, rate)
              + hardest_ideas(cards, bad, rate) + grade_jump_ideas(cards, bad, rate) + worth_ideas(cards, bad, rate)
              + hidden_gem_ideas(cards, bad, rate) + duel_ideas(cards, pokemon_cap, bad, rate) + psa_share_ideas(psa10_share, cards, bad))
+    if enc:
+        ideas += sapevi_ideas(enc, cards, bad, rate) + giappone_ideas(enc, cards, bad, rate) + illustratore_ideas(enc, cards, bad, rate)
     try:
         ideas += story_ideas([c for c in cards if c["id"] not in bad], psa10_share, pop_history, rate, asof)
     except Exception as e:                       # a story that fails does not stop the catalogue
@@ -656,3 +794,14 @@ def price_mismatches(catalogue, cards):
             if not g or eur(g["value"], rate) != shown or g.get("alert") or g.get("off"):
                 bad.append((i["id"], cid, grade, shown))
     return bad
+
+
+def load_encyclopedia(folder):
+    """data/enciclopedia/*.json -> {"set": ..., "carte": ..., "pokemon": ..., "illustratori": ..., "curiosita": [...]}."""
+    import os
+    out = {}
+    for k in ("set", "carte", "pokemon", "illustratori", "curiosita"):
+        p = os.path.join(folder, f"{k}.json")
+        if os.path.exists(p):
+            out[k] = json.load(open(p, encoding="utf-8"))
+    return out
