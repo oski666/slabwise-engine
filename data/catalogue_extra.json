@@ -9241,5 +9241,194 @@
    2001,
    2002
   ]
+ ],
+ "lc-3": [
+  "charizard",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  3,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-5": [
+  "dark dragonite",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  5,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-4": [
+  "dark blastoise",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  4,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-9": [
+  "dark vaporeon",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  9,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-7": [
+  "dark raichu",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  7,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "dv1-11": [
+  "rayquaza",
+  "\\bdragon\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  11,
+  [
+   2012,
+   2013
+  ]
+ ],
+ "lc-86": [
+  "pikachu",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  86,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-29": [
+  "mewtwo",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  29,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-64": [
+  "snorlax",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  64,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-12": [
+  "gyarados",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  12,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-18": [
+  "venusaur",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  18,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-70": [
+  "charmander",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  70,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-95": [
+  "squirtle",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  95,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-1": [
+  "alakazam",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  1,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-10": [
+  "flareon",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  10,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-19": [
+  "zapdos",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  19,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-14": [
+  "jolteon",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  14,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-2": [
+  "articuno",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  2,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-17": [
+  "ninetales",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  17,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-15": [
+  "machamp",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  15,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-6": [
+  "dark persian",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  6,
+  [
+   2002,
+   2003
+  ]
  ]
 }
