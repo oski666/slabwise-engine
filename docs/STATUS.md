@@ -74,6 +74,10 @@
 9. **Corsa di Classica e Di mezzo** (settembre–ottobre 2026): le vendite eBay delle voci dei panieri sono salite di circa l'80% in due mesi (Lugia ex Unseen Forces PSA 10 da 2–5 mila a 90–156 mila dollari, titoli e sedi coerenti); l'indice segue con ritardo (+52% contro +79% delle vendite). È mercato, non un errore dei dati; il ritardo resta il problema 6, ora anche per le ere vecchie.
 10. **Esito della prova §65** (workflow "Prova SlabRange", 16 novembre): da scrivere nel protocollo quando arriva (`results/slabrange/summary_P.json`).
 
+## Dopo la beta
+
+- **Prezzo per mercato** (Oscar, 5/12, approvato: scheda dopo la beta): Slabprice come riferimento, lo scarto di ogni mercato rispetto a esso, e il prezzo "arrivato a casa" con spedizione, dogana e commissioni stimate. Primo controllo sui dati 2026: le piattaforme dicono il mercato (giapponesi contro le altre); 2.077 coppie carta+grado hanno almeno 5 vendite su entrambi i lati, quasi tutte carte giapponesi; mediana dei rapporti 1,00, quartili 0,87–1,19, 39% con scarto oltre il 20% (da separare dal rumore dei campioni piccoli). Nessun mercato europeo separabile oggi; eBay non dice il paese. Cambio di metodo: scheda, decisione, backtest.
+
 ## In attesa di Oscar
 
 - Revisione delle vendite sospette (issue n. 1 del repository privato).
