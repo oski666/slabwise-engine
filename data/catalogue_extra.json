@@ -9457,5 +9457,104 @@
    2013,
    2014
   ]
+ ],
+ "pop5-16": [
+  "espeon",
+  "\\bpop\\W*(?:(?:of|the|and)\\W*)?series\\W*(?:(?:of|the|and)\\W*)?5\\b",
+  16,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "swshp-SWSH075": [
+  "special delivery charizard",
+  "\\bpromo",
+  "swsh75",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "basep-24": [
+  "___________'s pikachu",
+  "\\bpromo",
+  24,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "swsh11tg-TG06": [
+  "gengar",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?origin\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg6",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh11tg-TG05": [
+  "pikachu",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?origin\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg5",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh11tg-TG03": [
+  "charizard",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?origin\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg3",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swshp-SWSH020": [
+  "pikachu",
+  "\\bpromo",
+  "swsh20",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "swshp-SWSH052": [
+  "gengar",
+  "\\bpromo",
+  "swsh52",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "swshp-SWSH039": [
+  "pikachu",
+  "\\bpromo",
+  "swsh39",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "swsh9tg-TG02": [
+  "vaporeon",
+  "\\bbrilliant\\W*(?:(?:of|the|and)\\W*)?stars\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg2",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "mep-023": [
+  "mega charizard x ex",
+  "\\bpromo",
+  23,
+  [
+   2025,
+   2026
+  ]
  ]
 }
