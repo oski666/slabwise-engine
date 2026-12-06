@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-06",
- "cards": 3537,
+ "cards": 3549,
  "checks": {
   "C7": {
-   "n": 44,
+   "n": 45,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,17 +18,17 @@
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 71 < PSA 7 80"
+     "PSA 8 72 < PSA 7 80"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 148 < PSA 7 178"
+     "PSA 8 145 < PSA 7 173"
     ],
     [
      "sv03.5-202",
      "Zapdos ex",
-     "PSA 8 60 < PSA 7 62"
+     "PSA 8 59 < PSA 7 62"
     ],
     [
      "smp-SM163",
@@ -48,12 +48,12 @@
     [
      "me02.5-277",
      "Pikachu ex",
-     "PSA 9 202 < PSA 8 212"
+     "PSA 9 202 < PSA 8 211"
     ],
     [
      "me02.5-281",
      "Team Rocket's Mewtwo ex",
-     "PSA 9 163 < PSA 8 165"
+     "PSA 9 162 < PSA 8 164"
     ],
     [
      "smp-SM210",
@@ -64,6 +64,20 @@
      "sv03-199",
      "Ninetales",
      "PSA 8 33 < PSA 7 34"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 3,
+   "examples": [
+    [
+     "sm8-159"
+    ],
+    [
+     "ja:xy-p-225"
+    ],
+    [
+     "ja:adv1-036"
     ]
    ]
   }
