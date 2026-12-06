@@ -27,7 +27,9 @@ window.GT = {state: "running", done: 0, total: SETS.length, rows: 0, miss: [], e
   GT.state = "finished";
 })();
 "started";
-/* export:
+/* export through the site (D368; load scripts/browser/consegna.js first): build `all` as below, then
+   await swConsegna(all, "gemtrend")   // -> {sha, total}: python scripts/consegna_ritira.py <sha> <total> <out.json>
+   fallback, download into Downloads:
 const db = await new Promise((ok, ko) => { const r = indexedDB.open("swgemtrend", 1); r.onsuccess = () => ok(r.result); r.onerror = ko; });
 const all = await new Promise(ok => { const out = []; const c = db.transaction("done").objectStore("done").openCursor();
   c.onsuccess = e => { const k = e.target.result; if (k) { out.push(k.value); k.continue(); } else ok(out); }; });

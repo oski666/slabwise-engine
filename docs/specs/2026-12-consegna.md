@@ -1,13 +1,13 @@
 # Consegna delle esportazioni dal browser senza passare dal PC
-Stato: proposta (6 dicembre 2026)
+Stato: in corso (approvata il 6 dicembre 2026, Oscar: "direi tutto uguale, e va bene la tua proposta senza chiave"; D368)
 
 ## Perché
 Le letture fatte nel browser integrato di Oscar (GemRate ogni domenica, storici tcgcharts ogni lunedì, D189, D312, D335) finiscono in IndexedDB e arrivano alla sessione solo come file scaricato in Downloads. Il 6 dicembre lo scaricamento è rimasto fermo sulla finestra «Salva» dell'app, che la sessione non vede: Oscar ha dovuto salvare a mano. Oscar: "non c'è un modo per copiare i dati da qualche parte e far sì che tu ne abbia accesso senza questa macchinosità? … dei file fisici sul mio pc poi non te ne fai nulla".
 
 ## Cosa deve fare
-- Un indirizzo nostro su Cloudflare Pages, `functions/api/consegna.js`, con il binding KV `REQUESTS` che c'è già.
-  - **POST** dalla pagina della lettura: corpo gzip, intestazione con l'impronta SHA-256 del contenuto e il nome del file (`gemcards`, `gemtrend`, `hist`). La funzione ricalcola l'impronta e rifiuta il corpo se non coincide. Al massimo 20 MB per pezzo: i file più grandi (storici) vanno in più pezzi numerati con la stessa impronta. Scadenza 24 ore. Limite di 60 pezzi al giorno per connessione. CORS solo per le origini di gemrate.com e tcgcharts.
-  - **GET** `/api/consegna/<impronta>/<pezzo>`: restituisce il pezzo e lo cancella. Senza l'impronta esatta non si legge nulla e non esiste un elenco.
+- Un indirizzo nostro su Cloudflare Pages, `functions/api/consegna/[sha]/[n].js`, con il binding KV `REQUESTS` che c'è già.
+  - **POST** dalla pagina della lettura: corpo gzip a `/api/consegna/<impronta>/<pezzo>?name=<gemcards|gemtrend|hist>&total=<pezzi>`, dove l'impronta è lo SHA-256 del file gzip intero; tutto nell'indirizzo, così il browser non chiede un permesso preliminare (CORS). La funzione controlla forma e dimensioni; l'impronta del file intero la controlla la sessione al ritiro. Al massimo 20 MB per pezzo: i file più grandi (storici) vanno in più pezzi numerati con la stessa impronta. Scadenza 24 ore. Al massimo 60 pezzi per file e 80 scritture al giorno per connessione. CORS solo per le origini di gemrate.com e tcgcharts.
+  - **GET** `/api/consegna/<impronta>/<pezzo>`: restituisce il pezzo; la sessione lo cancella (**DELETE**) solo dopo aver controllato l'impronta del file intero, così un ritiro interrotto si può ripetere. Senza l'impronta esatta non si legge nulla e non esiste un elenco. Un pezzo già consegnato non si sostituisce.
 - Uno snippet comune in `scripts/browser/consegna.js`: comprime l'esportazione di IndexedDB, la divide in pezzi, calcola l'impronta, spedisce ogni pezzo e restituisce alla sessione solo l'impronta, il numero di pezzi e le dimensioni. Gli script `gemrate_cards.js`, `gemrate_trend.js` e `tc_history.js` lo usano al posto dello scaricamento (che resta come riserva).
 - `scripts/consegna_ritira.py`, lanciato dalla sessione: scarica i pezzi, li riunisce, controlla l'impronta e scrive il file dove lo vogliono i passi successivi. Se l'impronta non coincide si ferma senza scrivere nulla.
 - L'attività programmata della domenica (e quella del lunedì) usa la consegna. Se la consegna fallisce, ripiega sullo scaricamento e avvisa Oscar.
@@ -22,13 +22,12 @@ Le letture fatte nel browser integrato di Oscar (GemRate ogni domenica, storici 
 ## Finito quando
 - [ ] Dalla scheda gemrate.com del browser integrato una POST verso slabwise.pages.dev passa (CSP e CORS): da provare per prima cosa, perché se il sito la blocca la scheda va rivista.
 - [ ] Una lettura GemRate di prova arriva nella sessione con l'impronta uguale a quella letta nella pagina, senza file in Downloads.
-- [ ] Un pezzo con impronta sbagliata viene rifiutato; un pezzo già ritirato non si legge una seconda volta; dopo 24 ore non c'è più.
+- [ ] Un file con impronta sbagliata viene rifiutato dalla sessione; un pezzo ritirato e cancellato non si legge più; dopo 24 ore non c'è più.
 - [ ] Uno storico tcgcharts di oltre 100 MB arriva in pezzi e si riunisce uguale.
 - [ ] Test per la funzione e per `consegna_ritira.py`; `python -m pytest -q tests` passa.
 - [ ] La lettura di domenica 13 dicembre gira da sola dall'inizio al commit, senza interventi di Oscar.
 
 ## Decisioni da Oscar
-- Il ritiro (GET) senza chiave, protetto solo dall'impronta e cancellato alla prima lettura: è la proposta, perché la sessione non deve maneggiare segreti. In alternativa il ritiro passa da un workflow di GitHub con una chiave segreta: più chiuso, ma serve impostare la chiave su Cloudflare e su GitHub.
-- Usare la consegna anche per gli storici del lunedì da subito, o prima solo per GemRate.
+- Prese il 6 dicembre (D368): ritiro senza chiave, protetto dall'impronta; la consegna vale da subito sia per GemRate sia per gli storici del lunedì.
 
 ## Verifica (a lavoro chiuso)

@@ -28,6 +28,10 @@ window.GC = {db: DB, state: "running", done: 0, total: SETS.length, rows: 0, mis
   GC.state = "finished";
 })();
 "started";
-// Export (run when GC.state is "finished"):
+// Export through the site (D368; load scripts/browser/consegna.js first), run when GC.state is "finished":
+// const db = await new Promise((ok, ko) => { const r = indexedDB.open(GC.db, 1); r.onsuccess = () => ok(r.result); r.onerror = ko; });
+// const all = await new Promise(ok => { const r = db.transaction("done").objectStore("done").getAll(); r.onsuccess = () => ok(r.result); });
+// await swConsegna(all, "gemcards")   // -> {sha, total}: python scripts/consegna_ritira.py <sha> <total> <out.json>
+// Fallback, download into Downloads:
 // const all = await new Promise(ok => { const r = db.transaction("done").objectStore("done").getAll(); r.onsuccess = () => ok(r.result); });
 // const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(all)])); a.download = "slabwise_gemcards.json"; a.click();

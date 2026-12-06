@@ -44,7 +44,9 @@ window.SWH = {state: "running", done: 0, total: TODO.length * 4, rows: 0, err: [
   SWH.state = "finished";
 })();
 
-/* export (second snippet): every stored card/grade as one JSON file in the owner's Downloads
+/* export (second snippet): every stored card/grade as one JSON file. Through the site (D368; load
+   scripts/browser/consegna.js first): build `all` as below, then await swConsegna(all, "hist") and fetch it with
+   python scripts/consegna_ritira.py <sha> <total> <out.json>. Fallback, download into the owner's Downloads:
 const all = await new Promise(ok => { const out = []; const c = db.transaction("done").objectStore("done").openCursor();
   c.onsuccess = e => { const k = e.target.result; if (k) { out.push(...k.value); k.continue(); } else ok(out); }; });
 const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(all)], {type: "application/json"}));
