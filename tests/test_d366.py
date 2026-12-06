@@ -15,3 +15,18 @@ def test_own_words_are_not_excluded():
     assert not at.accept_assigned("2000 Pokemon Movie Promo Ancient Mew PSA 10", "basep-8")[0]
     at.CATALOGUE["30th-c-001"] = (r"charizard", r"30th|classic collection", 1, (2026, 2027))
     assert at.accept_assigned("2026 Pokemon 30th Celebration Classic Collection Charizard #1 PSA 10", "30th-c-001")[0]
+
+
+def test_d367_named_keys():
+    import json, os, re, sys
+    sys.path.insert(0, "scripts")
+    import card_requests as cr
+    src = open("scripts/candidates.py").read()
+    g = dict(re=re, os=os, json=json, cr=cr, ROOT="/nonexistent", cr_load=lambda p, d: d)
+    exec(src[src.index("JA_PROMO_CODE = "):src.index("def ranking(")], g)
+    c = lambda n, sn, se, sl, no, cs: dict(name=n, set=dict(name=sn, series=se, slug=sl), cardNumber=no, slug=cs)
+    assert g["ja_only_key"](c("Shining Mew", "Unnumbered Promos", "Other", "unnumbered-promos-japanese", None, "shining-mew")) == "ja:unnumbered-promos-shining-mew"
+    assert g["ja_only_key"](c("Pikachu (Art Academy, Y. Fujishima)", "XY Promos", "XY", "xy-promos-japanese", None, "pikachu-aa")) == "ja:xy-p-pikachu-aa"
+    assert g["ja_only_key"](c("Eevee", "Unnumbered Promos", "Other", "unnumbered-promos-japanese", None, "eevee")) is None
+    assert g["ja_only_key"](c("Gengar", "Lost Link", "LEGEND", "lost-link-japanese", "15", "gengar-15")) == "ja:lost-link-15"
+    assert g["ja_named_entry"](c("Pikachu (Art Academy, Y. Fujishima)", "XY Promos", "XY", "x", None, "p"))[3] == r"\bart\W*academy\b"

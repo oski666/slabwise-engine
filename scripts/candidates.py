@@ -108,15 +108,16 @@ def ja_only_key(c):
     name too ("ja:expansion-pack-20th-anniversary-11"); before they got no id and never entered the queue."""
     st, no = c.get("set") or {}, str(c.get("cardNumber") or "").strip()
     if not no:
-        return None
+        return ja_named_key(c)
     if (st.get("name") or "").endswith("Promos") and st.get("series") in JA_PROMO_CODE:
         return f"ja:{JA_PROMO_CODE[st['series']]}-{no.zfill(3) if no.isdigit() else no.lower()}"
     slug = (st.get("slug") or "").replace("-japanese", "")
     if not slug:
         return None
-    if st.get("series") not in JA_OLD_SERIES:                # D269: a modern expansion; its era from the tcgcharts series
-        from slabwise.series import TC_SERIES_ERA
-        era = TC_SERIES_ERA.get(st.get("series"))
+    from slabwise.series import JA_SET_ERAS
+    if st.get("series") and st.get("series") not in JA_OLD_SERIES and slug not in JA_SET_ERAS:   # D269: a modern expansion
+        from slabwise.series import TC_SERIES_ERA       # D367: a set whose era we already have, or with no series (Southern
+        era = TC_SERIES_ERA.get(st.get("series"))       # Islands, the gyms: vintage), needs no series' era
         if not era:
             return None
         path = os.path.join(ROOT, "slabwise", "ja_set_eras.json")
@@ -125,6 +126,32 @@ def ja_only_key(c):
             eras[slug] = era
             json.dump(eras, open(path, "w"), indent=1, ensure_ascii=False, sort_keys=True)
     return f"ja:{slug}-{no.lower()}"
+
+
+def ja_named_key(c):
+    """D367: a Japanese promo printed without a number gets an id from its tcgcharts name ("ja:xy-promos-pikachu-art-
+    academy-y-fujishima") when the name tells it apart: a qualifier in brackets (Art Academy, Battle Festa) or more than one
+    word (Shining Mew, Dark Venusaur). A bare Pokémon name (the many unnumbered Pikachu, Mew, Lugia) gets none: sellers'
+    titles could not tell those promos apart, and they stay out of the perimeter with the reason (D365)."""
+    st, name = c.get("set") or {}, (c.get("name") or "").strip()
+    base = re.sub(r"\s*\(.*\)\s*$", "", name)
+    qual = re.search(r"\(([^),]+)", name)
+    if not (qual or len(base.split()) > 1) or re.search(r"\b(?:1st|2nd) print", name, re.I):   # the two J.League prints: one name
+        return None
+    slug = JA_PROMO_CODE.get(st.get("series")) if (st.get("name") or "").endswith("Promos") else None   # "ja:xy-p-…", as the numbered
+    slug = slug or (st.get("slug") or "").replace("-japanese", "")                                   # ones; else the set's name
+    return f"ja:{slug}-{c['slug']}" if slug and c.get("slug") else None
+
+
+def ja_named_entry(c):
+    """D367: title matcher entry of a promo without a number: its Pokémon, and the qualifier's words as the set
+    ("art academy", "battle festa"); with no qualifier, the card's name is enough (Shining Mew) and the set is "promo"."""
+    name = (c.get("name") or "").strip()
+    base = re.sub(r"\s*\(.*\)\s*$", "", name)
+    qual = re.search(r"\(([^),]+)", name)
+    words = [w for w in re.findall(r"[a-z0-9]+", (qual.group(1) if qual else "").lower().replace("pokémon", "pokemon")) if w != "pokemon"]
+    setre = r"\b" + r"\W*".join(map(re.escape, words)) + r"\b" if words else r"promo|\bpromo|unnumbered|no\W*number"
+    return [cr.name_re(base), -1, -1, setre]
 
 
 def ranking(top=None):
@@ -365,7 +392,7 @@ def main():
             c = dict(c, id=cd["id"], cardNumber=cd.get("cardNumber") or c.get("cardNumber"), slug=base_url.rsplit("/", 1)[1])
         key = ja_only_key(c)
         if not key and c.get("pos"):
-            NO_ID[c["pos"]] = "nessun id possibile (promo senza numero o serie senza codice)"
+            NO_ID[c["pos"]] = "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
         if not key and (c.get("pos") or 1e9) <= TOP:
             no_key.append((c.get("pos"), c.get("name"), (c.get("set") or {}).get("name"), (c.get("set") or {}).get("series"), c.get("cardNumber")))
         if not key or str(c["id"]) in known_tc or key in queue or key in have_all_ja:
@@ -375,7 +402,7 @@ def main():
                           rank=c.get("marketCapRank"), pop10=c.get("psaGrade10"), pop9=c.get("psaGrade9"), tc_id=c["id"], tc_type="base",
                           tc_url=f"/pokemon/{c['set'].get('slug')}/{c.get('slug')}", tc_set=set_name, set_en=set_name, ja_only=True,
                           tcgdex=(key[3:7].upper() + key[7:] if key.startswith(("ja:sv-p-", "ja:m-p-")) else None),   # TCGdex has these two
-                          entry=cr.ja_entry(c["name"], None, c.get("cardNumber"), None, set_name),
+                          entry=(cr.ja_entry(c["name"], None, c.get("cardNumber"), None, set_name) if c.get("cardNumber") else ja_named_entry(c)),
                           status="in_valutazione", detail="solo giapponese, dalla classifica (D231): si controllano le vendite", checked=today)
         n_ja += 1
     print(f"giapponesi senza gemella inglese messe in coda: {n_ja}", flush=True)

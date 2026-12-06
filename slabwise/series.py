@@ -31,7 +31,8 @@ except (OSError, ValueError):
     JA_SET_ERAS = {}
 TC_SERIES_ERA = {"Scarlet & Violet": "Scarlatto e Violetto", "Mega Evolution": "Scarlatto e Violetto", "Sword & Shield": "Spada e Scudo",
                  "Sun & Moon": "Moderna", "XY": "Moderna", "Black & White": "Di mezzo", "HeartGold & SoulSilver": "Di mezzo",
-                 "Platinum": "Di mezzo", "Diamond & Pearl": "Di mezzo"}
+                 "Platinum": "Di mezzo", "Diamond & Pearl": "Di mezzo",
+                 "LEGEND": "Di mezzo", "ADV": "Classica"}      # D367: the HeartGold & SoulSilver years; the ex years
 
 
 # D336/D338: Chinese (simplified) printings, "zh:<tcgcharts set slug>-<number>". Their sets are all modern; the era of
