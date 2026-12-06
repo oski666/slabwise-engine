@@ -1,34 +1,34 @@
 {
  "asof": "2026-12-06",
- "cards": 3549,
+ "cards": 3571,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 46,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 181 < PSA 8 198"
+     "PSA 9 180 < PSA 8 198"
     ],
     [
      "swsh7-212",
      "Sylveon VMAX",
-     "PSA 9 267 < PSA 8 270"
+     "PSA 9 266 < PSA 8 270"
     ],
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 72 < PSA 7 80"
+     "PSA 8 72 < PSA 7 81"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 145 < PSA 7 173"
+     "PSA 8 147 < PSA 7 178"
     ],
     [
      "sv03.5-202",
      "Zapdos ex",
-     "PSA 8 59 < PSA 7 62"
+     "PSA 8 60 < PSA 7 62"
     ],
     [
      "smp-SM163",
@@ -48,36 +48,30 @@
     [
      "me02.5-277",
      "Pikachu ex",
-     "PSA 9 202 < PSA 8 211"
-    ],
-    [
-     "me02.5-281",
-     "Team Rocket's Mewtwo ex",
-     "PSA 9 162 < PSA 8 164"
+     "PSA 9 202 < PSA 8 212"
     ],
     [
      "smp-SM210",
      "Moltres & Zapdos & Articuno GX",
-     "PSA 8 109 < PSA 7 113"
+     "PSA 8 108 < PSA 7 112"
     ],
     [
      "sv03-199",
      "Ninetales",
      "PSA 8 33 < PSA 7 34"
+    ],
+    [
+     "sv10-229",
+     "Team Rocket's Moltres ex",
+     "PSA 8 52 < PSA 7 67"
     ]
    ]
   },
   "C9": {
-   "n": 3,
+   "n": 1,
    "examples": [
     [
-     "sm8-159"
-    ],
-    [
-     "ja:xy-p-225"
-    ],
-    [
-     "ja:adv1-036"
+     "swsh10-177"
     ]
    ]
   }
