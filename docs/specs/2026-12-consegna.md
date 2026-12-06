@@ -24,10 +24,17 @@ Le letture fatte nel browser integrato di Oscar (GemRate ogni domenica, storici 
 - [ ] Una lettura GemRate di prova arriva nella sessione con l'impronta uguale a quella letta nella pagina, senza file in Downloads.
 - [ ] Un file con impronta sbagliata viene rifiutato dalla sessione; un pezzo ritirato e cancellato non si legge più; dopo 24 ore non c'è più.
 - [ ] Uno storico tcgcharts di oltre 100 MB arriva in pezzi e si riunisce uguale.
-- [ ] Test per la funzione e per `consegna_ritira.py`; `python -m pytest -q tests` passa.
+- [x] Test per la funzione e per `consegna_ritira.py`; `python -m pytest -q tests` passa.
 - [ ] La lettura di domenica 13 dicembre gira da sola dall'inizio al commit, senza interventi di Oscar.
 
 ## Decisioni da Oscar
 - Prese il 6 dicembre (D368): ritiro senza chiave, protetto dall'impronta; la consegna vale da subito sia per GemRate sia per gli storici del lunedì.
 
 ## Verifica (a lavoro chiuso)
+
+Provvisoria, 6 dicembre sera (sito pubblicato con il commit aca76a5):
+- Dal vivo, dalla sessione: un file di prova spedito con origine gemrate.com riceve `access-control-allow-origin: https://www.gemrate.com`; una seconda spedizione dello stesso pezzo non lo sostituisce (`already`); un nome non previsto è rifiutato (400); il ritiro scrive il file uguale e poi il pezzo non si legge più (404); un'impronta inventata non trova nulla e il ritiro esce con errore senza scrivere.
+- File grande: 60 MB di prova (32,5 MB compressi) in due pezzi da 20 MB, ritirati in 3 secondi e riuniti identici (stessa impronta). Lo storico vero di oltre 100 MB resta da vedere al primo lunedì.
+- Test: 68 passati in locale e su GitHub (dopo 74a6fb1: il primo giro su GitHub falliva perché il ritiro usava `requests`, che lì non c'è).
+- Da provare: la spedizione dalla scheda gemrate.com vera (CSP del sito) e la lettura completa di domenica 13; la scadenza delle 24 ore la gestisce Cloudflare e si vede solo dopo un giorno.
+
