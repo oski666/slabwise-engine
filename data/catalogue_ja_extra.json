@@ -13240,5 +13240,77 @@
   74,
   -1,
   "\\blegend\\W*promos\\b"
+ ],
+ "ja:southern-islands-1": [
+  "mew",
+  1,
+  -1,
+  "\\bsouthern\\W*islands\\b"
+ ],
+ "ja:lost-link-15": [
+  "gengar",
+  15,
+  -1,
+  "\\blost\\W*link\\b"
+ ],
+ "ja:leaders-stadium-mistys-tears-gym1-ja-69": [
+  "misty's tears",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:lost-link-18": [
+  "mew",
+  18,
+  -1,
+  "\\blost\\W*link\\b"
+ ],
+ "ja:soulsilver-collection-30": [
+  "lugia legend",
+  30,
+  -1,
+  "\\bsoulsilver\\W*collection\\b"
+ ],
+ "ja:soulsilver-collection-29": [
+  "lugia legend",
+  29,
+  -1,
+  "\\bsoulsilver\\W*collection\\b"
+ ],
+ "ja:hanada-city-gym-18": [
+  "misty's tears",
+  18,
+  -1,
+  "\\bhanada\\W*city\\W*gym\\b"
+ ],
+ "ja:adv-promos-24": [
+  "pikachu",
+  24,
+  -1,
+  "\\badv\\W*promos\\b"
+ ],
+ "ja:rulers-of-the-heavens-38": [
+  "dragonite ex",
+  38,
+  -1,
+  "(?:\\b(?:rulers\\W*of\\W*the\\W*heavens|rulers\\W*heavens)\\b|天空の覇者)"
+ ],
+ "ja:adv-expansion-pack-26": [
+  "mewtwo ex",
+  26,
+  -1,
+  "\\badv\\W*expansion\\W*pack\\b"
+ ],
+ "ja:adv-promos-11": [
+  "kyogre ex",
+  11,
+  -1,
+  "\\badv\\W*promos\\b"
+ ],
+ "ja:pokekyun-collection-16": [
+  "espurr",
+  16,
+  -1,
+  "\\bpok\\W*kyun\\W*collection\\b"
  ]
 }
