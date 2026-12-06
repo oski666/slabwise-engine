@@ -10603,19 +10603,21 @@
   "added": "2026-11-10"
  },
  "en:xy5-148": {
-  "n": 36,
-  "recognised": 34,
-  "share": 0.944,
-  "contradicting": 0.056,
+  "n": 35,
+  "recognised": 35,
+  "share": 1.0,
+  "contradicting": 0.0,
   "tc_id": 11439,
   "tc_set": "Primal Clash",
   "tc_url": "/pokemon/primal-clash/kyogre-ex-148",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "148",
+  "checked": "2026-12-06",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-06"
  },
  "en:sm11-226": {
   "n": 103,
@@ -14032,19 +14034,21 @@
   "added": "2026-11-10"
  },
  "en:ex15-95": {
-  "n": 39,
-  "recognised": 39,
+  "n": 38,
+  "recognised": 38,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 16038,
   "tc_set": "Dragon Frontiers",
   "tc_url": "/pokemon/dragon-frontiers/latias-ex-95",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-18",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "95",
+  "checked": "2026-12-06",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-06"
  },
  "en:ex16-94": {
   "n": 55,
@@ -15777,9 +15781,9 @@
   "added": "2026-11-12"
  },
  "en:ex16-95": {
-  "n": 42,
+  "n": 43,
   "recognised": 42,
-  "share": 1.0,
+  "share": 0.977,
   "contradicting": 0.0,
   "tc_id": 15937,
   "tc_set": "Power Keepers",
@@ -15787,7 +15791,8 @@
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-23",
+  "tc_no": "95",
+  "checked": "2026-12-06",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -44838,19 +44843,21 @@
   "added": "2026-11-21"
  },
  "en:xyp-XY17": {
-  "n": 44,
-  "recognised": 44,
+  "n": 49,
+  "recognised": 49,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 12321,
   "tc_set": "XY Black Star Promos",
   "tc_url": "/pokemon/xy-black-star-promos/charizard-ex-xy17",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-21",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "XY17",
+  "checked": "2026-12-06",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-06"
  },
  "en:sv01-204": {
   "n": 139,

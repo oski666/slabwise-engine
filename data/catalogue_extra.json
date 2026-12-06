@@ -9430,5 +9430,32 @@
    2002,
    2003
   ]
+ ],
+ "ex15-95": [
+  "latias ex",
+  "\\bdragon\\W*(?:(?:of|the|and)\\W*)?frontiers\\b",
+  95,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "xy5-148": [
+  "kyogre ex",
+  "\\bprimal\\W*(?:(?:of|the|and)\\W*)?clash\\b",
+  148,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xyp-XY17": [
+  "charizard ex",
+  "\\bpromo",
+  "xy17",
+  [
+   2013,
+   2014
+  ]
  ]
 }
