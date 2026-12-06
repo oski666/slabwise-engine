@@ -9556,5 +9556,203 @@
    2025,
    2026
   ]
+ ],
+ "mep-024": [
+  "oricorio ex",
+  "\\bpromo",
+  24,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-038": [
+  "charmander",
+  "\\bpromo",
+  38,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-039": [
+  "squirtle",
+  "\\bpromo",
+  39,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-037": [
+  "bulbasaur",
+  "\\bpromo",
+  37,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-033": [
+  "mega lucario ex",
+  "\\bpromo",
+  33,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-027": [
+  "haunter",
+  "\\bpromo",
+  27,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "swsh9tg-TG01": [
+  "flareon",
+  "\\bbrilliant\\W*(?:(?:of|the|and)\\W*)?stars\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg1",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "cel25cc-CC001": [
+  "blastoise",
+  "\\bcelebrations\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  2,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "30th-c-004": [
+  "genesect ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  4,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "cel25cc-CC003": [
+  "venusaur",
+  "\\bcelebrations\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  15,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "30th-c-029": [
+  "lugia",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  149,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "fut2020-1": [
+  "pikachu on the ball",
+  "\\bpokemon\\W*(?:(?:of|the|and)\\W*)?futsal\\W*(?:(?:of|the|and)\\W*)?2020\\b",
+  1,
+  [
+   2020,
+   2021
+  ]
+ ],
+ "gym2-20": [
+  "sabrina",
+  "\\bgym\\W*(?:(?:of|the|and)\\W*)?challenge\\b",
+  20,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "sv05-208": [
+  "raging bolt ex",
+  "\\btemporal\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  208,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "base5-32": [
+  "dark charmeleon",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\b",
+  32,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "sma-SV6": [
+  "charmander",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv6",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "neo3-12": [
+  "porygon2",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?revelation\\b",
+  12,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "swsh7-196": [
+  "noivern v",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  196,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh4-50": [
+  "raikou",
+  "\\bvivid\\W*(?:(?:of|the|and)\\W*)?voltage\\b",
+  50,
+  [
+   2020,
+   2021
+  ]
+ ],
+ "neo1-13": [
+  "skarmory",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?genesis\\b",
+  13,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "sm1-80": [
+  "umbreon gx",
+  "\\bsun\\W*(?:(?:of|the|and)\\W*)?moon\\b",
+  80,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "base5-68": [
+  "squirtle",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\b",
+  68,
+  [
+   2000,
+   2001
+  ]
  ]
 }
