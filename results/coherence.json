@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-06",
- "cards": 3582,
+ "cards": 3640,
  "checks": {
   "C7": {
-   "n": 46,
+   "n": 49,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,12 +18,12 @@
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 71 < PSA 7 79"
+     "PSA 8 71 < PSA 7 80"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 146 < PSA 7 177"
+     "PSA 8 150 < PSA 7 182"
     ],
     [
      "sv03.5-202",
@@ -48,7 +48,7 @@
     [
      "me02.5-277",
      "Pikachu ex",
-     "PSA 9 201 < PSA 8 208"
+     "PSA 9 200 < PSA 8 203"
     ],
     [
      "smp-SM210",
@@ -64,14 +64,6 @@
      "sv10-229",
      "Team Rocket's Moltres ex",
      "PSA 8 51 < PSA 7 67"
-    ]
-   ]
-  },
-  "C9": {
-   "n": 1,
-   "examples": [
-    [
-     "ja:freeze-bolt-12"
     ]
    ]
   }
