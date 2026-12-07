@@ -45,8 +45,8 @@ def get(url, raw=False):
                 body = r.read().decode("utf-8")
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503) or attempt == 4 or not url.startswith(TCG):
-                raise
+            if e.code not in (429, 500, 502, 503) or attempt == 4 or not url.startswith((TCG, TCGDEX)):   # 7 Dec: TCGdex
+                raise                                       # answered 503 to 24 cards of one batch at once, with no retry
             PAUSE_S = max(PAUSE_S, 2.0)                    # D333
             time.sleep(60 * (attempt + 1))
         except (TimeoutError, urllib.error.URLError, ConnectionError):   # 14 Nov: slow answers and 500s from tcgcharts
