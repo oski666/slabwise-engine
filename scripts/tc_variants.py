@@ -27,11 +27,11 @@ catalogue = {c["id"] for c in json.load(open(os.path.join(DATA, "cards.json")))}
 ALONE = int(sys.argv[sys.argv.index("--alone") + 1]) if "--alone" in sys.argv else 0
 PERIM = int(sys.argv[sys.argv.index("--perimeter") + 1]) if "--perimeter" in sys.argv else 2000
 status = json.load(open(os.path.join(DATA, "requests_status.json"))) if os.path.exists(os.path.join(DATA, "requests_status.json")) else {}
+queue = json.load(open(os.path.join(DATA, "candidates_queue.json")))
 queue_url = {v["tc_url"]: k for k, v in queue.items() if v.get("tc_url") and not k.startswith(("ja:", "zh:"))}
 _nk = lambda n: re.sub(r"^0+(?=\d)", "", str(n or "").strip().lower())                    # noqa: E731
 queue_sn = {((v.get("set") or "").lower(), _nk(v.get("no"))): k for k, v in queue.items()
             if not k.startswith(("ja:", "zh:")) and v.get("set") and v.get("no")}
-queue = json.load(open(os.path.join(DATA, "candidates_queue.json")))
 url2our = {m["url"]: k for k, m in mapping.items() if "/" not in k}
 for k, v in queue.items():
     if v.get("tc_url") and k in catalogue:
