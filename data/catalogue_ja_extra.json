@@ -13312,5 +13312,47 @@
   16,
   -1,
   "\\bpok\\W*kyun\\W*collection\\b"
+ ],
+ "ja:collection-pack-shaymin-lv-x-5": [
+  "glaceon",
+  5,
+  -1,
+  "\\bcollection\\W*pack\\W*shaymin\\W*lv\\W*x\\b"
+ ],
+ "ja:collection-sun-68": [
+  "espeon\\-gx",
+  68,
+  -1,
+  "\\bcollection\\W*sun\\b"
+ ],
+ "ja:xy-p-272": [
+  "m rayquaza\\-ex",
+  272,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:xy-p-121": [
+  "steven",
+  121,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:future-flash-71": [
+  "iron bundle",
+  71,
+  -1,
+  "\\bfuture\\W*flash\\b"
+ ],
+ "ja:sm-p-268": [
+  "leafeon\\-gx",
+  268,
+  -1,
+  "\\b(?:sm|sun\\W*(?:&|and)?\\W*moon)\\W*(?:black\\W*star\\W*)?promo|\\b(?:sm|sun\\W*(?:&|and)?\\W*moon)\\W?p\\b"
+ ],
+ "ja:pokekyun-collection-18": [
+  "yveltal",
+  18,
+  -1,
+  "\\bpok\\W*kyun\\W*collection\\b"
  ]
 }
