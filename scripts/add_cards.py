@@ -96,11 +96,18 @@ def add(cid, st):
                           tot=str((s.get("cardCount") or {}).get("official") or ""), r=c.get("rarity"), ill=c.get("illustrator"),
                           hp=str(c.get("hp") or ""), ty=c.get("types"), tv=None, tm=None, tl=None, th=None, added="D102"))
         save(paths["cards"], cards)
-        if c.get("image"):
-            for k, w in (("images", 160), ("hires", 440)):
+        srcs = ([c["image"] + "/high.webp"] if c.get("image") else []) + ([st["tc_img"]] if st.get("tc_img") else [])
+        for src in srcs:                    # 7 Dec: TCGdex has no picture for the 30th Mew R/B/G (404); the ranking's one then
+            try:
+                pics = {k: webp(src, w) for k, w in (("images", 160), ("hires", 440))}
+            except Exception as e:
+                print(f"  {cid}: immagine non disponibile ({str(e)[:60]}), {src[:60]}")
+                continue
+            for k, v in pics.items():
                 im = load(paths[k], {})
-                im[cid] = webp(c["image"] + "/high.webp", w)
+                im[cid] = v
                 save(paths[k], im)
+            break
         extra = load(extra_p, {})
         name = cr.name_re(info["name"])
         setre = cr.at.set_re(info["set"])                      # D153

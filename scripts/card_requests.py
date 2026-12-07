@@ -157,7 +157,7 @@ def check(req, catalogue_ids, it=None):
     key = ours                                            # WOTC 1st edition / shadowless titles get a suffix and do not count
     temp_entry(card, lang, key)
     grail = bool(req.get("rank")) and req["rank"] <= GRAIL_RANK            # D150
-    return dict(measure(it, key, GRAIL_MIN_SALES if grail else MIN_SALES), tc_no=card["no"])   # D366: the number titles carry
+    return dict(measure(it, key, GRAIL_MIN_SALES if grail else MIN_SALES), tc_no=card["no"], tc_img=it.get("img"))   # D366: the number titles carry
 
 
 JA_SET_ALIAS = {"expansion pack": r"base\W*set|basic|拡張パック", "jungle": r"jungle|ジャングル", "mystery fossils": r"fossil|化石の秘密",

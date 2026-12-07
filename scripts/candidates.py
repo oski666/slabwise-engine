@@ -88,7 +88,8 @@ def tc_item(c):
         if c.get("via_variant") or c.get("variantType") or int(c["id"]) <= 0:
             return None
         return dict(id=int(c["id"]), cardType="base", url=f"/pokemon/{(c.get('set') or {}).get('slug')}/{c.get('slug')}",
-                    set=(c.get("set") or {}).get("name"), cardNumber=c.get("cardNumber"))
+                    set=(c.get("set") or {}).get("name"), cardNumber=c.get("cardNumber"),
+                    img=c.get("imageUrlHires") or c.get("imageUrl"))
     except (KeyError, TypeError, ValueError):
         return None
 
@@ -317,7 +318,7 @@ def main():
         if row.get("lang") in ("ja", "zh"):                 # D338: a Chinese printing is checked like a Japanese one
             st = cr.check_ja(cid, {"id": row["tc_id"], "cardType": row["tc_type"], "set": row.get("tc_set"), "url": row["tc_url"]}, row["entry"])
             return dict(row, **{k: v for k, v in st.items() if k in ("status", "detail", "recognised", "share", "n")}, checked=today)
-        it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no")) \
+        it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no"), img=row.get("tc_img")) \
             if row.get("tc_id") and row.get("tc_url") and (row.get("tc_type") or "base") == "base" else None
         st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank")}, have, it)   # D366
         return dict(row, **{k: v for k, v in st.items() if k in ("status", "detail", "recognised", "share", "n")}, checked=today)
@@ -348,8 +349,8 @@ def main():
         if cid in have or cid in queue:
             if cid in queue and not c.get("via_variant"):
                 queue[cid]["rank"] = rank
-                if it and not queue[cid].get("tc_url"):
-                    queue[cid].update(tc_id=it["id"], tc_type="base", tc_url=it["url"], tc_set=it["set"], tc_no=it["cardNumber"])
+                if it and not queue[cid].get("tc_img"):
+                    queue[cid].update(tc_id=it["id"], tc_type="base", tc_url=it["url"], tc_set=it["set"], tc_no=it["cardNumber"], tc_img=it["img"])
                 if it and queue[cid]["status"] == "non_trovata":   # D366: the search missed it, the ranking has its id
                     try:
                         queue[cid] = check(cid, queue[cid])
@@ -358,7 +359,7 @@ def main():
                         print(f"  {cid}: errore {str(e)[:80]}")
             continue
         row = dict(id=cid, name=c["name"], set=c["set"]["name"], no=c.get("cardNumber"), rank=rank,
-                   pop10=c.get("psaGrade10"), pop9=c.get("psaGrade9"), **(dict(tc_id=it["id"], tc_type="base", tc_url=it["url"], tc_set=it["set"], tc_no=it["cardNumber"]) if it else {}))
+                   pop10=c.get("psaGrade10"), pop9=c.get("psaGrade9"), **(dict(tc_id=it["id"], tc_type="base", tc_url=it["url"], tc_set=it["set"], tc_no=it["cardNumber"], tc_img=it["img"]) if it else {}))
         if status.get(f"en:{cid}", {}).get("status") == "attesa_motore":      # already stopped by the engine gate
             queue[cid] = dict(row, status="attesa_motore", checked=today,
                               detail="i controlli del motore non tornano ancora: si riprova ogni settimana (D157)")

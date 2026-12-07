@@ -62,7 +62,7 @@ for cid in ([] if GATE_ONLY else ids):
         continue
     try:
         row = queue.get(cid) or {}
-        it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no")) \
+        it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no"), img=row.get("tc_img")) \
             if row.get("tc_id") and row.get("tc_url") and (row.get("tc_type") or "base") == "base" else None   # D366: the ranking's tcgcharts card
         st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank")}, have, it)   # D150: rank for the grail threshold
     except Exception as e:                                                      # a source error never stops the batch
