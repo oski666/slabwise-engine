@@ -1,23 +1,23 @@
 {
  "monday": "2026-12-07",
- "week": "2026-11-30/2026-12-06",
+ "week": "2026-12-01/2026-12-07",
  "stories": [
   {
    "kind": "mover",
    "title": "Lo slab del mese",
-   "card": "me01-187",
-   "grade": 10,
-   "value": 1097.12,
-   "lo": 1014.92,
-   "hi": 1185.98,
-   "change7": 1.1793,
-   "hook": "Mega Gardevoir ex PSA 10: +118% in 30 giorni",
+   "card": "ja:inferno-x-84",
+   "grade": 9,
+   "value": 29.3,
+   "lo": 25.37,
+   "hi": 33.83,
+   "change7": 0.8986,
+   "hook": "Dewgong PSA 9: +90% in 30 giorni",
    "reel": {
     "mode": "trend",
-    "card": "me01-187",
-    "grade": 10,
-    "prev": 466,
-    "now": 1016,
+    "card": "ja:inferno-x-84",
+    "grade": 9,
+    "prev": 14,
+    "now": 27,
     "days": 30
    }
   },
@@ -26,16 +26,16 @@
    "title": "In discesa",
    "card": "ecard1-14",
    "grade": 10,
-   "value": 2256.18,
-   "lo": 1968.08,
-   "hi": 2586.45,
-   "change7": -0.7157,
+   "value": 2256.73,
+   "lo": 1968.52,
+   "hi": 2587.13,
+   "change7": -0.7156,
    "hook": "Golem PSA 10: −72% in 30 giorni",
    "reel": {
     "mode": "trend",
     "card": "ecard1-14",
     "grade": 10,
-    "prev": 7347,
+    "prev": 7346,
     "now": 2089,
     "days": 30
    }
@@ -48,24 +48,24 @@
    "price": 156.0,
    "pgen": 0.0,
    "why": "molto sotto il valore: possibile carta rovinata, falso o voto sbagliato",
-   "value": 34191.17,
+   "value": 34106.0,
    "hook": "Venduto a $156, ma per il nostro modello non è credibile"
   },
   {
    "kind": "ladder",
    "title": "Il salto di voto",
    "card": "neo2-17",
-   "ratio": 96.66,
-   "v10": 23637.17,
-   "v9": 244.55,
+   "ratio": 96.65,
+   "v10": 23635.94,
+   "v9": 244.54,
    "hook": "Yanma (Unlimited): un PSA 10 vale 96,7 volte un PSA 9"
   },
   {
    "kind": "era",
    "title": "L'era della settimana",
    "series": "Di mezzo",
-   "change": -0.2515,
-   "cap": 345550745,
+   "change": -0.2514,
+   "cap": 345736629,
    "hook": "Indice Di mezzo: −25,1% in 4 settimane"
   }
  ],
@@ -73,16 +73,16 @@
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 2.8741,
-   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 168 €, l'altro 2.973 €.",
-   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 2.973 €, giapponese (Triplet Beat) 168 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
+   "score": 2.8746,
+   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 168 €, l'altro 2.974 €.",
+   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 2.974 €, giapponese (Triplet Beat) 168 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
    "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care.",
    "close": "Tu quale terresti in vetrina?",
-   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 168 €, l'altro 2.973 €. Magikarp di Paldea Evolved, PSA 10: inglese 2.973 €, giapponese (Triplet Beat) 168 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 168 €, l'altro 2.974 €. Magikarp di Paldea Evolved, PSA 10: inglese 2.974 €, giapponese (Triplet Beat) 168 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
    "scenes": [
     {
      "t": "statement",
-     "big": "168 € contro 2.973 €",
+     "big": "168 € contro 2.974 €",
      "small": "Stesso Magikarp."
     },
     {
@@ -97,7 +97,7 @@
       "card": "sv02-203",
       "label": "Inglese",
       "sub": "Paldea Evolved · PSA 10",
-      "value": "2.973 €"
+      "value": "2.974 €"
      },
      "tag": "18 volte il prezzo"
     },
@@ -137,7 +137,7 @@
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 2.6921,
+   "score": 2.6915,
    "hook": "Stessa illustrazione, stesso Tyranitar. Uno vale 44,5 €, l'altro 656 €.",
    "numbers": "Tyranitar di Paldea Evolved, PSA 10: inglese 656 €, giapponese (Clay Burst) 44,5 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi.",
    "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 15 volte meno care.",
@@ -253,12 +253,12 @@
   {
    "kind": "high",
    "title": "Nuovo massimo storico",
-   "score": 1.6023,
+   "score": 1.6092,
    "hook": "Giratina ◇ PSA 10 non è mai costato così tanto.",
-   "numbers": "Giratina ◇ di set giapponese, PSA 10: Slabprice 556 €, sopra il massimo di sempre (402 €). Nel 2022 valeva 26,5 €.",
+   "numbers": "Giratina ◇ di set giapponese, PSA 10: Slabprice 557 €, sopra il massimo di sempre (402 €). Nel 2022 valeva 26,5 €.",
    "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
    "close": "Lo terresti o venderesti adesso?",
-   "voice": "Giratina ◇ PSA 10 non è mai costato così tanto. Giratina ◇ di set giapponese, PSA 10: Slabprice 556 €, sopra il massimo di sempre (402 €). Nel 2022 valeva 26,5 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "voice": "Giratina ◇ PSA 10 non è mai costato così tanto. Giratina ◇ di set giapponese, PSA 10: Slabprice 557 €, sopra il massimo di sempre (402 €). Nel 2022 valeva 26,5 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
@@ -277,14 +277,14 @@
        },
        "b": {
         "label": "Oggi",
-        "val": "556 €"
+        "val": "557 €"
        }
       }
      ]
     },
     {
      "t": "statement",
-     "big": "556 €",
+     "big": "557 €",
      "small": "prima il massimo era 402 €"
     },
     {
@@ -301,12 +301,12 @@
   {
    "kind": "high",
    "title": "Nuovo massimo storico",
-   "score": 1.5979,
+   "score": 1.6036,
    "hook": "Latias ◇ PSA 9 non è mai costato così tanto.",
-   "numbers": "Latias ◇ di Sky-Splitting Charisma, PSA 9: Slabprice 162 €, sopra il massimo di sempre (117 €). Nel 2023 valeva 23,7 €.",
+   "numbers": "Latias ◇ di Sky-Splitting Charisma, PSA 9: Slabprice 163 €, sopra il massimo di sempre (117 €). Nel 2023 valeva 23,7 €.",
    "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
    "close": "Lo terresti o venderesti adesso?",
-   "voice": "Latias ◇ PSA 9 non è mai costato così tanto. Latias ◇ di Sky-Splitting Charisma, PSA 9: Slabprice 162 €, sopra il massimo di sempre (117 €). Nel 2023 valeva 23,7 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "voice": "Latias ◇ PSA 9 non è mai costato così tanto. Latias ◇ di Sky-Splitting Charisma, PSA 9: Slabprice 163 €, sopra il massimo di sempre (117 €). Nel 2023 valeva 23,7 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
@@ -325,14 +325,14 @@
        },
        "b": {
         "label": "Oggi",
-        "val": "162 €"
+        "val": "163 €"
        }
       }
      ]
     },
     {
      "t": "statement",
-     "big": "162 €",
+     "big": "163 €",
      "small": "prima il massimo era 117 €"
     },
     {
