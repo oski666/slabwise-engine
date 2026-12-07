@@ -50,7 +50,8 @@ jobs:
         continue-on-error: true
         run: |
           [ -s /tmp/cand/ranking_variants.json ] || { echo "nessuna variante letta"; exit 0; }
-          PYTHONPATH=. python scripts/tc_variants.py /tmp/cand/ranking_variants.json data/raw/tcgcharts/cards.json --top 2400
+          PYTHONPATH=. python scripts/tc_variants.py /tmp/cand/ranking_variants.json data/raw/tcgcharts/cards.json --top 2400 --alone 30 --perimeter 2400 | tee /tmp/variants.log
+          grep -q "entrata da sola" /tmp/variants.log && touch /tmp/rebuild || true      # D369: variants alone, online at the next build
       - name: One issue for the owner
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,6 +59,8 @@ jobs:
           git config user.name "slabwise-bot"
           git config user.email "slabwise-bot@users.noreply.github.com"
           git add prototype/data/candidates_queue.json prototype/data/perimetro.json prototype/data/zh_rank.json prototype/data/ja_scan.json slabwise/ja_set_eras.json
+          git add prototype/data/images.json prototype/data/hires.json data/catalogue_extra.json      # D369: bases of variants alone
+          [ -f prototype/data/cards_meta.json ] && git add prototype/data/cards_meta.json
           git diff --cached --quiet || { git commit -m "Coda delle carte del $(date -u +%F)"; git pull --rebase --autostash -q && git push; }
           gh label create candidate --color 1f6feb --description "Carte proposte per il catalogo (D118)" --force -R "$GITHUB_REPOSITORY"
           n=$(gh issue list -R "$GITHUB_REPOSITORY" --label candidate --state open --search "Coda delle carte in:title" --json number -q '.[0].number')

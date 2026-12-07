@@ -538,7 +538,8 @@ def main():
         return f"/pokemon/{ss}/{sl}"
     var = [dict(r=c.get("pos"), v=c.get("variantType"), id=int(c["id"]) if str(c.get("id", "")).lstrip("-").isdigit() else c.get("id"),
                 url=c.get("url") or _url(c), n=c.get("name"), sn=(c.get("set") or {}).get("name"),
-                gs=c.get("gradedSupply") or c.get("graded_supply"), lang=c.get("languageCode"))
+                gs=c.get("gradedSupply") or c.get("graded_supply"), lang=c.get("languageCode"),
+                img=c.get("imageUrlHires") or c.get("imageUrl"), no=c.get("cardNumber"))
            for c in RANK_ALL if c.get("variantType")]
     json.dump(var, open(os.path.join(out_dir, "ranking_variants.json"), "w"), ensure_ascii=False)
     if RANK_ALL and not any(v["url"] for v in var):

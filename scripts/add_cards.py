@@ -130,6 +130,65 @@ def add(cid, st):
     return undo
 
 
+def add_variant_alone(base, vid, x, st):
+    """D369 (Oscar, 7 Dec 2026: "facciamo entrare solo le varianti"): a printing of the ranking (Reverse Foil, 1st Edition)
+    with enough PSA sales of its own, whose base card stays out for too few sales (D97, D365). The base gets only what the
+    variant's page needs: its record in prototype/data/cards_meta.json (name, set, number, picture; never priced, never
+    listed), its title matcher entry (the sellers' titles name the base card); the variant gets the tcgcharts mapping and
+    its sales, as D320. Return a function that undoes it."""
+    paths = {k: os.path.join(DATA, k + ".json") for k in ("cards_meta", "images", "hires")}
+    extra_p = os.path.join(ROOT, "data", "catalogue_extra.json")
+    tcc_p, tcs_p = os.path.join(RAW, "tcgcharts", "cards.json"), os.path.join(RAW, "tcgcharts", "sales.json")
+    before = {p: open(p, "rb").read() if os.path.exists(p) else None for p in list(paths.values()) + [extra_p, tcc_p, tcs_p]}
+
+    def undo():
+        for p, b in before.items():
+            if b is None:
+                if os.path.exists(p):
+                    os.remove(p)
+            else:
+                open(p, "wb").write(b)
+
+    try:
+        c = cr.get(f"{cr.TCGDEX}/en/cards/{urllib.parse.quote(base)}")
+        s = c.get("set") or {}
+        info = cr.tcgdex("en", base)
+        meta = load(paths["cards_meta"], [])
+        meta = [m for m in meta if m["id"] != base] + [dict(
+            id=base, n=c.get("name"), no=str(c.get("localId")), set=s.get("name"), sid=s.get("id"),
+            tot=str((s.get("cardCount") or {}).get("official") or ""), r=c.get("rarity"), ill=c.get("illustrator"),
+            hp=str(c.get("hp") or ""), ty=c.get("types"), tv=None, tm=None, tl=None, th=None, added="D369", meta_only=True)]
+        save(paths["cards_meta"], meta, indent=1)
+        srcs = ([c["image"] + "/high.webp"] if c.get("image") else []) + ([x["img"]] if x.get("img") else [])
+        for src in srcs:
+            try:
+                pics = {k: webp(src, w) for k, w in (("images", 160), ("hires", 440))}
+            except Exception as e:
+                print(f"  {base}: immagine non disponibile ({str(e)[:60]})")
+                continue
+            for k, v in pics.items():
+                im = load(paths[k], {})
+                im.setdefault(base, v)
+                save(paths[k], im)
+            break
+        extra = load(extra_p, {})
+        if base not in extra:
+            yrs = [info["year"], info["year"] + 1] if info["year"] else list(range(1999, date.today().year + 1))
+            extra[base] = [cr.name_re(info["name"]), cr.at.set_re(info["set"]), cr.at.card_no(info["no"]), yrs]
+            save(extra_p, extra, indent=1)
+        tcc = load(tcc_p, {})
+        tcc[vid] = dict(tc_id=x["tc_id"], card_type="variant", url=x["url"], set=x.get("sn"), name=f"{x['n']} ({x['v']})",
+                        psa_population=None, pop={}, graded_supply=x.get("gs"), pop_at=0, variant_of=base, added="D369")
+        save(tcc_p, tcc, indent=1)
+        sales = load(tcs_p, [])
+        sales += tc_sales(x["tc_id"], "variant", vid)
+        save(tcs_p, sales)
+    except Exception:
+        undo()
+        raise
+    return undo
+
+
 def add_ja(key, row):
     """Japanese counterpart from the candidate queue (D134): cards_ja.json entry with image, title matcher entry
     (data/catalogue_ja_extra.json), tcgcharts mapping and sales. Return a function that undoes it."""

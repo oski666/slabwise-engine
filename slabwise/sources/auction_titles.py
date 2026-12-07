@@ -523,6 +523,8 @@ def accept_assigned(title: str, card: str):
         for word, prefixes in _SETWORDS:                     # a set word excludes only the cards of other sets
             if base.startswith(prefixes):
                 t2 = re.sub(word, " ", t2)
+        if "/" in card and card.split("/")[1].startswith("reverse"):   # D369: "reverse" is the printing's own word (D337
+            t2 = _REV_WORD.sub(" ", t2)                                # asks for it), not a reason to exclude its sale
         if EXCLUDE.search(t2):
             return False, "esclusa"
         if is_japanese(title) or _JA_SIGN.search(t):          # amendment of 10 Nov 2026 (§56): a Japanese sign on an English card

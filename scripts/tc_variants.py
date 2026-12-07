@@ -20,8 +20,17 @@ map_p = args[1] if len(args) > 1 else os.path.join(ROOT, "data", "raw", "tcgchar
 top = int(sys.argv[sys.argv.index("--top") + 1]) if "--top" in sys.argv else 3000
 mapping = json.load(open(map_p))
 DATA = os.path.join(ROOT, "prototype", "data")
+_meta_p = os.path.join(DATA, "cards_meta.json")                  # D369: bases kept only for their variants' pages
 catalogue = {c["id"] for c in json.load(open(os.path.join(DATA, "cards.json")))} | \
-            {c["id"] for c in json.load(open(os.path.join(DATA, "cards_ja.json"))) if not c.get("pending")}
+            {c["id"] for c in json.load(open(os.path.join(DATA, "cards_ja.json"))) if not c.get("pending")} | \
+            {c["id"] for c in (json.load(open(_meta_p)) if os.path.exists(_meta_p) else [])}
+ALONE = int(sys.argv[sys.argv.index("--alone") + 1]) if "--alone" in sys.argv else 0
+PERIM = int(sys.argv[sys.argv.index("--perimeter") + 1]) if "--perimeter" in sys.argv else 2000
+status = json.load(open(os.path.join(DATA, "requests_status.json"))) if os.path.exists(os.path.join(DATA, "requests_status.json")) else {}
+queue_url = {v["tc_url"]: k for k, v in queue.items() if v.get("tc_url") and not k.startswith(("ja:", "zh:"))}
+_nk = lambda n: re.sub(r"^0+(?=\d)", "", str(n or "").strip().lower())                    # noqa: E731
+queue_sn = {((v.get("set") or "").lower(), _nk(v.get("no"))): k for k, v in queue.items()
+            if not k.startswith(("ja:", "zh:")) and v.get("set") and v.get("no")}
 queue = json.load(open(os.path.join(DATA, "candidates_queue.json")))
 url2our = {m["url"]: k for k, m in mapping.items() if "/" not in k}
 for k, v in queue.items():
@@ -30,7 +39,7 @@ for k, v in queue.items():
 
 SUFFIX = {"1st Edition": "1st", "Shadowless": "shadowless",
           "Reverse Foil": "reverse", "No Rarity Symbol": "norarity", "Master Ball Reverse Holo": "masterball"}   # D337
-added, no_base, have = [], [], 0
+added, no_base, have, alone = [], [], 0, []
 for x in rank:
     if x.get("r", 1e9) > top or x.get("v") not in SUFFIX or not x.get("url"):
         continue
@@ -39,6 +48,11 @@ for x in rank:
     base = url2our.get(base_url)
     if not base or base not in catalogue:
         no_base.append((x["r"], x["n"], x.get("sn"), x.get("lang")))
+        # D369: the base stays out for too few sales; the variant enters alone when its own sales pass D97
+        qb = queue_url.get(base_url) or queue_sn.get(((x.get("sn") or "").lower(), _nk(x.get("no") or x["url"].rsplit("-", 1)[-1])))
+        st_b = ((status.get(qb) or {}).get("status") or (queue.get(qb) or {}).get("status")) if qb else None
+        if ALONE and qb and st_b == "attesa_vendite" and x.get("r", 1e9) <= PERIM and len(alone) < ALONE:
+            alone.append((x, qb))
         continue
     vid = f"{base}/{SUFFIX[x['v']]}"
     if vid in mapping:
@@ -48,6 +62,26 @@ for x in rank:
                         psa_population=None, pop={}, graded_supply=x.get("gs"), pop_at=0, variant_of=base)
     added.append((x["r"], vid, x["n"], x.get("sn")))
 json.dump(mapping, open(map_p, "w"), ensure_ascii=False, indent=1)
+if alone:                                   # D369: after the mapping is saved, so add_variant_alone reads it
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import add_cards as ac
+    import card_requests as cr
+    for x, qb in alone:
+        vid = f"{qb}/{SUFFIX[x['v']]}"
+        it = dict(id=abs(int(x["id"])), cardType="variant", url=x["url"], set=x.get("sn"), img=x.get("img"))
+        try:                                # the variant's own sales, read with its base's title entry and the printing's words
+            cr.temp_entry(cr.tcgdex("en", qb), "en", qb)
+            st = cr.measure(it, vid)
+        except Exception as e:
+            print(f"  da sola {vid}: errore {str(e)[:80]}")
+            continue
+        print(f"  da sola #{x.get('r')} {vid} ({x['n']}, {x.get('sn')}): {st.get('status')} {st.get('detail', '')[:90]}", flush=True)
+        if st.get("status") == "pronta":
+            try:
+                ac.add_variant_alone(qb, vid, dict(x, tc_id=abs(int(x["id"]))), st)
+                print(f"  + {vid} entrata da sola (D369)", flush=True)
+            except Exception as e:
+                print(f"  {vid}: non aggiunta, {str(e)[:80]}")
 print(f"varianti aggiunte alla mappa: {len(added)}; già presenti: {have}; senza la carta base nel catalogo: {len(no_base)}")
 for a in added[:20]:
     print("  +", a)

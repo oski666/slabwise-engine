@@ -467,7 +467,11 @@ if os.path.exists(_tp0):
             GR_TOTAL.setdefault(_k, _v["total"])
 out_cards = []
 # D141: 1st Edition and Shadowless printings estimated by the engine get a page of their own; their base becomes "Unlimited"
-_by_id = {c["id"]: c for c in catalog}
+# D369: bases kept only so their variants have a page (name, set, picture); never priced or listed themselves
+_meta_p = os.path.join(HERE, "data", "cards_meta.json")
+catalog_meta = [c for c in (json.load(open(_meta_p)) if os.path.exists(_meta_p) else [])]
+_by_id = {c["id"]: c for c in catalog_meta}
+_by_id.update({c["id"]: c for c in catalog})
 VARIANT_NAME = {"1st": "1st Edition", "shadowless": "Shadowless", "reverse": "Reverse Foil", "norarity": "No Rarity Symbol", "masterball": "Master Ball Reverse",  # D337
                 "1st-shadowless": "1st Edition", "1st-red": "1st Edition, Red Cheeks",
                 "1st-yellow": "1st Edition, Yellow Cheeks", "shadowless-red": "Shadowless, Red Cheeks", "shadowless-yellow": "Shadowless, Yellow Cheeks"}
@@ -852,13 +856,13 @@ def pokemon_of(name):
 
 
 _pk_name = {}
-for _c in catalog:
+for _c in catalog_meta + catalog:            # D369: a variant alone counts for its Pokémon, through its base's name
     _pk_name[_c["id"]] = pokemon_of(_c.get("n"))
 for _c in catalog_ja:
     if not _c.get("pending"):
         _en = next((x for x in catalog if x["id"] == _c.get("en")), None)
         _pk_name[_c["id"]] = pokemon_of(_en["n"] if _en else (_c.get("n") or _c.get("name")))
-_pk_count = Counter(v for v in _pk_name.values() if v)
+_pk_count = Counter(v for k, v in _pk_name.items() if v and k not in {c["id"] for c in catalog_meta})   # D324 counts real cards
 pokemon_names = sorted(k for k, v in _pk_count.items() if v > 10)
 _pk_of = np.array([pokemon_names.index(_pk_name.get(c.split("/")[0])) if _pk_name.get(c.split("/")[0]) in pokemon_names else -1 for c in cards])
 pkidx = EraIndex(_pk_of, len(pokemon_names), k=10, per_card=2, full_only=True)

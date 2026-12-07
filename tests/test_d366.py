@@ -30,3 +30,10 @@ def test_d367_named_keys():
     assert g["ja_only_key"](c("Eevee", "Unnumbered Promos", "Other", "unnumbered-promos-japanese", None, "eevee")) is None
     assert g["ja_only_key"](c("Gengar", "Lost Link", "LEGEND", "lost-link-japanese", "15", "gengar-15")) == "ja:lost-link-15"
     assert g["ja_named_entry"](c("Pikachu (Art Academy, Y. Fujishima)", "XY Promos", "XY", "x", None, "p"))[3] == r"\bart\W*academy\b"
+
+
+def test_d369_reverse_word_belongs_to_the_reverse_printing():
+    at.CATALOGUE["lc-74"] = (r"eevee", r"legendary\W*coll", 74, (2002, 2003))
+    t = "2002 Pokemon Legendary Collection Reverse Holo Eevee #74 PSA 9 MINT"
+    assert at.accept_assigned(t, "lc-74/reverse")[0]
+    assert not at.accept_assigned(t, "lc-74")[0]
