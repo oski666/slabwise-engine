@@ -14082,8 +14082,8 @@
  },
  "en:ex16-94": {
   "n": 55,
-  "recognised": 53,
-  "share": 0.964,
+  "recognised": 52,
+  "share": 0.945,
   "contradicting": 0.0,
   "tc_id": 15936,
   "tc_set": "Power Keepers",
@@ -14091,7 +14091,8 @@
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-18",
+  "tc_no": "94",
+  "checked": "2026-12-07",
   "requests": 0,
   "source": "catalogo (D111)"
  },
