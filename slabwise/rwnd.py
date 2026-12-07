@@ -28,7 +28,7 @@ def _at(hist, day):
 def _img(c):
     """The picture as the published site serves it (prototype/v7/build.py moves inline images to /img/)."""
     fid = c["id"].replace(":", "_").replace("/", "_")
-    for k, suf in (("thumb", "_t"), ("img", "")):
+    for k, suf in (("img", ""), ("thumb", "_t")):       # the full picture first: RWND shows it 640 px tall
         v = c.get(k) or ""
         if v.startswith("data:image/"):
             return f"/img/{fid}{suf}.{v[11:v.index(';')]}"

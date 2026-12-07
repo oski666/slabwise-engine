@@ -19,6 +19,7 @@ char = load(os.path.join(here, "..", "character", "slabby"))      # character.js
 which = sys.argv[1] if len(sys.argv) > 1 else "real"          # "real" (default since D34) or "demo"
 data = json.load(open(os.path.join(here, "..", "data", "real.json" if which == "real" else "demo.json"), encoding="utf-8"))
 data.pop("reel_ideas", None)                                  # spec 2026-12-reel-storie: the ideas go to the studio, not the site
+data.pop("rwnd", None)                                        # D356: RWND goes to the studio (/studio/rwnd)
 certs = os.path.join(here, "..", "data", "certs.json")       # D63: history of each copy by PSA cert
 if which == "real" and os.path.exists(certs):
     data["certs"] = json.load(open(certs, encoding="utf-8"))

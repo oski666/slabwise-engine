@@ -112,6 +112,19 @@ if len(sys.argv) > 1:
     if ideas:
         json.dump(ideas, open(os.path.join(folder, "ideas.json"), "w"), ensure_ascii=False, separators=(",", ":"))
         print("idee per i reel:", ideas["n"], "→ /studio-img/ideas.json")
+    # RWND (D356): the year's numbers (slabwise/rwnd.py, in real.json) and Slabby's poses, for /studio/rwnd
+    try:
+        rw = json.load(open(os.path.join(data, "real.json"))).get("rwnd")
+        if rw:
+            json.dump(rw, open(os.path.join(folder, "rwnd.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+            from PIL import Image
+            for pose in ("bliss", "shock", "smug", "laugh", "run", "drool", "teacher", "peek"):
+                im = Image.open(os.path.join(here, "..", "..", "prototype", "character", "slabby", pose + ".png"))
+                im.thumbnail((600, 600))
+                im.save(os.path.join(folder, f"slabby-{pose}.png"), optimize=True)
+            print("RWND:", len(rw), "voci → /studio-img/rwnd.json")
+    except Exception as e:                  # RWND never stops the studio's build
+        print("RWND non scritto:", e)
 out = (src.replace("__IMG__", json.dumps(img)).replace("__META__", json.dumps(meta, ensure_ascii=False))
        .replace("__REAL__", json.dumps(real, ensure_ascii=False))
        .replace("__REELS__", json.dumps(reels, ensure_ascii=False)).replace("__REELIMG__", json.dumps(reel_img)))

@@ -1186,6 +1186,15 @@ res = dict(real=True, psa10_share=psa10_share, reel_ideas=reel_ideas, indexes_gr
            venue_gaps={v: round(float(lvm.offs[k]), 4) for k, v in enumerate(("ebay", "auction", "fixed"))},
            note="Dati veri: vendite concluse eBay (anche tramite Alt e tcgcharts), Goldin e Fanatics Collect (dal 2023). "
                 "Popolazioni PSA da tcgcharts.")
+# RWND (D356, docs/specs/2026-12-rwnd.md): the screens of the year, from these values and every sale of the year.
+# They go to the studio (/studio/rwnd), not the site (prototype/v7/build.py pops them); they never stop the build.
+try:
+    from slabwise import rwnd as _rw
+    from slabwise.stories import doubtful as _doubt
+    res["rwnd"] = _rw.compute(res, path, held={c["id"] for c in out_cards if _doubt(c)})
+    print("RWND:", ", ".join(k for k in res["rwnd"] if k not in ("year", "asof", "eur")), flush=True)
+except Exception as e:
+    print("RWND non calcolato:", e, flush=True)
 # SLABWISE_OUT: another output file, for test runs (protocol §27) that must not replace the site's data
 json.dump(res, open(os.environ.get("SLABWISE_OUT") or os.path.join(HERE, "data", "real.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print("cards", len(out_cards), "stories", len(stories), "sales", len(clean), "EUR", EUR, rate_date)

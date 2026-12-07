@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>RWND 2026 · Slabwise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=DM+Serif+Display&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<style>
+/* RWND (D356, docs/specs/2026-12-rwnd.md): every screen is drawn on a 1080×1920 canvas, so what you see is the
+   image you download. The numbers come from /studio-img/rwnd.json (slabwise/rwnd.py, written at every site build). */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#121214;color:#fff;font:600 15px "Bricolage Grotesque",system-ui,sans-serif}
+#wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+#stage{position:relative;height:min(calc(100vh - 150px),calc((100vw - 24px) * 16 / 9));aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5);touch-action:manipulation}
+#stage canvas{width:100%;height:100%;display:block}
+#bars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+#bars i{flex:1;height:4px;border-radius:2px;background:rgba(18,18,20,.18)}
+#bars i.on{background:#2257FF}
+#prev,#next{position:absolute;top:0;bottom:0;width:38%;z-index:1;cursor:pointer}
+#prev{left:0}#next{right:0}
+#tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+button,a.b{font:inherit;border:3px solid #121214;background:#FFEE33;color:#121214;padding:8px 14px;border-radius:10px;cursor:pointer;box-shadow:3px 3px 0 #FF2E9A;text-decoration:none}
+button.alt{background:#fff}
+button:disabled{opacity:.5;cursor:wait}
+#cap{width:min(640px,100%);background:#1d1d22;border:1px solid #333;border-radius:10px;padding:10px 12px;color:#ddd;white-space:pre-wrap;font-weight:500;line-height:1.4}
+#msg{color:#aaa;min-height:1.2em;text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><div id="bars"></div><canvas id="cv" width="1080" height="1920"></canvas><div id="prev"></div><div id="next"></div></div>
+  <div id="tools">
+    <button id="lang" class="alt">English</button>
+    <button id="dl">Scarica questa</button>
+    <button id="dlall">Scarica tutte</button>
+    <button id="copy" class="alt">Copia didascalia</button>
+    <a class="b" href="/studio" style="background:#fff">Studio</a>
+  </div>
+  <div id="cap"></div>
+  <div id="msg"></div>
+</div>
+<script>
+const W = 1080, H = 1920, BLUE = "#2257FF", PINK = "#FF2E9A", YEL = "#FFEE33", INK = "#121214", GREY = "#55556a";
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let D = null, L = "it", S = [], i = 0;
+const img = {};
+function load(src) {
+  if (!src) return Promise.resolve(null);
+  if (img[src] !== undefined) return Promise.resolve(img[src]);
+  return new Promise(r => { const m = new Image(); m.onload = () => r(img[src] = m); m.onerror = () => r(img[src] = null); m.src = src; });
+}
+const T = {
+  it: {sub: "Il mercato PSA dell'anno", by: "di Slabwise", market: "Il mercato", sales: n => `in ${fmtN(n)} vendite PSA seguite nel ${D.year}`,
+       sdx: "SlabDex", sdxs: "il mercato delle carte gradate da gennaio a oggi", best: "mese migliore", worst: "mese peggiore",
+       coy: "La carta dell'anno", fall: "Il crollo dell'anno", run: "La corsa più folle", runs: "da {a} a un picco di {b}",
+       top: "La vendita più cara", pk: "Il Pokémon che vale di più", pkr: "Il Pokémon salito di più", pkv: "di valore in PSA",
+       era: "L'era dell'anno", jav: "Giappone contro inglesi", ja: "Indice giapponese", en: "SlabDex", recap: "Il mio RWND 2026",
+       from: "da", to: "a", times: "volte", end: "Ci vediamo nel 2027", foot: "slabwise.pages.dev · dati dal 1° gennaio al",
+       months: ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],
+       dl: "Scarica questa", dlall: "Scarica tutte", copy: "Copia didascalia", copied: "Didascalia copiata", lang: "English",
+       cap: () => `RWND ${D.year}: l'anno del mercato delle carte Pokémon gradate PSA, in ${S.length} schermate. ` +
+         (D.card_of_year ? `La carta dell'anno? ${D.card_of_year.name} (${D.card_of_year.set}) PSA ${D.card_of_year.grade}, ${pct(D.card_of_year.ch)}. ` : "") +
+         `Numeri di Slabwise, slabwise.pages.dev\n#pokemon #pokemoncards #psa #rwnd${D.year}`},
+  en: {sub: "The PSA market of the year", by: "by Slabwise", market: "The market", sales: n => `across ${fmtN(n)} PSA sales tracked in ${D.year}`,
+       sdx: "SlabDex", sdxs: "the graded card market since January", best: "best month", worst: "worst month",
+       coy: "Card of the year", fall: "Fall of the year", run: "The wildest run", runs: "from {a} to a peak of {b}",
+       top: "The priciest sale", pk: "The most valuable Pokémon", pkr: "The Pokémon that rose the most", pkv: "of PSA value",
+       era: "Era of the year", jav: "Japan vs English", ja: "Japanese index", en: "SlabDex", recap: "My RWND 2026",
+       from: "from", to: "to", times: "times", end: "See you in 2027", foot: "slabwise.pages.dev · data from January 1 to",
+       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+       dl: "Download this", dlall: "Download all", copy: "Copy caption", copied: "Caption copied", lang: "Italiano",
+       cap: () => `RWND ${D.year}: the year of the PSA graded Pokémon card market, in ${S.length} screens. ` +
+         (D.card_of_year ? `Card of the year? ${D.card_of_year.name} (${D.card_of_year.set}) PSA ${D.card_of_year.grade}, ${pct(D.card_of_year.ch)}. ` : "") +
+         `Numbers by Slabwise, slabwise.pages.dev\n#pokemon #pokemoncards #psa #rwnd${D.year}`},
+};
+const t = () => T[L];
+const fmtN = n => new Intl.NumberFormat(L === "it" ? "it-IT" : "en-US").format(n);
+// Italian screens in euros at the build's rate (as the site), English in dollars
+function money(usd, short) {
+  const v = L === "it" ? usd * (D.eur || 1) : usd, cur = L === "it" ? "€" : "$";
+  if (short && v >= 1e6) return (L === "it" ? "" : cur) + (v / 1e6).toLocaleString(L === "it" ? "it-IT" : "en-US", {maximumFractionDigits: 1}) + (L === "it" ? " mln €" : "M");
+  const s = Math.round(v).toLocaleString(L === "it" ? "it-IT" : "en-US");
+  return L === "it" ? s + " €" : cur + s;
+}
+const pct = x => (x >= 0 ? "+" : "−") + Math.abs(Math.round(x * 100)).toLocaleString(L === "it" ? "it-IT" : "en-US") + "%";
+const month = ym => t().months[+ym.slice(5, 7) - 1];
+const eraName = e => L === "it" ? e : ({"Scarlatto e Violetto": "Scarlet & Violet", "Spada e Scudo": "Sword & Shield", "Di mezzo": "Middle years", "Classica": "Classic", "Vintage": "Vintage", "Giappone": "Japan"}[e] || e);
+const cardLine = c => `${c.name} · ${c.set}${c.no ? " " + c.no : ""}${c.lang === "ja" ? (L === "it" ? " (JP)" : " (JP)") : ""}`;
+
+// ---------- drawing ----------
+function bg(accent) {
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(18,18,20,.10)";
+  for (let y = 8; y < H; y += 24) for (let x = (y / 24 % 2) * 12 + 8; x < W; x += 24) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); }
+  ctx.fillStyle = accent || BLUE; ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 300, 0); ctx.lineTo(W, 300); ctx.fill();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 230); ctx.lineTo(230, H); ctx.fill();
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = "64px 'Luckiest Guy'"; stroke("RWND " + D.year, 70, 140, 64, YEL, BLUE, 10, 0);
+  ctx.font = "700 30px 'Bricolage Grotesque'"; ctx.fillStyle = GREY; ctx.fillText(t().by, 72, 186);
+  ctx.font = "600 26px 'Bricolage Grotesque'"; ctx.fillStyle = "#fff"; ctx.textAlign = "left";
+  ctx.fillText("slabwise.pages.dev", 260, H - 52);
+}
+function stroke(s, x, y, size, fill, line, lw, shadow) {
+  ctx.lineJoin = "round"; ctx.miterLimit = 2;
+  if (shadow) { ctx.fillStyle = PINK; ctx.strokeStyle = PINK; ctx.lineWidth = lw; ctx.strokeText(s, x + shadow, y + shadow); ctx.fillText(s, x + shadow, y + shadow); }
+  ctx.strokeStyle = line; ctx.lineWidth = lw; ctx.strokeText(s, x, y); ctx.fillStyle = fill; ctx.fillText(s, x, y);
+}
+function big(s, y, max = 300) {              // the strong number, shrunk to fit
+  let size = max; ctx.textAlign = "center";
+  do { ctx.font = `${size}px 'Luckiest Guy'`; size -= 6; } while (ctx.measureText(s).width > W - 140 && size > 60);
+  stroke(s, W / 2, y, size, YEL, BLUE, Math.max(10, size / 13), Math.max(6, size / 22));
+  ctx.textAlign = "left";
+}
+function tag(s, y) {
+  ctx.font = "56px 'Luckiest Guy'"; const w = ctx.measureText(s).width + 56;
+  ctx.fillStyle = INK; ctx.fillRect((W - w) / 2 + 8, y + 8, w, 92);
+  ctx.fillStyle = PINK; ctx.fillRect((W - w) / 2, y, w, 92);
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(s, W / 2, y + 68); ctx.textAlign = "left";
+}
+function text(s, y, size = 44, color = INK, font = "Bricolage Grotesque", weight = 700, maxw = W - 160) {
+  ctx.font = `${weight} ${size}px '${font}'`; ctx.fillStyle = color; ctx.textAlign = "center";
+  const words = String(s).split(" "); let line = "", lines = [];
+  for (const w of words) { const tst = line ? line + " " + w : w; if (ctx.measureText(tst).width > maxw && line) { lines.push(line); line = w; } else line = tst; }
+  lines.push(line);
+  lines.forEach((l, k) => ctx.fillText(l, W / 2, y + k * size * 1.25));
+  ctx.textAlign = "left"; return y + lines.length * size * 1.25;
+}
+function card(m, cx, cy, h) {                // a card picture with a comic frame
+  if (!m) return;
+  const w = h * m.width / m.height, x = cx - w / 2, y = cy;
+  ctx.fillStyle = INK; ctx.fillRect(x + 14, y + 14, w, h);
+  ctx.drawImage(m, x, y, w, h);
+  ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.strokeRect(x, y, w, h);
+}
+function slabby(m, x, y, h) { if (m) ctx.drawImage(m, x, y, h * m.width / m.height, h); }
+function bars(rows, y) {                     // two horizontal bars, label and change
+  const max = Math.max(...rows.map(r => Math.abs(r[1])), 0.01);
+  rows.forEach(([lab, v, col], k) => {
+    const yy = y + k * 230, w = 560 * Math.abs(v) / max;
+    ctx.font = "700 46px 'Bricolage Grotesque'"; ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.fillText(lab, 110, yy);
+    ctx.fillStyle = INK; ctx.fillRect(118, yy + 32, w, 110); ctx.fillStyle = col; ctx.fillRect(110, yy + 24, w, 110);
+    ctx.font = "84px 'Luckiest Guy'"; ctx.fillStyle = INK; ctx.fillText(pct(v), 150 + w, yy + 112);
+  });
+}
+
+// ---------- the screens ----------
+function screens() {
+  const s = [], k = t();
+  s.push({pose: "bliss", draw: async () => {
+    bg(); ctx.font = "250px 'Luckiest Guy'"; ctx.textAlign = "center";
+    stroke("RWND", W / 2, 760, 250, YEL, BLUE, 20, 14); stroke(String(D.year), W / 2, 1000, 230, YEL, BLUE, 18, 12);
+    text(k.sub, 1110, 58, INK, "DM Serif Display", 400);
+    slabby(await load(P.bliss), W / 2 - 230, 1260, 520);
+  }});
+  if (D.market) s.push({pose: "shock", draw: async () => {
+    bg(); tag(k.market, 360); big(money(D.market.usd, true), 760);
+    text(k.sales(D.market.sales), 860, 50, GREY);
+    const ms = Object.entries(D.market.months || {}), mx = Math.max(...ms.map(m => m[1]), 1), bw = (W - 220) / Math.max(ms.length, 1);
+    ms.forEach(([m, v], j) => { const h = 420 * v / mx; ctx.fillStyle = INK; ctx.fillRect(116 + j * bw, 1460 - h + 6, bw - 16, h); ctx.fillStyle = j === ms.length - 1 ? PINK : BLUE; ctx.fillRect(110 + j * bw, 1460 - h, bw - 16, h);
+      ctx.font = "600 26px 'Bricolage Grotesque'"; ctx.fillStyle = GREY; ctx.textAlign = "center"; ctx.fillText(month(m).slice(0, 3), 110 + j * bw + (bw - 16) / 2, 1500); ctx.textAlign = "left"; });
+    slabby(await load(P.shock), W - 330, 1530, 300);
+  }});
+  if (D.slabdex && D.slabdex.ch != null) s.push({pose: "smug", draw: async () => {
+    bg(); tag(k.sdx, 360); big(pct(D.slabdex.ch), 780); text(k.sdxs, 880, 50, GREY);
+    let y = 1080;
+    if (D.slabdex.best) { text(`${k.best}: ${month(D.slabdex.best.month)} ${pct(D.slabdex.best.ch)}`, y, 54, BLUE); y += 100; }
+    if (D.slabdex.worst) text(`${k.worst}: ${month(D.slabdex.worst.month)} ${pct(D.slabdex.worst.ch)}`, y, 54, PINK);
+    slabby(await load(P.smug), W - 360, 1450, 400);
+  }});
+  const move = (c, label, pose, col) => s.push({pose, draw: async () => {
+    bg(col); tag(label, 300); card(await load(c.img), W / 2, 440, 640); big(pct(c.ch), 1330, 220);
+    let y = text(cardLine(c) + " · PSA " + c.grade, 1430, 46); text(`${k.from} ${money(c.start)} ${k.to} ${money(c.end)}`, y + 10, 46, GREY);
+    slabby(await load(P[pose]), W - 300, 1600, 260);
+  }});
+  if (D.card_of_year) move(D.card_of_year, k.coy, "laugh");
+  if (D.wildest_run) { const c = D.wildest_run; s.push({pose: "run", draw: async () => {
+    bg(PINK); tag(k.run, 300); card(await load(c.img), W / 2, 440, 640); big("×" + c.times.toLocaleString(L === "it" ? "it-IT" : "en-US"), 1330, 220);
+    let y = text(cardLine(c) + " · PSA " + c.grade, 1430, 46); text(k.runs.replace("{a}", money(c.start)).replace("{b}", money(c.peak)), y + 10, 46, GREY);
+    slabby(await load(P.run), W - 300, 1600, 260);
+  }}); }
+  if (D.fall_of_year) move(D.fall_of_year, k.fall, "shock", INK);
+  if (D.top_sale) { const c = D.top_sale; s.push({pose: "drool", draw: async () => {
+    bg(); tag(k.top, 300); card(await load(c.img), W / 2, 440, 640); big(money(c.price), 1330, 200);
+    const d = new Date(c.date); text(cardLine(c) + " · PSA " + c.grade, 1430, 46);
+    text(`${d.getDate()} ${month(c.date)} ${d.getFullYear()}`, 1500, 44, GREY);
+    slabby(await load(P.drool), W - 300, 1600, 260);
+  }}); }
+  if (D.pokemon_top) s.push({pose: "teacher", draw: async () => {
+    bg(); tag(k.pk, 330); big(D.pokemon_top.name, 640, 200); text(money(D.pokemon_top.usd, true) + " " + k.pkv, 740, 54, GREY);
+    if (D.pokemon_rise) { tag(k.pkr, 900); big(D.pokemon_rise.name, 1200, 170); text(pct(D.pokemon_rise.ch), 1290, 70, BLUE, "Luckiest Guy", 400); }
+    slabby(await load(P.teacher), W - 360, 1450, 400);
+  }});
+  if (D.era_of_year) s.push({pose: "smug", draw: async () => {
+    bg(); tag(k.era, 360); big(eraName(D.era_of_year.era), 720, 170); big(pct(D.era_of_year.ch), 1000, 220);
+    let y = 1120; (D.eras || []).filter(e => e.era !== D.era_of_year.era).slice(0, 4).forEach(e => { text(`${eraName(e.era)} ${pct(e.ch)}`, y, 44, GREY); y += 70; });
+    slabby(await load(P.smug), W - 330, 1530, 330);
+  }});
+  if (D.ja_vs_en) s.push({pose: "peek", draw: async () => {
+    bg(); tag(k.jav, 360); bars([[k.ja, D.ja_vs_en.ja, PINK], [k.en, D.ja_vs_en.slabdex, BLUE]], 700);
+    slabby(await load(P.peek), W - 360, 1400, 400);
+  }});
+  s.push({pose: "bliss", draw: async () => {
+    bg(); tag(k.recap, 300);
+    const rows = [];
+    if (D.market) rows.push([k.market, money(D.market.usd, true)]);
+    if (D.slabdex && D.slabdex.ch != null) rows.push([k.sdx, pct(D.slabdex.ch)]);
+    if (D.card_of_year) rows.push([k.coy, `${D.card_of_year.name} ${pct(D.card_of_year.ch)}`]);
+    if (D.top_sale) rows.push([k.top, money(D.top_sale.price)]);
+    if (D.pokemon_top) rows.push([k.pk, D.pokemon_top.name]);
+    if (D.era_of_year) rows.push([k.era, eraName(D.era_of_year.era)]);
+    rows.slice(0, 5).forEach(([a, b], j) => {
+      const y = 520 + j * 210; ctx.fillStyle = INK; ctx.fillRect(98, y + 8, W - 180, 170); ctx.fillStyle = j % 2 ? "#fff" : YEL; ctx.fillRect(90, y, W - 180, 170);
+      ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(90, y, W - 180, 170);
+      ctx.font = "700 36px 'Bricolage Grotesque'"; ctx.fillStyle = GREY; ctx.textAlign = "left"; ctx.fillText(a, 130, y + 56);
+      let size = 74; do { ctx.font = `800 ${size}px 'Bricolage Grotesque'`; size -= 4; } while (ctx.measureText(b).width > W - 280 && size > 30);
+      ctx.fillStyle = INK; ctx.fillText(b, 130, y + 140);
+    });
+    ctx.font = "600 28px 'Bricolage Grotesque'"; ctx.fillStyle = GREY; ctx.textAlign = "center";
+    ctx.fillText(`${k.foot} ${new Date(D.asof).toLocaleDateString(L === "it" ? "it-IT" : "en-US")}`, W / 2, 1600); ctx.textAlign = "left";
+    text(k.end, 1690, 58, INK, "DM Serif Display", 400);
+    slabby(await load(P.bliss), W - 280, 1720, 190);
+  }});
+  return s;
+}
+const P = Object.fromEntries(["bliss", "shock", "smug", "laugh", "run", "drool", "teacher", "peek"].map(p => [p, `/studio-img/slabby-${p}.png`]));
+
+async function show(n) {
+  i = Math.max(0, Math.min(S.length - 1, n));
+  await S[i].draw();
+  document.getElementById("bars").innerHTML = S.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("");
+}
+function relabel() {
+  const k = t();
+  document.getElementById("lang").textContent = k.lang; document.getElementById("dl").textContent = k.dl;
+  document.getElementById("dlall").textContent = k.dlall; document.getElementById("copy").textContent = k.copy;
+  document.getElementById("cap").textContent = k.cap(); document.documentElement.lang = L;
+}
+function save(name) {
+  return new Promise(r => cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); r(); }, 400); }, "image/png"));
+}
+const fname = n => `rwnd-${D.year}-${L}-${String(n + 1).padStart(2, "0")}.png`;
+document.getElementById("prev").onclick = () => show(i - 1);
+document.getElementById("next").onclick = () => show(i + 1);
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+document.getElementById("lang").onclick = async () => { L = L === "it" ? "en" : "it"; S = screens(); relabel(); await show(i); };
+document.getElementById("dl").onclick = () => save(fname(i));
+document.getElementById("dlall").onclick = async e => {
+  const b = e.target, at = i; b.disabled = true;
+  for (let j = 0; j < S.length; j++) { await show(j); await save(fname(j)); }
+  await show(at); b.disabled = false;
+};
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(t().cap()); document.getElementById("msg").textContent = t().copied; } catch (e) { document.getElementById("msg").textContent = ""; }
+};
+(async () => {
+  const msg = document.getElementById("msg");
+  try { D = await (await fetch("/studio-img/rwnd.json", {cache: "no-store"})).json(); }
+  catch (e) { msg.textContent = "RWND non ancora pronto: si calcola al prossimo aggiornamento del sito."; return; }
+  if (new URLSearchParams(location.search).get("lang") === "en" || (!/^it/.test(navigator.language) && !location.search.includes("lang=it"))) L = "en";
+  await Promise.all([document.fonts.load("100px 'Luckiest Guy'"), document.fonts.load("700 40px 'Bricolage Grotesque'"), document.fonts.load("40px 'DM Serif Display'")]).catch(() => {});
+  S = screens(); relabel(); await show(0);
+  msg.textContent = `${S.length} schermate · ${L === "it" ? "tocca a destra o a sinistra" : "tap right or left"}`;
+})();
+</script>
+</body>
+</html>
