@@ -556,5 +556,323 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "ex9-69",
+  "n": "Torchic",
+  "no": "69",
+  "set": "Emerald",
+  "sid": "ex9",
+  "tot": "106",
+  "r": "Common",
+  "ill": "Midori Harada",
+  "hp": "50",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex14-57",
+  "n": "Mudkip",
+  "no": "57",
+  "set": "Crystal Guardians",
+  "sid": "ex14",
+  "tot": "100",
+  "r": "Common",
+  "ill": "Hisao Nakamura",
+  "hp": "50",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-33",
+  "n": "Pidgeot",
+  "no": "33",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Rare",
+  "ill": "Kagemaru Himeno",
+  "hp": "80",
+  "ty": [
+   "Colorless"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-31",
+  "n": "Nidoking",
+  "no": "31",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Rare",
+  "ill": "Ken Sugimori",
+  "hp": "90",
+  "ty": [
+   "Grass"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex14-64",
+  "n": "Squirtle",
+  "no": "64",
+  "set": "Crystal Guardians",
+  "sid": "ex14",
+  "tot": "100",
+  "r": "Common",
+  "ill": "Hajime Kusajima",
+  "hp": "40",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-67",
+  "n": "Abra",
+  "no": "67",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Mitsuhiro Arita",
+  "hp": "30",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-98",
+  "n": "Vulpix",
+  "no": "98",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Ken Sugimori",
+  "hp": "50",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-84",
+  "n": "Onix",
+  "no": "84",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Ken Sugimori",
+  "hp": "90",
+  "ty": [
+   "Fighting"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-87",
+  "n": "Ponyta",
+  "no": "87",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Ken Sugimori",
+  "hp": "40",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex14-48",
+  "n": "Charmander",
+  "no": "48",
+  "set": "Crystal Guardians",
+  "sid": "ex14",
+  "tot": "100",
+  "r": "Common",
+  "ill": "Atsuko Nishida",
+  "hp": "50",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex14-66",
+  "n": "Torchic",
+  "no": "66",
+  "set": "Crystal Guardians",
+  "sid": "ex14",
+  "tot": "100",
+  "r": "Common",
+  "ill": "Sumiyoshi Kizuki",
+  "hp": "40",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-102",
+  "n": "Pokémon Breeder",
+  "no": "102",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Rare",
+  "ill": "Ken Sugimori",
+  "hp": "",
+  "ty": null,
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-42",
+  "n": "Fearow",
+  "no": "42",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Mitsuhiro Arita",
+  "hp": "70",
+  "ty": [
+   "Colorless"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-51",
+  "n": "Machoke",
+  "no": "51",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Ken Sugimori",
+  "hp": "80",
+  "ty": [
+   "Fighting"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-26",
+  "n": "Jynx",
+  "no": "26",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Rare",
+  "ill": "Ken Sugimori",
+  "hp": "70",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-57",
+  "n": "Omanyte",
+  "no": "57",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Kagemaru Himeno",
+  "hp": "40",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]

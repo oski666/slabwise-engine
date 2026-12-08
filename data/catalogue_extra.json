@@ -10636,5 +10636,149 @@
    2002,
    2003
   ]
+ ],
+ "ex9-69": [
+  "torchic",
+  "\\bemerald\\b",
+  69,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex14-57": [
+  "mudkip",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  57,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "lc-33": [
+  "pidgeot",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  33,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-31": [
+  "nidoking",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  31,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex14-64": [
+  "squirtle",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  64,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "lc-67": [
+  "abra",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  67,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-98": [
+  "vulpix",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  98,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-84": [
+  "onix",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  84,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-87": [
+  "ponyta",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  87,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex14-48": [
+  "charmander",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  48,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex14-66": [
+  "torchic",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  66,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "lc-102": [
+  "pok[eé]mon breeder",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  102,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-42": [
+  "fearow",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  42,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-51": [
+  "machoke",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  51,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-26": [
+  "jynx",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  26,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-57": [
+  "omanyte",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  57,
+  [
+   2002,
+   2003
+  ]
  ]
 }
