@@ -13354,5 +13354,35 @@
   18,
   -1,
   "\\bpok\\W*kyun\\W*collection\\b"
+ ],
+ "ja:pokekyun-collection-26": [
+  "sylveon\\-ex",
+  26,
+  -1,
+  "\\bpok\\W*kyun\\W*collection\\b"
+ ],
+ "ja:pokekyun-collection-5": [
+  "charizard",
+  5,
+  -1,
+  "\\bpok\\W*kyun\\W*collection\\b"
+ ],
+ "ja:intro-pack-bulbasaur-16": [
+  "meowth",
+  16,
+  -1,
+  "\\bintro\\W*pack\\W*bulbasaur\\b"
+ ],
+ "ja:p-promos-37": [
+  "scizor",
+  37,
+  -1,
+  "\\bp\\W*promos\\b"
+ ],
+ "ja:melee-pokemon-scramble-15": [
+  "rattata",
+  15,
+  -1,
+  "\\bmelee\\W*scramble\\b"
  ]
 }
