@@ -10780,5 +10780,23 @@
    2002,
    2003
   ]
+ ],
+ "ex10-107": [
+  "politoed ex",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  107,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "sm9-160": [
+  "(?:magikarp\\s*(?:&|and)\\s*wailord|wailord\\s*(?:&|and)\\s*magikarp) gx",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?up\\b",
+  160,
+  [
+   2019,
+   2020
+  ]
  ]
 }

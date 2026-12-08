@@ -55094,5 +55094,41 @@
   "requests": 0,
   "source": "catalogo (D111)",
   "added": "2026-12-07"
+ },
+ "en:ex10-107": {
+  "n": 16,
+  "recognised": 16,
+  "share": 1.0,
+  "contradicting": 0.0,
+  "tc_id": 16531,
+  "tc_set": "Unseen Forces",
+  "tc_url": "/pokemon/unseen-forces/politoed-ex-107",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "107",
+  "tc_img": "https://images.tcgcharts.com/pokemon/unseen-forces/107-small.jpg",
+  "checked": "2026-12-08",
+  "requests": 0,
+  "source": "catalogo (D111)",
+  "added": "2026-12-08"
+ },
+ "en:sm9-160": {
+  "n": 50,
+  "recognised": 47,
+  "share": 0.94,
+  "contradicting": 0.0,
+  "tc_id": 8373,
+  "tc_set": "Team Up",
+  "tc_url": "/pokemon/team-up/magikarp-wailord-gx-160",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "160",
+  "tc_img": "https://images.tcgcharts.com/pokemon/team-up/160-small.webp",
+  "checked": "2026-12-08",
+  "requests": 0,
+  "source": "catalogo (D111)",
+  "added": "2026-12-08"
  }
 }
