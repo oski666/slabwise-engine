@@ -10384,5 +10384,257 @@
    2023,
    2024
   ]
+ ],
+ "lc-74": [
+  "eevee",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  74,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-88": [
+  "psyduck",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  88,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-38": [
+  "dark dragonair",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  38,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-52": [
+  "magikarp",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  52,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-30": [
+  "moltres",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  30,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-68": [
+  "bulbasaur",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  68,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-72": [
+  "dratini",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  72,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-37": [
+  "charmeleon",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  37,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-39": [
+  "dark wartortle",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  39,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-36": [
+  "arcanine",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  36,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-76": [
+  "gastly",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  76,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-93": [
+  "slowpoke",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  93,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex8-17": [
+  "deoxys",
+  "\\bdeoxys\\b",
+  17,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "lc-108": [
+  "bill",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  108,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-47": [
+  "ivysaur",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  47,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-21": [
+  "butterfree",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  21,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-35": [
+  "rhydon",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  35,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-53": [
+  "meowth",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  53,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex14-58": [
+  "mudkip",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  58,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "lc-22": [
+  "electrode",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  22,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex8-64": [
+  "magikarp",
+  "\\bdeoxys\\b",
+  64,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "lc-32": [
+  "nidoqueen",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  32,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-45": [
+  "growlithe",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  45,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex9-56": [
+  "mudkip",
+  "\\bemerald\\b",
+  56,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "lc-27": [
+  "kabutops",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  27,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex8-23": [
+  "sableye",
+  "\\bdeoxys\\b",
+  23,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "lc-59": [
+  "primeape",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  59,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-25": [
+  "hypno",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  25,
+  [
+   2002,
+   2003
+  ]
  ]
 }
