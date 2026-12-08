@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-07",
- "cards": 3708,
+ "cards": 3733,
  "checks": {
   "C7": {
-   "n": 50,
+   "n": 49,
    "examples": [
     [
      "swsh3.5-79",
@@ -13,7 +13,7 @@
     [
      "swsh7-212",
      "Sylveon VMAX",
-     "PSA 9 265 < PSA 8 268"
+     "PSA 9 266 < PSA 8 269"
     ],
     [
      "sv03.5-198",
@@ -23,7 +23,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 140 < PSA 7 165"
+     "PSA 8 129 < PSA 7 155"
     ],
     [
      "sv03.5-202",
@@ -33,7 +33,7 @@
     [
      "smp-SM163",
      "Mimikyu",
-     "PSA 8 81 < PSA 7 83"
+     "PSA 8 82 < PSA 7 83"
     ],
     [
      "sv08.5-144",
@@ -48,7 +48,12 @@
     [
      "me02.5-277",
      "Pikachu ex",
-     "PSA 9 200 < PSA 8 206"
+     "PSA 9 200 < PSA 8 207"
+    ],
+    [
+     "me02-130",
+     "Mega Charizard X ex",
+     "PSA 8 229 < PSA 7 233"
     ],
     [
      "smp-SM210",
@@ -59,11 +64,6 @@
      "sv03-199",
      "Ninetales",
      "PSA 8 33 < PSA 7 34"
-    ],
-    [
-     "sv10-229",
-     "Team Rocket's Moltres ex",
-     "PSA 8 51 < PSA 7 67"
     ]
    ]
   }
