@@ -51,7 +51,8 @@ for x in rank:
         # D369: the base stays out for too few sales; the variant enters alone when its own sales pass D97
         qb = queue_url.get(base_url) or queue_sn.get(((x.get("sn") or "").lower(), _nk(x.get("no") or x["url"].rsplit("-", 1)[-1])))
         st_b = ((status.get(qb) or {}).get("status") or (queue.get(qb) or {}).get("status")) if qb else None
-        if ALONE and qb and st_b == "attesa_vendite" and x.get("r", 1e9) <= PERIM and len(alone) < ALONE:
+        if ALONE and qb and st_b == "attesa_vendite" and x.get("r", 1e9) <= PERIM and len(alone) < ALONE \
+                and f"{qb}/{SUFFIX.get(x['v'], '')}" not in mapping:       # already entered alone in an earlier run
             alone.append((x, qb))
         continue
     vid = f"{base}/{SUFFIX[x['v']]}"
