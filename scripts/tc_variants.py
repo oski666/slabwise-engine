@@ -39,13 +39,18 @@ for k, v in queue.items():
 
 SUFFIX = {"1st Edition": "1st", "Shadowless": "shadowless",
           "Reverse Foil": "reverse", "No Rarity Symbol": "norarity", "Master Ball Reverse Holo": "masterball"}   # D337
-added, no_base, have, alone = [], [], 0, []
+added, no_base, have, alone, alone_ja = [], [], 0, [], []
+ja_pending = {c["id"] for c in json.load(open(os.path.join(DATA, "cards_ja.json"))) if c.get("pending")}
 for x in rank:
     if x.get("r", 1e9) > top or x.get("v") not in SUFFIX or not x.get("url"):
         continue
     slug = x["v"].lower().replace(" ", "-")
     base_url = re.sub(rf"-{re.escape(slug)}(?=-[^-/]+$)", "", x["url"])
     base = url2our.get(base_url)
+    if base and base in ja_pending and ALONE and x.get("r", 1e9) <= PERIM and len(alone_ja) < ALONE \
+            and f"{base}/{SUFFIX[x['v']]}" not in mapping:
+        alone_ja.append((x, base))  # D369: a Japanese base waiting for sales (pending) gives its page to the variant alone
+        continue
     if not base or base not in catalogue:
         no_base.append((x["r"], x["n"], x.get("sn"), x.get("lang")))
         # D369: the base stays out for too few sales; the variant enters alone when its own sales pass D97
@@ -63,6 +68,31 @@ for x in rank:
                         psa_population=None, pop={}, graded_supply=x.get("gs"), pop_at=0, variant_of=base)
     added.append((x["r"], vid, x["n"], x.get("sn")))
 json.dump(mapping, open(map_p, "w"), ensure_ascii=False, indent=1)
+if alone_ja:                                # D369: Japanese variants whose base is pending; the base's record is already there
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import add_cards as ac
+    import card_requests as cr
+    for x, base in alone_ja:
+        vid = f"{base}/{SUFFIX[x['v']]}"
+        try:
+            st = cr.measure(dict(id=abs(int(x["id"])), cardType="variant"), vid)
+        except Exception as e:
+            print(f"  da sola {vid}: errore {str(e)[:80]}")
+            continue
+        print(f"  da sola #{x.get('r')} {vid} ({x['n']}, {x.get('sn')}): {st.get('status')} {st.get('detail', '')[:90]}", flush=True)
+        if st.get("status") == "pronta":
+            mapping = json.load(open(map_p))
+            mapping[vid] = dict(tc_id=-int(x["id"]), card_type="variant", url=x["url"], set=x.get("sn"), name=f"{x['n']} ({x['v']})",
+                                psa_population=None, pop={}, graded_supply=x.get("gs"), pop_at=0, variant_of=base, added="D369")
+            json.dump(mapping, open(map_p, "w"), ensure_ascii=False, indent=1)
+            tcs_p = os.path.join(ROOT, "data", "raw", "tcgcharts", "sales.json")
+            try:
+                sales = json.load(open(tcs_p))
+            except (OSError, ValueError):
+                sales = []
+            sales += ac.tc_sales(abs(int(x["id"])), "variant", vid)
+            json.dump(sales, open(tcs_p, "w"), ensure_ascii=False)
+            print(f"  + {vid} entrata da sola (D369)", flush=True)
 if alone:                                   # D369: after the mapping is saved, so add_variant_alone reads it
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import add_cards as ac

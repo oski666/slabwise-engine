@@ -482,7 +482,7 @@ _VARIANT_WORDS = {"reverse": re.compile(r"reverse|\brev\W?(?:holo|foil)\b"),    
 
 def _card_number(card):
     if card.startswith(("ja:", "zh:")):
-        m = re.search(r"(\d+)$", card)
+        m = re.search(r"(\d+)$", card.split("/")[0])         # D369: "ja:…-126/1st", the number before the printing
         return {int(m.group(1))} if m else set()
     no = CATALOGUE.get(card.split("/")[0], (None, None, None, None))[2]
     if isinstance(no, int):

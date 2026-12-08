@@ -37,3 +37,8 @@ def test_d369_reverse_word_belongs_to_the_reverse_printing():
     t = "2002 Pokemon Legendary Collection Reverse Holo Eevee #74 PSA 9 MINT"
     assert at.accept_assigned(t, "lc-74/reverse")[0]
     assert not at.accept_assigned(t, "lc-74")[0]
+
+
+def test_d370_japanese_variant_number():
+    t = "Pokemon Dragonite 1st Edition Expedition JP Holo Card 126/128 PSA 9"
+    assert at.accept_assigned(t.lower(), "ja:base-expansion-pack-126/1st")[1] != "numero diverso"
