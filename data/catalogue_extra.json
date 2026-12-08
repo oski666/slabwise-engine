@@ -10303,5 +10303,86 @@
    2026,
    2027
   ]
+ ],
+ "smp-SM36": [
+  "umbreon gx",
+  "\\bpromo",
+  "sm36",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "ex10-106": [
+  "meganium ex",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  106,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex7-5": [
+  "dark houndoom",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  5,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "mep-042": [
+  "piplup",
+  "\\bpromo",
+  42,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me03-120": [
+  "mega zygarde ex",
+  "\\bperfect\\W*(?:(?:of|the|and)\\W*)?order\\b",
+  120,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "bw11-53": [
+  "mewtwo",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?treasures\\b",
+  53,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "ex13-5": [
+  "deoxys",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  5,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "mep-040": [
+  "turtwig",
+  "\\bpromo",
+  40,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "swsh12.5gg-GG05": [
+  "lapras",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg5",
+  [
+   2023,
+   2024
+  ]
  ]
 }
