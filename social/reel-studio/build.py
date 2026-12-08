@@ -8,9 +8,11 @@ here = os.path.dirname(os.path.abspath(__file__))
 data = os.path.join(here, "..", "..", "prototype", "data")
 src = open(os.path.join(here, "src", "reel3.html")).read()
 img = json.load(open(os.path.join(data, "hires.json")))
-cards = {c["id"]: c for c in json.load(open(os.path.join(data, "cards.json")))}
+_meta_p = os.path.join(data, "cards_meta.json")                  # D369: bases kept only for their variants
+cards = {c["id"]: c for c in (json.load(open(_meta_p)) if os.path.exists(_meta_p) else [])}
+cards.update({c["id"]: c for c in json.load(open(os.path.join(data, "cards.json")))})
 meta = {k: {"n": cards[k]["n"], "set": cards[k]["set"],
-            "no": f'{cards[k]["no"]}/{cards[k]["tot"]}' if cards[k].get("tot") else cards[k]["no"]} for k in img}
+            "no": f'{cards[k]["no"]}/{cards[k]["tot"]}' if cards[k].get("tot") else cards[k]["no"]} for k in img if k in cards}
 # real values of the site (P14: the reels say they are real only when they come from here), in euros
 real = {}
 try:
