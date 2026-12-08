@@ -36,5 +36,6 @@ Provvisoria, 6 dicembre sera (sito pubblicato con il commit aca76a5):
 - Dal vivo, dalla sessione: un file di prova spedito con origine gemrate.com riceve `access-control-allow-origin: https://www.gemrate.com`; una seconda spedizione dello stesso pezzo non lo sostituisce (`already`); un nome non previsto è rifiutato (400); il ritiro scrive il file uguale e poi il pezzo non si legge più (404); un'impronta inventata non trova nulla e il ritiro esce con errore senza scrivere.
 - File grande: 60 MB di prova (32,5 MB compressi) in due pezzi da 20 MB, ritirati in 3 secondi e riuniti identici (stessa impronta). Lo storico vero di oltre 100 MB resta da vedere al primo lunedì.
 - Test: 68 passati in locale e su GitHub (dopo 74a6fb1: il primo giro su GitHub falliva perché il ritiro usava `requests`, che lì non c'è).
+- 8 dicembre, storici del lunedì: dalla scheda tcgcharts del browser integrato la spedizione verso slabwise.pages.dev passa (CSP e CORS di tcgcharts); 214.080 vendite, 75 MB di JSON, 4,6 MB gzip in un pezzo, ritirate con l'impronta uguale e unite all'archivio senza file nei Download. Il caso di oltre 100 MB in più pezzi resta da vedere con uno storico grande.
 - Da provare: la spedizione dalla scheda gemrate.com vera (CSP del sito) e la lettura completa di domenica 13; la scadenza delle 24 ore la gestisce Cloudflare e si vede solo dopo un giorno.
 
