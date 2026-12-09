@@ -60,6 +60,9 @@
 | `approva` (a mano, input `ids`; ~3 ore per 100 carte), `richieste` (ogni 3 ore, limite 3 ore; controlla solo le richieste nuove, aggiunge le carte pronte al primo giro libero dalle 03:41 UTC, D358; la catena giapponese non parte dalle 23 alle 4 UTC), `avvisi`, `raccolta-pokecolor`, `raccolta-alt`, `test` | vari | ingresso delle carte approvate, richieste, avvisi, altre fonti, test |
 | `prova-slabrange`, `prova-indici`, `prova-motore`, `prova-storico-incrementale` | a mano | prove del protocollo: SlabRange (giro di dicembre, D308), indici, mercato simulato (P14) |
 
+## Segnalazioni dei visitatori (D374, 9/12)
+- Pulsante "Segnala un problema" sulla pagina della carta → KV `seg:` → issue `segnalazioni` nel repository privato dopo ogni `controllo`, poi cancellate dalla KV. Prova §78 (tolleranza nei panieri) registrata, si misura a catalogo completo. Slabpartners (D375): scheda approvata in parte, niente codice prima della validazione, dopo la beta.
+
 ## Problemi aperti
 
 1. **tcgcharts**: dal 15 novembre circa 4 secondi a richiesta (il 14 erano 40), ma ogni tanto ancora errori 503 durante l'ingresso delle carte (il 15: 28 carte rimaste fuori). Fonti: eBay, Goldin, ALT, Fanatics e ora SNKRDUNK (D302). Il controllo del motore (R1/E2 in `add_cards`/`approva`) dura ormai ~2 ore con 1.400 carte: per questo raccolta, candidate e richieste sono state separate (15 novembre). Da valutare se si può accorciare.

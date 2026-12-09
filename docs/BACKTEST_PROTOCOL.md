@@ -1380,3 +1380,17 @@ Come il §77b, ma la parola "reverse" toglie la vendita solo dalle 49 carte base
 - **V3**: 1.530 vendite dell'archivio sulla carta sbagliata (1.127 inglesi, 403 giapponesi) su 105 carte.
 - Accesa (P12). Nota trovata accendendola: per le carte inglesi "reverse" e "no symbol" erano già fuori per tutte (lista `EXCLUDE`), e "no rarity" per le giapponesi (`JA_EXCLUDE`). Cambia davvero la Master Ball, che prima restava sulla carta base, e la V-b: Pokekyun Collection e Dark Rush entrano fra i set "solo 1st Edition" e i loro titoli con "1st Edition" tornano sulle carte. Quello che bloccava le varianti non era il titolo ma la mappa: da oggi il giro dei candidati passa le varianti della classifica a `scripts/tc_variants.py` (Reverse Foil, No Rarity, Master Ball, 1st Edition giapponesi), come le 1st Edition e Shadowless del D320.
 
+
+## §78 (registrato il 9 dicembre 2026, prima della misura). Tolleranza nei panieri degli indici (scheda 2026-12-segnalazioni-paniere)
+
+Gira con le altre prove sugli indici quando il perimetro è coperto al 100% (D340, D365); fino ad allora nessun conto.
+
+- **Campione**: paniere rifatto da zero a ogni ribilanciamento (METHOD §4b): le N voci più scambiate con almeno 6 vendite credibili in 13 settimane.
+- **Variante T**: a ogni ribilanciamento una voce già nel paniere resta se ha ancora almeno 6 vendite credibili e la sua posizione per vendite nel gruppo è ≤ ⌈1,5 × N⌉; i posti rimasti vanno, in ordine, alle voci più scambiate fuori dal paniere. Per le quote (SlabDex, Giappone) la regola vale dentro ogni quota. Il resto non cambia: pari peso, concatenamento, revisione ogni 13 settimane.
+- **Indici misurati**: sei ere, Giappone, SlabDex, indici per voto, indici per Pokémon, indici di set; tutta la serie ricostruita.
+- **Criteri** (tutti devono passare):
+  - T1, ricambio: la quota media di voci cambiate per ribilanciamento scende di almeno il 25% rispetto al campione, nella media degli indici d'era, Giappone e SlabDex;
+  - T2, fedeltà: per ognuno di questi indici, correlazione delle variazioni settimanali con il campione ≥ 0,95 e differenza assoluta del rendimento a 52 settimane ≤ 5 punti;
+  - T3, rappresentatività: a ogni ribilanciamento almeno l'80% delle voci del paniere T è fra le prime N del momento, in ogni indice d'era, Giappone e SlabDex;
+  - T4, margine: il margine a 1 mese (`margin4`) mediano non sale di più del 10%.
+- **Esito**: se tutto passa, T si adotta al primo giro (P12) e il giro successivo fa da verifica. Le soglie non si cambiano dopo aver visto i risultati.

@@ -16,6 +16,9 @@ __STYLE__
 .ct-art .alert-tri{position:absolute;z-index:2;top:8px;right:8px;margin:0;filter:drop-shadow(0 1px 0 var(--edge))}
 .alert-note{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 14px;border:2px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--coral) 14%,var(--paper))}
 .alert-note svg{flex:none;margin-top:2px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand,#2257FF);text-decoration:underline;cursor:pointer}
+.segdlg{border:3px solid var(--ink,#121214);border-radius:14px;box-shadow:6px 6px 0 var(--ink,#121214);padding:18px 20px;max-width:92vw}
+.segdlg::backdrop{background:rgba(18,18,20,.45)}
 </style>
 
 __SLABBY_SVG__
@@ -869,6 +872,40 @@ function goPick(el) {
   el.classList.add("go");
   setTimeout(() => { location.href = `/studio/carta#${encodeURIComponent(c.id)}/${gr}`; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1100);
 }
+/* D374 "Segnala un problema": a small dialog, POST /api/segnala. A report removes nothing from the values (P8). */
+let SEG_SALES = [];
+function segOpen(btn) {
+  const card = btn.dataset.card, grade = btn.dataset.grade, withSales = !!btn.dataset.sales;
+  const kinds = [["altra_carta", tx("Vendita di un'altra carta o di un altro voto", "Sale of another card or grade")], ["prezzo", tx("Prezzo strano", "Strange price")],
+                 ["immagine", tx("Immagine o nome sbagliato", "Wrong picture or name")], ["altro", tx("Altro", "Other")]];
+  const sales = SEG_SALES.map((x, i) => `<option value="${i}">${dateF(x.date)} · PSA ${x.grade} · ${usd(x.price)}</option>`).join("");
+  const d = document.createElement("dialog");
+  d.className = "segdlg";
+  d.innerHTML = `<form method="dialog" style="display:grid;gap:10px;min-width:min(420px,86vw)">
+    <h2 style="margin:0;font:400 26px var(--display)">${tx("Segnala un problema", "Report a problem")}</h2>
+    ${kinds.map(([k, l], i) => `<label style="display:flex;gap:8px;align-items:center"><input type="radio" name="kind" value="${k}" ${i === (withSales ? 0 : 1) ? "checked" : ""}> ${l}</label>`).join("")}
+    ${sales ? `<label>${tx("Quale vendita? (facoltativo)", "Which sale? (optional)")}<select name="sale" style="width:100%"><option value="">—</option>${sales}</select></label>` : ""}
+    <label>${tx("Due parole in più (facoltativo)", "A few more words (optional)")}<textarea name="text" maxlength="300" rows="3" style="width:100%"></textarea></label>
+    <p class="note seg-msg" style="margin:0"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button value="cancel" class="linkbtn" type="submit">${tx("Annulla", "Cancel")}</button><button value="send" class="btn" type="submit">${tx("Invia", "Send")}</button></div></form>`;
+  document.body.appendChild(d);
+  d.querySelector("form").addEventListener("submit", async e => {
+    if (e.submitter && e.submitter.value !== "send") return;
+    e.preventDefault();
+    const f = new FormData(e.target), si = f.get("sale"), x = si !== null && si !== "" ? SEG_SALES[+si] : null, msg = d.querySelector(".seg-msg");
+    const body = {card, grade: x ? x.grade : grade, kind: f.get("kind"), text: f.get("text") || "",
+                  sale: x ? [x.date, x.grade, x.price, x.venue || "", x.cert || ""].join("|") : null};
+    try {
+      const r = await fetch("/api/segnala", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
+      msg.textContent = r.ok ? tx("Grazie, la controlliamo.", "Thanks, we will check it.") : r.status === 429 ? tx("Troppe segnalazioni in poco tempo: riprova più tardi.", "Too many reports in a short time: try again later.") : tx("Non è partita: riprova tra poco.", "It did not go through: try again shortly.");
+      if (r.ok) { e.target.querySelectorAll("input,select,textarea,button[value=send]").forEach(el => el.disabled = true); setTimeout(() => { d.close(); d.remove(); }, 1800); }
+    } catch (err) { msg.textContent = tx("Non è partita: riprova tra poco.", "It did not go through: try again shortly."); }
+  });
+  d.addEventListener("close", () => d.remove());
+  d.showModal();
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".seg-open"); if (b) { e.preventDefault(); segOpen(b); } });
+
 function viewCard(id) {
   if (id.startsWith("ja:") && !cardById[id]) return viewJa(id);
   const c = cardById[id]; if (!c) return viewMarket();
@@ -906,6 +943,7 @@ function viewCard(id) {
         ${g.sales90 < 5 && g.last_sale ? `<p class="muted" style="font-weight:700">${tx(`Poco scambiata: ${g.sales90 ? `solo ${g.sales90} vendit${g.sales90 === 1 ? "a" : "e"}` : "nessuna vendita"} in PSA ${g.grade} negli ultimi 90 giorni. Il prezzo segue l'ultima vendita pagata, del ${dateF(g.last_sale)}.`, `Thinly traded: ${g.sales90 ? `only ${g.sales90} sale${g.sales90 === 1 ? "" : "s"}` : "no sales"} in PSA ${g.grade} in the last 90 days. The price follows the last paid sale, on ${dateF(g.last_sale)}.`)}</p>` : ""}
         ${g.alert ? `<p class="alert-note">${ALERT_SVG}<span><b>${tx(g.alert.state === "rientrata" ? "Corsa rientrata" : "Allerta prezzo", g.alert.state === "rientrata" ? "Run faded" : "Price alert")}.</b> ${esc(alertText(g)).replace(/^[^.]*\. /, "")} <a href="${listHref("allerta", tx("Sotto osservazione", "Under watch"))}">${tx("Tutte le carte sotto osservazione", "All cards under watch")}</a></span></p>` : ""}
         <div data-tour="fork">${fork(g)}</div>
+        <p style="margin:6px 0 0"><button class="linkbtn seg-open" data-card="${esc(c.id)}" data-grade="${g.grade}" type="button">${tx("Segnala un problema", "Report a problem")}</button></p>
         <p class="muted">${tx(`Lo Slabprice è il prezzo di una copia tipica in PSA ${g.grade} venduta oggi su eBay. Di solito 8 vendite su 10 finiscono tra ${usd(SR(g)[0])} e ${usd(SR(g)[1])}: è lo SlabRange.`, `The Slabprice is the price of a typical PSA ${g.grade} copy sold on eBay today. Usually 8 sales in 10 land between ${usd(SR(g)[0])} and ${usd(SR(g)[1])}: that is the SlabRange.`)}${g.tier ? ` <b>${esc(tierName(g))}</b>: ${esc(tierWhy(g))}.` : ""}</p>`}
         <div class="facts"><div class="fact"><span>${tx("90 giorni", "90 days")}</span>${noOwn(g) ? "<b>—</b>" : `<b class="${g.ch90 >= 0 ? "up" : "down"}">${pct(g.ch90)}</b>`}</div><div class="fact"><span>${tx("Vendite 90 gg", "Sales 90 d")}</span><b>${g.sales90}</b></div><div class="fact" title="${tx("Quante volte PSA ha dato questo voto. Una copia rimandata a PSA può essere contata più volte, soprattutto nel vintage: le copie vere sono di meno.", "How many times PSA gave this grade. A resubmitted copy can be counted more than once, especially in vintage: the real copies are fewer.")}"><span>${tx("POP PSA", "PSA POP")}</span><b>${g.pop == null ? tx("n/d", "n/a") : nf0.format(g.pop)}</b></div><div class="fact"><span>${g.pop == null ? tx("Vendite in tutto", "Sales overall") : `Market Cap PSA ${g.grade}`}</span><b>${g.pop == null ? g.sales_all : noOwn(g) ? "—" : usdK(g.value * g.pop)}</b></div></div>
       </div>
@@ -1008,7 +1046,8 @@ function cardMore(c, g) {
   const OUT = {ok: [tx("usata", "used"), "up"], low: [tx("poco credibile", "implausible"), "down"], x: [tx("scartata", "removed"), ""], new: [tx("nuova: entra nel valore domani", "new: counts in the value tomorrow"), "fresh"]};   /* D323 */
   const srow = s => `<div class="srow"><span>${dateF(s.date)}</span><span>PSA ${s.grade}</span><span class="num">${usd(s.price)}</span><span>${esc(s.venue ? (LANG === "en" ? VENUE_EN[s.venue] || s.venue : s.venue) : "eBay")}</span><span><b class="${OUT[s.out][1]}">${OUT[s.out][0]}</b>${s.why ? ` <small class="note">${esc(LANG === "en" ? REASON_EN[s.why] || s.why : s.why)}</small>` : ""}</span></div>`;
   const head = `<div class="srow shead"><span>${tx("Data", "Date")}</span><span>${tx("Voto", "Grade")}</span><span class="num">${tx("Prezzo", "Price")}</span><span>${tx("Dove", "Where")}</span><span>${tx("Esito", "Outcome")}</span></div>`;
-  const q7 = all.length ? `<div class="tile q"><div class="qhead"><span class="qn">?</span><h2>${tx("Le ultime vendite", "The latest sales")}</h2></div>
+  SEG_SALES = all.slice(0, 60);   /* D374: the sales a visitor can point at in a report */
+  const q7 = all.length ? `<div class="tile q"><div class="qhead"><span class="qn">?</span><h2>${tx("Le ultime vendite", "The latest sales")}</h2><button class="linkbtn seg-open" data-card="${esc(c.id)}" data-grade="${g.grade}" data-sales="1" type="button" style="margin-left:auto">${tx("Segnala un problema", "Report a problem")}</button></div>
     <div class="sgrid">${head}${all.slice(0, 12).map(srow).join("")}</div>
     ${all.length > 12 ? `<details style="margin-top:8px"><summary class="note" style="cursor:pointer">${tx(`Mostra tutte (${all.length})`, `Show all (${all.length})`)}</summary><div class="sgrid">${head}${all.slice(12, 200).map(srow).join("")}</div></details>` : ""}
     <p class="note">${tx("Usata = entra nel valore. Poco credibile = pesa poco perché il prezzo non torna. Scartata = tolta prima: doppioni, lotti, Best Offer senza prezzo, aste non pagate." + ((c.fresh || []).length ? " Nuova = raccolta dopo il calcolo di oggi: valore e SlabRange la contano dal prossimo aggiornamento." : ""), "Used = counts in the value. Implausible = weighs little because the price does not add up. Removed = taken out first: duplicates, lots, Best Offers without price, unpaid auctions." + ((c.fresh || []).length ? " New = collected after today's run: value and SlabRange count it from the next update." : ""))}</p></div>` : "";

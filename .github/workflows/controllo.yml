@@ -38,3 +38,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create --title "Controllo del sito: problemi del $(date -u +%F)" --body "$(printf 'Il controllo automatico ha trovato:\n\n```\n%s\n```\n\nRun: %s' "$(cat smoke.txt)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
+  segnalazioni:
+    # D374: visitors' reports from the requests KV to the review issue of the private repository, after every check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reports to the review
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ secrets.DATA_TOKEN }}
+        run: python scripts/segnalazioni.py
+
