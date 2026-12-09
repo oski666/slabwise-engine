@@ -28,7 +28,9 @@ FOREIGN_NAME = re.compile(r"\b(?:glurak|turtok|bisaflor|glumanda|schiggy|bisasam
 HOME = os.path.expanduser("~/.slabwise")
 API = "https://api.ebay.com"
 MARKETS = {"EBAY_US": "183454", "EBAY_IT": None, "EBAY_DE": None,     # category "CCG individual cards" is known on US only
-           "EBAY_ES": None}   # D113: Spain added; France, Netherlands and Austria tried: 24 listings in all, not worth the calls
+           "EBAY_ES": None,   # D113: Spain added; France, Netherlands and Austria tried: 24 listings in all, not worth the calls
+           "EBAY_GB": None, "EBAY_CA": None}   # D373 (Oscar, 9 Dec: "ogni paese in cui è disponibile"): the two largest
+                                               # markets left, within the 5,000 calls a day (about 4,400 with them)
 PAUSE_S = 0.3
 DETAIL_MAX = 100                                   # item pages read per run (5,000 eBay calls a day in all)
 SEARCH_MAX = 1000                                  # D300: searches per run (4 runs a day within the 5,000)
