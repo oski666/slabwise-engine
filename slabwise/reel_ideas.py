@@ -37,7 +37,7 @@ FORMATS = {
     "gem": ("Quanto è difficile fare 10", "curiosità", True),
     "hardest": ("Le più difficili da gradare", "classifica", True),
     "psa_share": ("PSA dà più 10 di prima?", "notizia", True),
-    "hidden_gem": ("Gemma nascosta", "curiosità", True),
+    "hidden_gem": ("Gemma", "curiosità", True),
     "supply": ("Più copie, che succede al prezzo?", "notizia", True),
     "concentration": ("Tre carte fanno il set", "curiosità", True),
     "news": ("La notizia della settimana", "notizia", False),
@@ -491,17 +491,17 @@ def hidden_gem_ideas(cards, held, rate):
         lab = NM(c)
         hooks = [f"{lab}: rara in PSA 10, ma costa meno di quanto dovrebbe.",
                  f"Solo {num(rp['pop10'])} PSA 10 di {lab}. Il prezzo? {eur(g['value'], rate)}.",
-                 f"Una gemma nascosta del {c['series']}: {lab}."]
+                 f"Una Gemma del {c['series']}: {lab}."]
         script = (f"{lab} ({S._set(c)}): {num(rp['pop10'])} copie in PSA 10, meno della carta tipica della sua era "
                   f"({num(rp['pop10_med'])}), eppure il suo PSA 10 vale {eur(g['value'], rate)}, circa la metà di quanto "
                   "direbbe la sua rarità.")
         close = "La conoscevi?"
-        scenes = [dict(t="statement", big="Gemma nascosta", small=f"{lab} · {S._set(c)}"),
+        scenes = [dict(t="statement", big="Gemma", small=f"{lab} · {S._set(c)}"),
                   dict(t="bars", title="Copie in PSA 10", items=[dict(label=lab, value=rp["pop10"], text=num(rp["pop10"])),
                                                                   dict(label="Carta tipica dell'era", value=rp["pop10_med"], text=num(rp["pop10_med"]))]),
                   dict(t="statement", big=eur(g["value"], rate), small="Slabprice PSA 10 di oggi"),
                   dict(t="question", text=close)]
-        out.append(_idea("hidden_gem", c["id"], dict(kind="carta", name=lab), f"Gemma nascosta: {lab}", hooks, scenes, [c["id"]],
+        out.append(_idea("hidden_gem", c["id"], dict(kind="carta", name=lab), f"Gemma: {lab}", hooks, scenes, [c["id"]],
                          [[c["id"], 10, eur(g["value"], rate)]], -math.log(rp["x"]) + 0.2 * math.log10(1 + g["sales90"]),
                          _card_tags(c) + ["gemma"], c.get("lang"), script, close))
     return out

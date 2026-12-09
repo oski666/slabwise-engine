@@ -72,7 +72,7 @@ let LANG = (() => { let s = null; try { s = localStorage.getItem("sw-lang"); } c
   return s === "it" || s === "en" ? s : /^it\b/i.test(navigator.language || "it") ? "it" : "en"; })();
 const tx = (it, en) => LANG === "it" ? it : en;
 const GLOSSARY = {
-  market: ["Mercato", "Market"], eras: ["Le ere", "Eras"], featured: ["In evidenza", "Featured"], catalog: ["Catalogo", "Catalogue"], gems: ["Gemme nascoste", "Hidden Gems"],
+  market: ["Mercato", "Market"], eras: ["Le ere", "Eras"], featured: ["In evidenza", "Featured"], catalog: ["Catalogo", "Catalogue"], gems: ["Gemme", "Hidden Gems"],
   japan: ["Giappone", "Japan"], china: ["Cina", "China"], week: ["Settimana", "This week"], deals: ["Occasioni", "Deals"], method: ["Metodo", "Method"],
   requests: ["Richieste", "Requests"], mine: ["Le mie carte", "My cards"], mine_short: ["Mie", "Mine"],
   card: ["carta gradata", "graded card"], cards: ["carte gradate", "graded cards"],
@@ -316,7 +316,7 @@ function slabbyFacts() {
   if (mv.length && mv[0][1].ch30 > 0.02) out.push(tx(`${mv[0][0].name} in PSA 10 è salita del ${pct(mv[0][1].ch30, false)} in 30 giorni: la più veloce del mese.`, `${mv[0][0].name} in PSA 10 is up ${pct(mv[0][1].ch30, false)} in 30 days: the fastest this month.`));
   if (mv.length && mv[mv.length - 1][1].ch30 < -0.02) { const [x, y] = mv[mv.length - 1]; out.push(tx(`${x.name} in PSA 10 ha perso il ${pct(Math.abs(y.ch30), false)} in 30 giorni. Occasione o trappola?`, `${x.name} in PSA 10 lost ${pct(Math.abs(y.ch30), false)} in 30 days. Bargain or trap?`)); }
   const gems = D.cards.filter(x => x.rarity_price && x.rarity_price.gem).length;
-  if (gems) out.push(tx(`Oggi abbiamo trovato ${gems} gemme nascoste: PSA 10 rari e meno cari della loro era. Le trovi in Gemme nascoste.`, `Today we found ${gems} hidden gems: PSA 10s that are rare and cheaper than their era. See Hidden Gems.`));
+  if (gems) out.push(tx(`Oggi abbiamo trovato ${gems} Gemme: PSA 10 rari e meno cari della loro era. Le trovi in Gemme.`, `Today we found ${gems} hidden gems: PSA 10s that are rare and cheaper than their era. See Hidden Gems.`));
   const n30 = D.cards.reduce((t, x) => t + x.grades.reduce((u, y) => u + (y.n30 || 0), 0), 0);
   if (n30) out.push(tx(`Negli ultimi 30 giorni abbiamo controllato ${nf0.format(n30)} vendite PSA, una per una.`, `In the last 30 days we checked ${nf0.format(n30)} PSA sales, one by one.`));
   out.push(tx("Lo SlabRange è dove finiscono 8 vendite su 10: se un annuncio sta sotto, guardalo bene.", "The SlabRange is where 8 sales in 10 land: if a listing sits below it, look closely."));
@@ -552,7 +552,7 @@ function collectionSection() {
     <div class="cgrid" data-tour="grid">${tiles(D.cards.filter(c => c.lang !== "ja" && c.lang !== "zh"))}</div></div>`;
   return sectionWrap("slab", "CARDS", inner, "jp", "一覧");
 }
-const KIND = {mover: ["In movimento", "On the move"], caught: ["Bufala o Colpo di fortuna?", "Scam or lucky strike?"], ladder: ["PSA 10 o 9?", "PSA 10 or 9?"], deal: ["Occasione", "Deal"], era: ["Era", "Era"]};
+const KIND = {mover: ["In movimento", "On the move"], caught: ["Colpaccio o Fattaccio?", "Scam or lucky strike?"], ladder: ["PSA 10 o 9?", "PSA 10 or 9?"], deal: ["Occasione", "Deal"], era: ["Era", "Era"]};
 function weekBand() {
   const st = D.pulse.stories || [];
   if (!st.length) return "";
@@ -629,7 +629,7 @@ function bindMore() {
 /* D186: the market cap on every tile, always in the same place */
 function capRow(c) {
   const v = capPSA(c);
-  return `<div class="ct-cap" title="${tx("Capitalizzazione PSA 7–10: valore di ogni voto × esemplari gradati PSA", "PSA 7–10 market cap: each grade's value × PSA graded copies")}"><span>${tx("Market cap", "Market cap")}</span><b class="num">${v > 0 ? usdK(v) : "—"}</b>${v > 0 ? "" : `<small>${tx("popolazione PSA non disponibile", "PSA population not available")}</small>`}</div>`;
+  return `<div class="ct-cap" title="${tx("Market Cap PSA 7–10: Slabprice di ogni voto × copie gradate PSA", "PSA 7–10 market cap: each grade's value × PSA graded copies")}"><span>${tx("Market Cap", "Market cap")}</span><b class="num">${v > 0 ? usdK(v) : "—"}</b>${v > 0 ? "" : `<small>${tx("popolazione PSA non disponibile", "PSA population not available")}</small>`}</div>`;
 }
 /* D181: every card sharing a set, a printed rarity or an illustrator, from the technical sheet */
 const LIST_KIND = {allerta: [tx("Allerta prezzo", "Price alert"), c => (c.grades || []).some(g => g.alert) ? tx("Sotto osservazione", "Under watch") : ""], set: [tx("Set", "Set"), c => c.set], rarita: [tx("Rarità", "Rarity"), c => c.rarity], artista: [tx("Illustratore", "Illustrator"), c => c.illustrator], pokemon: [tx("Pokémon", "Pokémon"), c => c.pokemon || ""]};
@@ -647,7 +647,7 @@ function alertText(g) {
 const alertBadge = (g, big) => g && g.alert ? `<span class="alert-tri${big ? " big" : ""}" role="img" tabindex="0" aria-label="${esc(alertText(g))}" title="${esc(alertText(g))}">${ALERT_SVG}</span>` : "";
 function sortChips() {
   return `<div class="chips" role="group" aria-label="${tx("Voto", "Grade")}">${[10, 9, 8, 7].map(g => `<button class="chip" data-g="${g}" aria-pressed="${g === S.g}">PSA ${g}</button>`).join("")}</div>
-      <div class="chips" role="group" aria-label="${tx("Ordina", "Sort")}">${[["cap", tx("Più preziose", "Most valuable")], ["mcap", tx("Capitalizzazione", "Market cap")], ["ch30", tx("In salita", "Rising")], ["sales", tx("Più vendute", "Most sold")], ["sure", tx("Più affidabili", "Most reliable")]].map(([k, l]) => `<button class="chip" data-sort="${k}" aria-pressed="${S.sort === k}">${l}</button>`).join("")}</div>`;
+      <div class="chips" role="group" aria-label="${tx("Ordina", "Sort")}">${[["cap", tx("Più preziose", "Most valuable")], ["mcap", tx("Market Cap", "Market cap")], ["ch30", tx("In salita", "Rising")], ["sales", tx("Più vendute", "Most sold")], ["sure", tx("Più affidabili", "Most reliable")]].map(([k, l]) => `<button class="chip" data-sort="${k}" aria-pressed="${S.sort === k}">${l}</button>`).join("")}</div>`;
 }
 function viewList(spec) {
   const i = spec.indexOf("-"), k = spec.slice(0, i), v = decodeURIComponent(spec.slice(i + 1)), kind = LIST_KIND[k];
@@ -658,7 +658,7 @@ function viewList(spec) {
   const sk = k === "set" && list[0] && setOf(list[0]), six = sk && (D.index_sets || {})[sk];
   return `<div class="wrap"><section class="sec" style="padding-top:36px">
     <div><span class="label">${kind[0]}</span><h2 style="font-size:clamp(26px,3.4vw,40px)">${esc(v)}</h2>
-      <p class="muted" style="max-width:62ch;margin-top:8px">${plural(list.length, tx("carta nel catalogo", "card in the catalogue"), tx("carte nel catalogo", "cards in the catalogue"))}${cap > 0 ? " · " + tx("capitalizzazione PSA 7–10", "PSA 7–10 market cap") + " " + usdK(cap) : ""}${six ? ` · <a href="#indice-${encodeURIComponent("set:" + sk)}">${tx("indice del set", "set index")}</a>` : ""}</p></div>
+      <p class="muted" style="max-width:62ch;margin-top:8px">${plural(list.length, tx("carta nel catalogo", "card in the catalogue"), tx("carte nel catalogo", "cards in the catalogue"))}${cap > 0 ? " · " + tx("Market Cap PSA 7–10", "PSA 7–10 market cap") + " " + usdK(cap) : ""}${six ? ` · <a href="#indice-${encodeURIComponent("set:" + sk)}">${tx("indice del set", "set index")}</a>` : ""}</p></div>
     <div class="filters" style="margin-top:18px">${sortChips()}</div>
     <div class="cgrid" style="margin-top:18px">${tiles(list)}</div></section></div>`;
 }
@@ -687,15 +687,15 @@ function viewGems() {
   const list = D.cards.filter(c => c.rarity_price && c.rarity_price.gem).sort((a, b) => a.rarity_price.x - b.rarity_price.x);
   const rf = D.rarity_fit || {};
   return `<div class="wrap"><section class="sec" style="padding-top:36px">
-    <div><span class="label">${tx("Definizione", "Definition")}</span><h2 style="font-size:clamp(26px,3.4vw,40px)">${tx("Gemme nascoste", "Hidden Gems")}</h2>
-      <p style="max-width:66ch;margin-top:10px;font:600 19px var(--display)">${tx("Una carta è una Gemma nascosta quando il suo PSA 10 è raro per la sua era e costa meno della metà di quanto costano, di solito, le carte della stessa era con altrettante copie in PSA 10.", "A card is a Hidden Gem when its PSA 10 is rare for its era and costs less than half of what cards of the same era with as many PSA 10 copies usually cost.")}</p>
+    <div><span class="label">${tx("Definizione", "Definition")}</span><h2 style="font-size:clamp(26px,3.4vw,40px)">${tx("Gemme", "Hidden Gems")}</h2>
+      <p style="max-width:66ch;margin-top:10px;font:600 19px var(--display)">${tx("Una carta è una Gemma quando il suo PSA 10 è raro per la sua era e costa meno della metà di quanto costano, di solito, le carte della stessa era con altrettante copie in PSA 10.", "A card is a Hidden Gem when its PSA 10 is rare for its era and costs less than half of what cards of the same era with as many PSA 10 copies usually cost.")}</p>
       <ul class="muted" style="max-width:66ch;margin-top:10px;padding-left:20px;line-height:1.6">
         <li>${tx("<b>Rara per la sua era</b>: non più copie in PSA 10 della carta a metà classifica tra quelle della stessa era e lingua nel nostro catalogo.", "<b>Rare for its era</b>: no more PSA 10 copies than the middle card among those of the same era and language in our catalogue.")}</li>
         <li>${tx("<b>Sottovalutata</b>: in genere più copie in PSA 10 vuol dire prezzo più basso. Misuriamo quanto costa ogni carta rispetto a questa tendenza, dentro la sua era; una gemma sta sotto la metà.", "<b>Undervalued</b>: more PSA 10 copies usually means a lower price. We measure how much each card costs against that trend, within its era; a gem sits below half.")}</li>
         <li>${tx("<b>Prezzo affidabile</b>: almeno 3 vendite in PSA 10 negli ultimi 3 mesi, stima non in revisione.", "<b>Reliable price</b>: at least 3 PSA 10 sales in the last 3 months, estimate not in review.")}</li>
       </ul>
       <p class="note" style="max-width:66ch;margin-top:8px">${tx(`Non è un consiglio d'acquisto: una carta può costare poco perché il personaggio piace meno, non solo perché il mercato non se n'è accorto. Solo popolazioni PSA. Oggi ${rf.n ? `${nf0.format(rf.n)} carte confrontate` : "nessun confronto"}.`, `Not buying advice: a card can be cheap because the character is less loved, not only because the market has not noticed. PSA populations only. Today ${rf.n ? `${nf0.format(rf.n)} cards compared` : "no comparison"}.`)}</p></div>
-    <p class="muted" style="margin-top:18px">${list.length ? plural(list.length, tx("gemma nascosta oggi", "hidden gem today"), tx("gemme nascoste oggi", "hidden gems today")) : tx("Oggi nessuna carta passa tutti e tre i controlli.", "Today no card passes all three checks.")}</p>
+    <p class="muted" style="margin-top:18px">${list.length ? plural(list.length, tx("Gemma oggi", "hidden gem today"), tx("Gemme oggi", "hidden gems today")) : tx("Oggi nessuna carta passa tutti e tre i controlli.", "Today no card passes all three checks.")}</p>
     <div class="cgrid" style="margin-top:12px">${tiles(list)}</div></section></div>`;
 }
 /* D152: the English card is shown as "the same card" only when the illustration and the Pokémon match (en_same) */
@@ -913,7 +913,7 @@ function viewCard(id) {
         <div class="legend"><span><i style="background:var(--brand)"></i>${tx("Slabprice e quanto ne siamo sicuri (80%)", "Slabprice and how sure we are (80%)")}</span><span><i style="background:var(--ink)"></i>${tx("Vendita attendibile", "Reliable sale")}</span><span><i style="background:var(--coral)"></i>${tx("Vendita poco credibile", "Implausible sale")}</span><span>${tx("Passa sopra un punto", "Hover a point")}</span></div>
         <div class="why">
           <div class="tile"><b class="num" data-count="${c.sales.length - low.length}">${c.sales.length - low.length}</b><span class="muted" style="font-size:15px">${tx("vendite misurate", "sales measured")}</span></div>
-          <div class="tile"><b class="num" data-count="${low.length}">${low.length}</b><span class="muted" style="font-size:15px">${tx("bufala o fortuna?", "hoax or luck?")}</span></div>
+          <div class="tile"><b class="num" data-count="${low.length}">${low.length}</b><span class="muted" style="font-size:15px">${tx("colpaccio o fattaccio?", "hoax or luck?")}</span></div>
           <div class="tile"><b class="num" data-count="${c.excluded.length}">${c.excluded.length}</b><span class="muted" style="font-size:15px">${tx("vendite scartate (doppioni, lotti, Best Offer, aste non pagate)", "sales removed (duplicates, lots, Best Offers, unpaid auctions)")}</span></div>
         </div>
         <h3 style="font-size:20px">${tx("La scala dei voti", "The grade ladder")}</h3>
@@ -989,7 +989,7 @@ function cardMore(c, g) {
     <div class="vs">${bar(`${esc(c.name)} PSA ${g.grade}`, ch13)}${gx ? bar(esc(gName), gW, "#indici-voto") : ""}${eraIx ? bar(tx("Indice ", "Index ") + esc(ser(c.series)), eW, `#indice-${encodeURIComponent(c.series)}`) : ""}${D.index_all ? bar(tx("SlabDex", "SlabDex"), aW, "#indice-tutto") : ""}</div>
     ${gxTable}
     <p class="note">${tx("Variazione in 13 settimane.", "Change over 13 weeks.")}${D.index_source ? tx(" Gli indici usano anche le vendite più vecchie, il prezzo della carta solo quelle recenti.", " Indices also use older sales, the card price only recent ones.") : ""}</p>
-    ${myCap > 0 ? `<div class="facts" style="margin-top:10px"><div class="fact"><span>"Market Cap PSA 7–10"</span><b>${usd(Math.round(myCap))}</b></div><div class="fact"><span>${tx("Posizione nel catalogo", "Rank in the catalogue")}</span><b>${rank}ª ${tx("su", "of")} ${caps.length}</b></div></div>
+    ${myCap > 0 ? `<div class="facts" style="margin-top:10px"><div class="fact"><span>Market Cap PSA 7–10</span><b>${usd(Math.round(myCap))}</b></div><div class="fact"><span>${tx("Posizione nel catalogo", "Rank in the catalogue")}</span><b>${rank}ª ${tx("su", "of")} ${caps.length}</b></div></div>
       <p class="note">${tx("Slabprice di oggi × copie gradate PSA, voti dal 7 al 10. Una fotografia di oggi: non dice quanto è cresciuta per i prezzi e quanto per i nuovi slab.", "Today's value × PSA graded copies, grades 7 to 10. A snapshot: it does not split growth from prices and from new slabs.")}</p>` : ""}</div>`;
   /* 7: the last sales */
   const all = [...(c.fresh || []).map(s => ({...s, out: "new"})), ...(c.sales || []).map(s => ({...s, out: s.pgen >= 0.5 ? "ok" : "low"})), ...(c.excluded || []).map(s => ({...s, out: "x"}))].sort((a, b) => b.date.localeCompare(a.date));
@@ -1007,7 +1007,7 @@ function cardMore(c, g) {
   const fact = (l, v) => v ? `<div class="fact"><span>${l}</span><b>${v}</b></div>` : "";
   const sheet = `<div class="tile" style="padding:18px 20px"><span class="label">${tx("Scheda tecnica", "Technical sheet")}</span>
     <div class="facts" style="margin-top:8px">${fact(tx("Set", "Set"), `<a href="${listHref("set", c.set)}">${esc(c.set)}</a>`)}${fact(tx("Numero", "Number"), esc(c.no) + (c.tot ? "/" + c.tot : ""))}${fact(tx("Rarità", "Rarity"), c.rarity ? `<a href="${listHref("rarita", c.rarity)}">${esc(c.rarity)}</a>` : "")}${fact(tx("Illustratore", "Illustrator"), c.illustrator ? `<a href="${listHref("artista", c.illustrator)}">${esc(c.illustrator)}</a>` : "")}${fact(tx("Lingua", "Language"), c.lang === "ja" ? tx("Giapponese", "Japanese") : tx("Inglese", "English"))}${fact(tx("Era", "Era"), `<a href="#indice-${encodeURIComponent(c.series)}">${esc(ser(c.series))}</a>`)}</div>
-    ${c.rarity_price ? `<p class="muted" style="margin-top:10px">${(() => { const r = c.rarity_price, x = r.x, f = nf1.format(x >= 1 ? x : 1 / x), G = `<a href="#gemme"><b>${tx("Gemma nascosta", "Hidden Gem")}</b></a>`;
+    ${c.rarity_price ? `<p class="muted" style="margin-top:10px">${(() => { const r = c.rarity_price, x = r.x, f = nf1.format(x >= 1 ? x : 1 / x), G = `<a href="#gemme"><b>${tx("Gemma", "Hidden Gem")}</b></a>`;
       const cmp = x >= 1 ? tx(`costa ${f} volte quanto costano`, `costs ${f} times what`) : tx(`costa ${f} volte meno di quanto costano`, `costs ${f} times less than what`);
       return r.gem ? tx(`${G}: ${nf(r.pop10)} copie in PSA 10 (nella sua era di solito ${nf(r.pop10_med)}), e ${cmp} le carte della sua era con altrettante copie.`, `${G}: ${nf(r.pop10)} PSA 10 copies (usually ${nf(r.pop10_med)} in its era), and it ${cmp} cards of its era with as many copies cost.`)
         : tx(`${G}? No: ${nf(r.pop10)} copie in PSA 10 (nella sua era di solito ${nf(r.pop10_med)}); ${cmp} le carte della sua era con altrettante copie.`, `${G}? No: ${nf(r.pop10)} PSA 10 copies (usually ${nf(r.pop10_med)} in its era); it ${cmp} cards of its era with as many copies cost.`); })()}
@@ -1050,7 +1050,7 @@ function verdictBox(c, g, sg) {
   if (vv) out.push(["flat", vv.chip]);
   else if (sg.lg) out.push(["flat", sg.lg.days ? tx(`<b>${sg.lg.days <= 7 ? "Si vende spesso" : "Si vende di rado"}</b>: sul mercato una copia in PSA ${g.grade} ${sg.lg.days <= 1.5 ? "quasi ogni giorno" : `ogni ${nf0.format(Math.round(sg.lg.days))} giorni in media`}.`, `<b>${sg.lg.days <= 7 ? "Sells often" : "Sells rarely"}</b>: on the market a PSA ${g.grade} copy ${sg.lg.days <= 1.5 ? "almost every day" : `every ${nf0.format(Math.round(sg.lg.days))} days on average`}.`)
     : tx(`<b>Nessuna vendita</b> in PSA ${g.grade} negli ultimi 90 giorni.`, `<b>No sale</b> of PSA ${g.grade} in the last 90 days.`)]);
-  if (c.rarity_price && c.rarity_price.gem) out.push(["up", tx(`<a href="#gemme"><b>Gemma nascosta</b></a>: PSA 10 raro per la sua era e costa ${nf1.format(1 / c.rarity_price.x)} volte meno delle carte della sua era con altrettanti PSA 10.`, `<a href="#gemme"><b>Hidden Gem</b></a>: PSA 10 rare for its era and it costs ${nf1.format(1 / c.rarity_price.x)} times less than cards of its era with as many PSA 10s.`)]);
+  if (c.rarity_price && c.rarity_price.gem) out.push(["up", tx(`<a href="#gemme"><b>Gemma</b></a>: PSA 10 raro per la sua era e costa ${nf1.format(1 / c.rarity_price.x)} volte meno delle carte della sua era con altrettanti PSA 10.`, `<a href="#gemme"><b>Hidden Gem</b></a>: PSA 10 rare for its era and it costs ${nf1.format(1 / c.rarity_price.x)} times less than cards of its era with as many PSA 10s.`)]);
   else if (sg.sh != null && sg.mEra != null && sg.sh < sg.mEra * 0.7) out.push(["flat", tx(`<b>Gem Rate basso</b>: solo il ${nf1.format(sg.sh * 100)}% delle copie gradate ha preso 10.`, `<b>Low Gem Rate</b>: only ${nf1.format(sg.sh * 100)}% of graded copies got a 10.`)]);
   if (!out.length) return "";
   return `<div class="tile verdict"><span class="label">${tx("In due parole", "In a nutshell")}</span><ul>${out.map(([k, t_]) => `<li class="sig-${k}">${t_}</li>`).join("")}</ul></div>`;
@@ -1323,7 +1323,7 @@ function storyCard(s, i) {
   let visual = "";
   if (c) visual = `<a href="#c-${c.id}" style="text-decoration:none">${slab(c, s.grade || 10, 150)}</a>`;
   else visual = `<div style="width:140px">${DOODLE[s.series] || ""}</div>`;
-  const tag = {mover: ["sky", tx("Movimento", "Move")], deal: ["mint", t("deals")], caught: ["coral", tx("Bufala o Colpo di fortuna?", "Scam or lucky strike?")], ladder: ["", tx("Voti", "Grades")], era: ["sky", "Era"]}[s.kind];
+  const tag = {mover: ["sky", tx("Movimento", "Move")], deal: ["mint", t("deals")], caught: ["coral", tx("Colpaccio o Fattaccio?", "Scam or lucky strike?")], ladder: ["", tx("Voti", "Grades")], era: ["sky", "Era"]}[s.kind];
   return `<article class="tile story"${i === 0 ? ' data-tour="story"' : ""}><span class="n">${i + 1}</span>
     <div class="visual">${visual}</div>
     <div style="display:grid;gap:10px;min-width:0"><span class="sticker ${tag[0]}" style="justify-self:start">${tag[1]}</span><p class="hook">${markHook(x.hook)}</p><p class="muted">${esc(x.body)}</p></div>
