@@ -1105,7 +1105,7 @@ function valveOf(c, g) {
   const al = c.on_sale_capped ? tx("almeno ", "at least ") : "";
   const word = {chiusa: tx("Slabvalve chiusa", "Slabvalve closed"), aperta: tx("Slabvalve aperta", "Slabvalve open"), equilibrio: tx("Slabvalve in equilibrio", "Slabvalve balanced")}[st];
   const parts = [];
-  if (hasL) parts.push(tx(`${al}${nf0.format(os)} ${os === 1 ? "copia" : "copie"} in vendita adesso in PSA ${g.grade}, ${nf0.format(n)} ${n === 1 ? "venduta" : "vendute"} negli ultimi 30 giorni`, `${al}${nf0.format(os)} PSA ${g.grade} ${os === 1 ? "copy" : "copies"} on sale now, ${nf0.format(n)} sold in the last 30 days`));
+  if (hasL) parts.push(tx(`${al}${nf0.format(os)} ${os === 1 ? "copia" : "copie"} in vendita adesso su eBay in PSA ${g.grade}, ${nf0.format(n)} ${n === 1 ? "venduta" : "vendute"} negli ultimi 30 giorni`, `${al}${nf0.format(os)} PSA ${g.grade} ${os === 1 ? "copy" : "copies"} on sale now, ${nf0.format(n)} sold in the last 30 days`));
   if (r != null) parts.push(tx(`${nf0.format(tp.new10 || 0)} nuovi PSA 10 gradati in 30 giorni, ${nf0.format(Math.round(tp.sold10 || 0))} venduti`, `${nf0.format(tp.new10 || 0)} new PSA 10 graded in 30 days, ${nf0.format(Math.round(tp.sold10 || 0))} sold`));
   const line = parts.join("; ");
   return {st, os, n, m, r, hasL, word, line, chip: `<b>${word}</b>: ${line}.`};
