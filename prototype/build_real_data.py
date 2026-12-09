@@ -1197,6 +1197,10 @@ try:
     from slabwise.stories import doubtful as _doubt
     res["rwnd"] = _rw.compute(res, path, held={c["id"] for c in out_cards if _doubt(c)})
     print("RWND:", ", ".join(k for k in res["rwnd"] if k not in ("year", "asof", "eur")), flush=True)
+    _ri_rw = _rw.idea(res["rwnd"])                 # RWND also as the first idea of the studio's list
+    if _ri_rw and res.get("reel_ideas"):
+        res["reel_ideas"]["ideas"].insert(0, _ri_rw)
+        res["reel_ideas"]["n"] = len(res["reel_ideas"]["ideas"])
 except Exception as e:
     print("RWND non calcolato:", e, flush=True)
 # SLABWISE_OUT: another output file, for test runs (protocol §27) that must not replace the site's data

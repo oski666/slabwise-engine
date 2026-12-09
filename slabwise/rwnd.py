@@ -176,3 +176,59 @@ if __name__ == "__main__":
     res = compute(real, sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != "-" else None, held=held)
     json.dump(res, open(sys.argv[3], "w") if len(sys.argv) > 3 else sys.stdout, ensure_ascii=False, indent=1)
     print(file=sys.stderr)
+
+
+def idea(rw):
+    """RWND as a reel of the studio (D356, spec 2026-12-rwnd.md): the same numbers as /studio/rwnd, in the studio's own
+    scenes, so it plays in the five styles and downloads as a video like every idea. Italian, euros at the build's rate.
+    None when the year has too few numbers."""
+    from slabwise.stories import eur, num
+    rate, y = rw.get("eur") or 1, rw.get("year")
+    pct = lambda x: ("+" if x >= 0 else "−") + f"{abs(x) * 100:,.0f}".replace(",", ".") + "%"   # noqa: E731
+    mon = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
+           "novembre", "dicembre"]
+    sc, cards, said = [dict(t="statement", big=f"RWND {y}", small="Il mercato PSA dell'anno, in 30 secondi")], [], []
+    m = rw.get("market")
+    if m:
+        v = m["usd"] * rate
+        big = (f"{v / 1e6:,.1f}".replace(",", "§").replace(".", ",").replace("§", ".") + " mln €") if v >= 1e6 else eur(m["usd"], rate)
+        sc.append(dict(t="statement", big=big, small=f"in {num(m['sales'])} vendite PSA seguite nel {y}"))
+        said.append(f"Nel {y} abbiamo seguito {num(m['sales'])} vendite PSA, per {big}.")
+    sd = rw.get("slabdex")
+    if sd and sd.get("ch") is not None:
+        small = "lo SlabDex da gennaio" + (f" · mese migliore {mon[int(sd['best']['month'][5:7]) - 1]}" if sd.get("best") else "")
+        sc.append(dict(t="statement", big=pct(sd["ch"]), small=small))
+        said.append(f"Lo SlabDex, il mercato delle carte gradate, ha fatto {pct(sd['ch'])}.")
+    for key, label in (("card_of_year", "La carta dell'anno"), ("fall_of_year", "Il crollo dell'anno")):
+        c = rw.get(key)
+        if c and c.get("img"):
+            sc.append(dict(t="beforeafter", items=[dict(card=c["id"], label=f"{c['name']} · PSA {c['grade']}",
+                                                         a=dict(label="A gennaio", val=eur(c["start"], rate)),
+                                                         b=dict(label="Oggi", val=eur(c["end"], rate)))]))
+            sc.append(dict(t="statement", big=pct(c["ch"]), small=f"{label}: {c['name']} ({c['set']})"))
+            cards.append(c["id"])
+            said.append(f"{label}: {c['name']} di {c['set']} in PSA {c['grade']}, {pct(c['ch'])}.")
+    t = rw.get("top_sale")
+    if t and t.get("img"):
+        sc.append(dict(t="statement", card=t["id"], big=eur(t["price"], rate), small=f"la vendita più cara: {t['name']} PSA {t['grade']}"))
+        cards.append(t["id"])
+        said.append(f"La vendita più cara: {t['name']} di {t['set']} in PSA {t['grade']}, {eur(t['price'], rate)}.")
+    p = rw.get("pokemon_top")
+    if p:
+        sc.append(dict(t="statement", big=p["name"], small="il Pokémon che vale di più in PSA"))
+    e = rw.get("era_of_year")
+    if e:
+        sc.append(dict(t="statement", big=e["era"], small=f"l'era dell'anno, {pct(e['ch'])}"))
+    if len(sc) < 4:
+        return None
+    sc.append(dict(t="question", text=f"E la tua carta del {y} qual è?"))
+    hooks = [f"Il {y} del mercato Pokémon PSA in 30 secondi.", f"RWND {y}: com'è andato l'anno delle carte gradate.",
+             f"Riavvolgiamo il {y}: i numeri delle carte PSA."]
+    script = " ".join(said)
+    close = f"E la tua carta del {y} qual è? Scrivilo nei commenti."
+    return dict(id=f"rwnd:{y}", format="rwnd", format_name=f"RWND {y}", tone="notizia", analysis=True,
+                subject=dict(kind="anno", name=f"RWND {y}"), title=f"RWND {y}", hooks=hooks, scenes=sc,
+                cards=list(dict.fromkeys(cards)), prices=[], raw=1e9, tags=["rwnd", str(y), "anno", "recap"], lang="it",
+                dur=30 if len(sc) <= 8 else 45, caption=f"{hooks[0]}\n\n{script}\n\n{close}\nNumeri di Slabwise, non è un consiglio "
+                f"d'acquisto.\n#pokemon #pokemoncards #psa #slabwise #rwnd{y}", voice=" ".join((hooks[0], script, close)),
+                close=close, check=False)
