@@ -1,14 +1,14 @@
 {
- "asof": "2026-12-08",
- "cards": 3826,
+ "asof": "2026-12-09",
+ "cards": 3828,
  "checks": {
   "C7": {
-   "n": 48,
+   "n": 47,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 183 < PSA 8 198"
+     "PSA 9 183 < PSA 8 197"
     ],
     [
      "sv03.5-198",
@@ -18,7 +18,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 135 < PSA 7 166"
+     "PSA 8 134 < PSA 7 167"
     ],
     [
      "sv03.5-202",
@@ -68,10 +68,16 @@
    ]
   },
   "C9": {
-   "n": 1,
+   "n": 3,
    "examples": [
     [
+     "ja:vending-machine-series-1-blue-16"
+    ],
+    [
      "ja:intro-pack-squirtle-40"
+    ],
+    [
+     "ja:single-strike-master-80"
     ]
    ]
   }
