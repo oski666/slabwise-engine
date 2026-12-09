@@ -55130,5 +55130,41 @@
   "requests": 0,
   "source": "catalogo (D111)",
   "added": "2026-12-08"
+ },
+ "en:neo4-48": {
+  "n": 26,
+  "recognised": 24,
+  "share": 0.923,
+  "contradicting": 0.0,
+  "tc_id": 18412,
+  "tc_set": "Neo Destiny",
+  "tc_url": "/pokemon/neo-destiny/light-jolteon-48",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "48",
+  "tc_img": null,
+  "checked": "2026-12-09",
+  "requests": 0,
+  "source": "catalogo (D111)",
+  "added": "2026-12-09"
+ },
+ "en:me02-013": {
+  "n": 626,
+  "recognised": 610,
+  "share": 0.974,
+  "contradicting": 0.008,
+  "tc_id": 19509,
+  "tc_set": "Phantasmal Flames",
+  "tc_url": "/pokemon/phantasmal-flames/mega-charizard-x-ex-13",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "013",
+  "tc_img": "https://images.tcgcharts.com/pokemon/phantasmal-flames/13-small.webp",
+  "checked": "2026-12-09",
+  "requests": 0,
+  "source": "catalogo (D111)",
+  "added": "2026-12-09"
  }
 }
