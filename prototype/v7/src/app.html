@@ -587,8 +587,20 @@ function chinaSection7() {
     <div class="cgrid">${tiles(priced)}</div></div>`;
   return sectionWrap("cn", "CHINA", inner, null, "中国");
 }
+// piano Wizard F (before the beta): when the numbers were updated and how many sales count, at the top of the home.
+// No source names (D108); each number shows only when it exists; the listings part only while they are fresh.
+function freshLine() {
+  if (!D.real || !D.asof) return "";
+  const t = D.tally || {}, parts = [];
+  if (t.counted || D.n_sales) parts.push(tx(`${nf0.format(t.counted || D.n_sales)} vendite vere nei valori`, `${nf0.format(t.counted || D.n_sales)} real sales in the values`));
+  if (t.excluded) parts.push(tx(`${nf0.format(t.excluded)} escluse perché non credibili`, `${nf0.format(t.excluded)} left out as not credible`));
+  if (t.fresh) parts.push(tx(`${nf0.format(t.fresh)} nuove, entrano nel valore domani`, `${nf0.format(t.fresh)} new, in the value tomorrow`));
+  return `<div class="freshline" style="max-width:1180px;margin:10px auto 0;padding:0 20px;font:600 14px/1.5 var(--body,inherit);color:var(--muted,#55556a)">
+    <div>${tx(`Vendite aggiornate al ${dateF(D.asof)}`, `Sales updated on ${dateF(D.asof)}`)}${dealsLive() && D.deals_asof ? tx(` · annunci controllati alle ${dealTime()}`, ` · listings checked at ${dealTime()}`) : ""}</div>
+    ${parts.length ? `<div>${parts.join(" · ")} · <a href="#metodo">${tx("come scegliamo", "how we choose")}</a></div>` : ""}</div>`;
+}
 function viewMarket() {
-  return comicHero() + tickers() + erasSection() + starSection() + meterSection() + collectionSection() + japanSection7() + chinaSection7();   // D185: the week is in the studio; D194: the Slab-Meter before the catalogue
+  return comicHero() + freshLine() + tickers() + erasSection() + starSection() + meterSection() + collectionSection() + japanSection7() + chinaSection7();   // D185: the week is in the studio; D194: the Slab-Meter before the catalogue
 }
 /* 23 Nov 2026: the market page drew all ~3,000 tiles at once (82,000 elements, 3,100 images): every animation and
    every scroll stuttered. A grid now draws the first TILE_PAGE cards and adds the next ones when you get near its end. */

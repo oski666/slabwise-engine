@@ -84,6 +84,10 @@ if split and which == "real":                                # D104: the page ke
         for f_ in os.listdir(seals_dir):
             shutil.copy(os.path.join(seals_dir, f_), os.path.join(split, "sigilli", f_))
     data["certs_meta"] = {"names": certs_all.get("names", {}), "asof": certs_all.get("asof"), "count": len(certs_all.get("certs") or {})}
+    # piano Wizard F: what the home's transparency line counts. "counted" is the engine's own number (D.n_sales, the same as
+    # the footer), never a third count; excluded and fresh are summed from the cards before they move to x/cards/
+    data["tally"] = dict(counted=data.get("n_sales"), excluded=sum(len(c.get("excluded") or []) for c in data["cards"]),
+                         fresh=sum(len(c.get("fresh") or []) for c in data["cards"]))
     for c in data["cards"]:
         fid = c["id"].replace(":", "_").replace("/", "_")
         full = {"grades": {str(g["grade"]): g.pop("history", []) for g in c["grades"]}, "sales": c.pop("sales", []),
