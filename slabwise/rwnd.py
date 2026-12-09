@@ -96,7 +96,7 @@ def compute(real, sales_csv=None, year=None, held=frozenset()):
     # 4 and 6. the card of the year and the fall of the year
     moves = []
     for c in cards:
-        if c["id"] in held:
+        if c["id"] in held or not _img(c):     # a screen with a card shows its picture (9 Dec: a Lugia just added had none)
             continue
         for g in c.get("grades") or []:
             h = [r for r in (g.get("history") or []) if r[1]]
