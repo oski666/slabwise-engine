@@ -1,5 +1,5 @@
 # Il reel di una carta qualsiasi
-Stato: approvata (30 novembre 2026)
+Stato: approvata (30 novembre 2026), fatta il 9/12 in prima versione: pulsante nel pacchetto, reel in euro con 6 scene al massimo (valore, SlabRange, 3 mesi, quota di PSA 10, valore del Pokémon, Slabvalve) e domanda finale; allerta accesa → avviso «Da controllare a mano». Manca la gemella giapponese (il pacchetto non la porta ancora); verifica a 10 carte da fare con Oscar
 
 ## Perché
 Oscar: il creator «deve poter avere accesso a tutte le carte e… una master ball su cui cliccare quando apre la carta di un pokemon e avere tutti i contenuti da poter postare in formato reel per quella carta». Oggi dalla Master Ball esce il pacchetto della carta (scheda verticale, grafico, copione, didascalia), ma il reel animato si fa solo con le 6 storie della settimana (D347).

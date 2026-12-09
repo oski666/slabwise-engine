@@ -773,7 +773,11 @@ function iList(){if(!IDEAS)return;
 fetch("/studio-img/ideas.json").then(r=>r.ok?r.json():null).then(d=>{IDEAS=d;
  if(!d){$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`;return}
  for(const[k,v]of Object.entries(d.pics||{}))if(v.img&&!REELIMG[k])REELIMG[k]=v.img;
- REELS.asof=REELS.asof||d.asof;REELS.eur_date=REELS.eur_date||d.eur_date;iList();}).catch(()=>{$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`});
+ REELS.asof=REELS.asof||d.asof;REELS.eur_date=REELS.eur_date||d.eur_date;
+ /* spec 2026-12-reel-carta: "Fai il reel di questa carta" from the card's pack opens its reel as the first idea */
+ if(location.hash==="#carta"){try{const x=JSON.parse(localStorage.getItem("sw-card-idea")||"null");
+  if(x&&x.id){if(x.img)REELIMG[x.cards[0]]=x.img;d.ideas=d.ideas.filter(i=>i.id!==x.id);d.ideas.unshift(x);iList();iOpen(x.id);return}}catch(e){}}
+ iList();}).catch(()=>{$("#ilist").innerHTML=`<span class="note">Le idee di oggi non sono ancora pronte.</span>`});
 $("#iq").addEventListener("input",iList);
 [["#itone","tone"],["#idur","dur"],["#ilang","lang"]].forEach(([sel,k])=>$(sel).onclick=e=>{const b=e.target.closest("button");if(!b)return;IF[k]=b.dataset.v;
  $(sel).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));iList()});

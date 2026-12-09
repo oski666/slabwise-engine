@@ -97,6 +97,43 @@ function grading(p) {
   return {shares, covered, ev: shares.reduce((a, r) => a + r.p * r.g.value, 0)};
 }
 
+// spec 2026-12-reel-carta (approved 30 Nov): the reel of this card, with the Reel Studio's own scenes and the same numbers
+// as this page, in euros at the site's rate. The studio opens it from localStorage ("sw-card-idea"), like a daily idea.
+function cardIdea(p) {
+  const g = G(p, p.grade), r = p.eur || 0.92, gr = gemRate(p);
+  const eu = v => v == null ? "—" : nf.format(Math.round(v * r)) + "\u00a0€";
+  const nm = p.name + (p.lang === "ja" ? " (JP)" : "");
+  const sc = [{t: "statement", big: eu(g.value), small: `${nm} · ${p.set} · PSA ${g.grade}`},
+              {t: "statement", big: `${eu(g.slo)} – ${eu(g.shi)}`, small: "8 vendite su 10 finiscono qui (SlabRange)"}];
+  const said = [`Oggi ${nm} di ${p.set} in PSA ${g.grade} vale circa ${eu(g.value)}: 8 vendite su 10 tra ${eu(g.slo)} e ${eu(g.shi)}.`];
+  if (g.ch90 != null && Math.abs(g.ch90) >= 0.03 && g.ch90 > -0.99) {
+    sc.push({t: "beforeafter", items: [{card: p.id, label: `${nm} · PSA ${g.grade}`, a: {label: "3 mesi fa", val: eu(g.value / (1 + g.ch90))}, b: {label: "Oggi", val: eu(g.value)}}]});
+    said.push(`In 3 mesi ${g.ch90 > 0 ? "è salita" : "è scesa"} del ${pct(g.ch90).slice(1)}.`);
+  }
+  const g10 = G(p, 10);
+  if (gr != null && g10 && g10.pop) {
+    sc.push({t: "statement", big: nf1.format(gr * 100) + "%", small: `delle copie gradate da PSA prende 10 (${nf.format(g10.pop)} su ${nf.format(p.psa_total)})`});
+    const q = nf1.format(gr * 100) + "%";
+    said.push(`Solo ${/^(1,|8|11|18)/.test(q) ? "l'" : "il "}${q} delle copie gradate da PSA ha preso 10.`);
+  }
+  if (p.pokemon && p.pokemon.total) {
+    const k = p.pokemon, t = k.total * r, big = t >= 1e6 ? nf1.format(t / 1e6) + " mln €" : nf.format(Math.round(t)) + "\u00a0€";
+    sc.push({t: "statement", big, small: `tutti i ${k.name} gradati PSA che seguiamo${k.rank ? `, n.${k.rank} su ${k.of}` : ""}`});
+    said.push(`Tutti i ${k.name} gradati PSA che seguiamo valgono ${big}.`);
+  }
+  if (g.valve && g.valve.word) { sc.push({t: "statement", big: g.valve.word, small: g.valve.line}); said.push(`${g.valve.word}: ${g.valve.line}.`); }
+  sc.splice(6);                                   // proposal of the spec: 6 scenes at most, about 30 seconds
+  sc.push({t: "question", text: g.ch90 > 0.1 ? "Sale ancora o si ferma qui?" : "La prenderesti a questo prezzo?"});
+  const hooks = [g.ch90 != null && Math.abs(g.ch90) > 0.1 ? `${nm} in PSA ${g.grade}: ${pct(g.ch90)} in 3 mesi.` : `Quanto vale davvero ${nm} in PSA ${g.grade}?`,
+                 `${nm} PSA ${g.grade}: il prezzo vero, vendita per vendita.`, `Ecco quanto vale oggi ${nm} in PSA ${g.grade}.`];
+  const close = `Dati Slabwise, non è un consiglio d'acquisto.${H.handle ? " " + H.handle : ""}`;
+  return {id: `carta:${p.id}:${g.grade}`, format: "carta", format_name: "Il reel della carta", tone: "notizia", analysis: false,
+          title: `${nm} PSA ${g.grade}`, hooks, scenes: sc, cards: [p.id], prices: [], tags: [p.name, p.set], lang: p.lang === "ja" ? "ja" : "en",
+          dur: 30, check: !!g.alert, img: p.img, asof: p.asof,
+          caption: `${hooks[0]}\n\n${said.join(" ")}\n\n${close}\nDati: slabwise.pages.dev\n#pokemon #pokemoncards #psa #psa${g.grade} #slabwise`,
+          voice: [hooks[0], ...said, close].join(" "), close};
+}
+
 async function loadImg(src) { return new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; }); }
 
 async function drawCard(cv, p) {
@@ -173,7 +210,7 @@ async function render() {
       <p class="big">${usd(g.value)}</p><p class="muted">PSA ${g.grade} · 8 vendite su 10 tra ${usd(g.slo)} e ${usd(g.shi)} · 3 mesi ${pct(g.ch90)} · 30 giorni ${pct(g.ch30)}</p>
       <p class="muted">${g.sales90 || 0} vendite in 90 giorni · Pop PSA ${g.pop ? nf.format(g.pop) : "—"}${p.tap && p.tap.year ? ` · ${nf.format(p.tap.year)} copie gradate da PSA nell'ultimo anno (tutti i voti)` : ""}</p>
       ${g.valve ? `<p><b>${esc(g.valve.word)}</b>: ${esc(g.valve.line)}.</p>` : ""}
-      <p><a class="btn" href="${link}" target="_blank" rel="noopener">Link alla scheda da citare</a></p>
+      <p><button id="mkreel">Fai il reel di questa carta</button> <a class="btn" href="${link}" target="_blank" rel="noopener">Link alla scheda da citare</a></p>
       <p class="note">Il link porta alla scheda pubblica con il prezzo di oggi; ogni settimana i prezzi vengono sigillati con una firma digitale pubblica.</p></div>
   </div>
   <div class="grid">
@@ -213,6 +250,7 @@ async function render() {
   $("#dl1").onclick = () => save(cv1, `slabwise-${p.id}-psa${p.grade}-scheda.png`);
   $("#dl2").onclick = () => save(cv2, `slabwise-${p.id}-psa${p.grade}-grafico.png`);
   $("#vd2").onclick = e => video(cv2, p, pts, e.target);
+  $("#mkreel").onclick = () => { try { localStorage.setItem("sw-card-idea", JSON.stringify(cardIdea(p))); } catch (e) { return; } location.href = "/studio#carta"; };
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($("#" + b.dataset.copy).value); b.textContent = "Copiato"; } catch (e) { $("#" + b.dataset.copy).select(); } });
   document.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => { location.hash = encodeURIComponent(p.id) + "/" + b.dataset.gr; });
 }
