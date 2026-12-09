@@ -2,6 +2,11 @@
 // Cloudflare Pages secret CREATOR_CODES (fingerprints separated by commas). Make one: printf %s CODE | sha256sum
 export const CREATOR_HASHES = [
   "1de966678adc32663b3368dcb19c562fd7051f916ade35df769cc72d205bc893",   // test code of 9 Nov 2026 (Oscar)
+  "62d4537ca3a564875762d048ba22bb32a489d4849c0699f62f698e805084df4a",   // beta code 1 of 9 Dec 2026 (given to Oscar in chat, 12 random characters)
+  "eb068f7f67a861a3250692b119da07ba5a0da5653951b7c161774ed948400e26",   // beta code 2 of 9 Dec 2026 (given to Oscar in chat, 12 random characters)
+  "e0496432bad99d2a78f3df1a52773a19a4159133382a3cc4162db4745a36be73",   // beta code 3 of 9 Dec 2026 (given to Oscar in chat, 12 random characters)
+  "c7048751d79cb238dbe3e427577c284c70e1a15fd289d033378ad88d8d74d3aa",   // beta code 4 of 9 Dec 2026 (given to Oscar in chat, 12 random characters)
+  "1d31f277801ab21e25ce8cad61fd409c083303db5fc11e7381675c6576c6c067",   // beta code 5 of 9 Dec 2026 (given to Oscar in chat, 12 random characters)
 ];
 
 export async function sha256(text) {

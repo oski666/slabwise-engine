@@ -8,8 +8,9 @@ export async function onRequest({request, env}) {
   const code = url.searchParams.get("invito");
   if (code) {
     const h = await sha256(code.trim());
-    if (!knownHashes(env).has(h)) return new Response("Codice invito non valido", {status: 403, headers: {"cache-control": "no-store"}});
-    const r = new Response(null, {status: 302, headers: {location: "/studio", "cache-control": "no-store"}});
+    if (!knownHashes(env).has(h)) return new Response("Codice invito non valido: controlla di averlo copiato tutto, trattini compresi.", {status: 403, headers: {"content-type": "text/plain; charset=utf-8", "cache-control": "no-store"}});
+    // beta (9 Dec): the first visit with the code lands on the welcome page, then the studio
+    const r = new Response(null, {status: 302, headers: {location: "/studio/benvenuto", "cache-control": "no-store"}});
     r.headers.append("set-cookie", `sw_creator=${h}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`);
     r.headers.append("set-cookie", "sw_creator_ui=1; Path=/; Max-Age=31536000; Secure; SameSite=Lax");
     return r;
