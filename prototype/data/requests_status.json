@@ -22034,19 +22034,20 @@
   "added": "2026-11-18"
  },
  "ja:dark-rush-72": {
-  "n": 26,
-  "recognised": 11,
-  "share": 0.423,
-  "contradicting": 0.577,
+  "n": 37,
+  "recognised": 33,
+  "share": 0.892,
+  "contradicting": 0.0,
   "tc_id": "125541",
   "tc_set": "Dark Rush",
   "tc_url": "/pokemon/dark-rush-japanese/darkrai-ex-72",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "58% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-11-23",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-09",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-09"
  },
  "ja:the-town-on-no-map-71": {
   "n": 22,
@@ -22512,19 +22513,20 @@
   "added": "2026-11-18"
  },
  "ja:dark-rush-71": {
-  "n": 18,
-  "recognised": 8,
-  "share": 0.444,
-  "contradicting": 0.556,
+  "n": 29,
+  "recognised": 23,
+  "share": 0.793,
+  "contradicting": 0.069,
   "tc_id": "125540",
   "tc_set": "Dark Rush",
   "tc_url": "/pokemon/dark-rush-japanese/raikou-ex-71",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-11-23",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-09",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-09"
  },
  "ja:black-collection-55": {
   "n": 25,

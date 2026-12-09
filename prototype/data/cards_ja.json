@@ -36737,22 +36737,6 @@
   "img_url": "https://images.tcgcharts.com/pokemon/break-starter-pack/011.webp"
  },
  {
-  "id": "ja:dark-rush-72",
-  "en": "bw5-107",
-  "en_same": true,
-  "en_check": "illustrazione uguale (distanza 49/256, §67b M0, D307)",
-  "lang": "ja",
-  "n": "Darkrai-EX (giapponese)",
-  "no": "72",
-  "set": "Dark Rush",
-  "set_en": "Dark Rush",
-  "source": "coda giapponese (D134)",
-  "added": "D158",
-  "pending": true,
-  "img": "file:img/ja_dark-rush-72.webp",
-  "img_url": "https://images.tcgcharts.com/pokemon/dark-rush-japanese/72-large.webp"
- },
- {
   "id": "ja:platinum-promos-16",
   "en": "hgssp-HGSS03",
   "en_same": true,
@@ -36783,22 +36767,6 @@
   "pending": true,
   "img": "file:img/ja_pcg-promos-53.webp",
   "img_url": "https://images.tcgcharts.com/pokemon/pcg-promos-japanese/53-large.webp"
- },
- {
-  "id": "ja:dark-rush-71",
-  "en": "bw5-105",
-  "en_same": true,
-  "en_check": "illustrazione uguale (distanza 23/256, §67b M0, D307)",
-  "lang": "ja",
-  "n": "Raikou-EX (giapponese)",
-  "no": "71",
-  "set": "Dark Rush",
-  "set_en": "Dark Rush",
-  "source": "coda giapponese (D134)",
-  "added": "D158",
-  "pending": true,
-  "img": "file:img/ja_dark-rush-71.webp",
-  "img_url": "https://images.tcgcharts.com/pokemon/dark-rush-japanese/71-large.webp"
  },
  {
   "id": "ja:split-earth-89",
@@ -43122,5 +43090,35 @@
   "set_en": "Melee! Pokemon Scramble",
   "source": "TCGdex ja",
   "added": "D134"
+ },
+ {
+  "id": "ja:dark-rush-72",
+  "en": "bw5-107",
+  "en_same": true,
+  "en_check": "illustrazione uguale (distanza 49/256, §67b M0, D307)",
+  "lang": "ja",
+  "n": "Darkrai-EX (giapponese)",
+  "no": "72",
+  "set": "Dark Rush",
+  "set_en": "Dark Rush",
+  "source": "TCGdex ja",
+  "added": "D158",
+  "img": "file:img/ja_dark-rush-72.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/dark-rush-japanese/72-large.webp"
+ },
+ {
+  "id": "ja:dark-rush-71",
+  "en": "bw5-105",
+  "en_same": true,
+  "en_check": "illustrazione uguale (distanza 23/256, §67b M0, D307)",
+  "lang": "ja",
+  "n": "Raikou-EX (giapponese)",
+  "no": "71",
+  "set": "Dark Rush",
+  "set_en": "Dark Rush",
+  "source": "TCGdex ja",
+  "added": "D158",
+  "img": "file:img/ja_dark-rush-71.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/dark-rush-japanese/71-large.webp"
  }
 ]

@@ -13384,5 +13384,17 @@
   15,
   -1,
   "\\bmelee\\W*scramble\\b"
+ ],
+ "ja:dark-rush-72": [
+  "darkrai\\-ex",
+  72,
+  -1,
+  "\\bdark\\W*rush\\b"
+ ],
+ "ja:dark-rush-71": [
+  "raikou\\-ex",
+  71,
+  -1,
+  "\\bdark\\W*rush\\b"
  ]
 }
