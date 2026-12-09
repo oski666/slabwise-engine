@@ -171,10 +171,25 @@ function drawChart(cv, p, pts, upto = 1) {
     x.fillStyle = "#aab2e6"; x.font = "600 34px system-ui"; x.fillText(pts[0][0].slice(0, 7), 90, 1570); const last = pts[pts.length - 1][0].slice(0, 7);
     x.fillText(last, 990 - x.measureText(last).width, 1570);
     x.fillStyle = "#fff"; x.font = "900 96px system-ui"; x.fillText(usd(vs[n - 1]), 70, 1720);
+    const sa = SINCE && sinceAt(pts, SINCE);    // "Dal 12 marzo 2024: +184%" (Oscar, 30/11): the point of the chosen date
+    if (sa && upto >= 1) {
+      const i = pts.indexOf(sa), ch = vs[vs.length - 1] / sa[1] - 1;
+      x.strokeStyle = "#fff"; x.lineWidth = 3; x.setLineDash([10, 12]); x.beginPath(); x.moveTo(X(i), 600); x.lineTo(X(i), 1500); x.stroke(); x.setLineDash([]);
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(X(i), Y(sa[1]), 16, 0, 7); x.fill();
+      x.fillStyle = ch >= 0 ? "#19c39b" : "#ff5b6b"; x.font = "900 56px system-ui"; x.fillText(`Dal ${dIt(sa[0])}: ${pct(ch)}`, 70, 1790);
+    }
   }
   x.fillStyle = "#aab2e6"; x.font = "600 30px system-ui"; x.fillText(`${H.handle ? H.handle + " · " : ""}dati Slabwise · fascia: SlabRange`, 70, 1840);
 }
 
+let SINCE = null;
+// the Slabprice of the week that contains the chosen date (as the card page, app.html sinceAt), or the first point
+function sinceAt(pts, d) { let r = null; for (const q of pts) { if (q[0] <= d) r = q; else break; } return r || pts[0]; }
+function sinceLine(p, pts) {
+  if (!SINCE || pts.length < 2) return "";
+  const sa = sinceAt(pts, SINCE), now = pts[pts.length - 1][1], ch = now / sa[1] - 1;
+  return `${p.name} PSA ${p.grade}: dal ${dIt(sa[0])} ${pct(ch)}, da ${usd(sa[1])} a ${usd(now)}.${sa[0] > SINCE ? ` (Lo storico parte dal ${dIt(pts[0][0])}.)` : ""}`;
+}
 function wrap(x, text, X, Y, max, lh) { let line = "", y = Y; for (const w of String(text).split(" ")) { const t = line ? line + " " + w : w; if (x.measureText(t).width > max && line) { x.fillText(line, X, y); line = w; y += lh; } else line = t; } x.fillText(line, X, y); }
 function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 function save(cv, name) { cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, "image/png"); }
@@ -216,10 +231,18 @@ async function render() {
   <div class="grid">
     <div class="tile"><h2>Scheda verticale</h2><canvas id="cv1"></canvas><p class="row" style="margin-top:10px"><button id="dl1">Scarica immagine</button></p></div>
     <div class="tile"><h2>Grafico del prezzo</h2><canvas id="cv2"></canvas><p class="row" style="margin-top:10px"><button id="dl2">Scarica immagine</button><button id="vd2" class="ghost">Video del grafico</button></p>
-      ${pts.length < 2 ? `<p class="note">Storico non disponibile per questo voto.</p>` : ""}</div>
+      ${pts.length < 2 ? `<p class="note">Storico non disponibile per questo voto.</p>` : `<p class="row" style="margin-top:10px;align-items:center"><label for="sd">Confronta con una data</label>
+      <input id="sd" type="date" min="${pts[0][0].slice(0, 10)}" max="${pts[pts.length - 1][0].slice(0, 10)}" style="width:auto"></p>
+      <textarea id="tx4" style="min-height:64px" placeholder="Scegli una data: il confronto va sul grafico e qui"></textarea><p class="row"><button data-copy="tx4">Copia confronto</button></p>`}</div>
   </div>
   <div class="tile" style="margin-top:16px"><h2>Appena successo</h2>
     ${(() => { const n = news(p); return n.length ? `<ul>${n.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">Niente di nuovo su questa carta in PSA ${p.grade} nell'ultimo mese.</p>`; })()}</div>
+  ${p.tap && p.tap.weekly && p.tap.weekly.length ? (() => { const w = p.tap.weekly, mx = Math.max(...w, 1);
+    // D317: the PSA population growth, week by week over the last year (all grades), from the site's own data
+    return `<div class="tile" style="margin-top:16px"><h2>Quante ne gradua PSA</h2>
+    <p class="big">${nf.format(p.tap.year)}</p><p class="muted">copie gradate da PSA nell'ultimo anno, tutti i voti${p.tap.new10 ? ` · ${nf.format(p.tap.new10)} nuovi PSA 10 nell'ultimo mese` : ""}${p.tap.total ? ` · ${nf.format(p.tap.total)} in tutto` : ""}</p>
+    <div style="display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:10px" aria-label="Copie gradate per settimana">${w.map(v => `<i style="flex:1;background:#3d4bff;height:${Math.max(2, 90 * v / mx)}px" title="${nf.format(v)}"></i>`).join("")}</div>
+    <p class="note">Una barra per settimana, dalla più vecchia alla più recente. La popolazione PSA conta le gradazioni: una copia rimandata a PSA può contare due volte.</p></div>`; })() : ""}
   <div class="grid">
     <div class="tile"><h2>Copione</h2><textarea id="tx1">${esc([sc.hook, "", sc.body, "", sc.close].join("\n"))}</textarea><p class="row"><button data-copy="tx1">Copia copione</button></p></div>
     <div class="tile"><h2>Didascalia</h2><textarea id="tx2">${esc(sc.caption)}</textarea><p class="row"><button data-copy="tx2">Copia didascalia</button></p></div>
@@ -250,6 +273,7 @@ async function render() {
   $("#dl1").onclick = () => save(cv1, `slabwise-${p.id}-psa${p.grade}-scheda.png`);
   $("#dl2").onclick = () => save(cv2, `slabwise-${p.id}-psa${p.grade}-grafico.png`);
   $("#vd2").onclick = e => video(cv2, p, pts, e.target);
+  if ($("#sd")) $("#sd").onchange = e => { SINCE = e.target.value || null; drawChart(cv2, p, pts); $("#tx4").value = sinceLine(p, pts); };
   $("#mkreel").onclick = () => { try { localStorage.setItem("sw-card-idea", JSON.stringify(cardIdea(p))); } catch (e) { return; } location.href = "/studio#carta"; };
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($("#" + b.dataset.copy).value); b.textContent = "Copiato"; } catch (e) { $("#" + b.dataset.copy).select(); } });
   document.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => { location.hash = encodeURIComponent(p.id) + "/" + b.dataset.gr; });

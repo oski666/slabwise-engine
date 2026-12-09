@@ -850,7 +850,7 @@ function goPick(el) {
                 grades: c.grades.map(x => { const v = valveOf(c, x); return {grade: x.grade, value: x.value, slo: x.slo, shi: x.shi, ch30: x.ch30, ch90: x.ch90, pop: x.pop, sales90: x.sales90, n30: x.n30, last_sale: x.last_sale, off: x.off, stale: x.stale, alert: !!x.alert,
                   valve: v ? {st: v.st, word: v.word, line: v.line} : null}; }),
                 // D317: the pack also shows the PSA population growth (GemRate) and what just happened to this card
-                tap: (() => { const t = (D.tap || {})[c.id]; return t ? {year: (t.weekly || []).reduce((a, b) => a + b, 0), new10: t.new10, total: t.total, psa10: t.psa10} : null; })(),
+                tap: (() => { const t = (D.tap || {})[c.id]; return t ? {year: (t.weekly || []).reduce((a, b) => a + b, 0), new10: t.new10, total: t.total, psa10: t.psa10, weekly: t.weekly || []} : null; })(),
                 pokemon: pokemonCap(c),
                 stories: ((D.pulse && D.pulse.stories) || []).filter(s => s.card === c.id).map(s => ({hook: s.hook, title: s.title, grade: s.grade})), week: D.pulse && D.pulse.week};
   try { localStorage.setItem("sw-pick", JSON.stringify(pick)); } catch (e) { /* the studio reads the card from the address too */ }
