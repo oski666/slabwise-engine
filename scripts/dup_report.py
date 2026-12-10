@@ -16,23 +16,25 @@ from slabwise.sources.csv_sales import load_sales_csv
 src, out = sys.argv[1], sys.argv[2]
 sales, cards = load_sales_csv(src)
 clean, _ = identity_layer(sales, None, verify_certs=False)
+print("vendite dopo il livello d'identità:", len(clean), flush=True)
 raw = pd.read_csv(src, usecols=["item_id", "date", "card", "grade", "price_usd", "venue", "cert", "title"], dtype=str)
-raw = raw.set_index("item_id")
 clean = clean[clean["price"] > 500]
 clean = clean.assign(dd=clean["day"].astype(float).floordiv(1).astype(int), cid=clean["card"].map(lambda i: cards[int(i)]),
                      pp=clean["price"].round(2))
+cand = []
+for key, sub in clean.groupby(["cid", "grade", "dd", "pp"]):
+    if len(sub) >= 3:
+        cand.append((key, list(sub["item_id"])))
+need = {i for _, ids in cand for i in ids}
+raw = raw[raw["item_id"].isin(need)].drop_duplicates("item_id").set_index("item_id")
 groups = []
-for (c, g, d, p), sub in clean.groupby(["cid", "grade", "dd", "pp"]):
-    if len(sub) < 3:
-        continue
+for (c, g, d, p), ids in cand:
     rows = []
-    for iid in sub["item_id"]:
+    for iid in ids:
         r = raw.loc[iid] if iid in raw.index else None
-        if isinstance(r, pd.DataFrame):
-            r = r.iloc[0]
         rows.append(dict(item_id=iid, venue=None if r is None else r["venue"], cert=None if r is None else r["cert"],
                          date=None if r is None else r["date"], title=None if r is None else r["title"]))
-    groups.append(dict(card=c, grade=int(g), day=d, price=float(p), n=len(sub), rows=rows))
+    groups.append(dict(card=c, grade=int(g), day=d, price=float(p), n=len(ids), rows=rows))
 json.dump(groups, open(out, "w"), ensure_ascii=False, indent=1)
 kinds = collections.Counter()
 for gr in groups:
