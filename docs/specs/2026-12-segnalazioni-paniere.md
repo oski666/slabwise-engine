@@ -50,3 +50,4 @@ Vale per tutti gli indici (era, Giappone, SlabDex a quote, set, voto, Pokémon).
 | Fiducia secondo le vendite degli ultimi 7 giorni | Renaiss | le nostre fasce esistono già (D47) | no |
 
 ## Verifica (a lavoro chiuso)
+- 10/12 07:00: pulsante online, `POST /api/segnala` risponde `{"ok":true}`. Il lavoro `segnalazioni` del Controllo del sito delle 03:03 UTC gira, ma il token Cloudflare dei lavori non può leggere la KV (401): serve il permesso "Workers KV Storage" (Oscar). Il limite non teneva (11 su 11 passate: la KV tiene in memoria per un minuto le letture): il contatore diventa una chiave per segnalazione contata con l'elenco della KV; da riprovare dopo il prossimo Sito. Le 11 segnalazioni di prova arriveranno nella prima issue.

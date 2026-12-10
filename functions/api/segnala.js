@@ -1,6 +1,6 @@
 // "Segnala un problema" (D374, scheda 2026-12-segnalazioni-paniere). A visitor's report on a card page goes to the
 // requests KV (binding REQUESTS) under "seg:<time>:<rand>": card, grade, sale, kind, text, date. No IP address is
-// kept: the per-hour limit (10) counts under a hash of the connection and the hour, which expires with the hour; the
+// kept: the per-hour limit (10) counts keys named after a hash of the connection and the hour, which expire with the hour; the
 // in-memory limit of lib/cf_limit.js slows bursts first. scripts/segnalazioni.py moves them to the review issue of
 // the private repository (D275) every day and deletes them. A report removes nothing from the values (P8).
 import {limited} from "../../lib/cf_limit.js";
@@ -25,11 +25,13 @@ export async function onRequestPost({request, env}) {
   const hour = new Date().toISOString().slice(0, 13);
   const ip = request.headers.get("cf-connecting-ip") || "";
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("seg|" + ip + "|" + hour));
-  const tag = "segip:" + [...new Uint8Array(d)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join("");
-  const used = +(await env.REQUESTS.get(tag) || 0);
+  const tag = "segip:" + [...new Uint8Array(d)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join("") + ":";
+  // one key per report, counted with list(): a read-modify-write counter does not work on KV, whose reads (and
+  // missing keys) are cached for up to a minute where they were read (seen on 10/12: 11 of 11 went through)
+  const used = (await env.REQUESTS.list({prefix: tag, limit: 20})).keys.length;
   if (used >= 10) return json({ok: false, error: "limit"}, 429);
-  await env.REQUESTS.put(tag, String(used + 1), {expirationTtl: 3600});
   const at = new Date().toISOString();
+  await env.REQUESTS.put(tag + at, "1", {expirationTtl: 3600});
   await env.REQUESTS.put(`seg:${at}:${Math.random().toString(36).slice(2, 8)}`,
     JSON.stringify({at, card, grade, sale, kind, text}), {expirationTtl: 90 * 86400});
   return json({ok: true});
