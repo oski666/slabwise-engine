@@ -10825,5 +10825,68 @@
    2025,
    2026
   ]
+ ],
+ "lc-11": [
+  "gengar",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  11,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "neo3-11": [
+  "misdreavus",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?revelation\\b",
+  11,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "ex6-83": [
+  "squirtle",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  83,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "base2-10": [
+  "scyther",
+  "\\bjungle\\b",
+  10,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "ecard3-32": [
+  "umbreon",
+  "\\bskyridge\\b",
+  32,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex7-20": [
+  "dark tyranitar",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  20,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex11-9": [
+  "latios",
+  "\\bdelta\\W*(?:(?:of|the|and)\\W*)?species\\b",
+  9,
+  [
+   2005,
+   2006
+  ]
  ]
 }

@@ -894,5 +894,147 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "lc-11",
+  "n": "Gengar",
+  "no": "11",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Holo Rare",
+  "ill": "Keiji Kinebuchi",
+  "hp": "80",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "neo3-11",
+  "n": "Misdreavus",
+  "no": "11",
+  "set": "Neo Revelation",
+  "sid": "neo3",
+  "tot": "64",
+  "r": "Rare",
+  "ill": "Ken Sugimori",
+  "hp": "50",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex6-83",
+  "n": "Squirtle",
+  "no": "83",
+  "set": "FireRed & LeafGreen",
+  "sid": "ex6",
+  "tot": "112",
+  "r": "Common",
+  "ill": "Mitsuhiro Arita",
+  "hp": "50",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "base2-10",
+  "n": "Scyther",
+  "no": "10",
+  "set": "Jungle",
+  "sid": "base2",
+  "tot": "64",
+  "r": "Rare",
+  "ill": "Ken Sugimori",
+  "hp": "70",
+  "ty": [
+   "Grass"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ecard3-32",
+  "n": "Umbreon",
+  "no": "32",
+  "set": "Skyridge",
+  "sid": "ecard3",
+  "tot": "144",
+  "r": "Rare",
+  "ill": "Atsuko Nishida",
+  "hp": "70",
+  "ty": [
+   "Darkness"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex7-20",
+  "n": "Dark Tyranitar",
+  "no": "20",
+  "set": "Team Rocket Returns",
+  "sid": "ex7",
+  "tot": "109",
+  "r": "Rare",
+  "ill": "Kyoko Koizumi",
+  "hp": "120",
+  "ty": [
+   "Fighting",
+   "Darkness"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex11-9",
+  "n": "Latios δ",
+  "no": "9",
+  "set": "Delta Species",
+  "sid": "ex11",
+  "tot": "113",
+  "r": "Rare",
+  "ill": "Ryo Ueda",
+  "hp": "80",
+  "ty": [
+   "Lightning",
+   "Metal"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]
