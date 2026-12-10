@@ -89,8 +89,44 @@ def main():
         c["source"] = "TCGdex ja (dati); immagine " + ("dal database ufficiale pokemon-card.com" if "pokemon-card.com" in url else "TCGdex ja")
         print("ja", c["id"], im.size)
     json.dump(ja, open(os.path.join(HERE, "cards_ja.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    from_queue(thumbs, hires, cards, ja)
     if "--tcgcharts" in sys.argv:
         from_tcgcharts(thumbs, hires, cards, ja)
+
+
+def from_queue(thumbs, hires, cards, ja):
+    """10 Dec 2026 (Oscar: "mancano delle immagini sul sito"): 81 cards were without a picture, 32 of them with the
+    ranking's own image already in the candidates queue (tc_img, D366, permission D298). Same picture add_cards takes."""
+    qp = os.path.join(HERE, "candidates_queue.json")
+    if not os.path.exists(qp):
+        return
+    by = {}
+    for r in json.load(open(qp)).values():
+        if r.get("tc_img"):
+            for k in ("id", "tc_id"):
+                if r.get(k):
+                    by[str(r[k])] = r["tc_img"]
+    got = 0
+    for cid in [c["id"] for c in cards if not thumbs.get(c["id"]) and not hires.get(c["id"])] + [c["id"] for c in ja if not c.get("img")]:
+        url = by.get(cid) or by.get(cid.split("/")[0])
+        if not url:
+            continue
+        try:
+            im = get(url)
+        except Exception as e:
+            print("coda", cid, "manca ancora:", str(e)[:60])
+            continue
+        if cid.startswith("ja:"):
+            c = next(x for x in ja if x["id"] == cid)
+            c["img"], c["img_url"], c["source"] = uri(im, 360), url, "immagine dalla classifica (permesso, D298)"
+        else:
+            thumbs[cid], hires[cid] = uri(im, 160), uri(im, 440)
+        got += 1
+        print("coda", cid, im.size)
+    json.dump(thumbs, open(os.path.join(HERE, "images.json"), "w"))
+    json.dump(hires, open(os.path.join(HERE, "hires.json"), "w"))
+    json.dump(ja, open(os.path.join(HERE, "cards_ja.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"coda: {got} immagini")
 
 
 def from_tcgcharts(thumbs, hires, cards, ja):

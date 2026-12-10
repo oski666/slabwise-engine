@@ -91,6 +91,19 @@ jobs:
             git pull --rebase --autostash -q && git push
           fi
           grep -q "carte aggiunte: ." /tmp/retry.log && touch /tmp/rebuild || true
+      - name: Missing card images (D151; 10 Dec, Oscar "mancano delle immagini")
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          git pull --rebase --autostash -q || true
+          TC_BUDGET_MIN=15 python scripts/fetch_missing_images.py --tcgcharts || echo "immagini: qualcuna manca ancora"
+          git config user.name "slabwise-bot"
+          git config user.email "slabwise-bot@users.noreply.github.com"
+          git add prototype/data/images.json prototype/data/hires.json prototype/data/cards_ja.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Immagini mancanti"
+            git pull --rebase --autostash -q && git push && touch /tmp/rebuild
+          fi
       - name: Save the private data (D163)
         uses: ./.github/actions/private-data
         with:
