@@ -582,6 +582,7 @@ def perimeter_report(path):
         v = queue.get(k) if k else None
         return ((live.get(k) or {}).get("status") or v.get("status"), v.get("detail") or "") if v else None
     RULE_OUT = {"attesa_vendite": "poche vendite PSA (D97)", "scartata": "scartata dai controlli"}
+    vstat = cr_load(os.path.join(DATA, "variants_status.json"), {})    # D376: variants measured alone (tc_variants.py)
     by, missing, out, counted = {}, [], [], 0
     for c in RANK_ALL:
         if counted >= PERIM:
@@ -599,8 +600,12 @@ def perimeter_report(path):
                 why = RULE_OUT[r[0]] + (f" · {r[1]}" if r[1] else "")
             elif not r and c.get("pos") in NO_ID:
                 why = NO_ID[c["pos"]]
+        elif not inside and part:                                        # D376: a variant measured on its own sales
+            v = vstat.get(str(abs(int(c["id"]))))
+            if v and v.get("status") in RULE_OUT:
+                why = RULE_OUT[v["status"]] + f" · variante misurata da sola ({v.get('vid')})" + (f" · {v['detail']}" if v.get("detail") else "")
         if why:
-            out.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), cap=round(cap), perche=why))
+            out.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), variante=c.get("variantType"), cap=round(cap), perche=why))
             continue
         if part:
             counted += 1
@@ -612,7 +617,9 @@ def perimeter_report(path):
             a["dentro"] += 1
             a["cap_dentro"] += cap
         elif part:
-            missing.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), variante=c.get("variantType"), cap=round(cap)))
+            r = None if c.get("variantType") else row_of(c)            # D376: why it is still missing
+            missing.append(dict(pos=c["pos"], lingua=lang, nome=c["name"], set=(c.get("set") or {}).get("name"), variante=c.get("variantType"), cap=round(cap),
+                                tc=abs(int(c["id"])), stato=r[0] if r else None, dettaglio=(r[1] or "")[:120] if r else None))
     inside = [a for k, a in by.items() if not k.startswith("altre")]
     tot, cov = sum(a["cap"] for a in inside), sum(a["cap_dentro"] for a in inside)
     json.dump(dict(data=date.today().isoformat(), posizioni=PERIM, ultima_posizione=c.get("pos"), copertura=round(cov / tot, 4) if tot else None,

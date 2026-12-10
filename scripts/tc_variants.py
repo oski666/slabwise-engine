@@ -27,6 +27,22 @@ catalogue = {c["id"] for c in json.load(open(os.path.join(DATA, "cards.json")))}
 ALONE = int(sys.argv[sys.argv.index("--alone") + 1]) if "--alone" in sys.argv else 0
 PERIM = int(sys.argv[sys.argv.index("--perimeter") + 1]) if "--perimeter" in sys.argv else 2000
 status = json.load(open(os.path.join(DATA, "requests_status.json"))) if os.path.exists(os.path.join(DATA, "requests_status.json")) else {}
+# D376: the last measure of every variant measured alone, by its tcgcharts id: one whose own sales stay under D97 goes
+# to the "fuori" list of the perimeter like a base card (D365), and is measured again only after a week
+import datetime as _dt
+_vs_p = os.path.join(DATA, "variants_status.json")
+vstatus = json.load(open(_vs_p)) if os.path.exists(_vs_p) else {}
+
+
+def _fresh(x):
+    v = vstatus.get(str(abs(int(x["id"]))))
+    return bool(v) and v.get("status") != "pronta" and (_dt.date.today() - _dt.date.fromisoformat(v["checked"])).days < 7
+
+
+def _note(x, vid, st):
+    vstatus[str(abs(int(x["id"])))] = dict(vid=vid, status=st.get("status"), detail=(st.get("detail") or "")[:120],
+                                           checked=_dt.date.today().isoformat(), r=x.get("r"))
+    json.dump(vstatus, open(_vs_p, "w"), ensure_ascii=False, indent=1)
 queue = json.load(open(os.path.join(DATA, "candidates_queue.json")))
 queue_url = {v["tc_url"]: k for k, v in queue.items() if v.get("tc_url") and not k.startswith(("ja:", "zh:"))}
 _nk = lambda n: re.sub(r"^0+(?=\d)", "", str(n or "").strip().lower())                    # noqa: E731
@@ -48,7 +64,7 @@ for x in rank:
     base_url = re.sub(rf"-{re.escape(slug)}(?=-[^-/]+$)", "", x["url"])
     base = url2our.get(base_url)
     if base and base in ja_pending and ALONE and x.get("r", 1e9) <= PERIM and len(alone_ja) < ALONE \
-            and f"{base}/{SUFFIX[x['v']]}" not in mapping:
+            and f"{base}/{SUFFIX[x['v']]}" not in mapping and not _fresh(x):
         alone_ja.append((x, base))  # D369: a Japanese base waiting for sales (pending) gives its page to the variant alone
         continue
     if not base or base not in catalogue:
@@ -56,8 +72,10 @@ for x in rank:
         # D369: the base stays out for too few sales; the variant enters alone when its own sales pass D97
         qb = queue_url.get(base_url) or queue_sn.get(((x.get("sn") or "").lower(), _nk(x.get("no") or x["url"].rsplit("-", 1)[-1])))
         st_b = ((status.get(qb) or {}).get("status") or (queue.get(qb) or {}).get("status")) if qb else None
-        if ALONE and qb and st_b == "attesa_vendite" and x.get("r", 1e9) <= PERIM and len(alone) < ALONE \
-                and f"{qb}/{SUFFIX.get(x['v'], '')}" not in mapping:       # already entered alone in an earlier run
+        # D376: also when the base is out for another reason than its sales (the engine's checks, D157; titles that
+        # contradict it, D258; still to be measured): the variant is measured on its own sales and titles all the same
+        if ALONE and qb and st_b not in (None, "aggiunta", "scartata") and x.get("r", 1e9) <= PERIM and len(alone) < ALONE \
+                and f"{qb}/{SUFFIX.get(x['v'], '')}" not in mapping and not _fresh(x):   # already entered alone in an earlier run
             alone.append((x, qb))
         continue
     vid = f"{base}/{SUFFIX[x['v']]}"
@@ -80,6 +98,7 @@ if alone_ja:                                # D369: Japanese variants whose base
             print(f"  da sola {vid}: errore {str(e)[:80]}")
             continue
         print(f"  da sola #{x.get('r')} {vid} ({x['n']}, {x.get('sn')}): {st.get('status')} {st.get('detail', '')[:90]}", flush=True)
+        _note(x, vid, st)
         if st.get("status") == "pronta":
             mapping = json.load(open(map_p))
             mapping[vid] = dict(tc_id=-int(x["id"]), card_type="variant", url=x["url"], set=x.get("sn"), name=f"{x['n']} ({x['v']})",
@@ -107,6 +126,7 @@ if alone:                                   # D369: after the mapping is saved, 
             print(f"  da sola {vid}: errore {str(e)[:80]}")
             continue
         print(f"  da sola #{x.get('r')} {vid} ({x['n']}, {x.get('sn')}): {st.get('status')} {st.get('detail', '')[:90]}", flush=True)
+        _note(x, vid, st)
         if st.get("status") == "pronta":
             try:
                 ac.add_variant_alone(qb, vid, dict(x, tc_id=abs(int(x["id"]))), st)
