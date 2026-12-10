@@ -10835,15 +10835,6 @@
    2003
   ]
  ],
- "neo3-11": [
-  "misdreavus",
-  "\\bneo\\W*(?:(?:of|the|and)\\W*)?revelation\\b",
-  11,
-  [
-   2001,
-   2002
-  ]
- ],
  "ex6-83": [
   "squirtle",
   "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
@@ -10887,6 +10878,51 @@
   [
    2005,
    2006
+  ]
+ ],
+ "np-1": [
+  "kyogre ex",
+  "\\bpromo",
+  1,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ecard1-29": [
+  "tyranitar",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  29,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex1-103": [
+  "sneasel ex",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  103,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex11-109": [
+  "jolteon ex",
+  "\\bdelta\\W*(?:(?:of|the|and)\\W*)?species\\b",
+  109,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex12-93": [
+  "pikachu",
+  "\\blegend\\W*(?:(?:of|the|and)\\W*)?maker\\b",
+  93,
+  [
+   2006,
+   2007
   ]
  ]
 }
