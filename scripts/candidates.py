@@ -327,8 +327,10 @@ def main():
         hist_now = r["status"] == "attesa_vendite" and cid in cr._hist() and r.get("checked_hist") != today   # D345: the year downloaded from the owner's tab
         if checks >= CHECKS // 2 and not hist_now:
             continue
-        if hist_now or r["status"] in ("attesa_vendite", "attesa_coerenza", "non_trovata", "attesa_era") and \
-                (date.fromisoformat(today) - date.fromisoformat(r["checked"])).days >= RECHECK_DAYS:
+        # 10 Dec 2026 (D376): "in_valutazione" too: rows found by the twin search (gemella) were never measured, and ten of
+        # them sit in the perimeter (e.g. Mega Kangaskhan ex, Darkrai-GX of the Shiny Vault)
+        if hist_now or r["status"] in ("attesa_vendite", "attesa_coerenza", "non_trovata", "attesa_era", "in_valutazione") and \
+                (date.fromisoformat(today) - date.fromisoformat(r.get("checked") or "2000-01-01")).days >= RECHECK_DAYS:
             try:
                 queue[cid] = dict(check(cid, r), **({"checked_hist": today} if hist_now else {}))
                 if hist_now:
