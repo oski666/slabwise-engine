@@ -29,7 +29,8 @@ era_map = json.load(open(era_path))
 eras = sorted(set(era_map.values()))
 era = np.array([eras.index(era_of(c, era_map)) for c in cards])
 C, E = len(cards), len(eras)
-title = sales["item_id"].astype(str).str.startswith("tc-") & sales["cert"].notna()
+TC = ("ebay:", "tc-")   # tcgcharts rows: eBay sales keep the "ebay:" id, the other venues "tc-<venue>:"
+title = sales["item_id"].astype(str).str.startswith(TC) & sales["cert"].notna()
 res = {"sales": int(len(sales)), "with_cert": int(sales["cert"].notna().sum()), "title_cert": int(title.sum())}
 
 with_c, rem_c = identity_layer(sales, None, verify_certs=False)
@@ -59,7 +60,7 @@ res["chains"] = {"copies_with_cert": int(len(rep)), "copies_sold_twice_or_more":
 print(json.dumps(res, ensure_ascii=False), flush=True)
 
 # part 2: the cards touched
-tk = set(with_c.loc[with_c["item_id"].astype(str).str.startswith("tc-") & with_c["cert"].notna(), "cert"])
+tk = set(with_c.loc[with_c["item_id"].astype(str).str.startswith(TC) & with_c["cert"].notna(), "cert"])
 touched = sorted({int(c) for c in with_c.loc[with_c["cert"].isin(tk & set(rep[rep > 1].index)), "card"]})
 res["cards_touched"] = len(touched)
 print("carte toccate:", len(touched), flush=True)

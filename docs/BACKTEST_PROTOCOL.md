@@ -1405,3 +1405,6 @@ Gira con le altre prove sugli indici quando il perimetro è coperto al 100% (D34
   - K2, intervallo: la copertura dell'intervallo all'80% di T sta fra il 75% e l'85%, oppure non è più lontana dall'80% di quella del campione.
 - **Solo informativi**: quante vendite prendono un cert, doppioni trovati in più, copie rivendute, giorni e salto di prezzo fra due vendite, coppie di sedi.
 - **Esito**: se K1 e K2 passano, `SLABWISE_TITLE_CERT=1` va nel Sito al primo giro (P12) e il giro successivo fa da verifica. Se uno non passa, il cert dal titolo resta spento e si torna da Oscar. Le soglie non si cambiano dopo aver visto i risultati. Workflow "Prova catene" (`scripts/chain_check.py`, `results/real/chains.json`).
+
+### §79, nota dell'11 dicembre (prima di qualunque esito)
+La prima corsa (48801950930) non ha misurato K1 e K2: lo script riconosceva le vendite tcgcharts solo dall'id `tc-`, mentre quelle eBay hanno l'id `ebay:` (0 carte misurate, 4 cert dal titolo su 3,03 milioni di vendite). Corretto lo script (`ebay:` e `tc-`); campione, varianti e soglie restano quelli registrati sopra. Si rilancia.
