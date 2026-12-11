@@ -2,11 +2,36 @@
 # than once). The detail stays in the private repository; the log only says counts.
 name: Diagnosi
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      titoli:
+        description: "Ids of the queue to explain (why_titles.py); empty = the H4 duplicates"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
+  titoli:
+    if: inputs.titoli != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy pandas pillow
+      - name: Titles of the cards waiting for coherence
+        env:
+          IDS: ${{ inputs.titoli }}
+        run: PYTHONPATH=. python scripts/why_titles.py $IDS
   doppioni:
+    if: inputs.titoli == ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
