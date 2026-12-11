@@ -42,3 +42,13 @@ def test_d369_reverse_word_belongs_to_the_reverse_printing():
 def test_d370_japanese_variant_number():
     t = "Pokemon Dragonite 1st Edition Expedition JP Holo Card 126/128 PSA 9"
     assert at.accept_assigned(t.lower(), "ja:base-expansion-pack-126/1st")[1] != "numero diverso"
+
+
+def test_d377_own_word_of_the_only_printing():
+    from scripts import card_requests as cr
+    from slabwise.sources import auction_titles as at
+    cr.temp_entry(dict(name="Entei", set="Wizards Black Star Promos", no="34", year=2001), "en", "basep-34")
+    cr.temp_entry(dict(name="Charizard", set="SM Black Star Promos", no="SM158", year=2018), "en", "smp-SM158")
+    assert at.accept_assigned("Pokemon Black Star Promo 3 Movie Reverse Holo Entei #34 PSA 10 GEM MINT", "basep-34")[0]
+    assert at.accept_assigned("Pokemon Team Up Prerelease Promo Charizard Holo #SM158 PSA 10 GEM MINT", "smp-SM158")[0]
+    assert not at.accept_assigned("Pokemon Sun and Moon Black Star Promo Team Up Prerelease Staff Holo Charizard #SM158 PSA 10", "smp-SM158")[0]

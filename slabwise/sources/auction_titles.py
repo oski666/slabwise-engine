@@ -472,6 +472,11 @@ _ZH_EXCLUDE = re.compile(r"(?<![a-z0-9])(?:kor|kr)(?![a-z0-9])|\blot\b|\(\d+\)|s
 VARIANT_TITLES = _os.environ.get("SLABWISE_VARIANT_TITLES", "1") == "1"   # §77c passed (2 Dec 2026)
 _OTHER_PRINT = re.compile(r"no\W*rarity|no\W*symbol|master\W*ball|マークなし|マスターボール")
 _REV_WORD = re.compile(r"reverse|\brev\W?(?:holo|foil)\b")
+# D377 (11 Dec 2026): cards whose only printing carries a word EXCLUDE uses against other printings: the Black Star
+# promos printed only in reverse holo, the prerelease promos (the "staff" stamp stays excluded). For these cards the
+# word is the card's own, as "reverse" is for a Reverse Foil (D369)
+_OWN_WORD = {"basep-34": _REV_WORD, "basep-35": _REV_WORD, "np-8": _REV_WORD, "np-10": _REV_WORD,
+             "smp-SM158": re.compile(r"\bpre\W?release\b"), "swshp-SWSH241": re.compile(r"\bpre\W?release\b")}
 _REV_NAME = re.compile(r"reverse\W*world")
 _REV_FILE = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "data", "reverse_in_perimeter.json")
 _REV_CARDS = set(_json.load(open(_REV_FILE, encoding="utf-8"))["cards"]) if _os.path.exists(_REV_FILE) else set()
@@ -525,6 +530,8 @@ def accept_assigned(title: str, card: str):
                 t2 = re.sub(word, " ", t2)
         if "/" in card and card.split("/")[1].startswith("reverse"):   # D369: "reverse" is the printing's own word (D337
             t2 = _REV_WORD.sub(" ", t2)                                # asks for it), not a reason to exclude its sale
+        if base in _OWN_WORD:                                          # D377: the only printing's own word
+            t2 = _OWN_WORD[base].sub(" ", t2)
         if EXCLUDE.search(t2):
             return False, "esclusa"
         if is_japanese(title) or _JA_SIGN.search(t):          # amendment of 10 Nov 2026 (§56): a Japanese sign on an English card

@@ -1,8 +1,9 @@
 {
-  "_doc": "D282 (protocol §64): Japanese sets printed only as 1st Edition: '1st Edition' in a title is not another printing; §77 V-b (2 Dec 2026): Pokekyun Collection and Dark Rush, 80%+ of the titles with 1st Edition and the same prices",
-  "sets": [
-    "ja:dark-rush",
-    "ja:expansion-pack-20th-anniversary",
-    "ja:pokekyun-collection"
-  ]
+ "_doc": "D282 (protocol §64): Japanese sets printed only as 1st Edition: '1st Edition' in a title is not another printing; §77 V-b (2 Dec 2026): Pokekyun Collection and Dark Rush, 80%+ of the titles with 1st Edition and the same prices; D377 (11 Dec 2026): Pokémon VS, 79-90% of the titles of its three cards in the perimeter (Karen's Umbreon, Lance's Charizard, Lance's Dragonite) say 1st Edition, the rest are shop titles with '1ED'",
+ "sets": [
+  "ja:dark-rush",
+  "ja:expansion-pack-20th-anniversary",
+  "ja:pokekyun-collection",
+  "ja:pokemon-vs"
+ ]
 }
