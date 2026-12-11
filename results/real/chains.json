@@ -1,8 +1,8 @@
 {
  "sales": 3029052,
  "with_cert": 137061,
- "title_cert": 4,
- "duplicates_found": 0,
+ "title_cert": 18335,
+ "duplicates_found": 90,
  "chains": {
   "copies_with_cert": 129974,
   "copies_sold_twice_or_more": 6393,
@@ -16,5 +16,20 @@
    "ebay -> auction": 2
   }
  },
- "cards_touched": 0
+ "cards_touched": 714,
+ "forecast": {
+  "pairs": 6478320,
+  "error_with": 0.13335418273916133,
+  "error_without": 0.13337019086242208,
+  "diff": -1.6008123260746743e-05,
+  "ci": [
+   -3.272840249403108e-05,
+   -5.0404565617945336e-06
+  ],
+  "coverage_with": 0.8433407117894763,
+  "coverage_without": 0.7754319020980748
+ },
+ "K1": true,
+ "K2": true,
+ "passed": true
 }
