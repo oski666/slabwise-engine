@@ -2,7 +2,7 @@
 // export in pieces to /api/consegna/<sha256 of the whole gzip>/<piece>?name=<gemcards|gemtrend|hist>&total=<k>;
 // the session reads the hash in the page, GETs the pieces, checks the hash and DELETEs them. KV binding REQUESTS,
 // keys "cons:<sha>:<n>", 24 hours. No key: without the exact hash nothing can be read and there is no listing.
-const NAMES = new Set(["gemcards", "gemtrend", "hist"]);
+const NAMES = new Set(["gemcards", "gemsets", "gemtrend", "hist"]);   // gemsets: the set pages (11 Dec 2026)
 const ORIGINS = new Set(["https://www.gemrate.com", "https://gemrate.com", "https://tcgcharts.com", "https://www.tcgcharts.com"]);
 const MAX_PIECE = 20 * 1024 * 1024 + 1024, MAX_TOTAL = 60, PER_DAY = 80, TTL = 86400;
 
