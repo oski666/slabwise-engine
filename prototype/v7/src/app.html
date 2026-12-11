@@ -1149,6 +1149,23 @@ function valveOf(c, g) {
   const line = parts.join("; ");
   return {st, os, n, m, r, hasL, word, line, chip: `<b>${word}</b>: ${line}.`};
 }
+/* 11 Dec 2026 (Oscar: "la slabvalve ha sempre lo stesso grafico, che senso ha?"): the weekly PSA gradings with a scale
+   (the top value and the half line), the months under the bars and the date of the reading, said plainly when it is old */
+function tapChart(w, mx, asof) {
+  asof = asof ? String(asof).slice(0, 10) : null;
+  const end = asof ? new Date(asof + "T12:00:00") : null, n = w.length;
+  const wk = i => end ? new Date(+end - (n - 1 - i) * 7 * 864e5) : null;
+  const MES = LANG === "en" ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] : ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+  const labels = end ? w.map((_, i) => { const d = wk(i), p = i ? wk(i - 1) : null; return !p || d.getMonth() !== p.getMonth() ? (d.getMonth() % 3 === 0 || i === 0 ? MES[d.getMonth()] + (d.getMonth() === 0 || i === 0 ? " " + String(d.getFullYear()).slice(2) : "") : "") : ""; }) : [];
+  const age = end ? Math.round((Date.now() - +end) / 864e5) : null;
+  const top = Math.max(...w), avg = w.slice(-13).reduce((a, b) => a + b, 0) / Math.min(13, n);
+  return `<div style="display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:stretch;margin:10px 0 2px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;font:600 12px var(--body);text-align:right;padding:6px 0"><span>${nf0.format(top)}</span><span>${nf0.format(Math.round(top / 2))}</span><span>0</span></div>
+      <div class="tapbars" style="margin:0;position:relative;background-image:linear-gradient(to top,transparent calc(50% - 1px),rgba(0,0,0,.15) 50%,transparent calc(50% + 1px))" aria-label="${tx("Copie gradate da PSA ogni settimana, ultimo anno", "Copies graded by PSA each week, last year")}">${w.map((x, i) => `<i style="height:${Math.max(2, x / mx * 100)}%" title="${end ? dateF(wk(i).toISOString().slice(0, 10)) + ": " : ""}${nf0.format(x)}"></i>`).join("")}</div>
+      <span></span><div style="display:flex;gap:2px;font:600 11px var(--body);padding:2px 6px 0">${labels.map(l => `<span style="flex:1;min-width:2px;white-space:nowrap;overflow:visible">${l}</span>`).join("")}</div>
+    </div>
+    <p class="note" style="margin-top:4px">${tx(`In rosa le ultime 13 settimane: in media ${nf0.format(Math.round(avg))} a settimana.`, `In pink the last 13 weeks: ${nf0.format(Math.round(avg))} a week on average.`)}${end ? " " + (age > 14 ? tx(`<b>Dato letto il ${dateF(asof)}</b>: lo stiamo aggiornando.`, `<b>Read on ${dateF(asof)}</b>: we are updating it.`) : tx(`Letto il ${dateF(asof)}.`, `Read on ${dateF(asof)}.`)) : ""}</p>`;
+}
 function valveBox(c, g) {
   const v = valveOf(c, g), tp = (D.tap || {})[c.id];
   const w = tp && tp.weekly && tp.weekly.length ? tp.weekly : null;
@@ -1163,7 +1180,7 @@ function valveBox(c, g) {
     <p class="note">${tx("Aperta: oltre tre mesi di copie in vendita, oppure più di 1,5 nuovi PSA 10 per ogni PSA 10 venduto. Chiusa: meno di un mese di copie in vendita e meno di 0,67 nuovi PSA 10 per venduto. Contiamo gli annunci Compralo Subito e le aste aperte su eBay USA, Regno Unito, Canada, Italia, Germania e Spagna che spediscono in Italia e tutte le vendite della stessa carta e voto che registriamo (eBay, case d'asta, mercati giapponesi); le copie nuove sono i PSA 10 gradati nel mese. È un'indicazione, non tutto il mercato.", "Open: over three months of copies on sale, or more than 1.5 new PSA 10 for each PSA 10 sold. Closed: under a month of copies on sale and under 0.67 new PSA 10 per sale. We count Buy It Now listings and open auctions on eBay US, UK, Canada, Italy, Germany and Spain that ship to Italy and every sale of the same card and grade we record (eBay, auction houses, Japanese marketplaces); new copies are the PSA 10 graded in the month. A guide, not the whole market.")}${miss}${v.hasL && asof ? tx(` Annunci contati il ${dateF(asof.slice(0, 10))}.`, ` Listings counted on ${dateF(asof.slice(0, 10))}.`) : ""}</p>`
       : `<p class="muted">${tx("Per questa carta e questo voto non abbiamo ancora annunci né copie nuove da confrontare.", "For this card and grade we have no listings or new copies to compare yet.")}</p>`}
     ${w ? `<p class="muted" style="margin-top:10px">${tx("Copie gradate da PSA a settimana (tutti i voti), ultimo anno:", "Copies graded by PSA per week (all grades), last year:")}</p>
-    <div class="tapbars" aria-label="${tx("Copie gradate da PSA ogni settimana, ultimo anno", "Copies graded by PSA each week, last year")}">${w.map(x => `<i style="height:${Math.max(2, x / mx * 100)}%" title="${x}"></i>`).join("")}</div>
+    ${tapChart(w, mx, tp.asof)}
     <p class="note">${tx(`In tutto ${nf0.format(tp.total)} gradate, ${nf0.format(tp.psa10)} in PSA 10. La popolazione conta le gradazioni, non le copie.`, `${nf0.format(tp.total)} graded in all, ${nf0.format(tp.psa10)} in PSA 10. The population counts gradings, not copies.`)}</p>` : ""}</div>`;
 }
 function chart(g, sales, since) {
