@@ -62,7 +62,28 @@ def body(items):
     return "\n".join(L)
 
 
+def from_file(fp):
+    """11 Dec 2026: open the issue for the reports the job saved in the private repository, then empty the file
+    (run in the session: python scripts/segnalazioni.py --from <slabwise-data>/data/raw/eccezioni/segnalazioni.json)."""
+    rows = json.load(open(fp)) if os.path.exists(fp) else []
+    if not rows:
+        print("segnalazioni nel file: 0")
+        return
+    req = dict(title=f"Segnalazioni dei visitatori · {datetime.date.today().isoformat()} · {len(rows)}",
+               body=body([(None, r.get("key"), r) for r in rows]), labels=[LABEL])
+    try:
+        subprocess.run(["gh", "api", f"repos/{REPO}/labels", "-f", f"name={LABEL}", "-f", "color=FBCA04"], capture_output=True)
+        out = subprocess.run(["gh", "api", f"repos/{REPO}/issues", "--input", "-"], check=True, capture_output=True, text=True, input=json.dumps(req)).stdout
+    except subprocess.CalledProcessError as e:
+        print("issue non aperta:", (e.stderr or "")[:200])
+        return
+    print(json.loads(out)["html_url"])
+    json.dump([], open(fp, "w"))
+
+
 def main():
+    if "--from" in sys.argv:
+        return from_file(sys.argv[sys.argv.index("--from") + 1])
     if not os.environ.get("CLOUDFLARE_API_TOKEN"):
         print("segnalazioni: manca il token di Cloudflare")
         return
@@ -85,8 +106,17 @@ def main():
         req = dict(title=f"Segnalazioni dei visitatori · {datetime.date.today().isoformat()} · {len(items)}", body=body(items), labels=[LABEL])
         print(json.loads(gh("api", f"repos/{REPO}/issues", "--input", "-", inp=json.dumps(req)))["html_url"])
     except subprocess.CalledProcessError as e:
-        print("segnalazioni: issue non aperta, le lascio nella KV:", (e.stderr or "")[:200])
-        return
+        # 11 Dec 2026: the token of the jobs may not open issues; the reports then go to the private repository
+        # (data/raw/eccezioni/segnalazioni.json, pushed by the job) and the session opens the issue from there
+        print("segnalazioni: issue non aperta:", (e.stderr or "")[:160])
+        if not os.path.isdir(os.path.join("data", "raw", "eccezioni")):
+            print("  e niente repository privato: le lascio nella KV")
+            return
+        fp = os.path.join("data", "raw", "eccezioni", "segnalazioni.json")
+        old = json.load(open(fp)) if os.path.exists(fp) else []
+        old += [dict(r, key=k) for _, k, r in items]
+        json.dump(old, open(fp, "w"), ensure_ascii=False, indent=1)
+        print(f"  salvate nel repository privato ({fp}): {len(old)} in attesa della issue")
     for ns, key, _ in items:
         try:
             cf(f"/{ns}/values/{urllib.parse.quote(key, safe='')}", method="DELETE")
