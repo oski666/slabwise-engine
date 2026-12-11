@@ -1,5 +1,5 @@
 # Pagine dei set rifatte
-Stato: proposta (11 dicembre 2026)
+Stato: in corso (Oscar, 11/12: "io la farei subito", prima della beta); tabella come vista principale, griglia a un tocco
 
 ## Perché
 Oscar, 11/12, guardando la pagina di un set su un altro sito: "ha dato un revamp alle pagine dei SET, riusciamo a farlo anche noi?". Oggi la nostra pagina di un set (`#lista-set-…`) è solo il nome, quante carte e il Market Cap, più la griglia delle carte.
@@ -32,3 +32,4 @@ Tutto con i nostri dati e le nostre parole: nessuna fonte nominata (D108), nessu
 2. Tabella come vista principale o griglia come oggi con la tabella a scelta?
 
 ## Verifica (a lavoro chiuso)
+- 11/12: provata in locale con i dati della ricostruzione del 10/12 (151 e Base Set, computer 1280 px e telefono 390 px): tutte le sezioni compaiono, nessun errore nella console, la tabella scorre di lato sul telefono. Le "ultime vendite del set" non ci sono: la pagina principale non ha le vendite delle singole carte (si leggono carta per carta); al loro posto la data dell'ultima vendita del set. Il grafico dell'indice resta sulla pagina dell'indice (link nell'intestazione).

@@ -17,6 +17,11 @@ __STYLE__
 .alert-note{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 14px;border:2px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--coral) 14%,var(--paper))}
 .alert-note svg{flex:none;margin-top:2px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand,#2257FF);text-decoration:underline;cursor:pointer}
+.settab{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.settab th,.settab td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink,#121214) 15%,transparent);text-align:left;vertical-align:middle}
+.settab th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.settab.cards{min-width:720px}.settab th.num{text-align:right}
+.settab td.num{text-align:right;white-space:nowrap}
 .segdlg{border:3px solid var(--ink,#121214);border-radius:14px;box-shadow:6px 6px 0 var(--ink,#121214);padding:18px 20px;max-width:92vw}
 .segdlg::backdrop{background:rgba(18,18,20,.45)}
 </style>
@@ -670,6 +675,7 @@ function viewList(spec) {
   const list = D.cards.filter(c => kind[1](c) === v);
   // D359: a Pokémon's list shows the same Market Cap as the #pokemon ranking (computed once in the build)
   const cap = k === "pokemon" && (D.pokemon_cap || {})[v] ? D.pokemon_cap[v].usd : list.reduce((t, c) => t + capPSA(c), 0);
+  if (k === "set" && list.length) return viewSet(v, list);
   const sk = k === "set" && list[0] && setOf(list[0]), six = sk && (D.index_sets || {})[sk];
   return `<div class="wrap"><section class="sec" style="padding-top:36px">
     <div><span class="label">${kind[0]}</span><h2 style="font-size:clamp(26px,3.4vw,40px)">${esc(v)}</h2>
@@ -677,6 +683,74 @@ function viewList(spec) {
     <div class="filters" style="margin-top:18px">${sortChips()}</div>
     <div class="cgrid" style="margin-top:18px">${tiles(list)}</div></section></div>`;
 }
+
+/* Set pages (spec docs/specs/2026-12-pagine-set.md, Oscar 11/12: "io la farei subito"): the set's numbers from the cards
+   we follow, a sortable table (the grid one tap away), highlights, rarities, the most graded and short answers. Only
+   our own data and words (D108); nothing here changes a value. */
+let SET_VIEW = "tab", SET_SORT = "mcap", SET_ALL = false;
+function viewSet(name, list) {
+  const sk = setOf(list[0]), six = (D.index_sets || {})[sk], g10 = c => gradeOf(c, 10), gS = c => gradeOf(c, S.g);
+  const okG = g => g && !noOwn(g);
+  const cap = list.reduce((t, c) => t + capPSA(c), 0);
+  const v10 = list.reduce((t, c) => t + (okG(g10(c)) ? g10(c).value : 0), 0), n10 = list.filter(c => okG(g10(c))).length;
+  const n30 = c => (c.grades || []).reduce((t, g) => t + (g.n30 || 0), 0);
+  const s30 = list.reduce((t, c) => t + n30(c), 0), sold = list.filter(c => n30(c) > 0).length;
+  const last = list.flatMap(c => (c.grades || []).map(g => g.last_sale)).filter(Boolean).sort().pop();
+  const eras = [...new Set(list.map(c => c.series).filter(Boolean))], langs = [...new Set(list.map(c => c.lang))];
+  const gem = c => { const p10 = (g10(c) || {}).pop; return c.psa_total && p10 ? p10 / c.psa_total : null; };
+  const story = g => okG(g) && g.sales90 >= 3 && g.ch30 != null && !g.verifica && !g.alert;
+  const best = (f, ok) => list.filter(ok || (() => true)).sort((a, b) => f(b) - f(a))[0];
+  const hiVal = best(c => okG(g10(c)) ? g10(c).value : -1, c => okG(g10(c)));
+  const hiSold = best(n30, c => n30(c) > 0);
+  const moves = list.flatMap(c => (c.grades || []).filter(story).map(g => ({c, g})));
+  const up = moves.slice().sort((a, b) => b.g.ch30 - a.g.ch30)[0], dn = moves.slice().sort((a, b) => a.g.ch30 - b.g.ch30)[0];
+  const hl = (t, c, line) => c ? `<a class="tile hov" href="#c-${c.id}" style="display:flex;gap:12px;align-items:center;padding:12px">${c.thumb || c.img ? `<img src="${c.thumb || c.img}" alt="" loading="lazy" style="width:52px;border-radius:6px">` : ""}<span><span class="label">${t}</span><b style="display:block">${esc(c.name)} <small class="muted">#${esc(c.no)}</small></b><span class="muted">${line}</span></span></a>` : "";
+  const fact = (l, val) => `<div class="fact"><span>${l}</span><b class="num">${val}</b></div>`;
+  const key = {mcap: capPSA, val: c => okG(gS(c)) ? gS(c).value : -1, ch30: c => okG(gS(c)) && gS(c).ch30 != null ? gS(c).ch30 : -Infinity,
+               sold: n30, gem: c => gem(c) ?? -1, no: c => -(parseInt(c.no, 10) || 9999)}[SET_SORT] || capPSA;
+  const rows = list.slice().sort((a, b) => key(b) - key(a));
+  const shownRows = SET_ALL ? rows : rows.slice(0, 30);
+  const th = (k2, l) => `<th class="num"><button class="linkbtn" data-setsort="${k2}" style="text-decoration:${SET_SORT === k2 ? "underline" : "none"}">${l}</button></th>`;
+  const table = `<div style="overflow-x:auto"><table class="settab cards">
+    <thead><tr><th>#</th><th>${tx("Carta", "Card")}</th>${th("val", "Slabprice PSA " + S.g)}${th("ch30", tx("30 giorni", "30 days"))}${th("mcap", "Market Cap")}${th("sold", tx("Vendite 30 g", "Sales 30 d"))}${th("gem", "Gem Rate")}</tr></thead>
+    <tbody>${shownRows.map((c, i) => { const g = gS(c), ok = okG(g), gr = gem(c);
+      return `<tr><td class="muted">${i + 1}</td><td><a href="#c-${c.id}" style="display:flex;gap:10px;align-items:center">${c.thumb || c.img ? `<img src="${c.thumb || c.img}" alt="" loading="lazy" style="width:34px;border-radius:4px">` : ""}<span><b>${esc(c.name)}</b><br><small class="muted">#${esc(c.no)}${c.rarity ? " · " + esc(c.rarity) : ""}</small></span></a></td>
+        <td class="num"><b>${ok ? usd(g.value) : "—"}</b>${ok ? alertBadge(g) : ""}</td><td class="num" style="color:${ok && g.ch30 > 0 ? "var(--mint-ink,#0a7a4f)" : ok && g.ch30 < 0 ? "var(--coral-ink,#c0392b)" : "inherit"}">${ok ? pct(g.ch30) : "—"}</td>
+        <td class="num">${capPSA(c) > 0 ? usdK(capPSA(c)) : "—"}</td><td class="num">${n30(c) || "—"}</td><td class="num">${gr != null ? nf1.format(gr * 100) + "%" + `<br><small class="muted">${tx("su", "of")} ${nf0.format(c.psa_total)} PSA</small>` : "—"}</td></tr>`; }).join("")}</tbody></table></div>
+    ${rows.length > 30 ? `<p><button class="chip" data-setall="1" type="button">${SET_ALL ? tx("Mostra le prime 30", "Show the first 30") : tx(`Mostra tutte le ${rows.length}`, `Show all ${rows.length}`)}</button></p>` : ""}`;
+  const rar = Object.entries(list.reduce((m, c) => { const r = c.rarity || tx("Senza rarità", "No rarity"); const x = m[r] = m[r] || {n: 0, v: 0, cap: 0, pop: 0}; x.n++; x.v += okG(g10(c)) ? g10(c).value : 0; x.cap += capPSA(c); x.pop += c.psa_total || 0; return m; }, {})).sort((a, b) => b[1].cap - a[1].cap);
+  const rarT = `<div style="overflow-x:auto"><table class="settab"><thead><tr><th>${tx("Rarità", "Rarity")}</th><th>${tx("Carte", "Cards")}</th><th>${tx("Valore PSA 10", "PSA 10 value")}</th><th>${tx("Gradazioni PSA", "PSA gradings")}</th><th>${tx("Quota del Market Cap", "Share of market cap")}</th></tr></thead><tbody>${rar.map(([r, x]) => `<tr><td><a href="${listHref("rarita", r)}">${esc(r)}</a></td><td class="num">${x.n}</td><td class="num">${x.v ? usd(x.v) : "—"}</td><td class="num">${x.pop ? nf0.format(x.pop) : "—"}</td><td class="num">${cap ? nf1.format(x.cap / cap * 100) + "%" : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+  const graded = list.filter(c => c.psa_total).sort((a, b) => b.psa_total - a.psa_total).slice(0, 5);
+  const faq = [
+    hiVal && [tx(`Qual è la carta più cara di ${esc(name)}?`, `What is the most valuable card of ${esc(name)}?`), tx(`${esc(hiVal.name)} #${esc(hiVal.no)}: ${usd(g10(hiVal).value)} in PSA 10, secondo lo Slabprice.`, `${esc(hiVal.name)} #${esc(hiVal.no)}: ${usd(g10(hiVal).value)} in PSA 10, by its Slabprice.`)],
+    n10 && [tx(`Quanto vale ${esc(name)} in PSA 10?`, `What is ${esc(name)} worth in PSA 10?`), tx(`Le ${n10} carte del set che seguiamo valgono insieme ${usd(v10)} in PSA 10, una copia per carta. Il Market Cap PSA 7–10, che conta tutte le copie gradate, è ${usdK(cap)}.`, `The ${n10} cards of the set we follow are worth ${usd(v10)} together in PSA 10, one copy each. The PSA 7–10 market cap, counting every graded copy, is ${usdK(cap)}.`)],
+    hiSold && [tx("Quale carta si vende di più?", "Which card sells the most?"), tx(`${esc(hiSold.name)} #${esc(hiSold.no)}: ${n30(hiSold)} vendite PSA negli ultimi 30 giorni nei nostri dati.`, `${esc(hiSold.name)} #${esc(hiSold.no)}: ${n30(hiSold)} PSA sales in the last 30 days in our data.`)]].filter(Boolean);
+  return `<div class="wrap"><section class="sec" style="padding-top:36px">
+    <span class="label">${tx("Set", "Set")}</span><h2 style="font-size:clamp(26px,3.4vw,40px)">${esc(name)}</h2>
+    <p class="muted" style="margin-top:8px">${eras.map(e => `<a href="#indice-${encodeURIComponent(e)}">${esc(ser(e))}</a>`).join(" · ")}${eras.length ? " · " : ""}${langs.map(l => l === "ja" ? tx("Giapponese", "Japanese") : l === "zh" ? tx("Cinese", "Chinese") : tx("Inglese", "English")).join(" · ")} · ${plural(list.length, tx("carta che seguiamo", "card we follow"), tx("carte che seguiamo", "cards we follow"))}${six ? ` · <a href="#indice-${encodeURIComponent("set:" + sk)}">${tx("indice del set →", "set index →")}</a>` : ""}</p>
+    <div class="facts" style="margin-top:18px">${fact(tx("Market Cap PSA 7–10", "PSA 7–10 market cap"), cap > 0 ? usdK(cap) : "—")}${fact(tx("Set in PSA 10", "Set in PSA 10"), v10 ? usd(v10) : "—")}${fact(tx("Vendite in 30 giorni", "Sales in 30 days"), nf0.format(s30))}${fact(tx("Carte vendute in 30 giorni", "Cards sold in 30 days"), `${sold}/${list.length}`)}</div>
+    <p class="note" style="margin-top:8px">${tx("Somme delle carte che seguiamo; set in PSA 10 = una copia per carta.", "Sums over the cards we follow; set in PSA 10 = one copy of each.")}${last ? " " + tx(`Ultima vendita: ${dateF(last)}.`, `Last sale: ${dateF(last)}.`) : ""}</p>
+    ${[hiVal, hiSold, up, dn].some(Boolean) ? `<h3 style="margin-top:28px">${tx("In evidenza", "Highlights")}</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px">
+      ${hl(tx("La più cara", "Most valuable"), hiVal, hiVal ? usd(g10(hiVal).value) + " PSA 10" : "")}${hl(tx("La più scambiata", "Most traded"), hiSold, hiSold ? tx(`${n30(hiSold)} vendite in 30 giorni`, `${n30(hiSold)} sales in 30 days`) : "")}
+      ${up && up.g.ch30 > 0 ? hl(tx("Sale di più (30 giorni)", "Top gainer (30 days)"), up.c, `PSA ${up.g.grade} ${pct(up.g.ch30)}`) : ""}${dn && dn.g.ch30 < 0 ? hl(tx("Scende di più (30 giorni)", "Biggest drop (30 days)"), dn.c, `PSA ${dn.g.grade} ${pct(dn.g.ch30)}`) : ""}</div>` : ""}
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px"><h3 style="margin:0">${tx("Le carte", "The cards")}</h3>
+      <div class="chips" role="group"><button class="chip" data-setview="tab" aria-pressed="${SET_VIEW === "tab"}">${tx("Tabella", "Table")}</button><button class="chip" data-setview="grid" aria-pressed="${SET_VIEW === "grid"}">${tx("Griglia", "Grid")}</button></div>
+      <div class="chips" role="group" aria-label="${tx("Voto", "Grade")}">${[10, 9, 8, 7].map(g => `<button class="chip" data-g="${g}" aria-pressed="${g === S.g}">PSA ${g}</button>`).join("")}</div></div>
+    ${SET_VIEW === "tab" ? table : `<div class="filters" style="margin-top:12px">${sortChips()}</div><div class="cgrid" style="margin-top:12px">${tiles(list)}</div>`}
+    ${rar.length > 1 ? `<h3 style="margin-top:28px">${tx("Per rarità", "By rarity")}</h3>${rarT}` : ""}
+    ${graded.length ? `<h3 style="margin-top:28px">${tx("Le più gradate da PSA", "Most graded by PSA")}</h3><ol style="margin-top:8px">${graded.map(c => `<li><a href="#c-${c.id}">${esc(c.name)} #${esc(c.no)}</a> · ${nf0.format(c.psa_total)} ${tx("gradazioni", "gradings")}${(g10(c) || {}).pop ? ` · ${nf0.format(g10(c).pop)} PSA 10` : ""}</li>`).join("")}</ol>` : ""}
+    ${faq.length ? `<h3 style="margin-top:28px">${tx("Domande", "Questions")}</h3>${faq.map(([q, a]) => `<details style="margin-top:8px"><summary><b>${q}</b></summary><p style="margin:6px 0 0">${a}</p></details>`).join("")}` : ""}
+  </section></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-setsort],[data-setview],[data-setall]");
+  if (!b) return;
+  e.preventDefault();
+  if (b.dataset.setsort) SET_SORT = b.dataset.setsort;
+  if (b.dataset.setview) SET_VIEW = b.dataset.setview;
+  if (b.dataset.setall) SET_ALL = !SET_ALL;
+  const y = scrollY; route(); scrollTo({top: y});
+});
 
 /* D359: the Pokémon ranked by Market Cap (Slabprice x PSA population over their cards), the number computed once in the
    build and also read by the RWND and the creator pack; P16: the weight of the 3 heaviest card-grades beside it */
