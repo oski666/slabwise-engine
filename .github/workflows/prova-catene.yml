@@ -1,0 +1,47 @@
+# Protocol §79 (D378): the certs written in the titles of tcgcharts sales (arbitrage, copies sold more than once).
+# Runs on GitHub's machines; the results (numbers only, no titles or certs) go to results/real/chains.json.
+name: Prova catene
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard bot commits (no conflict markers, valid JSON)
+        run: git config core.hooksPath .githooks
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calibration cache (D228)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/slabwise/calib
+          key: calib-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: calib-
+      - name: Sales with the title certs (same build as the site, plus SLABWISE_TITLE_CERT)
+        env:
+          SLABWISE_JA_MARKETS: "1"
+          SLABWISE_TITLE_CERT: "1"
+        run: |
+          pip install -q numpy pandas scipy
+          SLABWISE_TC_HISTORY=1 SLABWISE_CONFIRMED=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts | tail -3
+      - name: Test
+        run: |
+          mkdir -p results/real
+          PYTHONPATH=. python scripts/chain_check.py data/raw/sales_all.csv data/raw/era_map.json results/real/chains.json | tee /tmp/chains.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "slabwise-bot"
+          git config user.email "slabwise-bot@users.noreply.github.com"
+          git add results/real/chains.json || true
+          git diff --cached --quiet || { git commit -m "Prova catene (§79): risultati"; git pull --rebase --autostash -q && git push; }

@@ -10,6 +10,12 @@ import os
 
 from . import auction_titles as _at
 from .auction_titles import accept_assigned, grade_from_title, match_title, other_grader
+from ..chains import cert_from_title
+
+
+def _tcert(s):
+    """D378 (protocol §79): the cert written in the title; off until the test passes (SLABWISE_TITLE_CERT=1)."""
+    return cert_from_title(s.get("title")) if os.environ.get("SLABWISE_TITLE_CERT") == "1" else None
 
 ASSIGN = os.environ.get("SLABWISE_ASSIGN", "1") == "1"   # D258 (protocol §56 passed): keep the providers' card unless the title contradicts it
 
@@ -96,7 +102,7 @@ def tcgcharts_rows(tc_dir, have_ebay, have_auction=(), ja=False):
             if key in have:
                 continue
             rows.append({"item_id": key, "date": s["sold_date"] + "T12:00:00Z", "card": s["card"], "grade": g,
-                         "price_usd": round(s["price_cents"] / 100, 2), "venue": venue, "cert": None,
+                         "price_usd": round(s["price_cents"] / 100, 2), "venue": venue, "cert": _tcert(s),
                          "best_offer_hidden": False, "title": s.get("title"), "excluded": ""})
             have.add(key)
             why[f"tcgcharts {plat}: aggiunte"] += 1
@@ -122,7 +128,7 @@ def tcgcharts_rows(tc_dir, have_ebay, have_auction=(), ja=False):
             if key in have:
                 continue
             rows.append({"item_id": key, "date": s["sold_date"] + "T12:00:00Z", "card": s["card"], "grade": g,
-                         "price_usd": round(s["price_cents"] / 100, 2), "venue": "snkrdunk_fixed", "cert": None,
+                         "price_usd": round(s["price_cents"] / 100, 2), "venue": "snkrdunk_fixed", "cert": _tcert(s),
                          "best_offer_hidden": False, "title": s.get("title"), "excluded": ""})
             have.add(key)
             why["tcgcharts SNKRDUNK: aggiunte"] += 1
@@ -157,7 +163,7 @@ def tcgcharts_rows(tc_dir, have_ebay, have_auction=(), ja=False):
             why["tcgcharts: asta già nelle nostre raccolte"] += 1
             continue
         rows.append({"item_id": key, "date": s["sold_date"] + "T12:00:00Z", "card": card, "grade": g,
-                     "price_usd": round(s["price_cents"] / 100, 2), "venue": venue, "cert": None,
+                     "price_usd": round(s["price_cents"] / 100, 2), "venue": venue, "cert": _tcert(s),
                      "best_offer_hidden": False, "title": s.get("title"), "excluded": ""})
         have.add(key)
     why["aggiunte da tcgcharts"] += len(rows)

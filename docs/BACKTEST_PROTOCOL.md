@@ -1394,3 +1394,14 @@ Gira con le altre prove sugli indici quando il perimetro è coperto al 100% (D34
   - T3, rappresentatività: a ogni ribilanciamento almeno l'80% delle voci del paniere T è fra le prime N del momento, in ogni indice d'era, Giappone e SlabDex;
   - T4, margine: il margine a 1 mese (`margin4`) mediano non sale di più del 10%.
 - **Esito**: se tutto passa, T si adotta al primo giro (P12) e il giro successivo fa da verifica. Le soglie non si cambiano dopo aver visto i risultati.
+
+## §79 (registrato l'11 dicembre 2026, prima della misura). Cert letto dai titoli delle vendite tcgcharts (D378, scheda 2026-12-arbitraggio)
+
+- **Campione**: vendite costruite come per il sito (`build_sales.py`, storico lungo, mercati giapponesi), senza cert per le vendite lette da tcgcharts.
+- **Variante T**: le stesse vendite con `SLABWISE_TITLE_CERT=1`: il cert si legge dal titolo quando c'è un solo numero di 8-9 cifre non attaccato ad altre cifre, barre, trattini o punti e che non è una data (`slabwise/chains.py`). Il cert entra nello strato d'identità (stesso cert entro 3 giorni allo stesso prezzo = doppione) e nel modello (termine di copia `q_k`).
+- **Carte misurate**: quelle con almeno un cert visto due o più volte dopo lo strato d'identità di T, di cui almeno una vendita letta da tcgcharts. Le due versioni girano in avanti con il motore adottato sulle sole carte misurate.
+- **Criteri** (sulle vendite del campione, confrontate con il valore fatto 2-6 settimane prima, h = 4 come al §21):
+  - K1, errore: l'errore mediano assoluto (log) di T non supera quello del campione di oltre lo 0,5% relativo;
+  - K2, intervallo: la copertura dell'intervallo all'80% di T sta fra il 75% e l'85%, oppure non è più lontana dall'80% di quella del campione.
+- **Solo informativi**: quante vendite prendono un cert, doppioni trovati in più, copie rivendute, giorni e salto di prezzo fra due vendite, coppie di sedi.
+- **Esito**: se K1 e K2 passano, `SLABWISE_TITLE_CERT=1` va nel Sito al primo giro (P12) e il giro successivo fa da verifica. Se uno non passa, il cert dal titolo resta spento e si torna da Oscar. Le soglie non si cambiano dopo aver visto i risultati. Workflow "Prova catene" (`scripts/chain_check.py`, `results/real/chains.json`).
