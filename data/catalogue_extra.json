@@ -10924,5 +10924,221 @@
    2006,
    2007
   ]
+ ],
+ "me01-184": [
+  "lillie's determination",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  184,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me04-122": [
+  "mega greninja ex",
+  "\\bchaos\\W*(?:(?:of|the|and)\\W*)?rising\\b",
+  122,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "sv09-167": [
+  "n's reshiram",
+  "\\bjourney\\W*(?:(?:of|the|and)\\W*)?together\\b",
+  167,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me02.5-286": [
+  "n's zoroark ex",
+  "\\bascended\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  286,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "sv08.5-147": [
+  "ceruledge ex",
+  "\\bprismatic\\W*(?:(?:of|the|and)\\W*)?evolutions\\b",
+  147,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me03-124": [
+  "mega zygarde ex",
+  "\\bperfect\\W*(?:(?:of|the|and)\\W*)?order\\b",
+  124,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "me01-134": [
+  "ivysaur",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  134,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "cel25-9": [
+  "surfing pikachu vmax",
+  "\\bcelebrations\\b",
+  9,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh8-114": [
+  "mew vmax",
+  "\\bfusion\\W*(?:(?:of|the|and)\\W*)?strike\\b",
+  114,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "me01-182": [
+  "mega kangaskhan ex",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  182,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "swsh7-95": [
+  "umbreon vmax",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  95,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh7-188": [
+  "umbreon v",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  188,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh12-211": [
+  "lugia vstar",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\b",
+  211,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "me01-180": [
+  "mega absol ex",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  180,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "sv10-234": [
+  "team rocket's crobat ex",
+  "\\bdestined\\W*(?:(?:of|the|and)\\W*)?rivals\\b",
+  234,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "swsh7-214": [
+  "umbreon vmax",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  214,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "sma-SV70": [
+  "darkrai\\-gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv70",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV46": [
+  "leafeon\\-gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv46",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "swsh10-161": [
+  "beedrill v",
+  "\\bastral\\W*(?:(?:of|the|and)\\W*)?radiance\\b",
+  161,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "ecard1-32": [
+  "weezing",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  32,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "hgss2-94": [
+  "(?:suicune\\s*(?:&|and)\\s*entei|entei\\s*(?:&|and)\\s*suicune) legend",
+  "\\bunleashed\\b",
+  94,
+  [
+   2010,
+   2011
+  ]
+ ],
+ "mep-044": [
+  "litten",
+  "\\bpromo",
+  44,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "svp-225": [
+  "pikachu",
+  "\\bpromo",
+  225,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "ex14-89": [
+  "aggron ex",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  89,
+  [
+   2006,
+   2007
+  ]
  ]
 }
