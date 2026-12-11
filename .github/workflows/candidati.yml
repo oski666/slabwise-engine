@@ -20,7 +20,7 @@ concurrency:
 jobs:
   propose:
     runs-on: ubuntu-latest
-    timeout-minutes: 200       # 15 Nov: queue (~50 min) and the engine gate of the retries (~2 hours)
+    timeout-minutes: 330       # 15 Nov: queue (~50 min) and the engine gate of the retries (~2 hours); 11 Dec: variants (~1 hour) and 80 checks
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,6 +62,7 @@ jobs:
           git add prototype/data/images.json prototype/data/hires.json data/catalogue_extra.json      # D369: bases of variants alone
           [ -f prototype/data/cards_meta.json ] && git add prototype/data/cards_meta.json
           [ -f prototype/data/variants_status.json ] && git add prototype/data/variants_status.json      # D376
+          git add prototype/data/cards_ja.json      # D376: pages of the Japanese bases of variants alone
           git diff --cached --quiet || { git commit -m "Coda delle carte del $(date -u +%F)"; git pull --rebase --autostash -q && git push; }
           gh label create candidate --color 1f6feb --description "Carte proposte per il catalogo (D118)" --force -R "$GITHUB_REPOSITORY"
           n=$(gh issue list -R "$GITHUB_REPOSITORY" --label candidate --state open --search "Coda delle carte in:title" --json number -q '.[0].number')
@@ -72,6 +73,12 @@ jobs:
             new=$(cat /tmp/cand/new_ready.txt)
             if [ "$new" -gt 0 ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Nuove carte pronte: $new. Spuntale nella lista qui sopra."; fi
           fi
+      - name: "Save the private data of the variants now (11 Dec, a run stopped at its limit lost them)"
+        uses: ./.github/actions/private-data
+        with:
+          mode: push
+          token: ${{ secrets.DATA_TOKEN }}
+          message: "Varianti della classifica"
       - name: Cards stopped by the engine, tried again each week (D157)
         continue-on-error: true      # 15 Nov: the engine gate takes ~2 hours; if cut, the queue is already saved above
         timeout-minutes: 140
