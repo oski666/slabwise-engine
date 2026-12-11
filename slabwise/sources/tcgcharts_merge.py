@@ -14,7 +14,7 @@ from ..chains import cert_from_title
 
 
 def _tcert(s):
-    """D378 (protocol §79): the cert written in the title; off until the test passes (SLABWISE_TITLE_CERT=1)."""
+    """D378 (protocol §79): the cert written in the title; on in the site since 11/12 (SLABWISE_TITLE_CERT=1)."""
     return cert_from_title(s.get("title")) if os.environ.get("SLABWISE_TITLE_CERT") == "1" else None
 
 ASSIGN = os.environ.get("SLABWISE_ASSIGN", "1") == "1"   # D258 (protocol §56 passed): keep the providers' card unless the title contradicts it

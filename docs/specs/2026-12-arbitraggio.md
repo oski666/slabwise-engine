@@ -23,10 +23,11 @@ Si compra dove costa meno (SNKRDUNK, Cardova, aste) e si rivende dove costa di p
 - [x] Misura dei cert ripetuti e del divario, esito scritto (11/12)
 - [x] Conteggi per copie diverse nel costruttore del sito, con test
 - [x] Cert dal titolo dietro la variabile, con test; prova §79 registrata prima della misura
-- [ ] Prova §79 misurata ("Prova catene"), esito scritto nel protocollo; se passa, variabile accesa nel Sito
+- [x] Prova §79 misurata ("Prova catene"), esito scritto nel protocollo; se passa, variabile accesa nel Sito
 - [ ] Prima costruzione del sito con i conteggi nuovi: controllo di coerenza C2 (`sales90` ≤ `sales_all`) senza errori
 
 ## Decisioni da Oscar
 - Nome della funzione sul divario per carta (punto 3), quando arriva.
 
 ## Verifica (a lavoro chiuso)
+- Prova §79 (11/12, corsa 48819552048): K1 e K2 passano (errore 0,13335 contro 0,13337; copertura 84,3% contro 77,5%), 714 carte, 18.335 vendite con il cert dal titolo, 90 doppioni in più. `SLABWISE_TITLE_CERT=1` acceso nel Sito e nella Diagnosi.

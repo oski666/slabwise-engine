@@ -48,6 +48,7 @@ jobs:
       - name: Sales as the site builds them
         env:
           SLABWISE_JA_MARKETS: "1"
+          SLABWISE_TITLE_CERT: "1"   # D378, protocol §79 passed 11/12
         run: SLABWISE_TC_HISTORY=1 SLABWISE_CONFIRMED=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts | tail -3
       - name: Groups of the same sale (H4)
         run: PYTHONPATH=. python scripts/dup_report.py data/raw/sales_all.csv data/raw/eccezioni/doppioni.json

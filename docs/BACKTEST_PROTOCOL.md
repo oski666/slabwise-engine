@@ -1408,3 +1408,10 @@ Gira con le altre prove sugli indici quando il perimetro è coperto al 100% (D34
 
 ### §79, nota dell'11 dicembre (prima di qualunque esito)
 La prima corsa (48801950930) non ha misurato K1 e K2: lo script riconosceva le vendite tcgcharts solo dall'id `tc-`, mentre quelle eBay hanno l'id `ebay:` (0 carte misurate, 4 cert dal titolo su 3,03 milioni di vendite). Corretto lo script (`ebay:` e `tc-`); campione, varianti e soglie restano quelli registrati sopra. Si rilancia.
+
+### §79, esito (11 dicembre 2026, corsa 48819552048)
+- Vendite con un cert letto dal titolo: 18.335 su 3,03 milioni; doppioni in più trovati dallo strato d'identità: 90. Carte misurate: 714; coppie vendita × valore: 6.478.320.
+- **K1 passa**: errore mediano 0,13335 con il cert dal titolo contro 0,13337 senza (differenza −0,0000160; intervallo del bootstrap −0,0000327 / −0,0000050).
+- **K2 passa**: copertura dell'intervallo all'80% 84,3% (senza: 77,5%), dentro la fascia 75–85%. Da tenere d'occhio: lo spostamento è più grande di quanto ci si aspetterebbe da così poche vendite; viene probabilmente dalla calibrazione rifatta sui dati diversi (D228).
+- Solo informativi: 6.393 copie vendute almeno due volte su 129.974 con il cert; 6.961 rivendite, 3.063 entro 60 giorni; 77 giorni mediani fra due vendite; prezzo +10% mediano.
+- **Adottato** (P12): `SLABWISE_TITLE_CERT=1` nel Sito e nella Diagnosi dall'11 dicembre; il giro successivo fa da verifica.

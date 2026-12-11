@@ -80,6 +80,7 @@ jobs:
       - name: Sales (base + Alt + tcgcharts with the long history, D82, D210; SNKRDUNK and Cardova, D292)
         env:
           SLABWISE_JA_MARKETS: "1"
+          SLABWISE_TITLE_CERT: "1"   # D378, protocol §79 passed 11/12
         run: SLABWISE_TC_HISTORY=1 SLABWISE_CONFIRMED=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts
       - name: The tap from the GemRate reads (D190)
         continue-on-error: true
