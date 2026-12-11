@@ -20,8 +20,8 @@ Oscar, 9/12, sullo studio di Renaiss Index e Samurai Sword Tokyo: "la tolleranza
 ### Cosa non fa
 - Una segnalazione non toglie niente dal calcolo: esce solo una vendita che Oscar o la regola del D274 escludono (P8).
 ### Finito quando
-- [ ] Una segnalazione di prova arriva nella issue della revisione entro un giorno, e poi sparisce dalla KV.
-- [ ] Il limite blocca più di 10 segnalazioni all'ora dallo stesso visitatore.
+- [x] Una segnalazione di prova arriva nella issue della revisione entro un giorno, e poi sparisce dalla KV.
+- [x] Il limite blocca più di 10 segnalazioni all'ora dallo stesso visitatore.
 - [ ] Funziona su telefono e computer (lavoro `controllo`).
 - [ ] `python -m pytest -q tests` verde; METHOD e STATUS dicono dove arrivano le segnalazioni.
 
@@ -51,3 +51,5 @@ Vale per tutti gli indici (era, Giappone, SlabDex a quote, set, voto, Pokémon).
 
 ## Verifica (a lavoro chiuso)
 - 10/12 07:00: pulsante online, `POST /api/segnala` risponde `{"ok":true}`. Il lavoro `segnalazioni` del Controllo del sito delle 03:03 UTC gira, ma il token Cloudflare dei lavori non può leggere la KV (401): serve il permesso "Workers KV Storage" (Oscar). Il limite non teneva (11 su 11 passate: la KV tiene in memoria per un minuto le letture): il contatore diventa una chiave per segnalazione contata con l'elenco della KV; da riprovare dopo il prossimo Sito. Le 11 segnalazioni di prova arriveranno nella prima issue.
+- 10/12 21:18: limite provato dal PC di Oscar (browser integrato): 11ª e 12ª segnalazione → 429. Dal nostro ambiente non si può provare (indirizzi d'uscita diversi a ogni richiesta).
+- 11/12 08:45: aggiunto il permesso "Workers KV Storage: Edit" alla chiave Cloudflare dei lavori (con l'ok di Oscar). Il token dei lavori non può aprire issue nel repository privato (403): le segnalazioni vanno in `data/raw/eccezioni/segnalazioni.json` del repository privato e la issue la apre la sessione (`scripts/segnalazioni.py --from …`). Prova: 32 segnalazioni di prova lette dalla KV, cancellate, salvate e portate nella issue #4 del repository privato, chiusa da Claude perché tutte di prova.
