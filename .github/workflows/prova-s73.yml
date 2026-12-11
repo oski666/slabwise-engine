@@ -1,0 +1,82 @@
+# Protocol §73 (registered 30 Nov 2026, D350): suspect sales by title (A) and repeated sales (D(2)) against the
+# engine of the site. Three jobs in parallel (R, T scored sales; values of T without the hand exclusions of base1-4),
+# then the comparison. The A1 sample (titles) goes to the private repository, to be read by hand.
+name: Prova §73
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["rows R", "rows T", "build"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calibration cache (D228)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/slabwise/calib
+          key: calib-none
+          restore-keys: calib-
+      - run: pip install -q numpy pandas scipy pillow
+      - name: Test part
+        run: PYTHONPATH=. python scripts/s73_test.py ${{ matrix.part }} /tmp/s73
+      - id: n
+        run: echo "n=$(echo '${{ matrix.part }}' | tr ' ' '_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s73-${{ steps.n.outputs.n }}
+          path: |
+            /tmp/s73/*.csv
+            /tmp/s73/*.json
+            /tmp/s73/*.txt
+          retention-days: 10
+  compare:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard bot commits (no conflict markers, valid JSON)
+        run: git config core.hooksPath .githooks
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pandas scipy
+      - name: Compare
+        run: |
+          mkdir -p /tmp/s73 && cp -n /tmp/art/*/* /tmp/s73/ 2>/dev/null || true
+          ls -la /tmp/s73
+          PYTHONPATH=. python scripts/s73_test.py compare /tmp/s73 | tee /tmp/s73.txt
+      - name: Save the A1 sample in the private repository
+        uses: ./.github/actions/private-data
+        with:
+          mode: push
+          token: ${{ secrets.DATA_TOKEN }}
+          message: "Prova §73: campione A1 da leggere"
+      - name: Save the results
+        run: |
+          git config user.name "slabwise-bot"
+          git config user.email "slabwise-bot@users.noreply.github.com"
+          git add results/s73
+          git diff --cached --quiet || { git commit -m "Prova §73: risultati"; git pull --rebase --autostash -q && git push; }

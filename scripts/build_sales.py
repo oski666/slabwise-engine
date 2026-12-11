@@ -37,6 +37,8 @@ if os.path.exists(_reg):
     n_exc = 0
     for r in rows + got:
         d = reg.get(str(r["item_id"]))
+        if d and str(r["card"]) in os.environ.get("SLABWISE_REG_IGNORE", "").split(","):   # §73 D1: the case before the hand exclusion
+            continue
         if d and d.get("stato") == "esclusa" and not r.get("excluded"):
             r["excluded"], n_exc = "esclusa da Oscar: " + (d.get("motivo") or "prezzo di un'altra stampa"), n_exc + 1
         elif d and d.get("stato") == "confermata" and not r.get("excluded") and os.environ.get("SLABWISE_CONFIRMED") == "1":
@@ -64,6 +66,9 @@ if os.environ.get("SLABWISE_JA_MARKETS") == "1":     # D280: SNKRDUNK and Cardov
     _jr = [r for r in _jr if not (r["venue"] == "snkrdunk_fixed" and _wk(r) in _drop_own)]
     got += _jr
     why += _jw
+if os.environ.get("SLABWISE_S73") == "1":           # protocol §73 A and D(2) (D350): measured first, then adopted
+    from slabwise.sources.suspects73 import apply73
+    why += apply73(rows + got)
 fields = ["item_id", "date", "card", "grade", "price_usd", "venue", "cert", "best_offer_hidden", "title", "excluded", "confirmed"]
 with open(out, "w", newline="") as fh:
     wr = csv.DictWriter(fh, fieldnames=fields)
