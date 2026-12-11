@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-10",
- "cards": 3844,
+ "cards": 3846,
  "checks": {
   "C7": {
    "n": 46,
@@ -8,7 +8,7 @@
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 182 < PSA 8 196"
+     "PSA 9 182 < PSA 8 197"
     ],
     [
      "sv03.5-198",
@@ -18,7 +18,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 135 < PSA 7 171"
+     "PSA 8 135 < PSA 7 173"
     ],
     [
      "sv03.5-202",
@@ -33,12 +33,17 @@
     [
      "sv03.5-166",
      "Bulbasaur",
-     "PSA 8 47 < PSA 7 50"
+     "PSA 8 46 < PSA 7 50"
     ],
     [
      "me02.5-277",
      "Pikachu ex",
      "PSA 9 200 < PSA 8 203"
+    ],
+    [
+     "me02-130",
+     "Mega Charizard X ex",
+     "PSA 8 198 < PSA 7 205"
     ],
     [
      "smp-SM210",
@@ -59,17 +64,21 @@
      "svp-052",
      "Mewtwo",
      "PSA 8 38 < PSA 7 39"
-    ],
-    [
-     "svp-208",
-     "Victini",
-     "PSA 8 13 < PSA 7 13"
     ]
    ]
   },
   "C9": {
-   "n": 1,
+   "n": 4,
    "examples": [
+    [
+     "ja:tag-team-gx-tag-all-stars-218"
+    ],
+    [
+     "ja:intro-pack-squirtle-10"
+    ],
+    [
+     "ja:vending-machine-series-1-blue-16"
+    ],
     [
      "ja:intro-pack-squirtle-40"
     ]
