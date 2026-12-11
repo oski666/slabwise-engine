@@ -109,42 +109,42 @@
   "status": "pronta",
   "detail": "61 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 331
+  "r": 333
  },
  "30874": {
   "vid": "ja:pokemon-card-151-25/masterball",
   "status": "pronta",
-  "detail": "347 vendite PSA in un anno",
+  "detail": "352 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 351
+  "r": 348
  },
  "10863": {
   "vid": "ja:base-expansion-pack-103/1st",
   "status": "pronta",
   "detail": "59 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 457
+  "r": 489
  },
  "10878": {
   "vid": "ja:base-expansion-pack-117/1st",
   "status": "pronta",
   "detail": "59 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 483
+  "r": 479
  },
  "10879": {
   "vid": "ja:base-expansion-pack-118/1st",
   "status": "pronta",
   "detail": "60 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 600
+  "r": 599
  },
  "38537": {
   "vid": "ja:pokemon-web-42/1st",
   "status": "pronta",
   "detail": "15 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 731
+  "r": 728
  },
  "199323": {
   "vid": "ja:world-champions-pack-27/1st",
@@ -165,21 +165,21 @@
   "status": "pronta",
   "detail": "48 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1005
+  "r": 1008
  },
  "10868": {
   "vid": "ja:base-expansion-pack-108/1st",
   "status": "pronta",
   "detail": "47 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1008
+  "r": 1014
  },
  "32348": {
   "vid": "ja:terastal-festival-ex-92/masterball",
   "status": "pronta",
-  "detail": "408 vendite PSA in un anno",
+  "detail": "410 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1064
+  "r": 1017
  },
  "20370": {
   "vid": "ja:reviving-legends-37/1st",
@@ -193,7 +193,7 @@
   "status": "pronta",
   "detail": "30 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1303
+  "r": 1301
  },
  "1380102": {
   "vid": "ja:rayquaza-constructed-starter-deck-8/1st",
@@ -207,21 +207,21 @@
   "status": "pronta",
   "detail": "29 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1600
+  "r": 1567
  },
  "216201": {
   "vid": "ja:wild-blaze-89/1st",
   "status": "pronta",
   "detail": "23 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1617
+  "r": 1621
  },
  "10877": {
   "vid": "ja:base-expansion-pack-116/1st",
   "status": "pronta",
   "detail": "41 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1784
+  "r": 1794
  },
  "10145": {
   "vid": "ja:ex-battle-boost-95/1st",
@@ -235,35 +235,35 @@
   "status": "pronta",
   "detail": "11 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1973
+  "r": 1980
  },
  "30816": {
   "vid": "ja:pokemon-card-151-150/masterball",
   "status": "pronta",
-  "detail": "195 vendite PSA in un anno",
+  "detail": "199 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1979
+  "r": 1995
  },
  "190": {
   "vid": "ja:magma-vs-aqua-two-ambitions-62/1st",
   "status": "pronta",
   "detail": "31 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 1994
+  "r": 1999
  },
  "10873": {
   "vid": "ja:base-expansion-pack-112/1st",
   "status": "pronta",
   "detail": "26 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 2002
+  "r": 2021
  },
  "1380237": {
   "vid": "ja:mirages-mew-constructed-starter-deck-5/1st",
   "status": "pronta",
   "detail": "14 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 2004
+  "r": 2010
  },
  "20394": {
   "vid": "ja:reviving-legends-44/1st",
@@ -277,7 +277,7 @@
   "status": "pronta",
   "detail": "33 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 2063
+  "r": 1991
  },
  "129": {
   "vid": "ja:rulers-of-the-heavens-47/1st",
@@ -296,8 +296,29 @@
  "10894": {
   "vid": "ja:base-expansion-pack-16/1st",
   "status": "pronta",
-  "detail": "93 vendite PSA in un anno",
+  "detail": "94 vendite PSA in un anno",
   "checked": "2026-12-11",
-  "r": 2202
+  "r": 2197
+ },
+ "8841": {
+  "vid": "ja:dawn-dash-edition/1st",
+  "status": "attesa_vendite",
+  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 2277
+ },
+ "38538": {
+  "vid": "ja:pokemon-web-43/1st",
+  "status": "pronta",
+  "detail": "11 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 2330
+ },
+ "1775": {
+  "vid": "ja:expansion-pack-107/norarity",
+  "status": "attesa_vendite",
+  "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 2395
  }
 }
