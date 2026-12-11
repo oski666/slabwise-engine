@@ -1415,3 +1415,10 @@ La prima corsa (48801950930) non ha misurato K1 e K2: lo script riconosceva le v
 - **K2 passa**: copertura dell'intervallo all'80% 84,3% (senza: 77,5%), dentro la fascia 75–85%. Da tenere d'occhio: lo spostamento è più grande di quanto ci si aspetterebbe da così poche vendite; viene probabilmente dalla calibrazione rifatta sui dati diversi (D228).
 - Solo informativi: 6.393 copie vendute almeno due volte su 129.974 con il cert; 6.961 rivendite, 3.063 entro 60 giorni; 77 giorni mediani fra due vendite; prezzo +10% mediano.
 - **Adottato** (P12): `SLABWISE_TITLE_CERT=1` nel Sito e nella Diagnosi dall'11 dicembre; il giro successivo fa da verifica.
+
+### §73: esito (11 dicembre 2026, D379)
+Misura sul motore del sito (workflow «Prova §73», 11/12; parti R e T complete, la parte "build" per D1 e D3 fermata al limite di 340 minuti).
+- **A non superato.** Su 2.731 vendite escluse in più, 2.576 per "celebrations": la regola prende anche "30th Celebration" (il set del 2026) e "Celebration Fanfare". A1: dei 60 titoli del campione almeno 50 sono della carta e del voto giusti (37 del 30th Celebration) → lontano da 57/60. A2: 22 carte perdono più del 10% delle vendite (30th-c-029 il 92%). Le altre parti di A (voto diverso nel titolo, giapponese su una carta inglese) non escludono nulla in più: lo fanno già i filtri a monte.
+- **D(2) non adottata, pur con D2 superato** (errore sulla vendita successiva: alta 1,003, media 0,999, bassa 0,991 rispetto al campione). Esclude 228.229 vendite (226 carte oltre il 10%): sono quasi tutte copie diverse vendute allo stesso prezzo con il titolo dell'etichetta PSA (venditori e caveau con più copie), cioè vendite vere. Toglierle non cambia l'errore ma toglie volume vero: contro il P8.
+- **D1, D3 non misurati** (ricostruzione completa oltre il limite).
+- Il §73 si chiude qui. Le cause dei voti fuori ordine si studiano caso per caso: la prima trovata (Latias ☆ `ex8-105`: le vendite PSA 10 a 8.401 e 15.000 $ e PSA 9 a 1.125 $ sono della promo dei Mondiali 2006, un'altra stampa) va in una prova nuova, registrata prima della misura.
