@@ -13420,5 +13420,65 @@
   234,
   -1,
   "\\bterastal\\W*gathering\\b"
+ ],
+ "ja:pokemon-vs-91": [
+  "karen's umbreon",
+  91,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-97": [
+  "lance's charizard",
+  97,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-100": [
+  "lance's dragonite",
+  100,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-93": [
+  "rocket's wobbuffet",
+  93,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-32": [
+  "jasmine's steelix",
+  32,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-49": [
+  "clair's dragonite",
+  49,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-56": [
+  "sabrina's espeon",
+  56,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-84": [
+  "bruno's steelix",
+  84,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-46": [
+  "clair's blastoise",
+  46,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:m4-098": [
+  "mega greninja ex|メガゲッコウガ\\s?ex",
+  98,
+  83,
+  null
  ]
 }

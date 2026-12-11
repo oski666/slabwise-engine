@@ -10871,15 +10871,6 @@
    2005
   ]
  ],
- "ex11-9": [
-  "latios",
-  "\\bdelta\\W*(?:(?:of|the|and)\\W*)?species\\b",
-  9,
-  [
-   2005,
-   2006
-  ]
- ],
  "np-1": [
   "kyogre ex",
   "\\bpromo",
@@ -11139,6 +11130,150 @@
   [
    2006,
    2007
+  ]
+ ],
+ "basep-34": [
+  "entei",
+  "\\bpromo",
+  34,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "basep-35": [
+  "pichu",
+  "\\bpromo",
+  35,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "smp-SM158": [
+  "charizard",
+  "\\bpromo",
+  "sm158",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "swshp-SWSH241": [
+  "gengar",
+  "\\bpromo",
+  "swsh241",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-236": [
+  "rosa",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  236,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "me02.5-238": [
+  "team rocket's mimikyu",
+  "\\bascended\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  238,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "me02-056": [
+  "mega gengar ex",
+  "\\bphantasmal\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  56,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "sm1-147": [
+  "lillie",
+  "\\bsun\\W*(?:(?:of|the|and)\\W*)?moon\\b",
+  147,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "me06-141": [
+  "mega rayquaza ex",
+  "\\bdelta\\W*(?:(?:of|the|and)\\W*)?reign\\b",
+  141,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "swshp-SWSH204": [
+  "arceus v",
+  "\\bpromo",
+  "swsh204",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv03.5-193": [
+  "mew ex",
+  "\\b151\\b",
+  193,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "bw11-RC23": [
+  "emolga",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?treasures\\b",
+  "rc23",
+  [
+   2013,
+   2014
+  ]
+ ],
+ "sv04-251": [
+  "roaring moon ex",
+  "\\bparadox\\W*(?:(?:of|the|and)\\W*)?rift\\b",
+  251,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh6-166": [
+  "zeraora v",
+  "\\bchilling\\W*(?:(?:of|the|and)\\W*)?reign\\b",
+  166,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh4-25": [
+  "charizard",
+  "\\bvivid\\W*(?:(?:of|the|and)\\W*)?voltage\\b",
+  25,
+  [
+   2020,
+   2021
+  ]
+ ],
+ "ex10-109": [
+  "steelix ex",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  109,
+  [
+   2005,
+   2006
   ]
  ]
 }
