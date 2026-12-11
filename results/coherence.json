@@ -1,14 +1,14 @@
 {
  "asof": "2026-12-10",
- "cards": 3837,
+ "cards": 3844,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 46,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 182 < PSA 8 197"
+     "PSA 9 182 < PSA 8 196"
     ],
     [
      "sv03.5-198",
@@ -18,7 +18,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 135 < PSA 7 170"
+     "PSA 8 135 < PSA 7 171"
     ],
     [
      "sv03.5-202",
@@ -28,7 +28,7 @@
     [
      "smp-SM163",
      "Mimikyu",
-     "PSA 8 81 < PSA 7 83"
+     "PSA 8 80 < PSA 7 83"
     ],
     [
      "sv03.5-166",
@@ -68,19 +68,10 @@
    ]
   },
   "C9": {
-   "n": 4,
+   "n": 1,
    "examples": [
     [
-     "ja:tag-team-gx-tag-all-stars-218"
-    ],
-    [
-     "ja:vending-machine-series-1-blue-16"
-    ],
-    [
      "ja:intro-pack-squirtle-40"
-    ],
-    [
-     "ja:single-strike-master-80"
     ]
    ]
   }
