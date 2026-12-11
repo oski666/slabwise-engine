@@ -1,0 +1,20 @@
+{
+ "sales": 3029052,
+ "with_cert": 137061,
+ "title_cert": 4,
+ "duplicates_found": 0,
+ "chains": {
+  "copies_with_cert": 129974,
+  "copies_sold_twice_or_more": 6393,
+  "resales": 6961,
+  "within_60_days": 3063,
+  "days_median": 76.9979166666667,
+  "price_step_median": 1.1019607843137256,
+  "venues": {
+   "auction -> auction": 5291,
+   "ebay -> ebay": 1668,
+   "ebay -> auction": 2
+  }
+ },
+ "cards_touched": 0
+}
