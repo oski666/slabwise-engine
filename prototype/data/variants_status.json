@@ -89,5 +89,215 @@
   "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
   "checked": "2026-12-10",
   "r": 2160
+ },
+ "1810": {
+  "vid": "ja:expansion-pack-4/norarity",
+  "status": "attesa_coerenza",
+  "detail": "55% dei titoli contraddice la carta (al massimo il 40%)",
+  "checked": "2026-12-11",
+  "r": 1691
+ },
+ "1800": {
+  "vid": "ja:expansion-pack-25/norarity",
+  "status": "attesa_vendite",
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 158
+ },
+ "10880": {
+  "vid": "ja:base-expansion-pack-119/1st",
+  "status": "pronta",
+  "detail": "61 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 331
+ },
+ "30874": {
+  "vid": "ja:pokemon-card-151-25/masterball",
+  "status": "pronta",
+  "detail": "347 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 351
+ },
+ "10863": {
+  "vid": "ja:base-expansion-pack-103/1st",
+  "status": "pronta",
+  "detail": "59 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 457
+ },
+ "10878": {
+  "vid": "ja:base-expansion-pack-117/1st",
+  "status": "pronta",
+  "detail": "59 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 483
+ },
+ "10879": {
+  "vid": "ja:base-expansion-pack-118/1st",
+  "status": "pronta",
+  "detail": "60 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 600
+ },
+ "38537": {
+  "vid": "ja:pokemon-web-42/1st",
+  "status": "pronta",
+  "detail": "15 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 731
+ },
+ "199323": {
+  "vid": "ja:world-champions-pack-27/1st",
+  "status": "attesa_vendite",
+  "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 852
+ },
+ "5856": {
+  "vid": "ja:plasma-gale-77/1st",
+  "status": "attesa_vendite",
+  "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 884
+ },
+ "10889": {
+  "vid": "ja:base-expansion-pack-127/1st",
+  "status": "pronta",
+  "detail": "48 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1005
+ },
+ "10868": {
+  "vid": "ja:base-expansion-pack-108/1st",
+  "status": "pronta",
+  "detail": "47 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1008
+ },
+ "32348": {
+  "vid": "ja:terastal-festival-ex-92/masterball",
+  "status": "pronta",
+  "detail": "408 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1064
+ },
+ "20370": {
+  "vid": "ja:reviving-legends-37/1st",
+  "status": "attesa_coerenza",
+  "detail": "63% dei titoli contraddice la carta (al massimo il 40%)",
+  "checked": "2026-12-11",
+  "r": 1188
+ },
+ "23867": {
+  "vid": "ja:holon-phantom-15/1st",
+  "status": "pronta",
+  "detail": "30 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1303
+ },
+ "1380102": {
+  "vid": "ja:rayquaza-constructed-starter-deck-8/1st",
+  "status": "attesa_vendite",
+  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 1494
+ },
+ "39080": {
+  "vid": "ja:awakening-psychic-king-88/1st",
+  "status": "pronta",
+  "detail": "29 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1600
+ },
+ "216201": {
+  "vid": "ja:wild-blaze-89/1st",
+  "status": "pronta",
+  "detail": "23 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1617
+ },
+ "10877": {
+  "vid": "ja:base-expansion-pack-116/1st",
+  "status": "pronta",
+  "detail": "41 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1784
+ },
+ "10145": {
+  "vid": "ja:ex-battle-boost-95/1st",
+  "status": "attesa_vendite",
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 1926
+ },
+ "38529": {
+  "vid": "ja:pokemon-web-35/1st",
+  "status": "pronta",
+  "detail": "11 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1973
+ },
+ "30816": {
+  "vid": "ja:pokemon-card-151-150/masterball",
+  "status": "pronta",
+  "detail": "195 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1979
+ },
+ "190": {
+  "vid": "ja:magma-vs-aqua-two-ambitions-62/1st",
+  "status": "pronta",
+  "detail": "31 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 1994
+ },
+ "10873": {
+  "vid": "ja:base-expansion-pack-112/1st",
+  "status": "pronta",
+  "detail": "26 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 2002
+ },
+ "1380237": {
+  "vid": "ja:mirages-mew-constructed-starter-deck-5/1st",
+  "status": "pronta",
+  "detail": "14 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 2004
+ },
+ "20394": {
+  "vid": "ja:reviving-legends-44/1st",
+  "status": "attesa_vendite",
+  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 2026
+ },
+ "42026": {
+  "vid": "ja:red-flash-65/1st",
+  "status": "pronta",
+  "detail": "33 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 2063
+ },
+ "129": {
+  "vid": "ja:rulers-of-the-heavens-47/1st",
+  "status": "pronta",
+  "detail": "17 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 2075
+ },
+ "1382237": {
+  "vid": "ja:master-kit-side-deck-3/1st",
+  "status": "attesa_vendite",
+  "detail": "10 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-11",
+  "r": 2185
+ },
+ "10894": {
+  "vid": "ja:base-expansion-pack-16/1st",
+  "status": "pronta",
+  "detail": "93 vendite PSA in un anno",
+  "checked": "2026-12-11",
+  "r": 2202
  }
 }
