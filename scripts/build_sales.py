@@ -77,3 +77,6 @@ with open(out, "w", newline="") as fh:
 print(f"{len(rows)} vendite di base + {len(got)} da Alt e tcgcharts -> {out}")
 for k, v in why.most_common():
     print(f"  {k}: {v}")
+from slabwise import radar                            # D384: the sales that name no card of the catalogue, for the radar
+_rp = os.environ.get("SLABWISE_RADAR_OUT", "data/raw/radar/non_assegnate.csv.gz")
+print(f"radar: {radar.write(_rp)} vendite PSA 7-10 senza carta del catalogo -> {_rp}", dict(radar.counts()))

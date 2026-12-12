@@ -11,6 +11,7 @@ cards (no lots, packs, signed or altered cards, reprints).
 from __future__ import annotations
 
 import re
+from .. import radar   # D384
 
 
 from functools import lru_cache as _lru_cache
@@ -380,6 +381,8 @@ def to_rows(records, venue):
         card, reason = match_title(r.get("title") or "")
         if not card:
             why[reason] += 1
+            if radar.unmatched(reason):                   # D384: kept for the radar, never for the prices
+                radar.note(r.get("title"), grade, price, date, venue, f"{venue}:{r['lot_id']}")
             continue
         cert = r.get("certification_number") or None
         rows.append({"item_id": f"{venue}:{r['lot_id']}", "date": date, "card": card, "grade": int(grade),
@@ -435,6 +438,8 @@ def ebay_rows(records, site="ebay.com"):
         card, reason = match_title(title)
         if not card:
             why[reason] += 1
+            if radar.unmatched(reason):                   # D384: kept for the radar, never for the prices
+                radar.note(title, grade, str(r.get("soldPrice") or "").replace(",", "") or None, r.get("endedAt"), "ebay", f"ebay:{r['itemId']}")
             continue
         try:
             price = float(str(r.get("soldPrice")).replace(",", ""))

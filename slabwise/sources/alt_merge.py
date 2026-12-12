@@ -9,6 +9,7 @@ import re
 from collections import Counter
 
 from .auction_titles import match_title
+from .. import radar   # D384
 
 
 def alt_rows(alt_dir, have_ebay, listed=None):
@@ -37,6 +38,9 @@ def alt_rows(alt_dir, have_ebay, listed=None):
         card, reason = match_title(f"{r.get('head') or ''} {r.get('subject') or ''} {r['grade']}")
         if not card:
             why["Alt: " + (reason or "altra carta")] += 1
+            if radar.unmatched(reason):                   # D384: kept for the radar, never for the prices
+                radar.note(f"{r.get('head') or ''} {r.get('subject') or ''} {r['grade']}", g.group(1), r.get("price_usd"), r.get("sold"),
+                           r.get("source") or "alt", f"ebay:{r['ebay_id']}" if r.get("ebay_id") else f"alt:{r['item']}")
             continue
         bo = r.get("kind") == "Best offer"
         rows.append({"item_id": f"ebay:{r['ebay_id']}" if r.get("ebay_id") else f"alt:{r['item']}", "date": r["sold"] + "T12:00:00Z",
