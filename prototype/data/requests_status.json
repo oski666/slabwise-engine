@@ -52304,19 +52304,20 @@
   "source": "coda giapponese (D134)"
  },
  "ja:l-p-065": {
-  "n": 9,
-  "recognised": 7,
-  "share": 0.778,
+  "n": 12,
+  "recognised": 10,
+  "share": 0.833,
   "contradicting": 0.0,
   "tc_id": "126505",
   "tc_set": "LEGEND Promos",
   "tc_url": "/pokemon/legend-promos-japanese/ho-oh-65",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-05",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-12",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-12"
  },
  "ja:l-p-066": {
   "n": 5,
@@ -56014,5 +56015,23 @@
   "requests": 0,
   "source": "catalogo (D111)",
   "added": "2026-12-11"
+ },
+ "en:sv01-211": {
+  "n": 75,
+  "recognised": 69,
+  "share": 0.92,
+  "contradicting": 0.0,
+  "tc_id": 3290,
+  "tc_set": "Scarlet & Violet",
+  "tc_url": "/pokemon/scarlet-violet/ralts-211",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "211",
+  "tc_img": "https://images.tcgcharts.com/pokemon/scarlet-violet/211-small.webp",
+  "checked": "2026-12-12",
+  "requests": 0,
+  "source": "catalogo (D111)",
+  "added": "2026-12-12"
  }
 }
