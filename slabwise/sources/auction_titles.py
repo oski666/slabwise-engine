@@ -500,6 +500,11 @@ def _card_number(card):
 
 def accept_assigned(title: str, card: str):
     """(keep, reason) for a sale assigned to `card` by tcgcharts' providers (D258)."""
+    if S80:                                              # protocol §80: titles of other printings and other products,
+        t80 = " ".join((title or "").lower().replace("’", "'").split())   # before the reader's own verdict
+        for rx_, ok_ in _S80_WORDS:
+            if rx_.search(t80) and not any(f in card for f in ok_):
+                return False, "altra stampa o prodotto (§80)"
     k, why = match_title(title)
     if k == card:
         return True, "riconosciuta"
@@ -556,6 +561,15 @@ def accept_assigned(title: str, card: str):
 
 
 ASSIGN_NAME = _os.environ.get("SLABWISE_ASSIGN_NAME", "0") == "1"   # D281 (protocol §63); off until it passes
+S80 = _os.environ.get("SLABWISE_S80", "0") == "1"                   # protocol §80 (12 Dec 2026); off until it passes
+_S80_WORDS = [                                       # §80: word, and the id fragments of the cards that are that product
+    (re.compile(r"\bworld\W*championships?\b|\bworlds\W*(?:19|20)\d\d\b"), ("world-champ",)),
+    (re.compile(r"\bancient\W*mew\b"), ()),
+    (re.compile(r"\bcoro\W?coro\b"), ("corocoro", "promo")),
+    (re.compile(r"\bchampion\W*road\b"), ("champion-road",)),
+    (re.compile(r"\bgift\W*(?:set|box)\b"), ("gift",)),
+    (re.compile(r"\bdetective\W*pikachu\b"), ("detective-pikachu",)),
+]
 _OTHER_PRODUCT = [                                    # D281: words of other products, allowed only for the cards they make
     (re.compile(r"\bworld\W*championships?\b|\bworlds\W*(?:19|20)\d\d\b"), ("ja:world-championships",)),
     (re.compile(r"\bsvp\b"), ("svp",)),

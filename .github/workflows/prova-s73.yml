@@ -3,7 +3,14 @@
 # then the comparison. The A1 sample (titles) goes to the private repository, to be read by hand.
 name: Prova §73
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "s73 or s80"
+        required: false
+        default: "s73"
+env:
+  PROVA: ${{ github.event.inputs.prova || 's73' }}
 permissions:
   contents: write
 jobs:
@@ -14,6 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         part: ["rows R", "rows T", "build"]
+        exclude:
+          - part: ${{ github.event.inputs.prova == 's80' && 'build' || 'none' }}
     steps:
       - uses: actions/checkout@v4
       - name: Private data (D163)
@@ -37,7 +46,7 @@ jobs:
         run: echo "n=$(echo '${{ matrix.part }}' | tr ' ' '_')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: s73-${{ steps.n.outputs.n }}
+          name: ${{ env.PROVA }}-${{ steps.n.outputs.n }}
           path: |
             /tmp/s73/*.csv
             /tmp/s73/*.json
@@ -78,5 +87,5 @@ jobs:
         run: |
           git config user.name "slabwise-bot"
           git config user.email "slabwise-bot@users.noreply.github.com"
-          git add results/s73
+          git add results/${PROVA}
           git diff --cached --quiet || { git commit -m "Prova §73: risultati"; git pull --rebase --autostash -q && git push; }
