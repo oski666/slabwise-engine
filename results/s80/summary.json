@@ -1,0 +1,163 @@
+{
+ "excluded": {
+  "§80": 8650
+ },
+ "excluded_why": {
+  "§80: tolta dalla fonte": 8650
+ },
+ "A1": {
+  "n_sample": 60,
+  "read_by_hand": "data/raw/eccezioni/s73_a1.json (repository privato)"
+ },
+ "A2": {
+  "cards_over_10pct": 19,
+  "cards": [
+   [
+    "ja:sv-p-098",
+    0.999,
+    2333,
+    2335
+   ],
+   [
+    "ja:s-p-265",
+    0.435,
+    244,
+    561
+   ],
+   [
+    "smp-SM195",
+    0.296,
+    168,
+    568
+   ],
+   [
+    "ja:xy-p-030",
+    0.909,
+    80,
+    88
+   ],
+   [
+    "ja:l-p-047",
+    0.893,
+    67,
+    75
+   ],
+   [
+    "ja:sm-p-339",
+    1.0,
+    60,
+    60
+   ],
+   [
+    "ja:s-p-156",
+    0.859,
+    55,
+    64
+   ],
+   [
+    "ja:sv-p-259",
+    0.545,
+    54,
+    99
+   ],
+   [
+    "ja:s-p-099",
+    0.971,
+    33,
+    34
+   ],
+   [
+    "ex8-105",
+    0.245,
+    23,
+    94
+   ],
+   [
+    "ja:sm-p-337",
+    1.0,
+    19,
+    19
+   ],
+   [
+    "ja:xy-p-257",
+    0.348,
+    16,
+    46
+   ],
+   [
+    "ja:pokemon-web-25",
+    0.222,
+    14,
+    63
+   ],
+   [
+    "ja:vending-machine-series-2-red-124",
+    0.208,
+    11,
+    53
+   ],
+   [
+    "ja:sm-p-338",
+    1.0,
+    9,
+    9
+   ],
+   [
+    "svp-225",
+    0.444,
+    8,
+    18
+   ],
+   [
+    "ja:leaders-stadium-135",
+    0.353,
+    6,
+    17
+   ],
+   [
+    "ja:gold-silver-to-a-new-world-152",
+    0.211,
+    4,
+    19
+   ],
+   [
+    "ja:clash-of-the-blue-sky-45",
+    0.25,
+    4,
+    16
+   ]
+  ],
+  "passed": false
+ },
+ "D2": {
+  "n_common": 2374623,
+  "by_band": {
+   "alta (≥26)": {
+    "ref": 0.1034,
+    "arm": 0.1034,
+    "ratio": 1.0
+   },
+   "bassa (≤5)": {
+    "ref": 0.224,
+    "arm": 0.2242,
+    "ratio": 1.0009
+   },
+   "media (6-25)": {
+    "ref": 0.1986,
+    "arm": 0.1985,
+    "ratio": 0.9995
+   }
+  },
+  "passed": true
+ },
+ "D1": {
+  "base1-4": {},
+  "passed": false
+ },
+ "D3": {
+  "held": 0,
+  "published": 0,
+  "share": 0.0,
+  "passed": true
+ }
+}
