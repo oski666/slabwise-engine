@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-12",
- "cards": 3937,
+ "cards": 3939,
  "checks": {
   "C7": {
-   "n": 44,
+   "n": 46,
    "examples": [
     [
      "swsh3.5-79",
@@ -13,12 +13,12 @@
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 73 < PSA 7 82"
+     "PSA 8 74 < PSA 7 82"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 140 < PSA 7 180"
+     "PSA 8 140 < PSA 7 181"
     ],
     [
      "sv03.5-202",
@@ -43,7 +43,7 @@
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 204 < PSA 7 211"
+     "PSA 8 205 < PSA 7 211"
     ],
     [
      "smp-SM210",
@@ -64,6 +64,14 @@
      "svp-052",
      "Mewtwo",
      "PSA 8 39 < PSA 7 40"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 1,
+   "examples": [
+    [
+     "ja:vending-machine-series-1-blue-16"
     ]
    ]
   }
