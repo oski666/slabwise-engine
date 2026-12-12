@@ -1,5 +1,5 @@
 # Radar delle carte: quali carte entrano nel catalogo senza dipendere da una classifica
-Stato: proposta (11 dicembre 2026); si fa dopo la beta creator (16/12)
+Stato: approvata (decisioni prese il 12 dicembre 2026, D381–D382); si fa dopo la beta creator (16/12)
 
 ## Perché
 Oscar, 11/12: "una volta che freeziamo il catalogo, come facciamo a capire se possono esistere altre carte che possono automaticamente passare in lista di approvazione? Dovremmo avere un database completo delle carte esistenti… e capire matchando le vendite quali possono rientrare nel criterio".
@@ -13,7 +13,7 @@ Oggi il giro delle candidate (`scripts/candidates.py`) legge ogni giorno la clas
 1. **Elenco completo delle carte** (`prototype/data/universo.json`): tutte le carte di TCGdex in inglese e giapponese (nome, set, numero, rarità, anno, varianti note), più le carte della classifica che TCGdex non ha (promo, mazzi). Si aggiorna una volta a settimana; un set nuovo entra il giorno in cui TCGdex lo pubblica.
 2. **Le vendite non assegnate non si buttano**: in `build_sales.py` e nelle raccolte, una vendita PSA 7–10 il cui titolo non corrisponde a una carta del catalogo va in `data/raw/radar/non_assegnate.csv` (privato) con titolo, voto, prezzo, data e fonte.
 3. **Riconoscimento**: il lettore dei titoli (`slabwise/sources/auction_titles.py`) prova ogni vendita non assegnata contro l'elenco completo, con le stesse regole di oggi (numero, set, lingua, varianti, esclusioni del §73 e del §66). Una vendita riconosciuta conta per quella carta e quel voto; una ambigua (due carte possibili) non conta per nessuna.
-4. **Criterio**: una carta dell'elenco che con le sole vendite riconosciute supera il D97 (10 vendite PSA in un anno, almeno 5 in un voto) entra nella coda delle candidate con lo stato "trovata dal radar". Da lì segue la strada di tutte: misura, controllo dei titoli (D258), controlli del motore (D157), approvazione. Se la classifica di tcgcharts ha la carta, le sue vendite servono a confermare.
+4. **Criterio**: una carta dell'elenco che con le sole vendite riconosciute supera il D97 (10 vendite PSA in un anno, almeno 5 in un voto) entra nella coda delle candidate con lo stato "trovata dal radar". Fuori dalle prime 2.000 posizioni della classifica la soglia è più alta: 20 vendite PSA in un anno (Oscar, 12/12, D382). Da lì segue la strada di tutte: misura, controllo dei titoli (D258), controlli del motore (D157), approvazione. Se la classifica di tcgcharts ha la carta, le sue vendite servono a confermare.
 5. **Nessuna uscita** (Oscar, 12/12, D381): una carta del catalogo che scende sotto il D97 o in classifica resta nel catalogo con i suoi valori; viene semplicemente scavalcata in classifica dalle carte che salgono.
 6. **Report settimanale** (issue del repository privato, lunedì): carte entrate in coda dal radar; carte vicine alla soglia (8–9 vendite); quante vendite non assegnate restano non riconosciute, divise per fonte.
 
@@ -36,7 +36,7 @@ Oggi il giro delle candidate (`scripts/candidates.py`) legge ogni giorno la clas
 - [ ] `python -m pytest -q tests` verde; METHOD, DATA_SOURCES e STATUS aggiornati.
 
 ## Decisioni da Oscar
-1. Le carte trovate dal radar fuori dalle prime 2.000 posizioni della classifica entrano nel catalogo come le altre, oppure solo se superano una soglia più alta (per esempio 20 vendite in un anno)?
+1. ~~Soglia per le carte trovate dal radar fuori dalle prime 2.000 posizioni?~~ **Deciso il 12/12 (D382)**: 20 vendite PSA in un anno.
 2. ~~Le carte del catalogo che scendono sotto il D97: restano o escono?~~ **Deciso il 12/12 (D381)**: restano, vengono semplicemente scavalcate in classifica.
 
 ## Verifica (a lavoro chiuso)
