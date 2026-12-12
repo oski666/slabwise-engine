@@ -1,5 +1,5 @@
 # Radar delle carte: quali carte entrano nel catalogo senza dipendere da una classifica
-Stato: approvata (decisioni prese il 12 dicembre 2026, D381–D382); si fa dopo la beta creator (16/12)
+Stato: in corso (approvata il 12 dicembre 2026, D381–D382; Oscar: "il radar va fatto adesso", D384)
 
 ## Perché
 Oscar, 11/12: "una volta che freeziamo il catalogo, come facciamo a capire se possono esistere altre carte che possono automaticamente passare in lista di approvazione? Dovremmo avere un database completo delle carte esistenti… e capire matchando le vendite quali possono rientrare nel criterio".
