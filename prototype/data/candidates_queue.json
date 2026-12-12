@@ -107409,7 +107409,7 @@
   "name": "Shining Mew (giapponese)",
   "ja_name": null,
   "set": "Unnumbered Promos",
-  "no": null,
+  "no": "151",
   "rank": 16,
   "pop10": 641,
   "pop9": 3951,
@@ -107422,7 +107422,7 @@
   "tcgdex": null,
   "entry": [
    "shining mew",
-   -1,
+   151,
    -1,
    "promo|\\bpromo|unnumbered|no\\W*number"
   ],

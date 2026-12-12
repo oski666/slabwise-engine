@@ -476,7 +476,8 @@ _REV_WORD = re.compile(r"reverse|\brev\W?(?:holo|foil)\b")
 # promos printed only in reverse holo, the prerelease promos (the "staff" stamp stays excluded). For these cards the
 # word is the card's own, as "reverse" is for a Reverse Foil (D369)
 _OWN_WORD = {"basep-34": _REV_WORD, "basep-35": _REV_WORD, "np-8": _REV_WORD, "np-10": _REV_WORD,
-             "smp-SM158": re.compile(r"\bpre\W?release\b"), "swshp-SWSH241": re.compile(r"\bpre\W?release\b")}
+             "smp-SM158": re.compile(r"\bpre\W?release\b"), "swshp-SWSH241": re.compile(r"\bpre\W?release\b"),
+             "ja:l-p-004": re.compile(r"\brandom\W*basic\W*pack\b")}   # D380: the LEGEND promo of the Random Basic Pack
 _REV_NAME = re.compile(r"reverse\W*world")
 _REV_FILE = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "data", "reverse_in_perimeter.json")
 _REV_CARDS = set(_json.load(open(_REV_FILE, encoding="utf-8"))["cards"]) if _os.path.exists(_REV_FILE) else set()
@@ -488,7 +489,10 @@ _VARIANT_WORDS = {"reverse": re.compile(r"reverse|\brev\W?(?:holo|foil)\b"),    
 def _card_number(card):
     if card.startswith(("ja:", "zh:")):
         m = re.search(r"(\d+)$", card.split("/")[0])         # D369: "ja:…-126/1st", the number before the printing
-        return {int(m.group(1))} if m else set()
+        if m:
+            return {int(m.group(1))}
+        e = JA_CATALOGUE.get(card.split("/")[0])               # D380: a promo without a number in its id (Shining Mew) is
+        return {e[1]} if e and isinstance(e[1], int) and e[1] > 0 else set()   # sold with the number printed on it
     no = CATALOGUE.get(card.split("/")[0], (None, None, None, None))[2]
     if isinstance(no, int):
         return {no}
@@ -526,7 +530,7 @@ def accept_assigned(title: str, card: str):
     elif card.startswith("ja:"):
         if not (is_japanese(title) or _JA_SIGN.search(t) or (JA_FORMAT and _JA_STORE.search(t))):
             return False, "nessun segno di giapponese"
-        if JA_EXCLUDE.search(t):
+        if JA_EXCLUDE.search(_OWN_WORD[base].sub(" ", t) if base in _OWN_WORD else t):   # D380: the promo's own word
             return False, "esclusa"
     else:
         t2 = t
