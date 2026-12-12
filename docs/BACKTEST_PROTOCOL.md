@@ -1422,3 +1422,24 @@ Misura sul motore del sito (workflow «Prova §73», 11/12; parti R e T complete
 - **D(2) non adottata, pur con D2 superato** (errore sulla vendita successiva: alta 1,003, media 0,999, bassa 0,991 rispetto al campione). Esclude 228.229 vendite (226 carte oltre il 10%): sono quasi tutte copie diverse vendute allo stesso prezzo con il titolo dell'etichetta PSA (venditori e caveau con più copie), cioè vendite vere. Toglierle non cambia l'errore ma toglie volume vero: contro il P8.
 - **D1, D3 non misurati** (ricostruzione completa oltre il limite).
 - Il §73 si chiude qui. Le cause dei voti fuori ordine si studiano caso per caso: la prima trovata (Latias ☆ `ex8-105`: le vendite PSA 10 a 8.401 e 15.000 $ e PSA 9 a 1.125 $ sono della promo dei Mondiali 2006, un'altra stampa) va in una prova nuova, registrata prima della misura.
+
+## §80 (registrato il 12 dicembre 2026, prima del codice e della misura). Titoli di altre stampe e altri prodotti nelle vendite assegnate dalle fonti
+
+**Perché.** I voti fuori scala del bollettino (H2–H3, 28 voti nella ricostruzione del 12/12) letti carta per carta (esito del §73, D379): in otto carte la causa sono vendite di un'altra stampa o di un altro prodotto assegnate dalla fonte alla carta sbagliata.
+
+**Già visto prima di registrare (detto apertamente).** Le vendite di queste otto carte, lette l'11–12/12: Latias ☆ `ex8-105` (promo dei Mondiali 2006), Alakazam `ja:unnumbered-promos-65` (Ancient Mew), Pikachu `ja:melee-pokemon-scramble-7` ("Charizard GX Detective Pikachu #007"), Scyther `ja:vending-machine-series-3-green-123` (gift set Red/Green), Lt. Surge's Jolteon `ja:leaders-stadium-135` (promo CoroCoro), Cyndaquil `ja:gold-silver-to-a-new-world-155` (promo Champion Road), Mew `ja:pcg-promos-80` (una vendita di Deoxys), Blissey `neo3-2` (una vendita di Blissey V). Nessun'altra misura.
+
+**Regola.** Una vendita assegnata dalla fonte (`accept_assigned`) è esclusa, per le carte inglesi e giapponesi, quando il titolo contiene (parola intera, maiuscole indifferenti):
+- "world championship(s)" o "worlds" seguito da un anno, se l'id della carta non contiene `world-champ`;
+- "ancient mew", per tutte le carte;
+- "corocoro", se l'id della carta non contiene `corocoro` né `promo`;
+- "champion road", se l'id non contiene `champion-road`;
+- "gift set" o "gift box", se l'id non contiene `gift`;
+- "detective pikachu", se l'id non contiene `detective-pikachu`.
+Il resto del lettore non cambia. Interruttore `SLABWISE_S80`, spento finché non passa.
+
+**Criteri** (tutti; soglie fissate ora):
+- **S1**: delle vendite tolte in più (tutte se al massimo 60, altrimenti 60 a caso, seme 80), lette a mano, almeno il 95% è di un'altra stampa o di un altro prodotto.
+- **S2**: nessuna carta perde più del 20% delle sue vendite PSA dell'ultimo anno, salvo le carte in cui la lettura a mano di tutte le tolte conferma che sono di un'altra stampa (elencate nell'esito).
+- **S3**: errore mediano sulla vendita successiva, in ogni fascia di liquidità, non peggiore dell'1% rispetto al campione (stesso motore del sito, stesse vendite in comune).
+**Esito**: se passano, la regola si accende al primo giro (P12) e i voti fuori scala del bollettino si ricontano alla ricostruzione successiva.
