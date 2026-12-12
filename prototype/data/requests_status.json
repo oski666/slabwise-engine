@@ -52794,19 +52794,20 @@
   "added": "2026-12-05"
  },
  "ja:l-p-004": {
-  "n": 52,
-  "recognised": 19,
-  "share": 0.365,
-  "contradicting": 0.5,
+  "n": 66,
+  "recognised": 58,
+  "share": 0.879,
+  "contradicting": 0.015,
   "tc_id": "126443",
   "tc_set": "LEGEND Promos",
   "tc_url": "/pokemon/legend-promos-japanese/gyarados-4",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "50% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-12-05",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-12",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-12"
  },
  "ja:l-p-071": {
   "n": 15,
@@ -53070,19 +53071,20 @@
   "added": "2026-12-06"
  },
  "ja:unnumbered-promos-shining-mew": {
-  "n": 306,
-  "recognised": 45,
-  "share": 0.147,
-  "contradicting": 0.843,
+  "n": 365,
+  "recognised": 346,
+  "share": 0.948,
+  "contradicting": 0.047,
   "tc_id": "131285",
   "tc_set": "Unnumbered Promos",
   "tc_url": "/pokemon/unnumbered-promos-japanese/shining-mew",
   "tc_type": "base",
-  "status": "attesa_coerenza",
-  "detail": "84% dei titoli contraddice la carta (al massimo il 40%)",
-  "checked": "2026-12-06",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-12",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-12"
  },
  "ja:xy-p-pikachu-art-academy-y-fujishima": {
   "n": 2,

@@ -13552,5 +13552,17 @@
   65,
   -1,
   "\\blegend\\W*promos\\b"
+ ],
+ "ja:unnumbered-promos-shining-mew": [
+  "shining mew",
+  151,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:l-p-004": [
+  "gyarados",
+  4,
+  -1,
+  "\\blegend\\W*promos\\b"
  ]
 }
