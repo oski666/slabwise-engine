@@ -1443,3 +1443,11 @@ Il resto del lettore non cambia. Interruttore `SLABWISE_S80`, spento finché non
 - **S2**: nessuna carta perde più del 20% delle sue vendite PSA dell'ultimo anno, salvo le carte in cui la lettura a mano di tutte le tolte conferma che sono di un'altra stampa (elencate nell'esito).
 - **S3**: errore mediano sulla vendita successiva, in ogni fascia di liquidità, non peggiore dell'1% rispetto al campione (stesso motore del sito, stesse vendite in comune).
 **Esito**: se passano, la regola si accende al primo giro (P12) e i voti fuori scala del bollettino si ricontano alla ricostruzione successiva.
+
+### §80: esito (12 dicembre 2026, D383)
+Prova del 12/12 (workflow «Prova §73», prova=s80; `results/s80/summary.json`, campione nel repository privato `data/raw/eccezioni/s80_campione.json`). La regola toglie 8.650 vendite.
+- **S1 non passa**: delle 60 tolte lette a mano, solo 2 sono di un altro prodotto (Ponyta e Poliwrath del Red/Green Gift Set su carte Vending). Le altre 58 sono della carta giusta: la parola del prodotto è il nome della carta stessa, con un id che non la contiene. Ci sono la Detective Pikachu `ja:sv-p-098` (2.333 vendite tolte su 2.335), la Charizard-GX Detective Pikachu `smp-SM195`, le promo CoroCoro `ja:s-p-265` e `ja:xy-p-030`, e la Lugia dei Mondiali `ja:l-p-047`. Risultato: 2 su 60 (3%) contro il 95%.
+- **S2 non passa**: 19 carte perdono più del 20% delle vendite, e la lettura a mano non conferma le prime 5.
+- **S3 passa**: rapporti alta 1,000, media 0,9995, bassa 1,0009.
+Non adottata. Le eccezioni per id non bastano: i promo che sono quel prodotto (Detective Pikachu, CoroCoro, Mondiali) hanno id con il numero della serie promo, non con il nome del prodotto. Una regola nuova dovrà avere l'elenco delle carte che sono quel prodotto, scritto a mano prima della misura.
+
