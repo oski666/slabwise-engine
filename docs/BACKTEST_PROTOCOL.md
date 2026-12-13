@@ -1451,3 +1451,26 @@ Prova del 12/12 (workflow «Prova §73», prova=s80; `results/s80/summary.json`,
 - **S3 passa**: rapporti alta 1,000, media 0,9995, bassa 1,0009.
 Non adottata. Le eccezioni per id non bastano: i promo che sono quel prodotto (Detective Pikachu, CoroCoro, Mondiali) hanno id con il numero della serie promo, non con il nome del prodotto. Una regola nuova dovrà avere l'elenco delle carte che sono quel prodotto, scritto a mano prima della misura.
 
+## §69 (registrato il 13 dicembre 2026, prima del codice e della misura). SlabDex di tutte le lingue (D339)
+
+Il D339 rimandava a questa prova senza averla scritta: la si registra qui, a catalogo sigillato (D380), prima di qualsiasi conto.
+
+**Domanda.** Lo SlabDex con le stampe giapponesi e cinesi nei posti della loro era rappresenta il mercato di tutte le lingue meglio di quello di oggi, che è solo inglese, senza diventare instabile?
+
+**Dati.** Le stime settimanali della ricostruzione completa a tappe (D385), dalla base comune degli indici a oggi. Tutti i bracci si calcolano dopo il ciclo, con le vendite del finestrino contate dalle vendite pulite (come gli indici per Pokémon, D324), così hanno le stesse regole:
+- **A**: lo SlabDex di oggi, cioè solo stampe inglesi, 60 voci, quote per era (D250);
+- **Q**: le stesse regole, ma le stampe giapponesi e cinesi entrano nella quota della loro era;
+- **M**: la media semplice degli indici d'era, Giappone e Cina (questo solo se ha almeno 10 cinesi con prezzo). Serve da metro del mercato di tutte le lingue.
+
+**Criteri** (tutti devono passare):
+- **X1 vicinanza al mercato**: la mediana, su tutte le settimane, di |rendimento a 13 settimane di Q − quello di M| è minore della stessa misura per A;
+- **X2 stabilità**: la volatilità di Q (variazioni settimanali in log, ultime 26 settimane, ×√52) non supera 1,5 volte quella di A;
+- **X3 niente salti**: nessuna variazione settimanale di Q oltre ±15%.
+
+**Solo riportato**: la quota di stampe asiatiche nel paniere di Q a ogni ribilanciamento, e quante cinesi hanno un prezzo.
+
+**Adozione.** Se X1–X3 passano, Q diventa lo SlabDex del sito e A diventa lo "SlabDex inglese"; l'indice Cina si pubblica con almeno 10 cinesi con prezzo. Se no, lo SlabDex resta A. Le soglie non si cambiano dopo aver visto i risultati.
+
+### §78, nota del 13 dicembre (prima di qualunque conto)
+Il §78 si misura come il §69: dopo il ciclo, sulle stime della ricostruzione completa a tappe (D385), con le vendite del finestrino contate dalle vendite pulite per il campione e per la variante T.
+
