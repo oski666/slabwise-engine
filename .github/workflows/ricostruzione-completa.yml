@@ -89,7 +89,9 @@ jobs:
         with:
           path: ~/.cache/slabwise/calib
           key: calib-full-${{ github.run_id }}-${{ matrix.n }}
-          restore-keys: calib-
+          restore-keys: |
+            calib-full-${{ github.run_id }}-
+            calib-
       - name: States of the previous stages
         if: steps.done.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v4
@@ -104,6 +106,9 @@ jobs:
           mkdir -p ~/.cache/slabwise/full
           ls ~/.cache/slabwise/full | head -20 || true
           set +e
+          # D385 (13 Dec): calibration alone took 3 h 47 min, the loop 47 min, the rest after the loop more than 75 min;
+          # so stage 1 only calibrates (the cache D228 keeps it) and stage 2 runs the loop and the rest
+          [ "${{ matrix.n }}" = "1" ] && export SLABWISE_CALIB_ONLY=1
           SLABWISE_STOP_MIN=$STOP_MIN SLABWISE_CKPT=$HOME/.cache/slabwise/full SLABWISE_TC_HISTORY=1 SLABWISE_INDEX_SELF=1 \
             PYTHONPATH=. python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json
           rc=$?

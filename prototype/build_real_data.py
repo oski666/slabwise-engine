@@ -93,6 +93,9 @@ if _incr_pre:                                           # the shared parameters 
     print(f"§60: parametri dello stato della settimana {_incr_pre[0]}, calibrazione saltata", flush=True)
 else:
     params, _, _ = calibrate_clean(clean, len(cards), era, len(eras), train, trend=False)   # adopted method: v1.2 until D33 is decided
+    if os.environ.get("SLABWISE_CALIB_ONLY") == "1":   # D385: the first stage only calibrates (3-4 hours) and leaves the cache
+        print("D385: calibrazione salvata, la tappa successiva parte dal ciclo", flush=True)
+        sys.exit(75)
 _v = os.environ.get("SLABWISE_LADDER", "")             # test switch for v1.14 (protocol §20): "steps" or "pops"
 params.step_prior = params.step_prior or _v in ("steps", "pops")
 params.pop_steps = params.pop_steps or _v == "pops"
