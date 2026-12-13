@@ -32832,7 +32832,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-05",
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -33183,7 +33183,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-05",
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -33396,19 +33396,20 @@
   "added": "2026-11-19"
  },
  "ja:pokemon-vs-41": {
-  "n": 25,
-  "recognised": 9,
-  "share": 0.36,
-  "contradicting": 0.64,
+  "n": 26,
+  "recognised": 26,
+  "share": 1.0,
+  "contradicting": 0.0,
   "tc_id": "129836",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/pryces-lapras-41",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-05",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-13",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-13"
  },
  "ja:leaders-stadium-25": {
   "n": 50,
