@@ -8,6 +8,8 @@ and listings are not collected yet: those fields are null / empty and the site s
 import json
 import os
 import sys
+import time as _time_mod
+_T_PROC = _time_mod.time()                              # D385: a stage counts its minutes from the start of the process
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
@@ -260,7 +262,7 @@ if CKPT:
 _save_at = set() if _save_off else {W - k for k in (2, 5, 9, 14, 27) if W - k >= 0}   # §60: an incremental run saves nothing
 _saved = []
 _STOP = float(os.environ.get("SLABWISE_STOP_MIN", "0")) * 60   # D385: a full rebuild in stages; each stage stops in time
-_T_START = time.time()
+_T_START = _T_PROC
 for w in range(w0, W):
     lvm.ingest(w, groups.get(w, clean.iloc[:0]))
     est[w], sd[w] = lvm.estimates_with_sd(w)

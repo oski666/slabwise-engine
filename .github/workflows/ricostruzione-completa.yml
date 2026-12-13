@@ -13,7 +13,7 @@ concurrency:
   group: ricostruzione-completa
   cancel-in-progress: false
 env:
-  STOP_MIN: "300"
+  STOP_MIN: "290"
 jobs:
   sales:
     runs-on: ubuntu-latest
