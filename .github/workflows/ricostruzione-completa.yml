@@ -1,0 +1,141 @@
+# D385: the full rebuild no longer fits in one run (D352: 5 hours and more with 3.300 cards). Here it runs in stages:
+# the sales are built once and passed on unchanged, each stage runs the engine for up to SLABWISE_STOP_MIN minutes,
+# saves the state of the week it reached and the next stage restarts from there (the D244 chain checks that the sales
+# are the same). The stage that finishes saves its states where the Sito build looks for them (cache "state-main-"),
+# so the next Sito run adds the day's sales to a state rebuilt from the start. Then the Sito build is started.
+name: Ricostruzione completa
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: ricostruzione-completa
+  cancel-in-progress: false
+env:
+  STOP_MIN: "300"
+jobs:
+  sales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install numpy scipy pandas pillow
+      - name: Yen rate (D280)
+        run: python scripts/fx_jpy.py data/fx_jpy.json || echo "cambio yen non aggiornato"
+      - name: Sales, as in the Sito build
+        env:
+          SLABWISE_JA_MARKETS: "1"
+          SLABWISE_TITLE_CERT: "1"
+          SLABWISE_RADAR_OUT: /tmp/radar.csv.gz
+        run: SLABWISE_TC_HISTORY=1 SLABWISE_CONFIRMED=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-input
+          path: |
+            data/raw/sales_all.csv
+            data/raw/tcgcharts/cards.json
+            data/fx_jpy.json
+          retention-days: 3
+
+  stage:
+    needs: sales
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        n: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Already finished?
+        id: done
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/full-done
+          key: full-done-${{ github.run_id }}
+          lookup-only: true
+      - name: Private data (D163)
+        if: steps.done.outputs.cache-hit != 'true'
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/download-artifact@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          name: full-input
+          path: data
+      - uses: actions/setup-python@v5
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.12"
+      - name: Install
+        if: steps.done.outputs.cache-hit != 'true'
+        run: pip install numpy scipy pandas pillow
+      - name: Calibration cache (D228)
+        if: steps.done.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/slabwise/calib
+          key: calib-full-${{ github.run_id }}-${{ matrix.n }}
+          restore-keys: calib-
+      - name: States of the previous stages
+        if: steps.done.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/slabwise/full
+          key: full-${{ github.run_id }}-${{ matrix.n }}
+          restore-keys: full-${{ github.run_id }}-
+      - name: Engine, one stage (D385)
+        id: run
+        if: steps.done.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/slabwise/full
+          ls ~/.cache/slabwise/full | head -20 || true
+          set +e
+          SLABWISE_STOP_MIN=$STOP_MIN SLABWISE_CKPT=$HOME/.cache/slabwise/full SLABWISE_TC_HISTORY=1 SLABWISE_INDEX_SELF=1 \
+            PYTHONPATH=. python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json
+          rc=$?
+          set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ $rc = 0 ]; then mkdir -p /tmp/full-done && date -u > /tmp/full-done/at; elif [ $rc != 75 ]; then exit $rc; fi
+      - name: Save the states of this stage
+        if: steps.done.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/slabwise/full
+          key: full-${{ github.run_id }}-${{ matrix.n }}
+      - name: "Finished, states for the Sito build"
+        if: steps.run.outputs.rc == '0'
+        run: |
+          rm -rf ~/.cache/slabwise/state && mkdir -p ~/.cache/slabwise/state
+          cp -a ~/.cache/slabwise/full/state_* ~/.cache/slabwise/state/
+          ls ~/.cache/slabwise/state
+      - name: Save for the Sito build (cache state-main-)
+        if: steps.run.outputs.rc == '0'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/slabwise/state
+          key: state-main-full-${{ github.run_id }}
+      - name: Mark finished
+        if: steps.run.outputs.rc == '0'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/full-done
+          key: full-done-${{ github.run_id }}
+      - name: Start the Sito build
+        if: steps.run.outputs.rc == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sito.yml -f incremental=true

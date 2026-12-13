@@ -130,7 +130,7 @@ sidx = EraIndex(np.array([set_names.index(_set_of(c)) if not is_asian(c) and _se
 # D244: replay from a saved state. The weekly loop only depends on the sales of the weeks it has seen, the catalogue,
 # the parameters and the code; a state saved after week w is reused when all of those are unchanged up to w, and the
 # run continues from w + 1. Same arithmetic in the same order, so the result is the full run's, bit for bit.
-import hashlib, pickle, glob  # noqa: E401,E402
+import hashlib, pickle, glob, time  # noqa: E401,E402
 QTEST = os.environ.get("SLABWISE_IX_QUOTA_TEST") == "1"  # protocol §51 (D245): a general index with seats per era, alongside
 CKPT = None if QTEST else os.environ.get("SLABWISE_CKPT")   # folder of saved states (the build keeps it in the Actions cache)
 INCR = os.environ.get("SLABWISE_INCREMENTAL") == "1"   # §60 (D270): add new cards to the last saved state (only once §60 passes)
@@ -259,6 +259,8 @@ if CKPT:
     print(f"D244: {'ripartenza dalla settimana ' + str(w0) + ' di ' + str(W) if w0 else 'calcolo completo'} ", flush=True)
 _save_at = set() if _save_off else {W - k for k in (2, 5, 9, 14, 27) if W - k >= 0}   # §60: an incremental run saves nothing
 _saved = []
+_STOP = float(os.environ.get("SLABWISE_STOP_MIN", "0")) * 60   # D385: a full rebuild in stages; each stage stops in time
+_T_START = time.time()
 for w in range(w0, W):
     lvm.ingest(w, groups.get(w, clean.iloc[:0]))
     est[w], sd[w] = lvm.estimates_with_sd(w)
@@ -281,6 +283,19 @@ for w in range(w0, W):
         json.dump({"w": w, "chain": _chain[w], "meta": {"cards": list(cards), "eras": list(eras),   # §60: what the state covers
                    "series_names": list(series_names), "set_names": list(set_names)}}, open(f[:-4] + ".json", "w"))
         _saved.append(f)
+    if _STOP and CKPT and not _save_off and w < W - 1 and time.time() - _T_START > _STOP:   # D385: save here, the next stage restarts
+        f = os.path.join(CKPT, f"state_{w}.pkl")
+        with open(f + ".tmp", "wb") as fh:
+            pickle.dump((lvm, eidx, aidx, sidx, est[:w + 1], sd[:w + 1], gidx), fh, protocol=5)
+        os.replace(f + ".tmp", f)
+        json.dump({"w": w, "chain": _chain[w], "meta": {"cards": list(cards), "eras": list(eras),
+                   "series_names": list(series_names), "set_names": list(set_names)}}, open(f[:-4] + ".json", "w"))
+        for f_ in _saved:                               # the stage's own save points are kept as well
+            w_ = f_.rsplit("_", 1)[1][:-4]
+            for ext in (".pkl", ".json"):
+                os.replace(f_[:-4] + ext, os.path.join(CKPT, f"state_{w_}{ext}"))
+        print(f"D385: tappa finita alla settimana {w} di {W}, la prossima riparte da qui", flush=True)
+        sys.exit(75)
 if CKPT and _saved:                                     # states before the restart point are still valid (the chain is cumulative)
     for f in glob.glob(os.path.join(CKPT, "state_*.pkl")):
         if f not in _saved and json.load(open(f[:-4] + ".json"))["w"] >= w0:
