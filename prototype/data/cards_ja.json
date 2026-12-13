@@ -43988,8 +43988,10 @@
   "r": null,
   "ill": null,
   "set_en": "LEGEND Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_l-p-065.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/legend-promos-japanese/65-large.webp"
  },
  {
   "id": "ja:unnumbered-promos-shining-mew",
@@ -44005,8 +44007,10 @@
   "r": null,
   "ill": null,
   "set_en": "Unnumbered Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_unnumbered-promos-shining-mew.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/unnumbered-promos-japanese/196-large.webp"
  },
  {
   "id": "ja:l-p-004",
@@ -44022,8 +44026,10 @@
   "r": null,
   "ill": null,
   "set_en": "LEGEND Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_l-p-004.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/legend-promos-japanese/4-large.webp"
  },
  {
   "id": "ja:l-p-070",
@@ -44039,8 +44045,10 @@
   "r": null,
   "ill": null,
   "set_en": "LEGEND Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_l-p-070.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/legend-promos-japanese/70-large.webp"
  },
  {
   "id": "ja:pokemon-vs-70",
@@ -44056,7 +44064,9 @@
   "r": null,
   "ill": null,
   "set_en": "Pokémon VS",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_pokemon-vs-70.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/pokemon-vs-japanese/70-large.webp"
  }
 ]
