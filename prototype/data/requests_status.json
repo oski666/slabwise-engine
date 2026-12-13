@@ -12783,19 +12783,22 @@
   "added": "2026-11-14"
  },
  "en:ex6-114": {
-  "n": 44,
-  "recognised": 44,
+  "n": 47,
+  "recognised": 47,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 17027,
   "tc_set": "FireRed & LeafGreen",
   "tc_url": "/pokemon/firered-leafgreen/articuno-ex-114",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-12-04",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "114",
+  "tc_img": "https://images.tcgcharts.com/pokemon/firered-leafgreen/114-small.webp",
+  "checked": "2026-12-13",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-13"
  },
  "en:ex7-97": {
   "n": 31,
@@ -13025,7 +13028,9 @@
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-12-04",
+  "tc_no": "124",
+  "tc_img": "https://images.tcgcharts.com/pokemon/platinum/124-small.jpg",
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -15839,9 +15844,9 @@
   "added": "2026-11-12"
  },
  "en:ex16-95": {
-  "n": 43,
-  "recognised": 42,
-  "share": 0.977,
+  "n": 39,
+  "recognised": 38,
+  "share": 0.974,
   "contradicting": 0.0,
   "tc_id": 15937,
   "tc_set": "Power Keepers",
@@ -15850,7 +15855,8 @@
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "95",
-  "checked": "2026-12-06",
+  "tc_img": "https://images.tcgcharts.com/pokemon/power-keepers/95-small.jpg",
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -18838,8 +18844,8 @@
   "added": "2026-11-14"
  },
  "en:ex4-95": {
-  "n": 36,
-  "recognised": 36,
+  "n": 31,
+  "recognised": 31,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 17356,
@@ -18848,7 +18854,9 @@
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-28",
+  "tc_no": "95",
+  "tc_img": "https://images.tcgcharts.com/pokemon/team-magma-vs-team-aqua/95-small.jpg",
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -51592,8 +51600,8 @@
   "added": "2026-11-30"
  },
  "en:ex6-83": {
-  "n": 36,
-  "recognised": 36,
+  "n": 22,
+  "recognised": 22,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 17121,
@@ -51602,7 +51610,9 @@
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-30",
+  "tc_no": "83",
+  "tc_img": null,
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -51735,19 +51745,22 @@
   "added": "2026-11-30"
  },
  "en:ex7-14": {
-  "n": 18,
-  "recognised": 17,
-  "share": 0.944,
+  "n": 15,
+  "recognised": 15,
+  "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 16913,
   "tc_set": "Team Rocket Returns",
   "tc_url": "/pokemon/team-rocket-returns/togetic-14",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-11-30",
+  "status": "aggiunta",
+  "detail": "",
+  "tc_no": "14",
+  "tc_img": null,
+  "checked": "2026-12-13",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-13"
  },
  "en:bw4-96": {
   "n": 20,
@@ -52070,17 +52083,19 @@
   "added": "2026-12-04"
  },
  "en:ex7-20": {
-  "n": 26,
-  "recognised": 20,
-  "share": 0.769,
-  "contradicting": 0.192,
+  "n": 25,
+  "recognised": 19,
+  "share": 0.76,
+  "contradicting": 0.2,
   "tc_id": 16920,
   "tc_set": "Team Rocket Returns",
   "tc_url": "/pokemon/team-rocket-returns/dark-tyranitar-20",
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-12-04",
+  "tc_no": "20",
+  "tc_img": null,
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -52470,7 +52485,9 @@
   "tc_type": "base",
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
-  "checked": "2026-12-05",
+  "tc_no": "11",
+  "tc_img": "https://images.tcgcharts.com/pokemon/legendary-collection/11-small.jpg",
+  "checked": "2026-12-13",
   "requests": 0,
   "source": "catalogo (D111)"
  },

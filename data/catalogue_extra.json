@@ -10826,24 +10826,6 @@
    2026
   ]
  ],
- "lc-11": [
-  "gengar",
-  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
-  11,
-  [
-   2002,
-   2003
-  ]
- ],
- "ex6-83": [
-  "squirtle",
-  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
-  83,
-  [
-   2004,
-   2005
-  ]
- ],
  "base2-10": [
   "scyther",
   "\\bjungle\\b",
@@ -10860,15 +10842,6 @@
   [
    2003,
    2004
-  ]
- ],
- "ex7-20": [
-  "dark tyranitar",
-  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
-  20,
-  [
-   2004,
-   2005
   ]
  ],
  "np-1": [
@@ -11301,6 +11274,24 @@
   [
    2023,
    2024
+  ]
+ ],
+ "ex7-14": [
+  "togetic",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  14,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex6-114": [
+  "articuno ex",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  114,
+  [
+   2004,
+   2005
   ]
  ]
 }
