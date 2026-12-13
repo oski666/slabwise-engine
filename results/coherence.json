@@ -3,32 +3,32 @@
  "cards": 3941,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 50,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 172 < PSA 8 185"
+     "PSA 9 178 < PSA 8 191"
     ],
     [
      "sv03.5-198",
      "Venusaur ex",
-     "PSA 8 70 < PSA 7 79"
+     "PSA 8 71 < PSA 7 79"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 94 < PSA 7 146"
+     "PSA 8 101 < PSA 7 132"
     ],
     [
      "sv03.5-202",
      "Zapdos ex",
-     "PSA 8 58 < PSA 7 60"
+     "PSA 8 59 < PSA 7 60"
     ],
     [
      "smp-SM163",
      "Mimikyu",
-     "PSA 8 75 < PSA 7 77"
+     "PSA 8 79 < PSA 7 81"
     ],
     [
      "sv03.5-166",
@@ -36,14 +36,19 @@
      "PSA 8 46 < PSA 7 50"
     ],
     [
+     "me01-188",
+     "Mega Lucario ex",
+     "PSA 8 144 < PSA 7 144"
+    ],
+    [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 194 < PSA 7 197"
+     "PSA 8 195 < PSA 7 198"
     ],
     [
      "smp-SM210",
      "Moltres & Zapdos & Articuno GX",
-     "PSA 8 97 < PSA 7 104"
+     "PSA 8 102 < PSA 7 109"
     ],
     [
      "sv03-199",
@@ -56,14 +61,20 @@
      "PSA 8 51 < PSA 7 66"
     ],
     [
-     "svp-052",
-     "Mewtwo",
-     "PSA 8 37 < PSA 7 38"
-    ],
-    [
      "svp-208",
      "Victini",
-     "PSA 8 13 < PSA 7 13"
+     "PSA 8 12 < PSA 7 13"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 2,
+   "examples": [
+    [
+     "ja:dark-phantasma-14"
+    ],
+    [
+     "ja:vending-machine-series-1-blue-16"
     ]
    ]
   }

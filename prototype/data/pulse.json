@@ -1,23 +1,23 @@
 {
  "monday": "2026-12-07",
- "week": "2026-12-01/2026-12-07",
+ "week": "2026-12-07/2026-12-13",
  "stories": [
   {
    "kind": "mover",
    "title": "Lo slab del mese",
-   "card": "me02.5-295",
-   "grade": 10,
-   "value": 2233.64,
-   "lo": 2049.24,
-   "hi": 2434.63,
-   "change7": 1.683,
-   "hook": "Mega Dragonite ex PSA 10: +168% in 30 giorni",
+   "card": "lc-17",
+   "grade": 9,
+   "value": 370.72,
+   "lo": 306.88,
+   "hi": 447.82,
+   "change7": 1.1986,
+   "hook": "Ninetales (Unlimited) PSA 9: +120% in 30 giorni",
    "reel": {
     "mode": "trend",
-    "card": "me02.5-295",
-    "grade": 10,
-    "prev": 766,
-    "now": 2056,
+    "card": "lc-17",
+    "grade": 9,
+    "prev": 156,
+    "now": 343,
     "days": 30
    }
   },
@@ -26,63 +26,127 @@
    "title": "In discesa",
    "card": "col1-20",
    "grade": 8,
-   "value": 1211.32,
-   "lo": 1084.39,
-   "hi": 1353.11,
-   "change7": -0.7095,
-   "hook": "Rayquaza PSA 8: −71% in 30 giorni",
+   "value": 1197.52,
+   "lo": 1051.56,
+   "hi": 1363.75,
+   "change7": -0.6824,
+   "hook": "Rayquaza PSA 8: −68% in 30 giorni",
    "reel": {
     "mode": "trend",
     "card": "col1-20",
     "grade": 8,
-    "prev": 3838,
-    "now": 1115,
+    "prev": 3485,
+    "now": 1107,
     "days": 30
    }
   },
   {
    "kind": "caught",
    "title": "Smascherata",
-   "card": "base1-1",
-   "grade": 9,
-   "price": 870.0,
+   "card": "base1-4",
+   "grade": 8,
+   "price": 4999.0,
    "pgen": 0.0,
    "why": "molto sopra il valore: possibile lotto, asta gonfiata o Best Offer",
-   "value": 342.7,
-   "hook": "Venduto a $870, ma per il nostro modello non è credibile"
+   "value": 1340.54,
+   "hook": "Venduto a $4.999, ma per il nostro modello non è credibile"
   },
   {
    "kind": "ladder",
    "title": "Il salto di voto",
    "card": "dc1-6",
-   "ratio": 62.06,
-   "v10": 295907.77,
-   "v9": 4768.03,
-   "hook": "Team Aqua's Kyogre EX: un PSA 10 vale 62,1 volte un PSA 9"
+   "ratio": 61.88,
+   "v10": 285237.02,
+   "v9": 4609.68,
+   "hook": "Team Aqua's Kyogre EX: un PSA 10 vale 61,9 volte un PSA 9"
   },
   {
    "kind": "era",
    "title": "L'era della settimana",
-   "series": "Classica",
-   "change": -0.2605,
-   "cap": 1338225584,
-   "hook": "Indice Classica: −26,1% in 4 settimane"
+   "series": "Di mezzo",
+   "change": -0.1823,
+   "cap": 337419841,
+   "hook": "Indice Di mezzo: −18,2% in 4 settimane"
   }
  ],
  "reels": [
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 2.8653,
-   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 167 €, l'altro 2.933 €.",
-   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 2.933 €, giapponese (Triplet Beat) 167 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
-   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care.",
-   "close": "Tu quale terresti in vetrina?",
-   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 167 €, l'altro 2.933 €. Magikarp di Paldea Evolved, PSA 10: inglese 2.933 €, giapponese (Triplet Beat) 167 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
+   "score": 3.0431,
+   "hook": "Di solito la carta giapponese costa meno dell'inglese. Charmander (Unlimited) fa il contrario.",
+   "numbers": "Charmander (Unlimited) di Base Set, PSA 10: inglese 278 €, giapponese (Expansion Pack) 2.892 €. In PSA 10 ci sono 1.487 copie giapponesi e 3.643 inglesi.",
+   "why": "Qui l'offerta non spiega il prezzo: lo spiega chi compra. Prima di dire «la giapponese costa meno», controlla la carta.",
+   "close": "Conosci un'altra carta dove la giapponese vale di più?",
+   "voice": "Di solito la carta giapponese costa meno dell'inglese. Charmander (Unlimited) fa il contrario. Charmander (Unlimited) di Base Set, PSA 10: inglese 278 €, giapponese (Expansion Pack) 2.892 €. In PSA 10 ci sono 1.487 copie giapponesi e 3.643 inglesi. Qui l'offerta non spiega il prezzo: lo spiega chi compra. Prima di dire «la giapponese costa meno», controlla la carta. Conosci un'altra carta dove la giapponese vale di più?",
    "scenes": [
     {
      "t": "statement",
-     "big": "167 € contro 2.933 €",
+     "big": "278 € contro 2.892 €",
+     "small": "Stesso Charmander (Unlimited)."
+    },
+    {
+     "t": "vs",
+     "a": {
+      "card": "ja:expansion-pack-4",
+      "label": "Giapponese",
+      "sub": "Expansion Pack · PSA 10",
+      "value": "2.892 €"
+     },
+     "b": {
+      "card": "base1-46",
+      "label": "Inglese",
+      "sub": "Base Set · PSA 10",
+      "value": "278 €"
+     },
+     "tag": "10 volte il prezzo"
+    },
+    {
+     "t": "bars",
+     "title": "Copie in PSA 10",
+     "items": [
+      {
+       "label": "Giapponese",
+       "value": 1487,
+       "text": "1.487"
+      },
+      {
+       "label": "Inglese",
+       "value": 3643,
+       "text": "3.643"
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "Conta chi compra.",
+     "small": "Qui l'offerta non spiega il prezzo."
+    },
+    {
+     "t": "question",
+     "text": "Conosci un'altra carta dove la giapponese vale di più?"
+    }
+   ],
+   "cards": [
+    "ja:expansion-pack-4",
+    "base1-46"
+   ],
+   "check": false,
+   "ja_more": true
+  },
+  {
+   "kind": "twin",
+   "title": "Giapponese contro inglese",
+   "score": 2.8644,
+   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 166 €, l'altro 2.920 €.",
+   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 2.920 €, giapponese (Triplet Beat) 166 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi.",
+   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care.",
+   "close": "Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 166 €, l'altro 2.920 €. Magikarp di Paldea Evolved, PSA 10: inglese 2.920 €, giapponese (Triplet Beat) 166 €. In PSA 10 ci sono 60.165 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 18 volte meno care. Tu quale terresti in vetrina?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "166 € contro 2.920 €",
      "small": "Stesso Magikarp."
     },
     {
@@ -91,13 +155,13 @@
       "card": "ja:sv1a-080",
       "label": "Giapponese",
       "sub": "Triplet Beat · PSA 10",
-      "value": "167 €"
+      "value": "166 €"
      },
      "b": {
       "card": "sv02-203",
       "label": "Inglese",
       "sub": "Paldea Evolved · PSA 10",
-      "value": "2.933 €"
+      "value": "2.920 €"
      },
      "tag": "18 volte il prezzo"
     },
@@ -130,70 +194,6 @@
    "cards": [
     "ja:sv1a-080",
     "sv02-203"
-   ],
-   "check": false,
-   "ja_more": false
-  },
-  {
-   "kind": "twin",
-   "title": "Giapponese contro inglese",
-   "score": 2.6989,
-   "hook": "Stessa illustrazione, stesso Tyranitar. Uno vale 43,7 €, l'altro 650 €.",
-   "numbers": "Tyranitar di Paldea Evolved, PSA 10: inglese 650 €, giapponese (Clay Burst) 43,7 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi.",
-   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 15 volte meno care.",
-   "close": "Tu quale terresti in vetrina?",
-   "voice": "Stessa illustrazione, stesso Tyranitar. Uno vale 43,7 €, l'altro 650 €. Tyranitar di Paldea Evolved, PSA 10: inglese 650 €, giapponese (Clay Burst) 43,7 €. In PSA 10 ci sono 11.137 copie giapponesi e 1.742 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 6 volte tante, 15 volte meno care. Tu quale terresti in vetrina?",
-   "scenes": [
-    {
-     "t": "statement",
-     "big": "43,7 € contro 650 €",
-     "small": "Stesso Tyranitar."
-    },
-    {
-     "t": "vs",
-     "a": {
-      "card": "ja:sv2d-079",
-      "label": "Giapponese",
-      "sub": "Clay Burst · PSA 10",
-      "value": "43,7 €"
-     },
-     "b": {
-      "card": "sv02-222",
-      "label": "Inglese",
-      "sub": "Paldea Evolved · PSA 10",
-      "value": "650 €"
-     },
-     "tag": "15 volte il prezzo"
-    },
-    {
-     "t": "bars",
-     "title": "Copie in PSA 10",
-     "items": [
-      {
-       "label": "Giapponese",
-       "value": 11137,
-       "text": "11.137"
-      },
-      {
-       "label": "Inglese",
-       "value": 1742,
-       "text": "1.742"
-      }
-     ]
-    },
-    {
-     "t": "statement",
-     "big": "Lo fa quante copie perfette esistono.",
-     "small": "Il prezzo non lo fa il disegno."
-    },
-    {
-     "t": "question",
-     "text": "Tu quale terresti in vetrina?"
-    }
-   ],
-   "cards": [
-    "ja:sv2d-079",
-    "sv02-222"
    ],
    "check": false,
    "ja_more": false
@@ -253,12 +253,60 @@
   {
    "kind": "high",
    "title": "Nuovo massimo storico",
-   "score": 1.7319,
-   "hook": "Registeel ☆ PSA 9 non è mai costato così tanto.",
-   "numbers": "Registeel ☆ di Legend Maker, PSA 9: Slabprice 8.381 €, sopra il massimo di sempre (5.859 €). Nel 2022 valeva 552 €.",
+   "score": 1.7144,
+   "hook": "Scizor PSA 9 non è mai costato così tanto.",
+   "numbers": "Scizor di Ruler of the Black Flame, PSA 9: Slabprice 38,4 €, sopra il massimo di sempre (27,0 €). Nel 2023 valeva 23,8 €.",
    "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
    "close": "Lo terresti o venderesti adesso?",
-   "voice": "Registeel ☆ PSA 9 non è mai costato così tanto. Registeel ☆ di Legend Maker, PSA 9: Slabprice 8.381 €, sopra il massimo di sempre (5.859 €). Nel 2022 valeva 552 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "voice": "Scizor PSA 9 non è mai costato così tanto. Scizor di Ruler of the Black Flame, PSA 9: Slabprice 38,4 €, sopra il massimo di sempre (27,0 €). Nel 2023 valeva 23,8 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "Massimo storico",
+     "small": "Scizor · PSA 9"
+    },
+    {
+     "t": "beforeafter",
+     "items": [
+      {
+       "card": "ja:ruler-of-the-black-flame-116",
+       "label": "Scizor",
+       "a": {
+        "label": "Nel 2023",
+        "val": "23,8 €"
+       },
+       "b": {
+        "label": "Oggi",
+        "val": "38,4 €"
+       }
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "38,4 €",
+     "small": "prima il massimo era 27,0 €"
+    },
+    {
+     "t": "question",
+     "text": "Lo terresti o venderesti adesso?"
+    }
+   ],
+   "cards": [
+    "ja:ruler-of-the-black-flame-116"
+   ],
+   "check": false,
+   "grade": 9
+  },
+  {
+   "kind": "high",
+   "title": "Nuovo massimo storico",
+   "score": 1.714,
+   "hook": "Registeel ☆ PSA 9 non è mai costato così tanto.",
+   "numbers": "Registeel ☆ di Legend Maker, PSA 9: Slabprice 8.385 €, sopra il massimo di sempre (5.888 €). Nel 2022 valeva 554 €.",
+   "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
+   "close": "Lo terresti o venderesti adesso?",
+   "voice": "Registeel ☆ PSA 9 non è mai costato così tanto. Registeel ☆ di Legend Maker, PSA 9: Slabprice 8.385 €, sopra il massimo di sempre (5.888 €). Nel 2022 valeva 554 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
@@ -273,19 +321,19 @@
        "label": "Registeel ☆",
        "a": {
         "label": "Nel 2022",
-        "val": "552 €"
+        "val": "554 €"
        },
        "b": {
         "label": "Oggi",
-        "val": "8.381 €"
+        "val": "8.385 €"
        }
       }
      ]
     },
     {
      "t": "statement",
-     "big": "8.381 €",
-     "small": "prima il massimo era 5.859 €"
+     "big": "8.385 €",
+     "small": "prima il massimo era 5.888 €"
     },
     {
      "t": "question",
@@ -299,81 +347,33 @@
    "grade": 9
   },
   {
-   "kind": "high",
-   "title": "Nuovo massimo storico",
-   "score": 1.6642,
-   "hook": "Latias ex δ PSA 9 non è mai costato così tanto.",
-   "numbers": "Latias ex δ di Dragon Frontiers, PSA 9: Slabprice 2.207 €, sopra il massimo di sempre (1.569 €). Nel 2022 valeva 248 €.",
-   "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
-   "close": "Lo terresti o venderesti adesso?",
-   "voice": "Latias ex δ PSA 9 non è mai costato così tanto. Latias ex δ di Dragon Frontiers, PSA 9: Slabprice 2.207 €, sopra il massimo di sempre (1.569 €). Nel 2022 valeva 248 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
-   "scenes": [
-    {
-     "t": "statement",
-     "big": "Massimo storico",
-     "small": "Latias ex δ · PSA 9"
-    },
-    {
-     "t": "beforeafter",
-     "items": [
-      {
-       "card": "ex15-95",
-       "label": "Latias ex δ",
-       "a": {
-        "label": "Nel 2022",
-        "val": "248 €"
-       },
-       "b": {
-        "label": "Oggi",
-        "val": "2.207 €"
-       }
-      }
-     ]
-    },
-    {
-     "t": "statement",
-     "big": "2.207 €",
-     "small": "prima il massimo era 1.569 €"
-    },
-    {
-     "t": "question",
-     "text": "Lo terresti o venderesti adesso?"
-    }
-   ],
-   "cards": [
-    "ex15-95"
-   ],
-   "check": false,
-   "grade": 9
-  },
-  {
    "kind": "fall",
    "title": "La caduta",
-   "score": 0.8306,
-   "hook": "Groudon PSA 10 si vendeva a 8.085 €. Oggi a 3.523 €.",
-   "numbers": "Groudon di Hidden Legends, PSA 10: Slabprice 3.523 €, −56% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 10 ne esistono 133.",
+   "score": 0.915,
+   "hook": "Rayquaza C LV.X PSA 10 si vendeva a 9.391 €. Oggi a 3.761 €.",
+   "numbers": "Rayquaza C LV.X di Beat of the Frontier, PSA 10: Slabprice 3.761 €, −60% in 30 giorni, 5 vendite negli ultimi due mesi. In PSA 10 ne esistono 43.",
    "why": "Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa.",
    "close": "È il momento di comprare o scende ancora?",
-   "voice": "Groudon PSA 10 si vendeva a 8.085 €. Oggi a 3.523 €. Groudon di Hidden Legends, PSA 10: Slabprice 3.523 €, −56% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 10 ne esistono 133. Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa. È il momento di comprare o scende ancora?",
+   "voice": "Rayquaza C LV.X PSA 10 si vendeva a 9.391 €. Oggi a 3.761 €. Rayquaza C LV.X di Beat of the Frontier, PSA 10: Slabprice 3.761 €, −60% in 30 giorni, 5 vendite negli ultimi due mesi. In PSA 10 ne esistono 43. Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa. È il momento di comprare o scende ancora?",
    "scenes": [
     {
      "t": "statement",
-     "big": "8.085 € → 3.523 €",
-     "small": "Groudon · PSA 10"
+     "big": "9.391 € → 3.761 €",
+     "small": "Rayquaza C LV.X · PSA 10"
     },
     {
      "t": "beforeafter",
      "items": [
       {
-       "card": "ex5-102",
-       "label": "Groudon",
+       "card": "ja:beat-of-the-frontier-79",
+       "label": "Rayquaza C LV.X",
        "a": {
         "label": "Un mese fa",
-        "val": "8.085 €"
+        "val": "9.391 €"
        },
        "b": {
         "label": "Oggi",
-        "val": "3.523 €"
+        "val": "3.761 €"
        }
       }
      ]
@@ -381,7 +381,7 @@
     {
      "t": "statement",
      "big": "Nuovo livello o pausa?",
-     "small": "4 vendite in due mesi"
+     "small": "5 vendite in due mesi"
     },
     {
      "t": "question",
@@ -389,7 +389,7 @@
     }
    ],
    "cards": [
-    "ex5-102"
+    "ja:beat-of-the-frontier-79"
    ],
    "check": false,
    "grade": 10
