@@ -754,6 +754,47 @@ for _w, _e, _bk in eidx.history:
         _ch = [est[_w, c, g] - est[_w - 4, c, g] for c, g in _bk if np.isfinite(est[_w, c, g]) and np.isfinite(est[_w - 4, c, g])]
         if len(_ch) >= 5:
             index_margin.setdefault(series_names[_e], []).append([wk(_w), round(float(1.96 * np.std(_ch, ddof=1) / np.sqrt(len(_ch))), 4)])
+if os.environ.get("SLABWISE_IX_ARMS") == "1":          # §69 and §78 (D384, D385): every arm after the loop, same counts
+    from slabwise.model import GRADE_INDEX as _GI_A  # noqa: E402
+    _ak = clean["card"].to_numpy().astype(np.int64) * 4 + np.array([_GI_A[int(g_)] for g_ in clean["grade"]])
+    _at = clean["day"].to_numpy() / 7.0
+
+    def _arm_counts(w, reb=13):
+        m = (_at > w - reb) & (_at <= w + 1)
+        k_, n_ = np.unique(_ak[m], return_counts=True)
+        return {(int(x // 4), int(x % 4)): int(n) for x, n in zip(k_, n_)}
+
+    _qgx = np.array([-1 if is_promo(c) or series_of(c.split("/")[0]) not in series_names else series_names.index(series_of(c.split("/")[0])) for c in cards])
+    _qgA = np.array([-1 if is_asian(c) or is_promo(c) else series_names.index(ix_group(c)) for c in cards])   # D250, as aidx
+    _arms = {"A": EraIndex(np.where(_qgA >= 0, 0, -1), 1, k=60, quota=_qgA),          # §69 A: today's SlabDex (English)
+             "Q": EraIndex(np.where(_qgx >= 0, 0, -1), 1, k=60, quota=_qgx),        # §69 Q: every language in its era
+             "E": EraIndex(ser_id, len(series_names), k=int(os.environ.get("SLABWISE_IX_K", "40")), quota=_eq),   # §78 sample
+             "ET": EraIndex(ser_id, len(series_names), k=int(os.environ.get("SLABWISE_IX_K", "40")), quota=_eq, tol=1.5),
+             "AT": EraIndex(np.where(_qgA >= 0, 0, -1), 1, k=60, quota=_qgA, tol=1.5)}
+    for _x in _arms.values():
+        _x.counts_fn = _arm_counts
+    for _w in range(W):
+        for _x in _arms.values():
+            _x.update(_w, lvm, est[_w])
+    _f = lambda xs: [None if not np.isfinite(v) else float(v) for v in xs]   # noqa: E731
+
+    def _bk(ix):
+        return [[int(w_), int(e_), [[int(c), int(g)] for c, g in b_]] for w_, e_, b_ in ix.history]
+    os.makedirs(os.path.join(HERE, "..", "results", "ix_arms"), exist_ok=True)
+    json.dump(dict(weeks=[str((t0 + pd.Timedelta(weeks=w + 1)).date()) for w in range(W)], series_names=series_names,
+                   lang=["ja" if c.startswith("ja:") else "zh" if c.startswith("zh:") else "en" for c in cards],
+                   zh_priced=int(sum(1 for i, c in enumerate(cards) if c.startswith("zh:") and np.isfinite(est[W - 1, i]).any())),
+                   A=_f(_arms["A"].series(0, W)), Q=_f(_arms["Q"].series(0, W)), AT=_f(_arms["AT"].series(0, W)),
+                   E={n: _f(_arms["E"].series(i, W)) for i, n in enumerate(series_names)},
+                   ET={n: _f(_arms["ET"].series(i, W)) for i, n in enumerate(series_names)},
+                   baskets={k: _bk(v) for k, v in _arms.items()},
+                   counts={str(w_): {f"{c}:{g}": n for (c, g), n in _arm_counts(w_).items()} for w_ in sorted({h[0] for h in _arms["E"].history})},
+                   est_m4={str(w_): {f"{c}:{g}": [None if not np.isfinite(est[w_, c, g]) else float(est[w_, c, g]),
+                                                   None if w_ < 4 or not np.isfinite(est[w_ - 4, c, g]) else float(est[w_ - 4, c, g])]
+                                      for k_ in ("E", "ET", "A", "AT") for ww, ee, bb in _arms[k_].history if ww == w_ for c, g in bb}
+                           for w_ in sorted({h[0] for h in _arms["E"].history})}),
+              open(os.path.join(HERE, "..", "results", "ix_arms", "series.json"), "w"))
+    print("§69/§78: bracci scritti in results/ix_arms/series.json", flush=True)
 INDEX_MIN_WEEKS = 26                                       # D121: a series index is shown once it has half a year
 _first = [int(np.argmax(np.isfinite(v))) for e_, v in _ser.items() if np.isfinite(v).sum() >= INDEX_MIN_WEEKS
           and series_names[e_] != "Cina"]           # D339: the young Chinese series must not move the common base of the others

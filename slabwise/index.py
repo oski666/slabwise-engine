@@ -19,7 +19,7 @@ STRATA_MIN = 4                                   # D143: sales needed for a rese
 
 class EraIndex:
     def __init__(self, era, n_eras, start_week=26, rebalance=REBALANCE, min_sales=MIN_SALES, k=K, one_per_card=False, strata=0, quota=None, grades=None,
-                 per_card=None, full_only=False):
+                 per_card=None, full_only=False, tol=0.0):
         self.era = np.asarray(era)
         self.E = n_eras
         self.start, self.reb, self.min_sales, self.k = start_week, rebalance, min_sales, k
@@ -29,6 +29,7 @@ class EraIndex:
         self.grades = None if grades is None else set(grades)   # §59 (D266): only these grade indices (0 = PSA 10, 1 = PSA 9...)
         self.per_card = per_card                         # D324: at most this many grades of one card in the basket
         self.full_only = full_only                       # D324: no basket unless all k seats are filled
+        self.tol = tol                                   # §78 variant T: an item stays while it ranks within tol x seats (0 = off)
         self.quota_log = []                              # (week, {sub-group: (eligible, seats)}) at each rebalance
         self.basket = {e: [] for e in range(n_eras)}
         self.level = {e: [] for e in range(n_eras)}     # (week, log level); starts at 0 when an era gets a basket
@@ -87,7 +88,7 @@ class EraIndex:
                         free -= take
                         if not free:
                             break
-                self.basket[e] = [a for g in groups for a in by[g][:seats[g]]]
+                self.basket[e] = [a for g in groups for a in self._keep(e, by[g], seats[g])]
                 self.quota_log.append((w, {g: (len(by[g]), seats[g]) for g in groups}))
                 self.history.append((w, e, list(self.basket[e])))
                 continue
@@ -101,8 +102,18 @@ class EraIndex:
                 pick += [a for _, a in atoms if a not in pick][:self.k - len(pick)]
                 self.basket[e] = pick
             else:
-                self.basket[e] = [a for _, a in atoms[:self.k]]
+                self.basket[e] = self._keep(e, [a for _, a in atoms], self.k)
             self.history.append((w, e, list(self.basket[e])))
+
+    def _keep(self, e, ranked, n):
+        """The n items of a group (ranked: most traded first). §78 variant T: an item already in the basket stays while it
+        is still eligible and ranks within ceil(tol x n); the other seats go to the most traded items outside."""
+        if not self.tol or not n:
+            return ranked[:n]
+        import math
+        top = set(ranked[:math.ceil(self.tol * n)])
+        stay = [a for a in self.basket.get(e, []) if a in top][:n]
+        return stay + [a for a in ranked if a not in stay][:n - len(stay)]
 
     def update(self, w, lvm, est):
         """Call once per week after the model has ingested week w; est = lvm estimates at week w."""
