@@ -896,7 +896,31 @@ if len(_rr) >= 30:
                       gems=sum(1 for c, *_ in _rr if c["rarity_price"]["gem"]), n_ja=len(_ja),
                       ja_vs_en=round(float(np.exp(np.mean(_ja) - np.mean(_en))), 3) if _ja and _en else None)
     print("prezzo per rarità", rarity_fit)
-index_all = publish(aidx, 0, "generale", "Generale")
+# D386 (§69 passed): the SlabDex takes every language, the Japanese and Chinese printings in the seats of their era (D250
+# quotas, 60 voices); the English-only one stays as "SlabDex inglese". Both after the loop, with the window's sales counted
+# from the cleaned sales, as measured in §69 (the in-loop aidx stays in the saved state, no longer published)
+from slabwise.model import GRADE_INDEX as _GI_SD  # noqa: E402
+_sd_key = clean["card"].to_numpy().astype(np.int64) * 4 + np.array([_GI_SD[int(g_)] for g_ in clean["grade"]])
+_sd_t = clean["day"].to_numpy() / 7.0
+
+
+def _sd_counts(w, reb=13):
+    m = (_sd_t > w - reb) & (_sd_t <= w + 1)
+    k_, n_ = np.unique(_sd_key[m], return_counts=True)
+    return {(int(x // 4), int(x % 4)): int(n) for x, n in zip(k_, n_)}
+
+
+_qg_all = np.array([-1 if is_promo(c) or series_of(c.split("/")[0]) not in series_names else series_names.index(series_of(c.split("/")[0])) for c in cards])
+_qg_en = np.array([-1 if is_asian(c) or is_promo(c) else series_names.index(ix_group(c)) for c in cards])
+_sd_all = EraIndex(np.where(_qg_all >= 0, 0, -1), 1, k=int(os.environ.get("SLABWISE_IX_KALL", "60")), quota=_qg_all)
+_sd_en = EraIndex(np.where(_qg_en >= 0, 0, -1), 1, k=int(os.environ.get("SLABWISE_IX_KALL", "60")), quota=_qg_en)
+for _x in (_sd_all, _sd_en):
+    _x.counts_fn = _sd_counts
+for _w in range(W):
+    _sd_all.update(_w, lvm, est[_w])
+    _sd_en.update(_w, lvm, est[_w])
+index_all = publish(_sd_all, 0, "generale", "Generale")
+index_all_en = publish(_sd_en, 0, "generale", "SlabDex inglese")
 _set_label = {}
 for c in cards:
     _set_label.setdefault(_set_of(c), next((x["set"] for x in catalog if x["id"] == c), _set_of(c)))
@@ -1092,6 +1116,8 @@ if os.environ.get("SLABWISE_INDEX_SELF") == "1" and os.environ.get("SLABWISE_TC_
     _full = _extract_full(dict(indexes=indexes, index_all=index_all, index_sets=index_sets, asof=str(asof), index_base=wk(index_base_w)))
     json.dump(_full, open(_if, "w"), separators=(",", ":"))
     indexes, index_all, index_sets = _full["indexes"], _full["index_all"], _full["index_sets"]
+    from slabwise.index_full import trim as _trim_full
+    index_all_en = _trim_full(index_all_en, "generale")    # D386: the English SlabDex, trimmed like the other
     index_base_w = None
     index_source = dict(kind="storico", asof=_full.get("asof"), base=_full.get("index_base"))
 elif os.path.exists(_if) and not os.environ.get("SLABWISE_TC_HISTORY") and os.environ.get("SLABWISE_INDEX_FULL", "1") == "1":
@@ -1150,6 +1176,7 @@ def live_chain(key, ix):
 if not os.environ.get("SLABWISE_OUT"):                     # test runs (§27, §58) compare rebuilt series only
     indexes = {k: live_chain(k, v) for k, v in indexes.items()}
     index_all = live_chain("tutto", index_all)
+    index_all_en = live_chain("tutto_en", index_all_en)     # D386
     _lw = [v.get("live") for v in list(indexes.values()) + [index_all] if v and v.get("live")]
     if _lw and index_source:                                 # D311: the common base is the live start
         index_source = dict(index_source, base=min(_lw))
@@ -1249,7 +1276,7 @@ try:
     print("idee per i reel:", reel_ideas["n"], "su", len({i["format"] for i in reel_ideas["ideas"]}), "formati", flush=True)
 except Exception as _e:
     print(f"idee per i reel non calcolate: {_e}", flush=True)
-res = dict(real=True, psa10_share=psa10_share, reel_ideas=reel_ideas, indexes_grade=indexes_grade, index_margin=index_margin, rarity_fit=rarity_fit, engine=ENGINE, deals_asof=deals_asof, deal_stats=deal_stats, ja_pending=ja_pending, indexes=indexes, index_history=index_history, index_all=index_all, index_sets=index_sets, index_pokemon=index_pokemon, pokemon_cap=pokemon_cap, pokemon_cap_since=pokemon_cap_since, index_base=(index_source["base"] if index_source else wk(index_base_w)), index_source=index_source, asof=str(asof), eur_rate=EUR, eur_rate_date=rate_date, cards=out_cards, rollups=rollups, pulse=pulse, slabmeter=slabmeter, tap=tap,
+res = dict(real=True, index_all_en=index_all_en, psa10_share=psa10_share, reel_ideas=reel_ideas, indexes_grade=indexes_grade, index_margin=index_margin, rarity_fit=rarity_fit, engine=ENGINE, deals_asof=deals_asof, deal_stats=deal_stats, ja_pending=ja_pending, indexes=indexes, index_history=index_history, index_all=index_all, index_sets=index_sets, index_pokemon=index_pokemon, pokemon_cap=pokemon_cap, pokemon_cap_since=pokemon_cap_since, index_base=(index_source["base"] if index_source else wk(index_base_w)), index_source=index_source, asof=str(asof), eur_rate=EUR, eur_rate_date=rate_date, cards=out_cards, rollups=rollups, pulse=pulse, slabmeter=slabmeter, tap=tap,
            params={k: v for k, v in params.__dict__.items()}, n_sales=int(len(clean)), n_removed=int(len(removed)), venues=venues,
            venue_gaps={v: round(float(lvm.offs[k]), 4) for k, v in enumerate(("ebay", "auction", "fixed"))},
            note="Dati veri: vendite concluse eBay (anche tramite Alt e tcgcharts), Goldin e Fanatics Collect (dal 2023). "

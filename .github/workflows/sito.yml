@@ -128,6 +128,7 @@ jobs:
           export SLABWISE_REHIST=data/raw/tcgcharts/rehist.json   # D326 (§68b): a long history no longer asks for a full rebuild
           export SLABWISE_CONFIRMED_TEST=data/raw/eccezioni/registro.json   # §75 (D355): measured only, the site keeps its values
           [ "${{ github.event.inputs.ix_arms }}" = "true" ] && export SLABWISE_IX_ARMS=1   # §69, §78 (D385): measured only
+          export SLABWISE_IX_CINA=1   # D386: §69 passed and 24 Chinese cards have a price (D339 asked for 10)
           SLABWISE_CKPT=$HOME/.cache/slabwise/state SLABWISE_TC_HISTORY=1 SLABWISE_INDEX_SELF=1 PYTHONPATH=. python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json
           mkdir -p /tmp/out && cp prototype/data/real.json /tmp/out/real.json   # D227: the values of this run, kept apart from git
           [ -f results/ix_arms/series.json ] && python scripts/ix_arms_test.py results/ix_arms/series.json || true   # §69, §78

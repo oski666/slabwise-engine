@@ -1,5 +1,5 @@
 # Giro a catalogo completo: prove sugli indici e partenza dal vivo
-Stato: proposta (12 dicembre 2026)
+Stato: fatta (14 dicembre 2026, D385–D386); resta il punto D (giri ricorrenti)
 
 ## Perché
 Oscar, 12/12: "finito il sigillo non dovevamo ricalcolare tutti gli indici?". Il D340 e il D341 hanno rimandato tutte le prove sugli indici e i giri ricorrenti al catalogo completo. Il catalogo è completo dal 12/12: perimetro sigillato al 99,34% (D380). Da qui gli indici smettono di essere "ricostruiti con il catalogo del giorno" e partono dal vivo (D262, D311).
@@ -25,14 +25,18 @@ Oscar, 12/12: "finito il sigillo non dovevamo ricalcolare tutti gli indici?". Il
 - Il §52 e il §55 restano verifiche prospettiche: si giudicano il 1° febbraio 2027 sulle settimane dal 13 novembre.
 
 ## Finito quando
-- [ ] §81 registrato nel protocollo prima del codice.
-- [ ] §69, §78 e §81 misurati, esiti in BACKTEST_PROTOCOL e DECISIONS, detti a Oscar.
-- [ ] Indici ricalcolati sul catalogo sigillato con le regole adottate; METHOD §4b aggiornato.
-- [ ] `index_live.json` con la data di partenza; il sito mostra gli indici dal vivo, non più a puntini.
-- [ ] `python -m pytest -q tests` verde; STATUS aggiornato.
+- [x] §81: lasciata fuori da questo giro (proposta a Oscar il 13/12).
+- [x] §69 e §78 misurati, esiti in BACKTEST_PROTOCOL e DECISIONS (D386), detti a Oscar.
+- [x] Indici ricalcolati sul catalogo sigillato: ricostruzione completa a tappe del 13/12 (D385); SlabDex di tutte le lingue e indice Cina (D386); METHOD aggiornato.
+- [x] `index_live.json` con partenza 14 dicembre 2026; la linea si sigilla dalla prima istantanea della settimana.
+- [x] `python -m pytest -q tests` verde (84); STATUS aggiornato.
 
 ## Decisioni da Oscar
 1. Partenza dal vivo prima della beta (mercoledì 16, se gli esiti arrivano in tempo) o il lunedì dopo?
 2. Va bene registrare l'entrata rapida (§81) come terzo braccio, o la lasciamo fuori da questo giro?
 
 ## Verifica (a lavoro chiuso)
+- A: §69 e §78 misurati senza rifare il motore a parte: bracci calcolati dopo il ciclo nella ricostruzione del sito con `ix_arms`, sulle stime della ricostruzione completa a tappe. Il punto 3 è stato fatto con la ricostruzione completa invece che dallo stato, perché il Dark Blastoise la chiedeva comunque.
+- B: l'entrata rapida non è registrata, fuori da questo giro.
+- C: partenza dal vivo il 14/12.
+- D: aperto (rotazione del D352).

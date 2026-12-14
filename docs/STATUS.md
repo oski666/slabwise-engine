@@ -5,7 +5,7 @@
 ## In breve
 
 - **Sito**: slabwise.pages.dev, in sviluppo; Oscar lo usa come anteprima di quello che vedrà il pubblico. Nessuna anteprima separata (l'anteprima `giappone` è stata eliminata, D290).
-- **Catalogo**: 1.574 inglesi, 2.754 giapponesi, 46 cinesi il 12 dicembre. Perimetro sigillato al 99% della capitalizzazione (D380): da lì la copertura non si insegue più a mano, la pipeline automatica continua e le posizioni mancanti restano annotate in `perimetro.json`. Da qui, subito (D384): il giro a catalogo completo sugli indici (scheda `2026-12-indici-catalogo-completo.md`) e il radar delle carte (scheda `2026-12-radar-carte.md`).
+- **Catalogo**: 1.574 inglesi, 2.754 giapponesi, 46 cinesi il 12 dicembre. Perimetro sigillato al 99% della capitalizzazione (D380): da lì la copertura non si insegue più a mano, la pipeline automatica continua e le posizioni mancanti restano annotate in `perimetro.json`. Il 13/12 c'è stata la ricostruzione completa a tappe (D385). Dal 14/12 gli indici sono dal vivo, con lo SlabDex di tutte le lingue e l'indice Cina (D386). Il radar delle carte è in corso (D384).
 - **Motore**: v1.20 (D210), con il ricalcolo veloce del §60 tutti i giorni tranne il 1° del mese (D286); ricostruzione completa a mano con l'opzione `full` del workflow Sito.
 - **Repository**: `oski666/slabwise-engine` (pubblico, codice e sito) e `oski666/slabwise-data` (privato: dati grezzi, D163). Le Actions del repository privato sono bloccate dalla fatturazione: tutto gira nelle Actions del repository pubblico, che legge e scrive i dati privati con il segreto `DATA_TOKEN`.
 - **Proprietario**: Oscar. Si scrive in italiano.

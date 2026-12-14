@@ -1474,3 +1474,8 @@ Il D339 rimandava a questa prova senza averla scritta: la si registra qui, a cat
 ### §78, nota del 13 dicembre (prima di qualunque conto)
 Il §78 si misura come il §69: dopo il ciclo, sulle stime della ricostruzione completa a tappe (D385), con le vendite del finestrino contate dalle vendite pulite per il campione e per la variante T.
 
+### §69 e §78: esiti (14 dicembre 2026, D386)
+Misurati sulle stime della ricostruzione completa a tappe del 13/12 (D385), nella ricostruzione del sito con `ix_arms` (run 49156390260, artifact `ix-arms`), 194 settimane.
+- **§69 passa.** X1: mediana dello scarto a 13 settimane dal metro M di 0,0245 per Q contro 0,0366 per A. X2: volatilità 0,205 per Q contro 0,217 per A (il limite era 1,5 volte). X3: variazione settimanale massima di Q del 6,9%. Le stampe asiatiche nel paniere di Q sono il 23–32% negli ultimi ribilanciamenti; 24 cinesi hanno un prezzo. Adottato: Q diventa lo SlabDex, A diventa lo SlabDex inglese, l'indice Cina si pubblica.
+- **§78 non passa.** T1 passa (ricambio giù del 33%) e T4 passa (margine giù del 4%). T2 no: lo scarto sul rendimento a 52 settimane supera i 5 punti per Classica (9,7), Giappone (−5,2), Scarlatto e Violetto (13,6) e SlabDex (7,4). T3 no: la quota minima nel campione è sotto l'80% per Di mezzo, Giappone, Scarlatto e Violetto e Spada e Scudo. Non adottato: i panieri restano rifatti a ogni ribilanciamento.
+
