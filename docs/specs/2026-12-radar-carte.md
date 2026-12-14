@@ -10,17 +10,18 @@ Oggi il giro delle candidate (`scripts/candidates.py`) legge ogni giorno la clas
 - le uscite nuove, che arrivano in classifica con qualche giorno di ritardo.
 
 ## Cosa deve fare
-1. **Elenco completo delle carte** (`prototype/data/universo.json`): tutte le carte di TCGdex in inglese e giapponese (nome, set, numero, rarità, anno, varianti note), più le carte della classifica che TCGdex non ha (promo, mazzi). Si aggiorna una volta a settimana; un set nuovo entra il giorno in cui TCGdex lo pubblica.
-2. **Le vendite non assegnate non si buttano**: in `build_sales.py` e nelle raccolte, una vendita PSA 7–10 il cui titolo non corrisponde a una carta del catalogo va in `data/raw/radar/non_assegnate.csv` (privato) con titolo, voto, prezzo, data e fonte.
-3. **Riconoscimento**: il lettore dei titoli (`slabwise/sources/auction_titles.py`) prova ogni vendita non assegnata contro l'elenco completo, con le stesse regole di oggi (numero, set, lingua, varianti, esclusioni del §73 e del §66). Una vendita riconosciuta conta per quella carta e quel voto; una ambigua (due carte possibili) non conta per nessuna.
-4. **Criterio**: una carta dell'elenco che con le sole vendite riconosciute supera il D97 (10 vendite PSA in un anno, almeno 5 in un voto) entra nella coda delle candidate con lo stato "trovata dal radar". Fuori dalle prime 2.000 posizioni della classifica la soglia è più alta: 20 vendite PSA in un anno (Oscar, 12/12, D382). Da lì segue la strada di tutte: misura, controllo dei titoli (D258), controlli del motore (D157), approvazione. Se la classifica di tcgcharts ha la carta, le sue vendite servono a confermare.
+*Cambiato il 14/12 (D387): la fonte è la classifica oltre la posizione 2.400, non un elenco di TCGdex.*
+1. **Lettura oltre la classifica**: ogni corsa del Candidate legge la classifica da 2.401 a 10.000 (con le vendite di 30 e 7 giorni per carta) e tiene le carte base inglesi, giapponesi e cinesi con almeno 5 vendite in 30 giorni che non sono né nel catalogo né in coda.
+2. **Coda**: al massimo 40 carte nuove per corsa, in ordine di capitalizzazione, con lo stato "in_valutazione" e il segno `radar`.
+3. **Misura**: la stessa del D97 (`card_requests.measure`), con la soglia del D382: 20 vendite PSA riconosciute in un anno, almeno 5 in un voto. Le inglesi si misurano nel Candidate, le giapponesi e cinesi con le altre giapponesi.
+4. **Prova §82**: finché non è superata, una carta che passa la misura resta "pronta_radar" e non va nella lista di approvazione. Dopo segue la strada normale.
 5. **Nessuna uscita** (Oscar, 12/12, D381): una carta del catalogo che scende sotto il D97 o in classifica resta nel catalogo con i suoi valori; viene semplicemente scavalcata in classifica dalle carte che salgono.
 6. **Report settimanale** (issue del repository privato, lunedì): carte entrate in coda dal radar; carte vicine alla soglia (8–9 vendite); quante vendite non assegnate restano non riconosciute, divise per fonte.
 
 ## Cosa non fa
 - Una carta trovata dal radar non entra mai nei valori senza passare dalla coda, dalla misura e dall'approvazione.
 - Non cambia il perimetro (D365): il perimetro resta le prime 2.000 posizioni; il radar trova carte in più, il perimetro dice quali contano per la copertura.
-- Non legge siti nuovi: usa le vendite che già raccogliamo e TCGdex (già in DATA_SOURCES).
+- Non legge siti nuovi: usa la classifica che già leggiamo per le candidate e le vendite che già raccogliamo (D387).
 
 ## Prova (da registrare nel protocollo prima di contare, P12)
 - **Precisione del riconoscimento**: 50 carte trovate dal radar prese a caso, e per ognuna 5 titoli, letti a mano: almeno 47 carte su 50 giuste (tutte e 5 le vendite della carta giusta e del voto giusto).
@@ -28,9 +29,9 @@ Oggi il giro delle candidate (`scripts/candidates.py`) legge ogni giorno la clas
 - **Confronto con la classifica**: delle carte che la classifica aggiunge in un mese, il radar ne trova almeno l'80% entro lo stesso mese.
 
 ## Finito quando
-- [ ] `universo.json` con tutte le carte inglesi e giapponesi di TCGdex, aggiornato ogni settimana.
-- [ ] Le vendite non assegnate salvate nel repository privato, con il conto per fonte nel log.
-- [ ] Prova registrata e superata.
+- [ ] Lettura oltre la posizione 2.400 nel Candidate (D387).
+- [x] Le vendite non assegnate salvate nel repository privato, con il conto per fonte nel log (D384, 12/12).
+- [ ] Prova §82 registrata (14/12) e superata.
 - [ ] Le carte trovate entrano in coda con lo stato "trovata dal radar" e seguono la strada normale.
 - [ ] Report settimanale nella issue del lunedì.
 - [ ] `python -m pytest -q tests` verde; METHOD, DATA_SOURCES e STATUS aggiornati.

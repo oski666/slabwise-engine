@@ -32,6 +32,7 @@ TCG = "https://tcgcharts.com"
 UA = "Mozilla/5.0 (Slabwise research; permission from tcgcharts, 27 Oct 2026)"
 PAUSE_S = 1.75  # D333 (20 Nov): back to 2 s at the first 429/5xx; D321: 2.0; before 3.0
 MAX_CHECKS = 15
+RADAR_MIN_SALES, RADAR_ADOPTED = 20, False             # D382, D387: a card found by the radar needs 20 sales; until §82 passes it stays "pronta_radar"
 MIN_SALES, MIN_GRADE_SALES, MIN_GRADES, MAX_CONTRA = 10, 5, 1, 0.40   # D266: 10 sales in a year, 5 in one grade; D281: at most 40% contradicting titles
 GRAIL_RANK, GRAIL_MIN_SALES = 100, 10          # D150, D266: same threshold for every card now
 
@@ -157,7 +158,8 @@ def check(req, catalogue_ids, it=None):
     key = ours                                            # WOTC 1st edition / shadowless titles get a suffix and do not count
     temp_entry(card, lang, key)
     grail = bool(req.get("rank")) and req["rank"] <= GRAIL_RANK            # D150
-    return dict(measure(it, key, GRAIL_MIN_SALES if grail else MIN_SALES), tc_no=card["no"], tc_img=it.get("img"))   # D366: the number titles carry
+    return radar_gate(dict(measure(it, key, RADAR_MIN_SALES if req.get("radar") else GRAIL_MIN_SALES if grail else MIN_SALES),
+                           tc_no=card["no"], tc_img=it.get("img")), req.get("radar"))   # D366: the number titles carry
 
 
 JA_SET_ALIAS = {"expansion pack": r"base\W*set|basic|拡張パック", "jungle": r"jungle|ジャングル", "mystery fossils": r"fossil|化石の秘密",
@@ -209,13 +211,22 @@ def ja_entry(en_name, ja_name, no, tot, set_en):
     return ["|".join(dict.fromkeys(alts)), int(no) if str(no).isdigit() else -1, int(tot) if str(tot or "").isdigit() else -1, setre]
 
 
-def check_ja(key, it, entry):
-    """Admission check (D97 rules) for a Japanese counterpart already found on tcgcharts (D134)."""
+def check_ja(key, it, entry, radar=False):
+    """Admission check (D97 rules) for a Japanese counterpart already found on tcgcharts (D134); a card of the radar
+    with the D382 threshold (D387)."""
     at.JA_CATALOGUE[key] = tuple(entry)
     try:
-        return measure(it, key)
+        return radar_gate(measure(it, key, RADAR_MIN_SALES if radar else None), radar)
     finally:
         at.JA_CATALOGUE.pop(key, None)
+
+
+def radar_gate(st, radar):
+    """D387: until §82 passes, a card of the radar that passes the measure waits as "pronta_radar" (no approval list,
+    no prices)."""
+    if radar and not RADAR_ADOPTED and st.get("status") == "pronta":
+        return dict(st, status="pronta_radar", detail=st.get("detail", "") + " · radar: in attesa della prova §82")
+    return st
 
 
 WINDOW_DAYS, TOLERANCE, MAX_PAGES = 365, 1.0, 6   # D232: a year of sales on every platform; D266: no tolerance below 10

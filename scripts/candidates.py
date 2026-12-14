@@ -285,6 +285,9 @@ def ja_counterparts(c, tc_map, fallback=False):
 
 
 WAIT_SHOWN = 150          # cards waiting listed in the issue (the queue file has them all)
+RADAR_TOP = int(sys.argv[sys.argv.index("--radar-top") + 1]) if "--radar-top" in sys.argv else 10000   # D387
+RADAR_NEW = int(sys.argv[sys.argv.index("--radar-new") + 1]) if "--radar-new" in sys.argv else 40
+RADAR_MIN30, RADAR_CHECKS = 5, 20                      # D387: sales in 30 days to enter the queue; English radar checks a run
 RECHECK_DAYS = 7                                      # D122: a card waiting for sales is checked again after a week
 
 
@@ -301,6 +304,8 @@ def main():
         st = status.get(cid if cid.startswith("ja:") else f"en:{cid}", {})    # 16 Nov: Japanese ids were looked up as en:ja:...
         if cid in have or cid in have_ja:
             r.update(status="aggiunta", added=r.get("added") or st.get("added") or today)
+        elif st.get("status") == "pronta_radar" and r.get("radar"):   # D387: measured with the Japanese ones, waits for §82
+            r.update(status="pronta_radar", detail=st.get("detail", ""), checked=st.get("checked", today), n=st.get("n"), recognised=st.get("recognised"))
         elif st.get("status") == "attesa_motore":
             r.update(status="attesa_motore", detail="i controlli del motore non tornano ancora: si riprova ogni settimana (D157)")
         elif r.get("status") == "pronta" and st.get("status") in ("attesa_vendite", "attesa_coerenza") \
@@ -316,11 +321,12 @@ def main():
         except KeyError:
             return dict(row, status="attesa_era", detail="epoca non coperta dal motore", checked=today)
         if row.get("lang") in ("ja", "zh"):                 # D338: a Chinese printing is checked like a Japanese one
-            st = cr.check_ja(cid, {"id": row["tc_id"], "cardType": row["tc_type"], "set": row.get("tc_set"), "url": row["tc_url"]}, row["entry"])
+            st = cr.check_ja(cid, {"id": row["tc_id"], "cardType": row["tc_type"], "set": row.get("tc_set"), "url": row["tc_url"]}, row["entry"],
+                             radar=bool(row.get("radar")))   # D387
             return dict(row, **{k: v for k, v in st.items() if k in ("status", "detail", "recognised", "share", "n")}, checked=today)
         it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no"), img=row.get("tc_img")) \
             if row.get("tc_id") and row.get("tc_url") and (row.get("tc_type") or "base") == "base" else None
-        st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank")}, have, it)   # D366
+        st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank"), "radar": row.get("radar")}, have, it)   # D366, D387
         return dict(row, **{k: v for k, v in st.items() if k in ("status", "detail", "recognised", "share", "n")}, checked=today)
 
     for cid, r in sorted(queue.items(), key=lambda kv: kv[1].get("rank") or 9999):     # the waiting ones, once a week
@@ -425,6 +431,71 @@ def main():
                           status="in_valutazione", detail="carta cinese delle prime 2.000 (D336): si controllano le vendite", checked=today)
         n_zh += 1
     print(f"cinesi messe in coda: {n_zh}", flush=True)
+    # D387: the radar. The ranking beyond TOP (to RADAR_TOP) gives each card's sales of the last 30 days; the base cards
+    # in English, Japanese and Chinese that sell (RADAR_MIN30) and that are neither in the catalogue nor in the queue
+    # enter the queue, highest market cap first, at most RADAR_NEW a run, marked "radar": measured with the D382
+    # threshold and held as "pronta_radar" until §82 passes
+    if RADAR_NEW:
+        found, pos, page = [], 0, TOP // 100 + 1
+        pos = (page - 1) * 100
+        while pos < RADAR_TOP:
+            try:
+                d = cr.get(f"{cr.TCG}/api/pokemon/cards?" + urllib.parse.urlencode(
+                    {"sort": "market_cap", "order": "desc", "limit": 100, "page": page}))
+            except Exception as e:
+                print(f"  radar: pagina {page} non letta ({str(e)[:60]})", flush=True)
+                break
+            for c in d["cards"]:
+                pos += 1
+                if pos <= TOP or c.get("variantType") or (c.get("sales30d") or 0) < RADAR_MIN30:
+                    continue
+                lang = (c.get("languageCode") or "").upper()
+                if lang not in ("EN", "JA", "ZH-CN") or str(c["id"]) in known_tc:
+                    continue
+                c["pos"] = pos
+                found.append(c)
+            if not d["pagination"].get("hasNextPage"):
+                break
+            page += 1
+        n_rad, n_rad_checks = 0, 0
+        for c in sorted(found, key=lambda c: -(c.get("marketCap") or 0)):
+            if n_rad >= RADAR_NEW:
+                break
+            lang = c["languageCode"].upper()
+            set_name = c["set"].get("name")
+            base = dict(rank=c["pos"], pop10=c.get("psaGrade10"), pop9=c.get("psaGrade9"), tc_id=c["id"], tc_type="base",
+                        tc_url=f"/pokemon/{c['set'].get('slug')}/{c.get('slug')}", tc_set=set_name, radar=True, radar_s30=c.get("sales30d"))
+            if lang == "EN":
+                try:
+                    key = tcgdex_id(c)
+                except Exception:
+                    key = None
+                if not key or key in have or key in queue:
+                    continue
+                it = tc_item(c)
+                row = dict(id=key, name=c["name"], set=set_name, no=c.get("cardNumber"), **base,
+                           **(dict(tc_no=it["cardNumber"], tc_img=it["img"]) if it else {}))
+                if n_rad_checks < RADAR_CHECKS:
+                    try:
+                        row = check(key, row)
+                        n_rad_checks += 1
+                    except Exception as e:
+                        row = dict(row, status="in_valutazione", detail=f"radar (D387): controllo non riuscito, {str(e)[:50]}", checked=today)
+                else:
+                    row = dict(row, status="in_valutazione", detail="trovata dal radar (D387): si controllano le vendite", checked="2000-01-01")
+            else:
+                key = ja_only_key(c) if lang == "JA" else zh_key(c)
+                if not key or key in queue or key in have_all_ja:
+                    continue
+                row = dict(id=key, lang="ja" if lang == "JA" else "zh", en=None, name=f"{c['name']} ({'giapponese' if lang == 'JA' else 'cinese'})",
+                           ja_name=None, set=set_name, no=c.get("cardNumber"), set_en=set_name, ja_only=lang == "JA", tcgdex=None,
+                           img_url=c.get("imageUrlHires") or c.get("imageUrl"),
+                           entry=(cr.ja_entry(c["name"], None, c.get("cardNumber"), None, set_name) if c.get("cardNumber") else ja_named_entry(c)),
+                           **base, status="in_valutazione", detail="trovata dal radar (D387): si controllano le vendite", checked=today)
+            queue[key] = row
+            n_rad += 1
+            print(f"  radar #{c['pos']} {key} {c['name']} ({set_name}, {c.get('sales30d')} vendite in 30 giorni): {row['status']} {row.get('detail', '')}", flush=True)
+        print(f"radar (D387): {len(found)} carte oltre la posizione {TOP} con almeno {RADAR_MIN30} vendite in 30 giorni; {n_rad} nuove in coda", flush=True)
     # D139: eras whose indices have too few cards get extra checks, deeper in the ranking, before anything else waits
     from slabwise.series import series_of
     cnt = {}

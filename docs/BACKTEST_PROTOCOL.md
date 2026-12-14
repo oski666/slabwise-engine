@@ -1479,3 +1479,16 @@ Misurati sulle stime della ricostruzione completa a tappe del 13/12 (D385), nell
 - **§69 passa.** X1: mediana dello scarto a 13 settimane dal metro M di 0,0245 per Q contro 0,0366 per A. X2: volatilità 0,205 per Q contro 0,217 per A (il limite era 1,5 volte). X3: variazione settimanale massima di Q del 6,9%. Le stampe asiatiche nel paniere di Q sono il 23–32% negli ultimi ribilanciamenti; 24 cinesi hanno un prezzo. Adottato: Q diventa lo SlabDex, A diventa lo SlabDex inglese, l'indice Cina si pubblica.
 - **§78 non passa.** T1 passa (ricambio giù del 33%) e T4 passa (margine giù del 4%). T2 no: lo scarto sul rendimento a 52 settimane supera i 5 punti per Classica (9,7), Giappone (−5,2), Scarlatto e Violetto (13,6) e SlabDex (7,4). T3 no: la quota minima nel campione è sotto l'80% per Di mezzo, Giappone, Scarlatto e Violetto e Spada e Scudo. Non adottato: i panieri restano rifatti a ogni ribilanciamento.
 
+## §82 (registrato il 14 dicembre 2026, prima del codice e della misura). Radar delle carte (D384, D387)
+
+**Domanda.** Le carte che il radar trova oltre la posizione 2.400 e che passano la misura (20 vendite PSA riconosciute in un anno, D382) sono davvero quella carta, e non doppioni di carte che abbiamo già?
+
+**Dati.** Le carte del radar arrivate a "pronta_radar" nelle corse del Candidate dal 14 dicembre, finché sono almeno 50 (o tutte quelle che ci sono il 31 dicembre, se meno).
+
+**Criteri** (tutti devono passare):
+- **R1 precisione**: 50 carte prese a caso (seme 82) e, per ognuna, 5 vendite riconosciute prese a caso, lette a mano. Almeno 47 carte su 50 hanno tutte e 5 le vendite della carta giusta e del voto giusto;
+- **R2 niente doppioni**: nessuna carta "pronta_radar" è già nel catalogo sotto un altro id, a parità di nome, set e numero (controllo automatico, più a mano i casi dubbi);
+- **R3 lingua**: nessuna delle 250 vendite lette in R1 è di un'altra lingua.
+
+**Adozione.** Se R1–R3 passano, le carte "pronta_radar" passano a "pronta" e seguono la strada normale (lista di approvazione di Oscar, controlli del motore). Se no, restano ferme e si guarda il motivo. Le soglie non si cambiano dopo aver visto i risultati.
+

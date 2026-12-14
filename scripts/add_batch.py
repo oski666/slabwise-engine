@@ -43,7 +43,8 @@ for cid in ([] if GATE_ONLY else ids):
             print(f"  {cid}: non è nella coda")
             continue
         try:
-            st = cr.check_ja(cid, {"id": row["tc_id"], "cardType": row.get("tc_type") or "base", "set": row.get("tc_set"), "url": row["tc_url"]}, row["entry"])
+            st = cr.check_ja(cid, {"id": row["tc_id"], "cardType": row.get("tc_type") or "base", "set": row.get("tc_set"), "url": row["tc_url"]}, row["entry"],
+                             radar=bool(row.get("radar")))           # D387
         except Exception as e:                                                  # a source error never stops the batch
             print(f"  {cid}: errore {str(e)[:100]}")
             continue
@@ -64,7 +65,7 @@ for cid in ([] if GATE_ONLY else ids):
         row = queue.get(cid) or {}
         it = dict(id=row["tc_id"], cardType="base", url=row.get("tc_url"), set=row.get("tc_set"), cardNumber=row.get("tc_no"), img=row.get("tc_img")) \
             if row.get("tc_id") and row.get("tc_url") and (row.get("tc_type") or "base") == "base" else None   # D366: the ranking's tcgcharts card
-        st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank")}, have, it)   # D150: rank for the grail threshold
+        st = cr.check({"lang": "en", "id": cid, "rank": row.get("rank"), "radar": row.get("radar")}, have, it)   # D150, D387
     except Exception as e:                                                      # a source error never stops the batch
         print(f"  {cid}: errore {str(e)[:100]}")
         continue
