@@ -11293,5 +11293,59 @@
    2004,
    2005
   ]
+ ],
+ "ex6-74": [
+  "pikachu",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  74,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "lc-43": [
+  "golduck",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  43,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-40": [
+  "dewgong",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  40,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-83": [
+  "nidoran ♂",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  83,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-73": [
+  "drowzee",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  73,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-49": [
+  "kadabra",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  49,
+  [
+   2002,
+   2003
+  ]
  ]
 }

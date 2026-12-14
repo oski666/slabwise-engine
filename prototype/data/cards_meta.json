@@ -1036,5 +1036,125 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "ex6-74",
+  "n": "Pikachu",
+  "no": "74",
+  "set": "FireRed & LeafGreen",
+  "sid": "ex6",
+  "tot": "112",
+  "r": "Common",
+  "ill": "Midori Harada",
+  "hp": "50",
+  "ty": [
+   "Lightning"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-43",
+  "n": "Golduck",
+  "no": "43",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Kagemaru Himeno",
+  "hp": "70",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-40",
+  "n": "Dewgong",
+  "no": "40",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Mitsuhiro Arita",
+  "hp": "80",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-83",
+  "n": "Nidoran ♂",
+  "no": "83",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Ken Sugimori",
+  "hp": "40",
+  "ty": [
+   "Grass"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-73",
+  "n": "Drowzee",
+  "no": "73",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Kagemaru Himeno",
+  "hp": "50",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-49",
+  "n": "Kadabra",
+  "no": "49",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Ken Sugimori",
+  "hp": "60",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]
