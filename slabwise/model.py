@@ -79,6 +79,7 @@ class LVMParams:
     jump_min: float = 0.35       # D155: |median log residual| above this
     jump_agree: float = 0.75     # D155: share of residuals with the median's sign and at least half its size
     grade_jump: bool = False     # D206: the same jump rule (D155 thresholds) for each grade of a card on its own (protocol §37)
+    grade_jump_slow: bool = False     # D391 (protocol §84): a second look on the grade's last (up to 8, >= 5) sales in 13 weeks
     grade_jump_recent: bool = False   # D220: the grade's jump looked for on its own latest sales (up to 5 in 13 weeks), protocol §40
     card_noise: bool = False     # §61 arm C (D293): sale noise per card x grade from its own recent errors, shrunk to its group
     card_noise_tie: float = 10.0 # §61: weight of the group in sales (n / (n + 10)), fixed before the results
@@ -686,6 +687,16 @@ class LatentValueModel:
                         agree = np.mean((np.sign(r) == np.sign(med)) & (np.abs(r) >= 0.5 * abs(med)))
                         if abs(med) > p.jump_min and agree >= p.jump_agree:
                             self.gjumps[c].append((gi, float(t[rec].min()), med * med))
+                            continue
+                    if p.grade_jump_slow:                # D391: slow rises, stricter thresholds than D155
+                        cand = np.where((t > T - 13.0) & (t > last_j) & (g == gi))[0]
+                        if len(cand) >= 5:
+                            sel = cand[np.argsort(t[cand])][-8:]
+                            r = (y - X @ starts[0])[sel]
+                            med = float(np.median(r))
+                            agree = np.mean((np.sign(r) == np.sign(med)) & (np.abs(r) >= 0.5 * abs(med)))
+                            if abs(med) > 0.5 and agree >= 0.8:
+                                self.gjumps[c].append((gi, float(t[sel].min()), med * med))
             for gi, tj, J in self.gjumps[c]:
                 pre = ((t < tj) & (g == gi)).astype(float)   # earlier sales of that grade only: the other grades keep the level
                 if pre.any():

@@ -31,6 +31,8 @@ if "--v118" in sys.argv:                              # v1.18 test (protocol §3
     params.era_noise = True
 if "--v120" in sys.argv:                              # protocol §37 arm C (D206): jumps of a single grade
     params.grade_jump = True
+if os.environ.get("SLABWISE_GJ84") == "1":            # protocol §84 (D391): slow rises of a grade
+    params.grade_jump_slow = True
 if "--v121d" in sys.argv or "--v121e" in sys.argv:    # protocol §40 (D220): the grade's jump on its latest sales
     params.grade_jump = params.grade_jump_recent = True
 if "--v121e" in sys.argv:                             # protocol §40 arm E: grade steps with fatter tails
