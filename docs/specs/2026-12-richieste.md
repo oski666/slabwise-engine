@@ -28,3 +28,4 @@ Oscar: "le funzioni di prima facevano un sacco di valutazioni e poi si piantavan
 
 ## Verifica (a lavoro chiuso)
 - 15/12, 07:08 UTC: due richieste di prova dall'API. base1-4 (già sul sito) non compare tra le aperte ed è contata come fatta. xyp-XY156 (Lugia, promo XY) compare "in valutazione" dopo circa un minuto (l'elenco di Cloudflare si aggiorna con un po' di ritardo): l'esito si vede al giro delle 09:41 UTC.
+- 15/12, 09:32 UTC: xyp-XY156 è passata a "pronta" (14 vendite PSA in un anno, sopra la soglia D97 di 10): entra con la prossima aggiunta di carte.
