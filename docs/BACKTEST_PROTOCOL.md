@@ -1507,3 +1507,13 @@ Misurati sulle stime della ricostruzione completa a tappe del 13/12 (D385), nell
 
 **Adozione.** Se Y1–Y3 passano, i conteggi entrano nella Slabvalve delle carte giapponesi secondo il D388. Se no, si guarda il motivo e la fonte resta fuori. Le soglie non si cambiano dopo aver visto i risultati.
 
+### §83: esito (15 dicembre 2026, D389)
+Campione nel repository privato, `data/raw/eccezioni/s83_campione.json`.
+- **Prima corsa annullata, prima di leggere i titoli.** Il filtro delle carte prendeva anche i nomi inglesi con "(giapponese)", e la ricerca in inglese non trovava niente (3 carte su 30). Era un errore del codice rispetto ai dati registrati ("carte con nome giapponese"): corretto il filtro, rifatta la scelta con lo stesso seme 83 su 177 carte con nome giapponese e almeno 5 PSA 10 in 90 giorni. Le soglie non sono cambiate.
+- **Y1 passa al limite: 190 annunci giusti su 200 tenuti (95,0%).** I 10 sbagliati sono tutti lotti di più carte ("2枚セット", "連番"): 4 della Hiroshima Pikachu, uno a testa per Eevee ex, Tyranitar, Iono, Ivysaur, Psyduck e Mega Charizard X ex.
+- **Y2 passa: 24 carte su 30 hanno almeno un annuncio riconosciuto.**
+- **Y3 passa: nessun annuncio contato due volte.**
+- **Solo riportato:** 974 annunci trovati, 200 tenuti. Gli altri sono di un'altra carta, di un altro voto o di un altro ente.
+
+Adottato secondo il D388. Visto che i lotti sono l'unico errore, una regola che li scarta (§83b) si registra a parte prima di misurarla.
+
