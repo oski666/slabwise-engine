@@ -44254,8 +44254,10 @@
   "r": null,
   "ill": null,
   "set_en": "Pokémon VS",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_pokemon-vs-72.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/pokemon-vs-japanese/72-large.webp"
  },
  {
   "id": "ja:emerald-break-88",
@@ -44271,7 +44273,9 @@
   "r": null,
   "ill": null,
   "set_en": "Emerald Break",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_emerald-break-88.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/emerald-break-japanese/88-large.webp"
  }
 ]
