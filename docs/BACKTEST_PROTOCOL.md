@@ -1492,3 +1492,18 @@ Misurati sulle stime della ricostruzione completa a tappe del 13/12 (D385), nell
 
 **Adozione.** Se R1–R3 passano, le carte "pronta_radar" passano a "pronta" e seguono la strada normale (lista di approvazione di Oscar, controlli del motore). Se no, restano ferme e si guarda il motivo. Le soglie non si cambiano dopo aver visto i risultati.
 
+## §83 (registrato il 15 dicembre 2026, prima del codice e della misura). Annunci di Yahoo! Auctions per la Slabvalve (D388)
+
+**Domanda.** Il lettore dei titoli riconosce negli annunci attivi di Yahoo! Auctions la carta e il voto giusti, abbastanza da contare le copie in vendita?
+
+**Dati.** 30 carte giapponesi del catalogo con nome giapponese e almeno 5 vendite PSA 10 in 90 giorni, prese a caso con il seme 83. Per ognuna, la ricerca "PSA10 <nome> <numero>/<totale>" del giorno della prova, al massimo 50 annunci.
+
+**Criteri** (tutti devono passare):
+- **Y1 precisione**: degli annunci che il lettore assegna alla carta e al PSA 10, letti tutti a mano, almeno il 95% è proprio quella carta in PSA 10, non un'altra stampa, un altro voto, un lotto o una carta non gradata;
+- **Y2 copertura**: almeno 20 carte su 30 hanno almeno un annuncio riconosciuto (altrimenti la fonte serve a poco);
+- **Y3 niente annunci doppi**: lo stesso annuncio non si conta due volte nella stessa carta.
+
+**Solo riportato**: la quota di annunci trovati dalla ricerca che il lettore scarta, con i motivi.
+
+**Adozione.** Se Y1–Y3 passano, i conteggi entrano nella Slabvalve delle carte giapponesi secondo il D388. Se no, si guarda il motivo e la fonte resta fuori. Le soglie non si cambiano dopo aver visto i risultati.
+
