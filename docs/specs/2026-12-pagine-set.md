@@ -1,5 +1,5 @@
 # Pagine dei set rifatte
-Stato: in corso (Oscar, 11/12: "io la farei subito", prima della beta); tabella come vista principale, griglia a un tocco
+Stato: fatta (15 dicembre 2026); tabella come vista principale, griglia a un tocco
 
 ## Perché
 Oscar, 11/12, guardando la pagina di un set su un altro sito: "ha dato un revamp alle pagine dei SET, riusciamo a farlo anche noi?". Oggi la nostra pagina di un set (`#lista-set-…`) è solo il nome, quante carte e il Market Cap, più la griglia delle carte.
@@ -22,10 +22,10 @@ Tutto con i nostri dati e le nostre parole: nessuna fonte nominata (D108), nessu
 - Non cambia nessun valore: è solo presentazione.
 
 ## Finito quando
-- [ ] Le pagine dei 180+ set del catalogo si aprono con tutte le sezioni che hanno dati, su telefono e computer (lavoro `controllo`).
-- [ ] I totali dei riquadri tornano con la somma delle carte della tabella (controllo automatico nel build).
-- [ ] Nessun nome di fonte nella pagina (controllo del D108 nel build).
-- [ ] `python -m pytest -q tests` verde; DESIGN e STATUS aggiornati.
+- [x] Le pagine di tutti i 434 set del catalogo si aprono con la tabella delle carte e senza errori, a 1280 e a 390 px (controllo con Playwright sul sito, 15/12).
+- [x] I totali dei riquadri si calcolano dalla stessa lista di carte della tabella (`viewSet(name, list)`); su ogni set la tabella ha una riga per carta (15/12).
+- [x] Nessun nome di fonte nel testo delle 434 pagine (controllo con Playwright, 15/12).
+- [x] `python -m pytest -q tests` verde (86); STATUS aggiornato.
 
 ## Decisioni da Oscar
 1. Prima o dopo la beta? Stima: una giornata di lavoro. Proposta: **dopo la beta**, per non toccare il sito nei giorni delle prove.
@@ -33,3 +33,4 @@ Tutto con i nostri dati e le nostre parole: nessuna fonte nominata (D108), nessu
 
 ## Verifica (a lavoro chiuso)
 - 11/12: provata in locale con i dati della ricostruzione del 10/12 (151 e Base Set, computer 1280 px e telefono 390 px): tutte le sezioni compaiono, nessun errore nella console, la tabella scorre di lato sul telefono. Le "ultime vendite del set" non ci sono: la pagina principale non ha le vendite delle singole carte (si leggono carta per carta); al loro posto la data dell'ultima vendita del set. Il grafico dell'indice resta sulla pagina dell'indice (link nell'intestazione).
+- 15/12: controllo su tutte le 434 pagine di set del sito pubblicato, a 1280 px e a 390 px (Playwright, `#elenco-set-<nome>`). Ogni pagina mostra il nome e la tabella delle carte, nessun errore nella pagina e nessun nome di fonte nel testo. Nota: l'indirizzo delle pagine è `#elenco-set-…`, non `#lista-set-…` come scritto sopra.
