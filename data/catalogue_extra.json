@@ -11347,5 +11347,23 @@
    2002,
    2003
   ]
+ ],
+ "lc-20": [
+  "beedrill",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  20,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "lc-80": [
+  "magnemite",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  80,
+  [
+   2002,
+   2003
+  ]
  ]
 }

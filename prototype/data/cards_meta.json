@@ -1156,5 +1156,45 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "lc-20",
+  "n": "Beedrill",
+  "no": "20",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Rare",
+  "ill": "Ken Sugimori",
+  "hp": "80",
+  "ty": [
+   "Grass"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-80",
+  "n": "Magnemite",
+  "no": "80",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Keiji Kinebuchi",
+  "hp": "40",
+  "ty": [
+   "Lightning"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]
