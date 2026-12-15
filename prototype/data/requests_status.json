@@ -38737,7 +38737,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -39143,17 +39143,17 @@
   "added": "2026-11-24"
  },
  "ja:pcg-promos-36": {
-  "n": 11,
-  "recognised": 5,
-  "share": 0.455,
+  "n": 10,
+  "recognised": 4,
+  "share": 0.4,
   "contradicting": 0.0,
   "tc_id": 128692,
   "tc_set": "PCG Promos",
   "tc_url": "/pokemon/pcg-promos-japanese/rockets-persian-ex-36",
   "tc_type": "base",
   "status": "attesa_vendite",
-  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -43792,19 +43792,20 @@
   "added": "2026-11-21"
  },
  "ja:pokemon-vs-72": {
-  "n": 38,
-  "recognised": 6,
-  "share": 0.158,
-  "contradicting": 0.816,
+  "n": 36,
+  "recognised": 35,
+  "share": 0.972,
+  "contradicting": 0.0,
   "tc_id": "129867",
   "tc_set": "Pokémon VS",
   "tc_url": "/pokemon/pokemon-vs-japanese/wills-slowbro-72",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-07",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-15",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-15"
  },
  "ja:darkness-and-to-light-80": {
   "n": 18,
@@ -43983,17 +43984,17 @@
   "added": "2026-11-21"
  },
  "ja:sm-p-247": {
-  "n": 8,
+  "n": 9,
   "recognised": 7,
-  "share": 0.875,
-  "contradicting": 0.0,
+  "share": 0.778,
+  "contradicting": 0.111,
   "tc_id": "122590",
   "tc_set": "Sun & Moon Promos",
   "tc_url": "/pokemon/sun-moon-promos-japanese/eevee-247",
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-07",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -44078,19 +44079,20 @@
   "added": "2026-11-21"
  },
  "ja:emerald-break-88": {
-  "n": 9,
-  "recognised": 9,
-  "share": 1.0,
-  "contradicting": 0.0,
+  "n": 11,
+  "recognised": 10,
+  "share": 0.909,
+  "contradicting": 0.091,
   "tc_id": "123890",
   "tc_set": "Emerald Break",
   "tc_url": "/pokemon/emerald-break-japanese/winona-88",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-07",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-15",
   "requests": 0,
-  "source": "coda giapponese (D134)"
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-15"
  },
  "ja:nihil-zero-84": {
   "n": 127,
@@ -44407,7 +44409,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-07",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48612,7 +48614,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48627,7 +48629,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48657,7 +48659,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48672,7 +48674,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48702,7 +48704,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48732,7 +48734,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48747,7 +48749,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48777,7 +48779,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48792,7 +48794,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48838,7 +48840,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48853,7 +48855,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48868,7 +48870,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -48883,7 +48885,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49007,7 +49009,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49196,7 +49198,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49211,7 +49213,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49241,7 +49243,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49271,7 +49273,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49350,7 +49352,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49365,7 +49367,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49395,7 +49397,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49410,7 +49412,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -49440,7 +49442,7 @@
   "tc_type": "base",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
