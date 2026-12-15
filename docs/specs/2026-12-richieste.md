@@ -18,8 +18,8 @@ Oscar: "le funzioni di prima facevano un sacco di valutazioni e poi si piantavan
 
 ## Finito quando
 - [ ] Una richiesta di prova riceve l'esito sulla pagina al giro successivo del lavoro Richieste.
-- [ ] Una carta già sul sito non compare più tra le richieste aperte, né nell'API.
-- [ ] Il lavoro Richieste senza novità dura meno di 2 minuti; con novità non ricontrolla la coda automatica.
+- [x] Una carta già sul sito non compare più tra le richieste aperte, né nell'API (15/12: richiesta di prova per base1-4, mai in lista, contata in "done").
+- [ ] Il lavoro Richieste senza novità dura meno di 2 minuti; con novità non ricontrolla la coda automatica. *15/12: senza novità 13–33 secondi nelle ultime 8 corse (una annullata alle 03:41); con novità da vedere con la richiesta di prova di xyp-XY156.*
 - [ ] Le carte pronte entrano con un solo controllo del motore al giorno.
 - [ ] METHOD e STATUS descrivono il nuovo giro.
 
@@ -27,3 +27,4 @@ Oscar: "le funzioni di prima facevano un sacco di valutazioni e poi si piantavan
 - Prese (D358).
 
 ## Verifica (a lavoro chiuso)
+- 15/12, 07:08 UTC: due richieste di prova dall'API. base1-4 (già sul sito) non compare tra le aperte ed è contata come fatta. xyp-XY156 (Lugia, promo XY) compare "in valutazione" dopo circa un minuto (l'elenco di Cloudflare si aggiorna con un po' di ritardo): l'esito si vede al giro delle 09:41 UTC.
