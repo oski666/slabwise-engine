@@ -1,0 +1,178 @@
+# Protocol §84 (registered 15 Dec 2026, D391): slow rises of a grade, arm S (SLABWISE_GJ84=1) against the site engine R.
+# Runs on branch prova-s84 only: model.py is part of the D228 calibration key and of the D244 chain, so the code reaches
+# main only if S passes and Oscar agrees. R and S share the code, so the site calibration is done once and reused.
+name: Prova §84
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy pandas pillow
+      - run: python scripts/fx_jpy.py data/fx_jpy.json || echo "cambio yen non aggiornato"
+      - name: Sales, as in the Sito build
+        env:
+          SLABWISE_JA_MARKETS: "1"
+          SLABWISE_TITLE_CERT: "1"
+        run: SLABWISE_TC_HISTORY=1 SLABWISE_CONFIRMED=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s84-input
+          path: |
+            data/raw/sales_all.csv
+            data/raw/tcgcharts/cards.json
+            data/fx_jpy.json
+          retention-days: 5
+
+  scored:
+    needs: sales
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["rows R", "rows S", "r1 R", "r1 S"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: s84-input
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy pandas pillow
+      - name: Calibration cache (D228)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/slabwise/calib
+          key: calib-none
+          restore-keys: calib-
+      - run: PYTHONPATH=. python scripts/s84_test.py ${{ matrix.part }} data/raw/sales_all.csv /tmp/s84
+      - id: n
+        run: echo "n=$(echo '${{ matrix.part }}' | tr ' ' '_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s84-${{ steps.n.outputs.n }}
+          path: |
+            /tmp/s84/*.csv
+            /tmp/s84/*.json
+            /tmp/s84/*.txt
+          retention-days: 10
+
+  calib:
+    needs: sales
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: s84-input
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy pandas pillow
+      - name: Site calibration only (D385)
+        run: |
+          set +e
+          SLABWISE_CALIB_ONLY=1 SLABWISE_TC_HISTORY=1 SLABWISE_CALIB_CACHE=$HOME/s84calib PYTHONPATH=. \
+            python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json
+          rc=$?
+          [ $rc = 75 ] || [ $rc = 0 ] || exit $rc
+          ls ~/s84calib
+      - uses: actions/cache/save@v4
+        with:
+          path: ~/s84calib
+          key: s84calib-${{ github.run_id }}
+
+  build:
+    needs: calib
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: ["R", "S"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: s84-input
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy pandas pillow
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/s84calib
+          key: s84calib-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - name: Site build, arm ${{ matrix.arm }}
+        run: |
+          mkdir -p /tmp/s84
+          [ "${{ matrix.arm }}" = "S" ] && export SLABWISE_GJ84=1
+          SLABWISE_CALIB_CACHE=$HOME/s84calib SLABWISE_TC_HISTORY=1 SLABWISE_INDEX_FULL=0 \
+            SLABWISE_OUT=/tmp/s84/real_${{ matrix.arm }}.json PYTHONPATH=. \
+            python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json > /tmp/s84/build_${{ matrix.arm }}.txt 2>&1
+          tail -20 /tmp/s84/build_${{ matrix.arm }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s84-build-${{ matrix.arm }}
+          path: /tmp/s84/
+          retention-days: 10
+
+  compare:
+    needs: [scored, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+          pattern: s84-*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pandas scipy
+      - name: Compare
+        run: |
+          mkdir -p /tmp/s84 && cp -n /tmp/art/s84-[rb]*/* /tmp/s84/ 2>/dev/null || true
+          ls -la /tmp/s84
+          PYTHONPATH=. python scripts/s84_test.py compare /tmp/s84
+      - name: Save the results
+        run: |
+          git config user.name "slabwise-bot"
+          git config user.email "slabwise-bot@users.noreply.github.com"
+          git add results/s84
+          git commit -m "Prova §84: risultati" && git push
