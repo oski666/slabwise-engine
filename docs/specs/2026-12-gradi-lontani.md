@@ -1,5 +1,5 @@
 # I 32 voti lontani dalle loro vendite
-Stato: proposta (15/12)
+Stato: in corso (15/12)
 
 ## Perché
 Dopo la ricostruzione completa (D385) restano 32 coppie carta/voto con almeno 5 vendite in 90 giorni, in cui il valore del modello è meno della metà della mediana di quelle vendite. Sul sito non mostrano un numero sbagliato: hanno già `off` (D98) e compaiono come «In revisione». Però sono 32 carte senza prezzo, e capire la causa serve a ridurle.
@@ -26,6 +26,6 @@ Ho letto le vendite da agosto, separando eBay e mercati online da una parte e ca
 - [ ] I mercati divisi sono controllati a mano, con le conclusioni scritte qui.
 
 ## Decisioni da Oscar
-- Posso provare un criterio di risposta più rapida alle salite? Toccherebbe il modello solo se passa il backtest e solo con il tuo via libera.
+- 15/12: «si va bene, sii piu rapido». Registrati D391 e §84; la prova gira sul ramo prova-s84 (run 49554022326, circa 6-7 ore: la calibrazione del sito da sola ne prende quasi 4).
 
 ## Verifica (a lavoro chiuso)
