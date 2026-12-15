@@ -25500,17 +25500,17 @@
   "added": "2026-11-18"
  },
  "ja:sv-p-291": {
-  "n": 1114,
-  "recognised": 1012,
-  "share": 0.908,
+  "n": 1115,
+  "recognised": 1013,
+  "share": 0.909,
   "contradicting": 0.089,
   "tc_id": "231003",
   "tc_set": "Scarlet & Violet Promos",
   "tc_url": "/pokemon/scarlet-violet-promos-japanese/pikachu-291",
   "tc_type": "base",
   "status": "pronta",
-  "detail": "1012 vendite PSA in un anno",
-  "checked": "2026-12-14",
+  "detail": "1013 vendite PSA in un anno",
+  "checked": "2026-12-15",
   "requests": 0,
   "source": "coda giapponese (D134)"
  },
@@ -56095,5 +56095,22 @@
   "checked": "2026-12-12",
   "requests": 0,
   "source": "coda giapponese (D134)"
+ },
+ "en:xyp-XY156": {
+  "n": 19,
+  "recognised": 14,
+  "share": 0.737,
+  "contradicting": 0.211,
+  "tc_id": "12306",
+  "tc_set": "XY Black Star Promos",
+  "tc_url": "/pokemon/xy-black-star-promos/lugia-xy156",
+  "tc_type": "base",
+  "status": "attesa_vendite",
+  "detail": "14 vendite PSA riconosciute in un anno (ne servono 20, con almeno 5 in 1 voto)",
+  "tc_no": "XY156",
+  "tc_img": "https://images.tcgcharts.com/pokemon/xy-black-star-promos/xy156-small.webp",
+  "checked": "2026-12-15",
+  "requests": 0,
+  "source": "catalogo (D111)"
  }
 }
