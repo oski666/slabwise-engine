@@ -23,6 +23,8 @@ HERE = os.path.dirname(__file__)
 DATA = os.path.join(HERE, "..", "prototype", "data")
 URL = "https://auctions.yahoo.co.jp/search/search?"
 PAUSE = 5.0                                              # D388: one request every 5 seconds
+LOT = re.compile(r"\d\s*枚\s*(?:セット|組)|連番|まとめ|セット売り")      # §83b: more than one copy or card in the listing
+LOT_ON = False                                          # §83b: on only if the test passes
 UA = "Mozilla/5.0 (compatible; Slabwise/1.0; +https://slabwise.pages.dev)"
 
 
@@ -65,9 +67,10 @@ def eligible(min_psa10=5):
     return [c for c in cards if n90 is None or n90.get(c["id"], 0) >= min_psa10]
 
 
-def prova(out):
+def prova(out, seed=83, skip=()):
     pool = sorted(eligible(), key=lambda c: c["id"])
-    random.Random(83).shuffle(pool)
+    random.Random(seed).shuffle(pool)
+    pool = [c for c in pool if c["id"] not in set(skip)]
     res = []
     for c in pool[:30]:
         q = query_of(c)
@@ -77,12 +80,12 @@ def prova(out):
             res.append(dict(card=c["id"], query=q, error=str(e)[:100], listings=[]))
             time.sleep(PAUSE)
             continue
-        rd = read(c["id"], ls)
+        rd = [dict(x, lot=bool(LOT.search(x["title"]))) for x in read(c["id"], ls)]
         res.append(dict(card=c["id"], name=c["n"], no=c["no"], set=c.get("set"), query=q, found=len(ls),
                         kept=sum(x["kept"] for x in rd), listings=rd))
         print(f"  {c['id']} {q}: {len(ls)} annunci, {res[-1]['kept']} tenuti", flush=True)
         time.sleep(PAUSE)
-    json.dump(dict(seed=83, cards=res), open(out, "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(seed=seed, cards=res), open(out, "w"), ensure_ascii=False, indent=1)
     print(f"§83: {sum(r.get('kept', 0) for r in res)} annunci tenuti su {sum(r.get('found', 0) for r in res)}; "
           f"{sum(1 for r in res if r.get('kept'))} carte su {len(res)} con almeno un annuncio", flush=True)
 
@@ -104,7 +107,7 @@ def count(out):
             continue
         n, seen = {}, set()
         for x in ls:
-            if x["id"] in seen or at.match_title(x["title"])[0] != c["id"]:
+            if x["id"] in seen or at.match_title(x["title"])[0] != c["id"] or (LOT_ON and LOT.search(x["title"])):
                 continue
             g = at.grade_from_title(x["title"])
             if g in (7, 8, 9, 10) and "psa" in x["title"].lower():
@@ -119,5 +122,7 @@ def count(out):
 if __name__ == "__main__":
     if sys.argv[1] == "prova":
         prova(sys.argv[2])
+    elif sys.argv[1] == "prova83b":                    # §83b: seed 831, the 30 cards of §83 left out
+        prova(sys.argv[2], seed=831, skip=[c["card"] for c in json.load(open(sys.argv[3]))["cards"]])
     elif sys.argv[1] == "count":
         count(sys.argv[2])
