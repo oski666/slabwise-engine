@@ -53,12 +53,12 @@ def compute(real, sales_csv=None, year=None, held=frozenset()):
     cards = real["cards"]
     alerted = {(c["id"], g["grade"]) for c in cards for g in c.get("grades") or [] if g.get("alert")}
     out = dict(year=year, asof=asof, eur=real.get("eur_rate"))
+    top = None
 
     # 2. the market of the year: every sale of the year in the catalogue
     if sales_csv:
         ids = {c["id"] for c in cards}
         tot, n, by_venue, by_month = 0.0, 0, defaultdict(float), defaultdict(float)
-        top = None
         name = {c["id"]: c for c in cards}
         with open(sales_csv, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
@@ -71,14 +71,22 @@ def compute(real, sales_csv=None, year=None, held=frozenset()):
                 n += 1
                 by_venue[r.get("venue") or ""] += p
                 by_month[r["date"][:7]] += p
-                if r["card"] not in held and (r["card"], int(float(r["grade"]))) not in alerted and (top is None or p > top[0]):
-                    top = (p, r)
+                # 15 Dec 2026: the top sale is no longer picked here: a $1.5M lot of a Typhlosion PSA 10 that the engine
+                # reads as not credible (pgen 0) was "the sale of the year"; it is picked below from the credible sales
         out["market"] = dict(usd=round(tot), sales=n, months={k: round(v) for k, v in sorted(by_month.items())},
                              auction_share=round(sum(v for k, v in by_venue.items() if "ast" in k.lower() or k.lower() in ("auction", "goldin", "fanatics", "alt", "pwcc")) / tot, 3) if tot else None)
-        if top:
-            c = name[top[1]["card"]]
-            out["top_sale"] = _card(c, int(float(top[1]["grade"])), price=round(top[0]), date=top[1]["date"][:10],
-                                    venue=top[1].get("venue"))
+    # 7. the top sale of the year: only sales the engine reads as credible (pgen >= 0.5, as the page shows them), of
+    # cards not in doubt and grades without a price alert
+    for c in cards:
+        if c["id"] in held:
+            continue
+        for x in c.get("sales") or []:
+            if (x.get("date") or "") >= start and (x.get("pgen") or 0) >= 0.5 and (c["id"], x["grade"]) not in alerted \
+                    and (top is None or x["price"] > top[0]):
+                top = (x["price"], dict(card=c["id"], grade=x["grade"], date=x["date"], venue=x.get("venue")))
+    if top:
+        c = {c_["id"]: c_ for c_ in cards}[top[1]["card"]]
+        out["top_sale"] = _card(c, int(top[1]["grade"]), price=round(top[0]), date=top[1]["date"][:10], venue=top[1].get("venue"))
 
     # 3. the SlabDex of the year, with the best and worst month
     pts = (real.get("index_all") or {}).get("points") or []
