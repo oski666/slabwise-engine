@@ -370,5 +370,101 @@
   "key": "takuyoa",
   "gancio": "takuyoa è diventato illustratore ufficiale vincendo un concorso.",
   "testo": "takuyoa ha partecipato due volte al concorso di illustrazione del gioco di carte giapponese: col suo Genesect ha vinto il premio per il 3D ed è diventato illustratore ufficiale. Il suo Pokémon preferito è Lechonk."
+ },
+ {
+  "kind": "set",
+  "key": "en:SVP Black Star Promos",
+  "gancio": "Le promo di Scarlatto e Violetto hanno perso il prefisso nel numero.",
+  "testo": "Fino a Spada e Scudo le promo avevano numeri come SWSH074. Con Scarlatto e Violetto il prefisso sparisce dal numero e la serie si riconosce dal codice del set, SVP: per questo nei titoli delle vendite trovi spesso solo «085» o «#085»."
+ },
+ {
+  "kind": "set",
+  "key": "en:SM Black Star Promos",
+  "gancio": "Le promo di Sole e Luna sono partite lo stesso giorno dei videogiochi.",
+  "testo": "La serie di promo Sole e Luna è cominciata il giorno in cui uscivano Pokémon Sole e Luna, e il prefisso dei numeri è passato da XY a SM: è da qui che arrivano carte come SM166 o SM226."
+ },
+ {
+  "kind": "set",
+  "key": "en:SWSH Black Star Promos",
+  "gancio": "Le promo SWSH sono nate insieme a Pokémon Spada e Scudo.",
+  "testo": "La serie di promo di Spada e Scudo è partita lo stesso giorno dei giochi per Switch, e il prefisso è cambiato da SM a SWSH. È la serie di promo con alcune delle carte più vendute di questi anni, come la Pikachu Special Delivery."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Expansion Pack",
+  "gancio": "Il primo set giapponese aveva lo stesso numero di carte del Base Set inglese: 102.",
+  "testo": "In Giappone il primo set si chiamava «volume 1» del gioco di carte, ma tutti lo chiamano Expansion Pack dal nome della busta. È uscito il 20 ottobre 1996, più di due anni prima del Base Set inglese, con le stesse 102 carte della prima generazione."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Pokémon Card 151",
+  "gancio": "In Giappone 151 aveva tre carte in più che da noi.",
+  "testo": "Pokémon Card 151 è il primo set speciale di Scarlatto e Violetto ed è tutto dedicato ai primi 151 Pokémon. In Giappone è uscito il 16 giugno 2023 con 210 carte, in inglese tre mesi dopo, il 22 settembre, con 207."
+ },
+ {
+  "kind": "set",
+  "key": "en:Wizards Black Star Promos",
+  "gancio": "Le promo del primo film avevano un timbro dorato sull'immagine.",
+  "testo": "Le promo date al cinema con il primo film Pokémon avevano un timbro in foglia d'oro sull'illustrazione con la scritta del film. E le promo di Articuno, Moltres e Zapdos del secondo film hanno disegni diversi da quelli delle stesse carte giapponesi."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Tag Bolt",
+  "gancio": "In Giappone Team Up era un set molto più piccolo: 118 carte contro 196.",
+  "testo": "Il set che da noi è Team Up in Giappone si chiamava Tag Bolt ed è uscito il 7 dicembre 2018. Quando è arrivato in inglese, il 1° febbraio 2019, era cresciuto da 118 a 196 carte, perché i set inglesi uniscono più set giapponesi."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Darkness, and to Light...",
+  "gancio": "Neo Destiny è l'ultimo set della serie Neo, ed è quello delle Shining.",
+  "testo": "Il set giapponese che da noi è Neo Destiny chiudeva la serie Neo: è uscito in Giappone il 20 aprile 2001 e in inglese quasi un anno dopo, il 28 febbraio 2002. È il set delle carte Shining e delle Dark, le versioni «cattive» dei Pokémon."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Promo Card Pack 25th Anniversary Edition",
+  "gancio": "Le promo del 25° anniversario non si possono usare nei tornei.",
+  "testo": "Questa busta di promo, uscita in Giappone e in altri paesi asiatici per i 25 anni del gioco, contiene copie molto fedeli di carte famose di tutte le epoche. Sono carte da collezione pura: il regolamento ufficiale non le ammette nei tornei."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Challenge from the Darkness",
+  "gancio": "Gym Challenge in Giappone aveva 98 carte, in inglese 132.",
+  "testo": "Il set che da noi è Gym Challenge in Giappone si chiamava «Sfida dall'oscurità» ed era il secondo set delle Palestre. È uscito il 25 giugno 1999 in Giappone e solo il 16 ottobre 2000 in inglese, oltre un anno dopo, passando da 98 a 132 carte."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Expansion Pack 20th Anniversary",
+  "gancio": "Evolutions è la ristampa per i 20 anni del primo set.",
+  "testo": "Per i vent'anni del gioco, in Giappone è uscito un set che rifà le carte del primo Expansion Pack con la grafica di allora, il 16 settembre 2016. In inglese è diventato Evolutions, l'ultimo set della serie XY, il 2 novembre 2016."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Awakening Legends",
+  "gancio": "Neo Revelation in Giappone aveva solo 57 carte.",
+  "testo": "Il set dei leggendari di seconda generazione, Ho-Oh e Lugia in testa, in Giappone si chiamava Awakening Legends ed è uscito il 23 novembre 2000 con 57 carte. In inglese, come Neo Revelation, è arrivato il 21 settembre 2001 con 66."
+ },
+ {
+  "kind": "set",
+  "key": "en:Power Keepers",
+  "gancio": "Power Keepers è uscito in Giappone dopo che in inglese.",
+  "testo": "È un caso rarissimo: l'ultimo set della serie EX è uscito in inglese il 14 febbraio 2007 e in Giappone solo il 5 luglio 2007, con il nome World Champions Pack, quando in Giappone era già cominciata l'era Diamante e Perla."
+ },
+ {
+  "kind": "set",
+  "key": "ja:McDonald's Pokémon-e Minimum Pack",
+  "gancio": "Nel 2002 le carte si trovavano nell'Happy Meal giapponese.",
+  "testo": "Dal 26 gennaio al 24 febbraio 2002 ogni Happy Meal di McDonald's in Giappone aveva una bustina da sei carte, con almeno una olografica e un'Energia. È una delle prime collaborazioni con McDonald's, molto prima delle promo che conosciamo oggi."
+ },
+ {
+  "kind": "set",
+  "key": "en:Legend Maker",
+  "gancio": "In Giappone Legend Maker si chiamava «la foresta dei miraggi».",
+  "testo": "Il dodicesimo set della serie EX in Giappone era Mirage Forest, uscito il 30 giugno 2005 con 86 carte. In inglese è diventato Legend Maker il 13 febbraio 2006, con 93 carte: più di sette mesi di distanza."
+ },
+ {
+  "kind": "set",
+  "key": "ja:Clash of the Blue Sky",
+  "gancio": "EX Deoxys in Giappone era lo «scontro nel cielo azzurro».",
+  "testo": "Il set di Deoxys e di Rayquaza in Giappone si chiamava Clash of the Blue Sky ed è uscito il 1° luglio 2004 con 82 carte. In inglese è diventato EX Deoxys il 14 febbraio 2005, con 108 carte."
  }
 ]
