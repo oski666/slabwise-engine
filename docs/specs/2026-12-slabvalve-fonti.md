@@ -22,7 +22,7 @@ La Slabvalve confronta le copie in vendita adesso con quelle vendute in 30 giorn
 ## Finito quando
 - [x] Yahoo! Auctions registrata in DATA_SOURCES, D388 prima del codice (15/12).
 - [x] Precisione misurata su 30 carte giapponesi (§83, 15/12): 95,0%, passa al limite (D389).
-- [ ] Sulla scheda di una carta giapponese la Slabvalve conta gli annunci e le vendite di eBay e di Yahoo! Auctions, e dice da quali mercati.
+- [ ] Sulla scheda di una carta giapponese la Slabvalve conta gli annunci e le vendite di eBay e di Yahoo! Auctions, e dice da quali mercati (codice fatto il 15/12, D389: `on_sale_ja`, workflow «Annunci giapponesi»; per ora solo le 218 carte con nome giapponese nel catalogo).
 - [ ] pytest verde, Controllo senza errori nuovi.
 
 ## Decisioni da Oscar

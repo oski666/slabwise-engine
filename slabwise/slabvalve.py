@@ -54,3 +54,20 @@ def apply(R, counts):
                 c.pop(k, None)
     R["on_sale_asof"] = newest
     return sum(1 for c in R["cards"] if c.get("on_sale"))
+
+
+def apply_ja(R, counts, max_age_days=8):
+    """D389: copies on sale now on Yahoo! Auctions (Japanese cards with a Japanese name, counted once a week), as
+    on_sale_ja next to the eBay count; counts older than max_age_days are left out."""
+    now = datetime.now(timezone.utc)
+    n = 0
+    for c in R["cards"]:
+        e = (counts or {}).get(c["id"])
+        if e and now - _ts(e["asof"]) <= timedelta(days=max_age_days):
+            c["on_sale_ja"] = {str(g["grade"]): int(e["n"].get(str(g["grade"]), 0)) for g in c["grades"]}
+            c["on_sale_ja_capped"] = bool(e.get("capped"))
+            n += 1
+        else:
+            c.pop("on_sale_ja", None)
+            c.pop("on_sale_ja_capped", None)
+    return n

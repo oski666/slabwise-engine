@@ -5,6 +5,7 @@ card with a Japanese name in the catalogue we search "PSA<g> <name> <no>/<tot>" 
 reader assigns to that card (match_title, the strict reading) in that grade. Only counts are kept, no listing (D225).
 
   python scripts/yahoo_listings.py prova <out.json>     §83: 30 cards (seed 83), every listing with the reader's verdict
+  python scripts/yahoo_listings.py count <out.json>     D389: copies on sale now per card and grade, numbers only
 """
 import json
 import os
@@ -86,6 +87,37 @@ def prova(out):
           f"{sum(1 for r in res if r.get('kept'))} carte su {len(res)} con almeno un annuncio", flush=True)
 
 
+def count(out):
+    """D389: one search per Japanese card with a Japanese name ("<name> <no>/<tot> PSA", every grade in one page), the
+    listings the reader gives to the card counted per grade. Only numbers and the date are written (D225, D388)."""
+    from datetime import datetime, timezone
+    jp = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+    cards = [c for c in json.load(open(os.path.join(DATA, "cards_ja.json"))) if jp.search(c.get("n") or "") and c.get("no") and not c.get("pending")]
+    res, errors = {}, 0
+    for c in cards:
+        q = (f"{c['n']} {c['no']}/{c['tot']} PSA" if c.get("tot") else f"{c['n']} {c['no']} PSA")
+        try:
+            ls = search(q)
+        except Exception:
+            errors += 1
+            time.sleep(PAUSE)
+            continue
+        n, seen = {}, set()
+        for x in ls:
+            if x["id"] in seen or at.match_title(x["title"])[0] != c["id"]:
+                continue
+            g = at.grade_from_title(x["title"])
+            if g in (7, 8, 9, 10) and "psa" in x["title"].lower():
+                seen.add(x["id"])
+                n[str(g)] = n.get(str(g), 0) + 1
+        res[c["id"]] = {"asof": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "capped": len(ls) >= 50, "n": n}
+        time.sleep(PAUSE)
+    json.dump(res, open(out, "w"), separators=(",", ":"))
+    print(f"D389: {len(res)} carte giapponesi contate su Yahoo! Auctions, {sum(sum(e['n'].values()) for e in res.values())} annunci, {errors} errori", flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "prova":
         prova(sys.argv[2])
+    elif sys.argv[1] == "count":
+        count(sys.argv[2])

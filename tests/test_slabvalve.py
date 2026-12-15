@@ -34,3 +34,13 @@ def test_apply_sets_zero_for_grades_without_listings_and_skips_variants():
     assert a["on_sale"] == {"10": 3, "9": 0} and a["on_sale_asof"] == "2026-11-16T17:00:00Z"
     assert "on_sale" not in v and "on_sale" not in z
     assert R["on_sale_asof"] == "2026-11-16T17:00:00Z"
+
+
+def test_apply_ja():
+    from datetime import datetime, timezone
+    from slabwise import slabvalve
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    R = {"cards": [{"id": "ja:sv2a-201", "grades": [{"grade": 10}, {"grade": 9}]}, {"id": "base1-4", "grades": [{"grade": 10}]}]}
+    assert slabvalve.apply_ja(R, {"ja:sv2a-201": {"asof": now, "capped": False, "n": {"10": 7}}}) == 1
+    assert R["cards"][0]["on_sale_ja"] == {"10": 7, "9": 0} and "on_sale_ja" not in R["cards"][1]
+    assert slabvalve.apply_ja(R, {"ja:sv2a-201": {"asof": "2020-01-01T00:00:00Z", "capped": False, "n": {"10": 7}}}) == 0

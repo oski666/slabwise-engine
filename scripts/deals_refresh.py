@@ -78,6 +78,9 @@ counts = slabvalve.merge(slabvalve.counts_from_listings(L) if L["asof"] else {},
 os.makedirs(os.path.dirname(cnt_p) or ".", exist_ok=True)
 json.dump(counts, open(cnt_p, "w"), separators=(",", ":"))
 print(f"Slabvalve: {slabvalve.apply(R, counts)} carte con il conteggio degli annunci")
+_yp = os.path.join(os.path.dirname(cnt_p), "..", "yahoo", "counts.json")   # D389: Japanese listings, counted once a week
+if os.path.exists(_yp):
+    print(f"Slabvalve: {slabvalve.apply_ja(R, json.load(open(_yp)))} carte giapponesi con gli annunci giapponesi")
 # D314: the Sito build no longer searches eBay (its searches used up the daily limit and left Occasioni with none). With no
 # listings of its own, it keeps the deals already on the live page while they are under 6 hours old (they are what the
 # page shows anyway; nothing is stored beyond what is published).

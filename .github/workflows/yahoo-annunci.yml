@@ -1,0 +1,36 @@
+# D389: copies on sale now on Yahoo! Auctions for the Japanese cards with a Japanese name, counted once a week (numbers
+# only, one request every 5 seconds); the Sito build adds them to the Slabvalve of those cards.
+name: Annunci giapponesi
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: annunci-giapponesi
+  cancel-in-progress: false
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Count the listings
+        run: |
+          mkdir -p data/raw/yahoo
+          PYTHONPATH=. python scripts/yahoo_listings.py count data/raw/yahoo/counts.json
+      - name: Save the counts
+        uses: ./.github/actions/private-data
+        with:
+          mode: push
+          token: ${{ secrets.DATA_TOKEN }}
+          message: "Annunci giapponesi: conteggi della settimana (D389)"
