@@ -1,5 +1,5 @@
 # Enciclopedia per i reel (set, Pokémon, illustratori, carte)
-Stato: approvata (Oscar, 4/12: "Va benissimo!"), in costruzione: raccolta fatta, fatti delle schede e tre formati nel motore (D364), curiosità scritte: 79 set (15/12)
+Stato: approvata (Oscar, 4/12: "Va benissimo!"), in costruzione: raccolta fatta, fatti delle schede e tre formati nel motore (D364), curiosità scritte: 101 set (15/12)
 
 ## Perché
 Oscar, 4/12: "abbiamo bulbapedia come fonte, implementazione subito delle informazioni prese da lì per la scrittura di reel.. ogni set, ogni pokémon deve avere curiosità da scrivere per esso.. ma anche illustratore o altre robe, dobbiamo avere proprio un'enciclopedia di materiale! ... dobbiamo avere TUTTE le informazioni per fare reel di qualità, anche il linguaggio… meno robotico". Oggi le idee del motore (D360) sanno solo prezzi, popolazioni e date: tante varianti dello stesso schema, scritte a stampo.
