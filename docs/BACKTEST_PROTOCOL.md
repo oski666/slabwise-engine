@@ -1536,3 +1536,21 @@ Campione nuovo (seme 831, 30 carte diverse da quelle del §83) nel repository pr
 
 Adottata: `LOT_ON = True` nel conteggio del D389.
 
+## §84 (registrato il 15 dicembre 2026, prima del codice e della misura). Salite lente di un voto (D391)
+
+**Domanda.** Un secondo controllo del salto di voto, sulle ultime vendite del voto e con soglie più strette, riporta il valore vicino alle vendite nei voti che salgono piano, senza peggiorare il resto?
+
+**Riferimento.** R = il motore del sito (v1.20, revisione sulle vendite recenti, vendite confermate), sulle vendite di oggi con lo storico.
+
+**Braccio S.** R più un secondo controllo, per ogni voto senza salto trovato dal controllo D206: le ultime vendite del voto (fino a 8, nelle ultime 13 settimane, tutte dopo l'ultimo salto di quel voto, almeno 5); salto se |mediana dei residui| > 0,5 e almeno l'80% dei residui ha il segno della mediana e almeno metà della sua ampiezza.
+
+**Criteri** (tutti):
+- S1: R1 = 0.
+- S2: E2r ≤ 3 e non più di R.
+- S3: differenza dell'errore medio |log| sulle vendite valutate in entrambi, estremo alto dell'intervallo al 95% (bootstrap per carta) ≤ +0,2 punti.
+- S4: copertura della banda all'80% non sotto quella di R meno 1 punto e non sopra il maggiore tra 85% e quella di R.
+- S5: voti nascosti sul sito (senza vendite proprie, in revisione, PSA 10 "Stimato") non più di R.
+- S6 (lo scopo): voti con ≥ 5 vendite in 90 giorni e valore sotto metà o sopra il doppio della mediana di quelle vendite: almeno il 25% in meno di R.
+
+**Adozione.** Se S passa tutto, diventa la v1.21 con il via libera di Oscar (tocca `motore/model.py`). Se no, resta la v1.20 e i voti restano «In revisione».
+
