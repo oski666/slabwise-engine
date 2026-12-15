@@ -1517,3 +1517,15 @@ Campione nel repository privato, `data/raw/eccezioni/s83_campione.json`.
 
 Adottato secondo il D388. Visto che i lotti sono l'unico errore, una regola che li scarta (§83b) si registra a parte prima di misurarla.
 
+## §83b (registrato il 15 dicembre 2026, prima del codice e della misura). Lotti negli annunci giapponesi (D389)
+
+**Regola.** Un annuncio il cui titolo dice più copie o più carte ("N枚セット", "N枚組", "連番", "まとめ", "セット売り") non si conta: non è una copia sola della carta.
+
+**Dati.** Un campione nuovo, diverso da quello che ha suggerito la regola: 30 carte prese con il seme 831 fra le stesse 177 del §83, escluse le 30 del §83.
+
+**Criteri** (tutti devono passare):
+- **L1 precisione**: degli annunci tenuti con la regola, letti tutti a mano, almeno il 98% è proprio la carta in PSA 10, copia singola;
+- **L2 niente perdite**: la regola toglie al massimo il 3% degli annunci di una copia sola (letti a mano fra quelli tolti).
+
+**Adozione.** Se L1 e L2 passano, la regola entra nel conteggio del D389. Le soglie non si cambiano dopo aver visto i risultati.
+
