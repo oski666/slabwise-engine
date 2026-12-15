@@ -1529,3 +1529,10 @@ Adottato secondo il D388. Visto che i lotti sono l'unico errore, una regola che 
 
 **Adozione.** Se L1 e L2 passano, la regola entra nel conteggio del D389. Le soglie non si cambiano dopo aver visto i risultati.
 
+### §83b: esito (15 dicembre 2026, D390)
+Campione nuovo (seme 831, 30 carte diverse da quelle del §83) nel repository privato, `data/raw/eccezioni/s83b_campione.json`. Il lettore tiene 289 annunci e la regola ne toglie 22.
+- **L1 passa: 264 giusti su 267 (98,9%).** I 3 sbagliati che restano: due carte nello stesso annuncio senza la parola del lotto (Detective Pikachu più Typhlosion) e due voti di altri enti con "PSA10" nel titolo ("ARS10+", "BGS9.5 … PSA10 相当").
+- **L2 passa: dei 22 annunci tolti, nessuno è una copia sola.**
+
+Adottata: `LOT_ON = True` nel conteggio del D389.
+

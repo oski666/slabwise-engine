@@ -24,7 +24,7 @@ DATA = os.path.join(HERE, "..", "prototype", "data")
 URL = "https://auctions.yahoo.co.jp/search/search?"
 PAUSE = 5.0                                              # D388: one request every 5 seconds
 LOT = re.compile(r"\d\s*枚\s*(?:セット|組)|連番|まとめ|セット売り")      # §83b: more than one copy or card in the listing
-LOT_ON = False                                          # §83b: on only if the test passes
+LOT_ON = True                                           # §83b passed on 15 Dec 2026 (D390)
 UA = "Mozilla/5.0 (compatible; Slabwise/1.0; +https://slabwise.pages.dev)"
 
 
