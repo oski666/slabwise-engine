@@ -1554,3 +1554,12 @@ Adottata: `LOT_ON = True` nel conteggio del D389.
 
 **Adozione.** Se S passa tutto, diventa la v1.21 con il via libera di Oscar (tocca `motore/model.py`). Se no, resta la v1.20 e i voti restano «In revisione».
 
+**Esito §84 (15 dicembre 2026, run 49554022326, ramo prova-s84; results/s84/summary.json sul ramo).** S **non passa**.
+- S1: R1 = 4 (anche R ha 4): non passa.
+- S2: E2r 313 contro 331 di R: migliora, ma resta sopra 3: non passa.
+- S3: −0,012 punti (IC 95% da −0,016 a −0,009): passa.
+- S4: copertura 77,65% contro 77,62%: passa.
+- S5: voti nascosti 1.898 contro 1.908: passa.
+- S6 (lo scopo): voti lontani 39 contro 37 di R. Ne toglie 3 (dp3-15 PSA 9, ja:tag-team-gx-tag-all-stars-58 PSA 10, lc-88/reverse PSA 7) e ne crea 5 nuovi: non passa.
+
+Nota: S1 e S2 non li passa nemmeno R. Sono soglie scritte quando il catalogo era più piccolo. Non le cambio dopo aver visto i risultati: se vanno riviste, serve una voce nuova prima di un'altra prova. Resta la v1.20 e i voti lontani restano «In revisione».
