@@ -1,5 +1,5 @@
 # Prezzo per mercato e prezzo "arrivato a casa"
-Stato: proposta (15 dicembre 2026); approvata come idea da Oscar il 5/12 ("scheda dopo la beta")
+Stato: approvata il 16 dicembre 2026 (D394), in corso; approvata come idea da Oscar il 5/12 ("scheda dopo la beta")
 
 ## Perché
 Lo Slabprice è un valore solo per carta e voto. Chi compra però sceglie dove comprare: in Giappone, alle aste americane o sui marketplace. A parità di carta i prezzi cambiano, e il costo vero per chi vive in Italia include spedizione, dogana e commissioni. La misura dell'11/12 (scheda dell'arbitraggio) dice che fra Giappone ed eBay il rapporto mediano è 1,00, ma per una carta su quattro lo scarto supera il 20%. Quindi non correggiamo il valore: mostriamo lo scarto per singola carta.
@@ -42,7 +42,12 @@ Lo Slabprice è un valore solo per carta e voto. Chi compra però sceglie dove c
 - [ ] Il conteggio del punto 5 è scritto qui.
 - [ ] METHOD e STATUS aggiornati; `python -m pytest -q tests` verde.
 
-## Decisioni da Oscar
+## Decisioni di Oscar (16/12, D394)
+- Mercati: i tre gruppi vanno bene.
+- Arrivato a casa: con la scelta del paese.
+- Dove: sulla scheda della carta e anche con la colonna nelle liste.
+
+## Domande della proposta
 1. **Mercati.** Vanno bene i tre gruppi (Giappone, Aste, Marketplace) o li vuoi diversi?
 2. **Arrivato a casa.** Solo per l'Italia, o anche con la scelta del paese, per esempio Svizzera o Stati Uniti?
 3. **Dove.** Solo sulla scheda della carta, o anche una colonna "meno cara in…" nelle liste?
