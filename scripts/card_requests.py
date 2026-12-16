@@ -32,7 +32,7 @@ TCG = "https://tcgcharts.com"
 UA = "Mozilla/5.0 (Slabwise research; permission from tcgcharts, 27 Oct 2026)"
 PAUSE_S = 1.75  # D333 (20 Nov): back to 2 s at the first 429/5xx; D321: 2.0; before 3.0
 MAX_CHECKS = 15
-RADAR_MIN_SALES, RADAR_ADOPTED = 20, False             # D382, D387: a card found by the radar needs 20 sales; until §82 passes it stays "pronta_radar"
+RADAR_MIN_SALES, RADAR_ADOPTED = 20, True              # D382, D387, D398: a card found by the radar needs 20 sales; adopted after §86 (with D397)
 MIN_SALES, MIN_GRADE_SALES, MIN_GRADES, MAX_CONTRA = 10, 5, 1, 0.40   # D266: 10 sales in a year, 5 in one grade; D281: at most 40% contradicting titles
 GRAIL_RANK, GRAIL_MIN_SALES = 100, 10          # D150, D266: same threshold for every card now
 

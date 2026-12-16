@@ -1607,3 +1607,11 @@ Da riportare, senza soglia: la mediana del rapporto tra valore e mediana a 90 gi
 
 **Adozione.** Se passa, le carte passano a «pronta» e seguono la strada normale (lista di Oscar). Se no, restano ferme.
 
+**Esito §86 (16 dicembre 2026; lettura in `data/raw/eccezioni/s86_lettura.json` del repository privato).** **Passa.**
+- Carte rimisurate: 112. Arrivano a 20 vendite: 99. In attesa di vendite: 12. In attesa di coerenza: 1.
+- R1: 49 su 50, soglia 47. L'unica dubbia è «Dragonite GX PSA 10 - 2018 SM ENG», senza numero né set. In un'altra carta un titolo dice «Full Art», ma la carta ha una sola stampa nel set: è giusta.
+- R2: nessun doppione.
+- R3: nessuna vendita di un'altra lingua (alcuni titoli sono in tedesco o in cinese, ma la carta è quella giusta).
+
+Adottato (D398).
+
