@@ -13642,5 +13642,35 @@
   88,
   -1,
   "\\bemerald\\W*break\\b"
+ ],
+ "ja:pokemon-vs-57": [
+  "misty's lapras",
+  57,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-61": [
+  "janine's beedrill",
+  61,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-81": [
+  "bruno's machamp",
+  81,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-20": [
+  "morty's ninetales",
+  20,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-67": [
+  "janine's shuckle",
+  67,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
  ]
 }
