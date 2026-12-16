@@ -48,4 +48,20 @@ Ipotesi da provare: con un mercato vintage in salita da settembre, la carta (non
 
 - 16/12: il §85 non passa (D399). La velocità del modello non corregge il ritardo: con la carta intera, con l'era più rapida e con la deriva più rapida il rapporto mediano resta 0,92-0,93. Ipotesi da verificare (proposta a Oscar): lo Slabprice stima la copia tipica venduta oggi su eBay, mentre la mediana a 90 giorni mischia mercati e canali che costano di più, come le aste con la commissione del compratore o i prezzi fissi giapponesi. Se è così, i «voti lontani» vanno misurati sullo stesso canale, non corretti nel modello.
 
+## Verifica dell'ipotesi del mercato (16/12, Oscar: «vai prova»)
+Fatta sulle vendite fino al 15/12 e sul motore del sito, usando le vendite recenti dei voti con almeno 5 vendite in 90 giorni (8.610 voti), con la regola della revisione: 30 giorni, o le ultime 5.
+- **L'ipotesi non regge.** Sugli stessi 7.713 voti, il rapporto tra valore e vendite recenti è 0,929 su tutte le piattaforme e 0,903 su eBay da solo. Le altre piattaforme costano un po' meno di eBay (0,971 sui 2.574 voti che hanno entrambe). Su eBay da solo il 27% dei voti sta sotto 0,8 e i voti oltre il doppio sono 190 (contro 90).
+- **Diviso per andamento del mercato** (eBay, mediana degli ultimi 30 giorni contro quella di 60-120 giorni fa, 2.643 voti):
+
+  | Andamento | Voti | Rapporto valore/vendite |
+  |---|---|---|
+  | Scende più del 15% | 1.064 | 0,986 |
+  | Scende dal 5 al 15% | 597 | 0,974 |
+  | Fermo (±5%) | 425 | 0,962 |
+  | Sale dal 5 al 15% | 277 | 0,933 |
+  | Sale più del 15% | 280 | 0,900 |
+
+- **Due cose insieme.** Una parte del divario segue il mercato: quando sale il valore resta indietro. Ma anche con il mercato fermo il valore sta circa 4% sotto le vendite, e quando scende resta comunque sotto. Lo scarto cresce con il prezzo: sui voti fermi va da 0,965 sotto i 100 $ a 0,874 sopra i 10.000 $.
+- **Prossimo passo.** Capire da dove viene quel −4% fisso, senza toccare il modello. Le cause da controllare sono il peso di credibilità delle vendite (pgen), le vendite che il motore scarta (D332), le Best Offer nascoste e la spedizione nei prezzi eBay. Si confronta, carta per carta, la mediana delle vendite che il motore usa con quella delle vendite grezze.
+
 ## Verifica (a lavoro chiuso)
