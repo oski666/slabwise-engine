@@ -32,4 +32,12 @@ Ho letto le vendite da agosto, separando eBay e mercati online da una parte e ca
 - §84 (D392): non passa. 37 voti lontani con R, 39 con S. Il controllo sulle ultime vendite ne sistema 3 e ne sposta 5 nuovi. La strada del modello per ora è chiusa. Prossimo passo: guardare a mano i mercati divisi e le vendite di oggi dei 37 voti, partendo dal catalogo e non dal modello.
 - R1 = 4 ed E2r = 331 anche sul motore del sito, con il catalogo completo: le soglie del protocollo vanno ripensate (voce nuova prima di misurare).
 
+## Seconda lettura (16/12, vendite fino al 6/12, motore del sito della prova §84)
+Sono 37 voti lontani: tutti hanno almeno 5 vendite in 90 giorni e un valore sotto la metà della loro mediana o sopra il doppio. Li ho confrontati con la mediana delle **ultime 3 vendite**:
+- **11 sono già vicini alle ultime vendite** (entro 1,5 volte). Esempi: Nidoqueen reverse PSA 10, 7.458 contro 9.900; Charizard G LV.X PSA 10, 32.539 contro 45.600; Mew dp3-15 PSA 9, 3.352 contro 3.150. Sono picchi di settembre e ottobre già sgonfiati. Lontano è la mediana di 90 giorni, che contiene ancora il picco, mentre il modello segue la discesa.
+- **26 sono ancora lontani**, quasi tutti con il valore a circa metà delle ultime vendite (da 0,4 a 0,6 volte). Sono soprattutto voti intermedi (PSA 7, 8 e 9) di carte vintage, con 5-18 vendite coerenti. Esempi: Giratina ◇ PSA 10 giapponese, 329 contro 720; Ho-Oh col1-SL5 PSA 9, 2.897 contro 5.400; ru1-6 PSA 9, 2.225 contro 4.680. Il sospetto è il rapporto tra i voti della stessa carta, che tiene in basso il voto intermedio quando il suo mercato va per conto suo. È da verificare, non è una conclusione.
+- I «mercati divisi» della prima lettura non reggono sulle vendite nuove. Gengar LV.X PSA 10 non ha vendite eBay negli ultimi 90 giorni e all'asta va da 60 a 240 mila, in discesa.
+
+Prossimo passo: misurare, per questi 26, quanto il voto si stacca dagli altri voti della stessa carta. Se è quella la causa, si scrive un criterio (voce nuova prima di misurare).
+
 ## Verifica (a lavoro chiuso)
