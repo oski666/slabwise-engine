@@ -11365,5 +11365,32 @@
    2002,
    2003
   ]
+ ],
+ "ex6-57": [
+  "charmander",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  57,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex12-35": [
+  "haunter",
+  "\\blegend\\W*(?:(?:of|the|and)\\W*)?maker\\b",
+  35,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "lc-24": [
+  "golem",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  24,
+  [
+   2002,
+   2003
+  ]
  ]
 }

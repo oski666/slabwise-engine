@@ -1196,5 +1196,65 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "ex6-57",
+  "n": "Charmander",
+  "no": "57",
+  "set": "FireRed & LeafGreen",
+  "sid": "ex6",
+  "tot": "112",
+  "r": "Common",
+  "ill": "Kouki Saitou",
+  "hp": "50",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex12-35",
+  "n": "Haunter",
+  "no": "35",
+  "set": "Legend Maker",
+  "sid": "ex12",
+  "tot": "92",
+  "r": "Uncommon",
+  "ill": "Aya Kusube",
+  "hp": "70",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-24",
+  "n": "Golem",
+  "no": "24",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Rare",
+  "ill": "Kagemaru Himeno",
+  "hp": "80",
+  "ty": [
+   "Fighting"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]
