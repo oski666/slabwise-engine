@@ -80,6 +80,40 @@ def tcgdex(lang, cid):
                 total=(s.get("cardCount") or {}).get("official"), year=year)
 
 
+_CORE_DROP = re.compile(r"\b(?:ex|gx|v|vmax|vstar|v-union|break|lv\.?\s*x|prime|legend|star|δ|☆|mega|m|alolan|galarian|hisuian|paldean|dark|light|shining|radiant)\b|[-'’]")
+
+
+def _core(name):
+    """The Pokémon of a card name, for D397: 'Mega Feraligatr ex' and 'Feraligatr' are the same Pokémon."""
+    n = _CORE_DROP.sub(" ", str(name or "").lower().replace("é", "e").replace("-gx", " gx").replace("-ex", " ex"))
+    return " ".join(n.split())
+
+
+def needs_number(lang, cid, name):
+    """D397 (protocol §86): a radar card whose set (per TCGdex) holds another card of the same Pokémon is counted only on
+    titles that write its number. Unknown to TCGdex: the number is always needed."""
+    if lang != "en":
+        return True
+    try:
+        c = get(f"{TCGDEX}/{lang}/cards/{urllib.parse.quote(cid)}")
+        S = get(f"{TCGDEX}/{lang}/sets/{urllib.parse.quote((c.get('set') or {}).get('id', ''))}")
+    except Exception:
+        return True
+    me = _core(name or c.get("name"))
+    return any(x.get("id") != cid and _core(x.get("name")) == me for x in S.get("cards", []))
+
+
+def num_in_title(title, no):
+    """D397: the printed number in a title ("212/236", "#212", "SV72", "GG48/GG70", "AR9", "XY174", "020/ADV-P")."""
+    m = re.match(r"^([a-z]*)0*(\d+)$", num_key(no) if re.match(r"^[a-z]*0*\d+$", num_key(no)) else "")
+    if not m:
+        return re.search(re.escape(str(no).lower()), str(title).lower()) is not None
+    pre, n = m.groups()
+    title = re.sub(r"\b(?:psa|bgs|cgc|gem\W*mi?n?t|mint|nm\W*mt|grade[d]?)\W*\d+(?:\.\d)?\b", " ", str(title).lower())  # "PSA 10" is not #10
+    pat = (rf"(?<![a-z0-9]){pre}\W?0*{n}(?!\d)" if pre else rf"(?<![\d.$€£¥,]){'0*' + n}(?!\d|\.\d|,\d)")
+    return re.search(pat, str(title).lower()) is not None
+
+
 def tc_find(card, lang, en_name=None, en_set=None):
     no = int(card['no']) if card['no'].isdigit() else re.sub(r"^([A-Za-z]+)0+(\d)", r"\1\2", card['no'])   # D219: "H09" is "H9" there
     q = f"{en_name or card['name']} {no}" + (" japanese" if lang == "ja" else "")
@@ -158,7 +192,8 @@ def check(req, catalogue_ids, it=None):
     key = ours                                            # WOTC 1st edition / shadowless titles get a suffix and do not count
     temp_entry(card, lang, key)
     grail = bool(req.get("rank")) and req["rank"] <= GRAIL_RANK            # D150
-    return radar_gate(dict(measure(it, key, RADAR_MIN_SALES if req.get("radar") else GRAIL_MIN_SALES if grail else MIN_SALES),
+    need_no = card["no"] if req.get("radar") and needs_number(lang, cid, card["name"]) else None    # D397
+    return radar_gate(dict(measure(it, key, RADAR_MIN_SALES if req.get("radar") else GRAIL_MIN_SALES if grail else MIN_SALES, need_no),
                            tc_no=card["no"], tc_img=it.get("img")), req.get("radar"))   # D366: the number titles carry
 
 
@@ -216,7 +251,8 @@ def check_ja(key, it, entry, radar=False):
     with the D382 threshold (D387)."""
     at.JA_CATALOGUE[key] = tuple(entry)
     try:
-        return radar_gate(measure(it, key, RADAR_MIN_SALES if radar else None), radar)
+        need_no = (str(entry[1]) if int(entry[1]) >= 0 else it.get("cardNumber")) if radar else None   # D397: Japanese radar cards
+        return radar_gate(measure(it, key, RADAR_MIN_SALES if radar else None, need_no), radar)
     finally:
         at.JA_CATALOGUE.pop(key, None)
 
@@ -267,7 +303,7 @@ def _cardova():
     return _CARDOVA
 
 
-def measure(it, key, min_sales=None):
+def measure(it, key, min_sales=None, need_no=None):
     """D97 admission rules on the sales of the last WINDOW_DAYS days, on every platform tcgcharts lists (D232)."""
     min_sales = min_sales or MIN_SALES
     need = math.ceil(min_sales * TOLERANCE)
@@ -301,6 +337,8 @@ def measure(it, key, min_sales=None):
                     ok = at.match_title(s.get("title") or "")[0] == key
                 if not ok and why != "stampa non detta":  # D281: a title that only leaves the printing unsaid does not count against
                     contra += 1
+                if ok and need_no is not None and not num_in_title(s.get("title") or "", need_no):
+                    ok = False                           # D397: a radar card with a twin print in its set needs its number
                 if ok and at.grade_from_title(s.get("title") or "") == g:
                     rec += 1
                     by_grade[g] = by_grade.get(g, 0) + 1
