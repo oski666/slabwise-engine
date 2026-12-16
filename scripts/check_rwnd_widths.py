@@ -36,7 +36,7 @@ async def main():
                 chrome=await pg.evaluate("[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&(b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().right>innerWidth+1)).map(b=>b.textContent)")
                 ov=await pg.evaluate("window.__ov"); n=await pg.evaluate("window.__n")
                 out[f"{lang}-{w}"]=dict(screens=n_screens,texts=n,overflow=ov[:6],stage=[round(x) for x in stage],buttons_cut=chrome,errors=errs[:2])
-                if w in (390,1440): await pg.screenshot(path=ff"/tmp/rwnd_{lang}{w}.png")
+                if w in (390,1440): await pg.screenshot(path=f"/tmp/rwnd_{lang}{w}.png")
                 await ctx.close()
         await b.close()
         for k,v in out.items(): print(k, v)
