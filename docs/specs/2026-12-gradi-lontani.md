@@ -38,6 +38,10 @@ Sono 37 voti lontani: tutti hanno almeno 5 vendite in 90 giorni e un valore sott
 - **26 sono ancora lontani**, quasi tutti con il valore a circa metà delle ultime vendite (da 0,4 a 0,6 volte). Sono soprattutto voti intermedi (PSA 7, 8 e 9) di carte vintage, con 5-18 vendite coerenti. Esempi: Giratina ◇ PSA 10 giapponese, 329 contro 720; Ho-Oh col1-SL5 PSA 9, 2.897 contro 5.400; ru1-6 PSA 9, 2.225 contro 4.680. Il sospetto è il rapporto tra i voti della stessa carta, che tiene in basso il voto intermedio quando il suo mercato va per conto suo. È da verificare, non è una conclusione.
 - I «mercati divisi» della prima lettura non reggono sulle vendite nuove. Gengar LV.X PSA 10 non ha vendite eBay negli ultimi 90 giorni e all'asta va da 60 a 240 mila, in discesa.
 
-Prossimo passo: misurare, per questi 26, quanto il voto si stacca dagli altri voti della stessa carta. Se è quella la causa, si scrive un criterio (voce nuova prima di misurare).
+Controllo del sospetto (16/12): **non è il rapporto tra voti**. Nelle carte dei 26 voti lontani, tutti i voti della carta stanno sotto la mediana delle loro vendite da settembre, quasi sempre tra 0,4 e 0,8 volte. Per esempio pl4-97 va da 0,25 a 0,62 su quattro voti, lc-19/reverse da 0,52 a 0,84. È la carta intera che resta indietro.
+
+Su tutto il catalogo (8.570 voti con almeno 5 vendite in 90 giorni), il rapporto tra valore e mediana a 90 giorni ha mediana 0,93. Il 20% dei voti sta sotto 0,8 e solo l'1% sopra 1,25: il modello sta sotto le vendite recenti molto più spesso che sopra. Sulle carte vintage lo scarto è più forte: e-Card 0,84, Legendary Collection 0,87.
+
+Ipotesi da provare: con un mercato vintage in salita da settembre, la carta (non il voto) segue troppo piano. La prova §84 lavorava sul singolo voto e per questo non poteva bastare. Prossimo passo: una scheda che registri un criterio a livello di carta o di era (D nuova e § nuovo prima di misurare), e poi chiedere a Oscar il via libera sul tempo di calcolo. Una prova costa circa 5 ore.
 
 ## Verifica (a lavoro chiuso)
