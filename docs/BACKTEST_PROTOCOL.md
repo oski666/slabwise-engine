@@ -1563,3 +1563,27 @@ Adottata: `LOT_ON = True` nel conteggio del D389.
 - S6 (lo scopo): voti lontani 39 contro 37 di R. Ne toglie 3 (dp3-15 PSA 9, ja:tag-team-gx-tag-all-stars-58 PSA 10, lc-88/reverse PSA 7) e ne crea 5 nuovi: non passa.
 
 Nota: S1 e S2 non li passa nemmeno R. Sono soglie scritte quando il catalogo era più piccolo. Non le cambio dopo aver visto i risultati: se vanno riviste, serve una voce nuova prima di un'altra prova. Resta la v1.20 e i voti lontani restano «In revisione».
+
+## §85 (registrato il 16 dicembre 2026, prima del codice e della misura). La carta o l'era che seguono più in fretta (D393)
+
+**Domanda.** Un modello che segue più in fretta il livello della carta, o dell'era, riporta vicino alle vendite i voti che restano indietro quando il mercato sale, senza peggiorare il resto?
+
+**Riferimento.** R = il motore del sito (v1.20), sulle stesse vendite, con lo stesso codice del ramo prova-s85.
+
+**Bracci** (ognuno è R più una sola modifica):
+- **C, salto lento per carta.** Si usano le vendite di tutti i voti della carta nelle ultime 13 settimane, dopo l'ultimo salto della carta: le ultime 15, purché siano almeno 8. Si registra un salto della carta se la mediana degli scarti in log, rispetto alla stima precedente, è oltre ±0,25 e almeno il 75% degli scarti ha lo stesso segno e almeno metà della mediana. La varianza del salto è J = mediana², come in D155.
+- **E, era più rapida.** tau_f moltiplicato per 4 dopo la calibrazione.
+- **D, carta più rapida.** q_L moltiplicato per 4 dopo la calibrazione.
+
+**Criteri** (tutti, per ciascun braccio):
+- T1: R1 non più di R.
+- T2: E2r non più di R.
+- T3: differenza dell'errore medio |log| sulle vendite valutate in entrambi; l'estremo alto dell'intervallo al 95% (bootstrap per carta) deve essere ≤ +0,2 punti.
+- T4: copertura della banda all'80% non sotto quella di R meno 1 punto, e non sopra il maggiore tra 85% e quella di R.
+- T5: voti nascosti sul sito non più di R.
+- T6 (lo scopo): voti con ≥ 5 vendite in 90 giorni e valore sotto metà o sopra il doppio della mediana di quelle vendite: almeno il 25% in meno di R.
+
+Da riportare, senza soglia: la mediana del rapporto tra valore e mediana a 90 giorni, su tutti i voti con ≥ 5 vendite.
+
+**Adozione.** Se passano più bracci, si sceglie quello con meno voti lontani (T6) e, a parità, con l'errore medio più basso (T3). Poi serve il via libera di Oscar. Se non ne passa nessuno, resta la v1.20.
+
