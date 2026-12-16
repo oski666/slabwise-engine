@@ -79,7 +79,7 @@
 
 ## Dopo la beta
 
-- **Prezzo per mercato** (Oscar, 5/12, approvato: scheda dopo la beta): Slabprice come riferimento, lo scarto di ogni mercato rispetto a esso, e il prezzo "arrivato a casa" con spedizione, dogana e commissioni stimate. Primo controllo sui dati 2026: le piattaforme dicono il mercato (giapponesi contro le altre); 2.077 coppie carta+grado hanno almeno 5 vendite su entrambi i lati, quasi tutte carte giapponesi; mediana dei rapporti 1,00, quartili 0,87–1,19, 39% con scarto oltre il 20% (da separare dal rumore dei campioni piccoli). Nessun mercato europeo separabile oggi; eBay non dice il paese. Cambio di metodo: scheda, decisione, backtest.
+- **Prezzo per mercato** (D394, 16/12): fatto. Sulla scheda della carta c'è la sezione «Dove costa meno, arrivata a casa?», con la scelta del paese (10 paesi); negli elenchi (riquadri e tabella del set) c'è «Meno cara: …». Lo script è `scripts/mercati.py` e gira dopo il costruttore. Sulle vendite fino al 6/12: 7.989 voti hanno almeno un mercato, 2.092 ne hanno due o più. Per chi compra dall'Italia il mercato più conveniente è certo in 832 voti (Giappone 510, Aste 224, Marketplace 98).
 
 ## In attesa di Oscar
 

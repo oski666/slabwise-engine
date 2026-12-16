@@ -618,7 +618,7 @@ function tileHTML(c, i) { const g = gradeOf(c, S.g), hid = noOwn(g); return `<a 
     <div class="ct-art">${c.thumb || c.img ? `<img src="${c.img || c.thumb}" alt="" loading="lazy" decoding="async">` : `<span class="noimg">${tx("foto in arrivo", "photo coming soon")}</span>`}${hid ? "" : `<span class="ct-rank">${i + 1}</span>`}<span class="ct-grade">PSA ${S.g}</span>${alertBadge(g)}${g.tier ? `<span class="ct-tier ${TIER_CLS[tierK(g)]}" title="${esc(tierName(g))}"></span>` : ""}</div>
     <div class="ct-body"><h3>${esc(c.name)}</h3>${jaCap(c)}<span class="meta"><span>${esc(c.set)}</span> · #${esc(c.no)}</span>
       ${hid ? `<div class="ct-price"><b class="num">—</b></div><span class="note">${g.last && !g.off ? tx(`Poche vendite per un prezzo. Ultima vendita: ${usd(g.last[1])}, ${monthF(g.last[0])}`, `Too few sales for a price. Last sale: ${usd(g.last[1])}, ${monthF(g.last[0])}`) : noEst(S.g, g)}</span>` : `<div class="ct-price"><b class="num">${usd(g.value)}</b><span class="${g.ch30 >= 0 ? "up" : "down"}">${pct(g.ch30)}</span></div>
-      ${fork(g, true)}<span class="note">±${nf1.format(halfw(g) * 100)}% SlabRange</span>`}${capRow(c)}</div></a>`; }
+      ${fork(g, true)}<span class="note">±${nf1.format(halfw(g) * 100)}% SlabRange</span>${mkTag(g)}`}${capRow(c)}</div></a>`; }
 function tiles(list) {
   const key = {cap: c => capOf(c), mcap: c => capPSA(c), ch30: c => gradeOf(c, S.g).ch30 ?? -Infinity, sales: c => gradeOf(c, S.g).sales90, sure: c => -halfw(gradeOf(c, S.g))}[S.sort] || (c => capOf(c));
   const all = [...(list || D.cards)].sort((a, b) => noOwn(gradeOf(a, S.g)) - noOwn(gradeOf(b, S.g)) || key(b) - key(a));
@@ -712,11 +712,11 @@ function viewSet(name, list) {
   const shownRows = SET_ALL ? rows : rows.slice(0, 30);
   const th = (k2, l) => `<th class="num"><button class="linkbtn" data-setsort="${k2}" style="text-decoration:${SET_SORT === k2 ? "underline" : "none"}">${l}</button></th>`;
   const table = `<div style="overflow-x:auto"><table class="settab cards">
-    <thead><tr><th>#</th><th>${tx("Carta", "Card")}</th>${th("val", "Slabprice PSA " + S.g)}${th("ch30", tx("30 giorni", "30 days"))}${th("mcap", "Market Cap")}${th("sold", tx("Vendite 30 g", "Sales 30 d"))}${th("gem", "Gem Rate")}</tr></thead>
+    <thead><tr><th>#</th><th>${tx("Carta", "Card")}</th>${th("val", "Slabprice PSA " + S.g)}${th("ch30", tx("30 giorni", "30 days"))}${th("mcap", "Market Cap")}${th("sold", tx("Vendite 30 g", "Sales 30 d"))}${th("gem", "Gem Rate")}<th>${tx("Meno cara", "Cheapest")}</th></tr></thead>
     <tbody>${shownRows.map((c, i) => { const g = gS(c), ok = okG(g), gr = gem(c);
       return `<tr><td class="muted">${i + 1}</td><td><a href="#c-${c.id}" style="display:flex;gap:10px;align-items:center">${c.thumb || c.img ? `<img src="${c.thumb || c.img}" alt="" loading="lazy" style="width:34px;border-radius:4px">` : ""}<span><b>${esc(c.name)}</b><br><small class="muted">#${esc(c.no)}${c.rarity ? " · " + esc(c.rarity) : ""}</small></span></a></td>
         <td class="num"><b>${ok ? usd(g.value) : "—"}</b>${ok ? alertBadge(g) : ""}</td><td class="num" style="color:${ok && g.ch30 > 0 ? "var(--mint-ink,#0a7a4f)" : ok && g.ch30 < 0 ? "var(--coral-ink,#c0392b)" : "inherit"}">${ok ? pct(g.ch30) : "—"}</td>
-        <td class="num">${capPSA(c) > 0 ? usdK(capPSA(c)) : "—"}</td><td class="num">${n30(c) || "—"}</td><td class="num">${gr != null ? nf1.format(gr * 100) + "%" + `<br><small class="muted">${tx("su", "of")} ${nf0.format(c.psa_total)} PSA</small>` : "—"}</td></tr>`; }).join("")}</tbody></table></div>
+        <td class="num">${capPSA(c) > 0 ? usdK(capPSA(c)) : "—"}</td><td class="num">${n30(c) || "—"}</td><td class="num">${gr != null ? nf1.format(gr * 100) + "%" + `<br><small class="muted">${tx("su", "of")} ${nf0.format(c.psa_total)} PSA</small>` : "—"}</td><td>${(b => b ? `${mkName(b.mk)} <small class="muted">${pct(b.pct)}</small>` : "—")(ok ? mkBest(g, mkCountry()) : null)}</td></tr>`; }).join("")}</tbody></table></div>
     ${rows.length > 30 ? `<p><button class="chip" data-setall="1" type="button">${SET_ALL ? tx("Mostra le prime 30", "Show the first 30") : tx(`Mostra tutte le ${rows.length}`, `Show all ${rows.length}`)}</button></p>` : ""}`;
   const rar = Object.entries(list.reduce((m, c) => { const r = c.rarity || tx("Senza rarità", "No rarity"); const x = m[r] = m[r] || {n: 0, v: 0, cap: 0, pop: 0}; x.n++; x.v += okG(g10(c)) ? g10(c).value : 0; x.cap += capPSA(c); x.pop += c.psa_total || 0; return m; }, {})).sort((a, b) => b[1].cap - a[1].cap);
   const rarT = `<div style="overflow-x:auto"><table class="settab"><thead><tr><th>${tx("Rarità", "Rarity")}</th><th>${tx("Carte", "Cards")}</th><th>${tx("Valore PSA 10", "PSA 10 value")}</th><th>${tx("Gradazioni PSA", "PSA gradings")}</th><th>${tx("Quota del Market Cap", "Share of market cap")}</th></tr></thead><tbody>${rar.map(([r, x]) => `<tr><td><a href="${listHref("rarita", r)}">${esc(r)}</a></td><td class="num">${x.n}</td><td class="num">${x.v ? usd(x.v) : "—"}</td><td class="num">${x.pop ? nf0.format(x.pop) : "—"}</td><td class="num">${cap ? nf1.format(x.cap / cap * 100) + "%" : "—"}</td></tr>`).join("")}</tbody></table></div>`;
@@ -1024,7 +1024,7 @@ function viewCard(id) {
 
       ${verdictBox(c, g, parts.signals)}
       <div class="lvl"><span class="lvl-n">2</span><h2>${tx("Le domande di chi compra o vende", "What buyers and sellers ask")}</h2></div>
-      ${parts.grade}${sellBox(c, g)}${parts.tap}${jaTwinBox(c)}
+      ${parts.grade}${sellBox(c, g)}${marketBox(c, g)}${parts.tap}${jaTwinBox(c)}
       <div class="tile q"><div class="qhead"><span class="qn">?</span><h2>${tx("Conviene comprarla dall'Italia?", "Is it worth buying from Italy?")}</h2></div>
         ${dealsOf(c).length ? `<div class="deals">${dealsOf(c).slice(0, 4).map(d => dealRow(c, d, false)).join("")}</div>` : `<div class="empty">${c.deals_off ? tx("Per questa carta non stiamo ancora controllando gli annunci in vendita: il prezzo è aggiornato, le occasioni arriveranno.", "We are not checking the listings for this card yet: the price is up to date, deals will come.") : !D.real ? tx("Nessun annuncio nelle ultime due settimane.", "No listings in the last two weeks.") : !D.deals_asof ? tx("Annunci in vendita non ancora raccolti.", "Listings not collected yet.") : !dealsLive() ? tx("Annunci in aggiornamento: mostriamo solo annunci controllati nelle ultime 6 ore.", "Listings being refreshed: we only show listings checked in the last 6 hours.") : tx("Oggi nessun annuncio di questa carta è un'occasione.", "No listing of this card is a deal today.")}</div>`}
         ${D.real && D.deals_asof ? `<p class="note">${dealNote()}</p>` : ""}
@@ -1191,6 +1191,57 @@ function sellBox(c, g) {
     <p class="muted">${tx(`Negli ultimi 30 giorni in PSA ${g.grade} si sono vendute ${n} copie: metà tra ${usd(q[1])} e ${usd(q[2])}, una su dieci sotto ${usd(q[0])} e una su dieci sopra ${usd(q[3])}. Lo Slabprice di oggi è ${usd(g.value)}.`, `In the last 30 days ${n} PSA ${g.grade} copies sold: half between ${usd(q[1])} and ${usd(q[2])}, one in ten below ${usd(q[0])} and one in ten above ${usd(q[3])}. Today's Slabprice is ${usd(g.value)}.`)}</p>`
     : `<p class="muted">${tx(`Negli ultimi 30 giorni in PSA ${g.grade} ${n === 1 ? "c'è 1 vendita" : `ci sono ${n} vendite`}: troppo poche per dire come si sono distribuite. Di solito 8 vendite su 10 finiscono nello SlabRange, tra ${usd(lo)} e ${usd(hi)}.`, `In the last 30 days there ${n === 1 ? "is 1 PSA " + g.grade + " sale" : `are ${n} PSA ${g.grade} sales`}: too few to say how they spread. Usually 8 sales in 10 land in the SlabRange, between ${usd(lo)} and ${usd(hi)}.`)}</p>`}
     <p class="note">${tx("Prezzi di vendita, prima delle spese: da privato su eBay.it non paghi commissioni ai compratori dell'eurozona (dal 1° settembre 2026), da professionista circa il 13%; la spedizione assicurata costa circa 10 €. Quanto ci metti dipende anche dalle copie in vendita: vedi la Slabvalve.", "Sale prices, before costs: as a private seller on eBay.it you pay no fee to eurozone buyers (from 1 September 2026), as a business about 13%; insured shipping costs about 10 €. How long it takes also depends on the copies on sale: see the Slabvalve.")}</p></div>`;
+}
+/* Prezzo per mercato (D394, spec docs/specs/2026-12-prezzo-per-mercato.md): for each market group with >= 5 sales in 90
+   days, its median against the Slabprice and the estimated cost "arrived home" in the buyer's country (our cost table,
+   D["mercati"]). Presentation only: no value changes. A market is named cheaper only when its whole interval stays under
+   every other market's. */
+const MK_NAME = {jp: ["Giappone", "Japan"], aste: ["Aste", "Auctions"], mkt: ["Marketplace", "Marketplaces"]};
+const MK_ORDER = ["mkt", "aste", "jp"];
+let MK_CC = null;
+function mkCountry() {
+  const P = (D.mercati || {}).paesi || {};
+  let cc = MK_CC; if (!cc) try { cc = localStorage.getItem("sw-paese"); } catch (e) {}
+  return P[cc] ? cc : (LANG === "it" ? "IT" : "US");
+}
+function landedOf(p, mk, cc) {
+  const C = D.mercati, P = C.paesi[cc], z = P.zona, o = C.origine[mk], ins = p * (C.assicurazione_pct || 0) / 100;
+  if (z === "US" && o === "US") return p + C.spedizione.US.US + ins;          // no border to cross
+  const ship = C.spedizione[o][z] + ins, Z = C.zone[z];
+  const duty = p <= Z.soglia ? Z.dazio_fisso : p * Z.dazio_pct / 100;
+  return p + ship + duty + (p + ship + duty) * P.iva / 100 + P.gestione;
+}
+function mkBest(g, cc) {
+  const m = g && g.mk; if (!m || !D.mercati) return null;
+  const ks = Object.keys(m); if (ks.length < 2) return null;
+  const L = Object.fromEntries(ks.map(k => [k, [landedOf(m[k][1], k, cc), landedOf(m[k][2], k, cc), landedOf(m[k][3], k, cc)]]));
+  const b = ks.reduce((a, k) => L[k][0] < L[a][0] ? k : a, ks[0]);
+  if (!ks.every(k => k === b || L[b][2] < L[k][1])) return null;
+  const next = Math.min(...ks.filter(k => k !== b).map(k => L[k][0]));
+  return {mk: b, pct: L[b][0] / next - 1};
+}
+const mkName = k => tx(...MK_NAME[k]);
+function mkCountrySelect() {
+  const P = D.mercati.paesi, cc = mkCountry();
+  return `<label class="muted" style="display:inline-flex;gap:8px;align-items:center">${tx("Compro da", "I buy from")}
+    <select data-mkpaese="1">${Object.entries(P).map(([k, v]) => `<option value="${k}"${k === cc ? " selected" : ""}>${esc(tx(...v.nome))}</option>`).join("")}</select></label>`;
+}
+function marketBox(c, g) {
+  if (noOwn(g) || !g.mk || !D.mercati) return "";
+  const cc = mkCountry(), ks = MK_ORDER.filter(k => g.mk[k]), best = mkBest(g, cc);
+  const rows = ks.map(k => { const [n, med, lo, hi] = g.mk[k], r = med / g.value - 1, a = lo / g.value - 1, b = hi / g.value - 1;
+    return `<tr><th>${mkName(k)}</th><td class="num"><b>${usd(landedOf(med, k, cc))}</b></td><td class="num">${pct(r)}<br><small class="muted">${tx("da", "from")} ${pct(a)} ${tx("a", "to")} ${pct(b)}</small></td><td class="num">${usd(med)}</td><td class="num">${n}</td></tr>`; }).join("");
+  const say = best ? tx(`Arrivata a casa, oggi in PSA ${g.grade} questa carta costa meno comprata ${best.mk === "jp" ? "in Giappone" : best.mk === "aste" ? "alle aste" : "sui marketplace"} (circa ${pct(best.pct)}).`, `Arrived home, today in PSA ${g.grade} this card costs less bought ${best.mk === "jp" ? "in Japan" : best.mk === "aste" ? "at auction" : "on marketplaces"} (about ${pct(best.pct)}).`)
+    : ks.length > 1 ? tx("Arrivata a casa, nessun mercato è chiaramente più conveniente: gli intervalli si sovrappongono.", "Arrived home, no market is clearly cheaper: the intervals overlap.") : "";
+  return `<div class="tile q"><div class="qhead"><span class="qn">?</span><h2>${tx("Dove costa meno, arrivata a casa?", "Where is it cheapest, delivered?")}</h2></div>
+    <p>${mkCountrySelect()}</p>
+    <div class="tbl"><table><thead><tr><th>${tx("Mercato", "Market")}</th><th class="n">${tx("Arrivata a casa", "Delivered")}</th><th class="n">${tx("Sullo Slabprice", "Vs Slabprice")}</th><th class="n">${tx("Mediana 90 g", "90-day median")}</th><th class="n">${tx("Vendite", "Sales")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${say ? `<p class="muted">${say}</p>` : ""}
+    <p class="note">${tx(`Solo i mercati con almeno 5 vendite in PSA ${g.grade} negli ultimi 90 giorni; l'intervallo dice quanto è sicura la mediana. «Arrivata a casa» somma spedizione assicurata, dazio, IVA d'importazione e spese di sdoganamento: sono nostre stime (${dateF(D.mercati.data)}), non un preventivo. Le aste comprendono già la commissione del compratore; le spese del mercato giapponese e le tasse locali degli Stati Uniti non sono comprese.`, `Only markets with at least 5 PSA ${g.grade} sales in the last 90 days; the interval says how sure the median is. "Delivered" adds insured shipping, duty, import VAT and clearance fees: our estimates (${dateF(D.mercati.data)}), not a quote. Auction prices already include the buyer's premium; Japanese market fees and US local taxes are not included.`)}</p></div>`;
+}
+function mkTag(g) {
+  const b = mkBest(g, mkCountry());
+  return b ? `<span class="note mk-tag">${tx("Meno cara", "Cheapest")}: ${mkName(b.mk)} (${pct(b.pct)})</span>` : "";
 }
 /* D195: the Japanese (or English) twin side by side */
 function jaTwinBox(c) {
@@ -1763,6 +1814,12 @@ document.addEventListener("submit", async e => {
   toast(tx(`Aggiunta: ${(cardById[id] || copyInfo(id)).name} PSA ${g}`, `Added: ${(cardById[id] || copyInfo(id)).name} PSA ${g}`));
 });
 document.addEventListener("change", e => {
+  if (e.target.dataset && e.target.dataset.mkpaese) {                 // D394: the buyer's country for "arrived home"
+    MK_CC = e.target.value;
+    try { localStorage.setItem("sw-paese", MK_CC); } catch (x) { /* kept in memory for this visit */ }
+    const y = scrollY; route(); scrollTo({top: y});
+    return;
+  }
   if (e.target.id === "sinceDate") {
     const c = cardById[e.target.dataset.id], g = c && c.grades.find(x => x.grade === +e.target.dataset.sg), d = e.target.value;
     if (!g || !d || !g.history || g.history.length < 2) return;

@@ -212,6 +212,20 @@ Ogni costruzione del sito scrive un catalogo di idee pronte (`slabwise/reel_idea
 - **Ordine**: dentro ogni formato le idee si ordinano per un punteggio proprio (quanto è sorprendente, quanto è solido in vendite); il punteggio pubblicato è la posizione nel formato (da 1 a 0) per il peso del formato (notizie 1,2; "Lo sapevi?" 1,15; offerta e PSA 10 per era 1,1; testa a testa e illustratore 1,05; gli altri tra 0,8 e 1). Al massimo 120 idee per formato. Il catalogo si legge a giro: la prima di ogni formato, poi la seconda di ogni formato, e così via.
 - **Testi**: ganci e copioni sono frasi scritte da noi riempite con i dati (nessuna intelligenza artificiale, P19); nessun nome di fonte; le carte col loro nome, la stampa in italiano dopo il nome se non è quella normale, senza "giapponese" (D362); i set giapponesi con il nome solo in giapponese non fanno storie di set.
 
+## 8e. Prezzo per mercato e «arrivata a casa» (D394)
+Dopo il costruttore, `scripts/mercati.py` calcola per ogni carta e voto, su ogni gruppo di mercato con almeno 5 vendite negli ultimi 90 giorni:
+- quante vendite ci sono, la loro mediana e un intervallo al 90% della mediana (1.000 ricampionamenti, seme 394);
+- i gruppi sono tre: Giappone (mercati e aste giapponesi), Aste (case d'asta americane) e Marketplace (eBay e le altre vendite online);
+- le vendite usate sono quelle del file delle vendite non escluse dalla fonte, senza prezzi di Best Offer nascosti, entro un fattore 4 dallo Slabprice, una per certificato e giorno; per il mercato giapponese a prezzo fisso resta una copia per carta, voto e settimana (regola del D302).
+
+Il prezzo «arrivata a casa» lo calcola la pagina, dal paese scelto da chi compra e da `data/costi_mercato.json`. Si sommano:
+- spedizione assicurata dal paese del mercato;
+- dazio: nell'UE 3 € fino a 150 € e 2,7% sopra; nel Regno Unito 2% sopra 135 £; Stati Uniti dal Giappone 12,5%; Svizzera nessuno;
+- IVA d'importazione su prezzo, spedizione e dazio;
+- spese di sdoganamento.
+
+Un mercato si dice più conveniente solo se l'estremo alto del suo intervallo, arrivato a casa, sta sotto l'estremo basso di ogni altro mercato. È solo presentazione: nessun valore cambia (P12). Lo script gira dopo il costruttore, così la calibrazione (D228) e la catena (D244) non lo vedono.
+
 ## 9. Limiti noti (P17)
 
 - Testato finora solo su un mercato simulato. La fase con dati reali è obbligatoria prima di qualsiasi uso pubblico (P14).

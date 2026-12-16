@@ -1,0 +1,25 @@
+{
+ "data": "2026-12-16",
+ "nota": "Stime di Slabwise per una carta gradata spedita da sola con assicurazione, in dollari. Fonti e ragionamento in docs/DATA_SOURCES.md (costi per mercato, D394). Da rivedere a ogni cambio di regole.",
+ "origine": {"jp": "JP", "aste": "US", "mkt": "US"},
+ "spedizione": {"JP": {"US": 32, "EU": 30, "CH": 30, "GB": 30}, "US": {"US": 10, "EU": 45, "CH": 45, "GB": 45}},
+ "assicurazione_pct": 1.0,
+ "zone": {
+  "EU": {"soglia": 175, "dazio_fisso": 3.5, "dazio_pct": 2.7},
+  "GB": {"soglia": 180, "dazio_fisso": 0, "dazio_pct": 2.0},
+  "CH": {"soglia": 0, "dazio_fisso": 0, "dazio_pct": 0},
+  "US": {"soglia": 0, "dazio_fisso": 0, "dazio_pct": 12.5}
+ },
+ "paesi": {
+  "IT": {"nome": ["Italia", "Italy"], "zona": "EU", "iva": 22, "gestione": 8},
+  "DE": {"nome": ["Germania", "Germany"], "zona": "EU", "iva": 19, "gestione": 10},
+  "FR": {"nome": ["Francia", "France"], "zona": "EU", "iva": 20, "gestione": 10},
+  "ES": {"nome": ["Spagna", "Spain"], "zona": "EU", "iva": 21, "gestione": 10},
+  "NL": {"nome": ["Paesi Bassi", "Netherlands"], "zona": "EU", "iva": 21, "gestione": 10},
+  "BE": {"nome": ["Belgio", "Belgium"], "zona": "EU", "iva": 21, "gestione": 10},
+  "AT": {"nome": ["Austria", "Austria"], "zona": "EU", "iva": 20, "gestione": 10},
+  "CH": {"nome": ["Svizzera", "Switzerland"], "zona": "CH", "iva": 8.1, "gestione": 14},
+  "GB": {"nome": ["Regno Unito", "United Kingdom"], "zona": "GB", "iva": 20, "gestione": 11},
+  "US": {"nome": ["Stati Uniti", "United States"], "zona": "US", "iva": 0, "gestione": 15}
+ }
+}

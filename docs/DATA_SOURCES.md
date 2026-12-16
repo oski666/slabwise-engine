@@ -296,3 +296,14 @@ Il repository `slabwise-engine` è pubblico. I dati grezzi delle fonti (tcgchart
 | Come | lettura pubblica del thread (https://www.elitefourum.com/t/notable-unpaid-sales/51733) una volta alla settimana, il lunedì, da un lavoro programmato di Claude; nessuna raccolta automatica dal sito |
 | Uso | le vendite segnalate che sono nel nostro archivio vanno nel registro delle eccezioni come "esclusa", con il link al thread nel motivo (Oscar, 4/12/2026). Prime due: Charizard Plasma Storm PSA 10 a 14.900 $ e Rocket's Snorlax ex PSA 10 a 9.100 $, eBay, 13/4/2025 |
 | Rischi | fonte non ufficiale: il forum stesso avverte che una rimessa in vendita per mancato pagamento si distingue a fatica da una rivendita veloce; le voci sono poche e possono restare indietro. Serve come conferma, non come prova unica |
+
+## Costi per mercato, «arrivata a casa» (D394)
+`data/costi_mercato.json`: sono stime nostre del 16 dicembre 2026, in dollari, per una carta gradata spedita da sola con assicurazione. Si rivedono a ogni cambio di regole.
+- **UE, dazio.** Dal 1° luglio 2026 c'è un dazio fisso di 3 € a oggetto sulle spedizioni fino a 150 € (regolamento UE 2026/382, fino al 1° luglio 2028). Sopra i 150 € vale il dazio ordinario della voce 9504 40 00 (carte da gioco), che è 2,7%. L'accordo UE–Giappone può azzerarlo con la prova d'origine: è prudente non contarci.
+- **Italia.** Il contributo di 2 € sui piccoli pacchi parte dal 1° ottobre 2026. Poste chiede circa 7 € di diritti postali per lo sdoganamento.
+- **Svizzera.** IVA all'8,1% su merce più spedizione; dazio trascurabile; spese di Posta da 11,50 CHF.
+- **Stati Uniti.** Dal 24 luglio 2026, sulle merci giapponesi c'è il dazio della sezione 301, con un tetto del 12,5% (la voce 9504.40 ha dazio ordinario zero). L'esenzione sotto 800 $ resta sospesa. Fonte: riepilogo dei dazi americani di un operatore doganale, letto il 16/12.
+- **Spedizioni.** EMS dal Giappone verso l'Europa costa 3.150 ¥ fino a 500 g (Japan Post); con assicurazione la stimiamo 30 $. Dagli Stati Uniti verso l'Europa, con assicurazione, la stimiamo 45 $.
+- **Commissioni.** I prezzi d'asta comprendono già la commissione del compratore (circa 20%). Le spese dei mercati giapponesi non sono comprese.
+- **Rischio.** Sono regole che cambiano spesso: la pagina dice che sono stime, con la data.
+
