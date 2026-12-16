@@ -44,4 +44,6 @@ Su tutto il catalogo (8.570 voti con almeno 5 vendite in 90 giorni), il rapporto
 
 Ipotesi da provare: con un mercato vintage in salita da settembre, la carta (non il voto) segue troppo piano. La prova §84 lavorava sul singolo voto e per questo non poteva bastare. Prossimo passo: una scheda che registri un criterio a livello di carta o di era (D nuova e § nuovo prima di misurare), e poi chiedere a Oscar il via libera sul tempo di calcolo. Una prova costa circa 5 ore.
 
+- 16/12, 07:21: Oscar ha detto «Per forza». Ho registrato D393 e §85 con tre bracci: C, salto lento per carta; E, era più rapida; D, carta più rapida. La prova gira sul ramo prova-s85, run 49734354335.
+
 ## Verifica (a lavoro chiuso)
