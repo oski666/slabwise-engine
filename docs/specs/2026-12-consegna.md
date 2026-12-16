@@ -22,7 +22,7 @@ Le letture fatte nel browser integrato di Oscar (GemRate ogni domenica, storici 
 ## Finito quando
 - [x] Dalla scheda gemrate.com del browser integrato una POST verso slabwise.pages.dev passa (CSP e CORS): da provare per prima cosa, perché se il sito la blocca la scheda va rivista.
 - [x] Una lettura GemRate di prova arriva nella sessione con l'impronta uguale a quella letta nella pagina, senza file in Downloads.
-- [ ] Un file con impronta sbagliata viene rifiutato dalla sessione; un pezzo ritirato e cancellato non si legge più; dopo 24 ore non c'è più. *15/12: le prime due provate, manca la scadenza: un pezzo di prova (impronta `abab…ab`, pezzo 0) spedito alle 08:30 UTC deve dare 404 dal 16/12 alle 08:30.*
+- [x] Un file con impronta sbagliata viene rifiutato dalla sessione; un pezzo ritirato e cancellato non si legge più; dopo 24 ore non c'è più. *Le prime due provate il 15/12. La scadenza il 16/12 alle 09:01 UTC: il pezzo di prova (impronta `abab…ab`, pezzo 0), spedito il 15/12 alle 08:30 UTC, dà 404.*
 - [ ] Uno storico tcgcharts di oltre 100 MB arriva in pezzi e si riunisce uguale.
 - [x] Test per la funzione e per `consegna_ritira.py`; `python -m pytest -q tests` passa.
 - [ ] La lettura di domenica 13 dicembre gira da sola dall'inizio al commit, senza interventi di Oscar.

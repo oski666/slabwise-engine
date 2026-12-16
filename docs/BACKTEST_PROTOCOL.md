@@ -1492,6 +1492,13 @@ Misurati sulle stime della ricostruzione completa a tappe del 13/12 (D385), nell
 
 **Adozione.** Se R1–R3 passano, le carte "pronta_radar" passano a "pronta" e seguono la strada normale (lista di approvazione di Oscar, controlli del motore). Se no, restano ferme e si guarda il motivo. Le soglie non si cambiano dopo aver visto i risultati.
 
+**Esito §82 (16 dicembre 2026; 79 carte in «pronta_radar»; lettura in `data/raw/eccezioni/s82_lettura.json` del repository privato).** **Non passa.**
+- R1: 44 carte su 50, sotto 47. Nessuna vendita è di un'altra carta o di un altro voto. In 6 carte almeno un titolo non dice quale stampa sia (senza numero, con un'altra variante dello stesso Pokémon nel set), oppure è troppo scarno («PSA 9 flareon»).
+- R2: nessun doppione: passa.
+- R3: nessuna vendita di un'altra lingua: passa.
+
+Le carte restano ferme (D396). Le soglie non cambiano: serve una prova nuova, registrata prima.
+
 ## §83 (registrato il 15 dicembre 2026, prima del codice e della misura). Annunci di Yahoo! Auctions per la Slabvalve (D388)
 
 **Domanda.** Il lettore dei titoli riconosce negli annunci attivi di Yahoo! Auctions la carta e il voto giusti, abbastanza da contare le copie in vendita?
