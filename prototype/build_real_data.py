@@ -101,7 +101,14 @@ params.step_prior = params.step_prior or _v in ("steps", "pops")
 params.pop_steps = params.pop_steps or _v == "pops"
 params.card_drift = params.card_drift or os.environ.get("SLABWISE_CARD_DRIFT") == "1"   # protocol §36 arm B (D204); off on the site
 params.grade_jump = os.environ.get("SLABWISE_GRADE_JUMP", "1") == "1"   # v1.20 (D210): jumps of a single grade; "0" = v1.15 (tests)
-params.grade_jump_recent = os.environ.get("SLABWISE_GRADE_JUMP_RECENT", "0") == "1"   # D220 (protocol §40): arm D/E
+params.grade_jump_recent = os.environ.get("SLABWISE_GRADE_JUMP_RECENT", "0") == "1"
+_a85 = os.environ.get("SLABWISE_ARM85", "")            # protocol §85 (D393): C card slow jump, E era x4, D drift x4
+if _a85 == "C":
+    params.card_jump_slow = True
+elif _a85 == "E":
+    params.tau_f = params.tau_f * 4
+elif _a85 == "D":
+    params.q_L = params.q_L * 4   # D220 (protocol §40): arm D/E
 if os.environ.get("SLABWISE_STEP_T"):                  # D220 (protocol §40): arm E, steps with 2 degrees of freedom
     params.step_t = float(os.environ["SLABWISE_STEP_T"])
 REVIEW_RECENT = os.environ.get("SLABWISE_REVIEW_RECENT", "1") == "1"   # v1.20 (D210): review against the recent sales of E2r; "0" = D98 on 13 weeks

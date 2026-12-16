@@ -31,6 +31,13 @@ if "--v118" in sys.argv:                              # v1.18 test (protocol §3
     params.era_noise = True
 if "--v120" in sys.argv:                              # protocol §37 arm C (D206): jumps of a single grade
     params.grade_jump = True
+_a85 = os.environ.get("SLABWISE_ARM85", "")            # protocol §85 (D393): C card slow jump, E era x4, D drift x4
+if _a85 == "C":
+    params.card_jump_slow = True
+elif _a85 == "E":
+    params.tau_f = params.tau_f * 4
+elif _a85 == "D":
+    params.q_L = params.q_L * 4
 if os.environ.get("SLABWISE_GJ84") == "1":            # protocol §84 (D391): slow rises of a grade
     params.grade_jump_slow = True
 if "--v121d" in sys.argv or "--v121e" in sys.argv:    # protocol §40 (D220): the grade's jump on its latest sales

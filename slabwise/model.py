@@ -79,6 +79,7 @@ class LVMParams:
     jump_min: float = 0.35       # D155: |median log residual| above this
     jump_agree: float = 0.75     # D155: share of residuals with the median's sign and at least half its size
     grade_jump: bool = False     # D206: the same jump rule (D155 thresholds) for each grade of a card on its own (protocol §37)
+    card_jump_slow: bool = False      # D393 (protocol §85 arm C): card jump on the card's latest (15, >= 8) sales in 13 weeks
     grade_jump_recent: bool = False   # D220: the grade's jump looked for on its own latest sales (up to 5 in 13 weeks), protocol §40
     card_noise: bool = False     # §61 arm C (D293): sale noise per card x grade from its own recent errors, shrunk to its group
     card_noise_tie: float = 10.0 # §61: weight of the group in sales (n / (n + 10)), fixed before the results
@@ -655,8 +656,18 @@ class LatentValueModel:
                     th2[j] = _wmedian(yy[g == j], wts[g == j]) - th2[0]
             starts.append(th2)
 
-        if p.jump:                                       # v1.17 (D155): level jumps confirmed by recent sales
-            if prev is not None:
+        if p.jump or p.card_jump_slow:                   # v1.17 (D155): level jumps confirmed by recent sales
+            if p.card_jump_slow and prev is not None:    # D393 arm C: slow rises of the whole card
+                last_j = self.jumps[c][-1][0] if self.jumps[c] else -np.inf
+                cand = np.where((t > T - 13.0) & (t > last_j))[0]
+                if len(cand) >= 8:
+                    sel = cand[np.argsort(t[cand])][-15:]
+                    r = (y - X @ starts[0])[sel]
+                    med = float(np.median(r))
+                    agree = np.mean((np.sign(r) == np.sign(med)) & (np.abs(r) >= 0.5 * abs(med)))
+                    if abs(med) > 0.25 and agree >= 0.75:
+                        self.jumps[c].append((float(t[sel].min()), med * med))
+            if p.jump and prev is not None:
                 last_j = self.jumps[c][-1][0] if self.jumps[c] else -np.inf
                 rec = (t > T - p.jump_weeks) & (t > last_j)
                 if rec.sum() >= p.jump_n:
