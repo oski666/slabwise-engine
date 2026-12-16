@@ -1615,3 +1615,18 @@ Da riportare, senza soglia: la mediana del rapporto tra valore e mediana a 90 gi
 
 Adottato (D398).
 
+**Esito §85 (16 dicembre 2026, run 49734354335, ramo prova-s85).** **Nessun braccio passa.** R ha R1 = 4, E2r = 359, 1.911 voti nascosti e 46 voti lontani; il rapporto mediano tra valore e mediana a 90 giorni è 0,926.
+- **C, salto lento per carta.**
+  - Passano T1 (4), T2 (354), T3 (−0,013 punti, IC da −0,021 a −0,003) e T4 (77,63% contro 77,60%).
+  - Non passano T5 (1.922 voti nascosti) e T6 (46 voti lontani, nessuna riduzione).
+  - Rapporto mediano: 0,926.
+- **E, era ×4.**
+  - Passano T1 (4), T3 (IC da −0,002 a +0,005) e T4 (77,59%).
+  - Non passano T2 (373), T5 (1.914) e T6 (47).
+  - Rapporto mediano: 0,923.
+- **D, deriva della carta ×4.**
+  - Passano T1 (0), T3 (+0,12 punti, IC fino a +0,14) e T4 (79,1%).
+  - Non passa T2 (473).
+  - T5 e T6 non si misurano: la costruzione del sito ha superato le 6 ore ed è stata fermata. Già questo esclude il braccio, perché il sito non si costruisce in tempo.
+
+Resta la v1.20. Nessuna delle tre velocità sposta il rapporto mediano, che resta 0,92-0,93: il divario dalle vendite non sembra un problema di velocità del modello.

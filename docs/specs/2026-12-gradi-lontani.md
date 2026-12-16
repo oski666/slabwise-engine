@@ -46,4 +46,6 @@ Ipotesi da provare: con un mercato vintage in salita da settembre, la carta (non
 
 - 16/12, 07:21: Oscar ha detto «Per forza». Ho registrato D393 e §85 con tre bracci: C, salto lento per carta; E, era più rapida; D, carta più rapida. La prova gira sul ramo prova-s85, run 49734354335.
 
+- 16/12: il §85 non passa (D399). La velocità del modello non corregge il ritardo: con la carta intera, con l'era più rapida e con la deriva più rapida il rapporto mediano resta 0,92-0,93. Ipotesi da verificare (proposta a Oscar): lo Slabprice stima la vendita tipica (D18), mentre la mediana a 90 giorni mischia mercati e canali che costano di più, come le aste con la commissione del compratore o i prezzi fissi giapponesi. Se è così, i «voti lontani» vanno misurati sullo stesso canale, non corretti nel modello.
+
 ## Verifica (a lavoro chiuso)
