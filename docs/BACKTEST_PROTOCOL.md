@@ -1594,3 +1594,16 @@ Da riportare, senza soglia: la mediana del rapporto tra valore e mediana a 90 gi
 
 **Adozione.** Se passano più bracci, si sceglie quello con meno voti lontani (T6) e, a parità, con l'errore medio più basso (T3). Poi serve il via libera di Oscar. Se non ne passa nessuno, resta la v1.20.
 
+## §86 (registrato il 16 dicembre 2026, prima del codice e della misura). Radar con il numero nel titolo (D397)
+
+**Domanda.** Con il numero obbligatorio nel titolo per le carte del radar che hanno un'altra stampa dello stesso Pokémon nel set, le vendite riconosciute sono davvero della carta giusta?
+
+**Dati.** Tutte le carte del radar in «pronta_radar» o «in_valutazione» il 16 dicembre, rimisurate con la regola nuova: entrano nella prova quelle che arrivano ancora a 20 vendite PSA riconosciute in un anno (D382).
+
+**Criteri** (gli stessi del §82, su un campione nuovo; tutti devono passare):
+- R1: 50 carte prese a caso (seme 86), o tutte se sono meno di 50; per ognuna 5 vendite riconosciute prese a caso, lette a mano. Almeno 47 carte su 50 (il 94%, se sono meno di 50) hanno tutte e 5 le vendite della carta giusta e del voto giusto. Un titolo che non permette di dire quale stampa sia conta come non giusto, come nel §82.
+- R2: nessuna carta è già nel catalogo sotto un altro id.
+- R3: nessuna delle vendite lette è di un'altra lingua.
+
+**Adozione.** Se passa, le carte passano a «pronta» e seguono la strada normale (lista di Oscar). Se no, restano ferme.
+
