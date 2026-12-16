@@ -1,5 +1,5 @@
 # I 32 voti lontani dalle loro vendite
-Stato: in corso (15/12); prova §84 non passata (D392)
+Stato: chiusa il 16/12. Prove §84 e §85 non passate (D392, D399); il valore è centrato fuori campione, nessuna modifica al modello
 
 ## Perché
 Dopo la ricostruzione completa (D385) restano 32 coppie carta/voto con almeno 5 vendite in 90 giorni, in cui il valore del modello è meno della metà della mediana di quelle vendite. Sul sito non mostrano un numero sbagliato: hanno già `off` (D98) e compaiono come «In revisione». Però sono 32 carte senza prezzo, e capire la causa serve a ridurle.
@@ -62,6 +62,9 @@ Fatta sulle vendite fino al 15/12 e sul motore del sito, usando le vendite recen
   | Sale più del 15% | 280 | 0,900 |
 
 - **Due cose insieme.** Una parte del divario segue il mercato: quando sale il valore resta indietro. Ma anche con il mercato fermo il valore sta circa 4% sotto le vendite, e quando scende resta comunque sotto. Lo scarto cresce con il prezzo: sui voti fermi va da 0,965 sotto i 100 $ a 0,874 sopra i 10.000 $.
-- **Prossimo passo.** Capire da dove viene quel −4% fisso, senza toccare il modello. Le cause da controllare sono il peso di credibilità delle vendite (pgen), le vendite che il motore scarta (D332), le Best Offer nascoste e la spedizione nei prezzi eBay. Si confronta, carta per carta, la mediana delle vendite che il motore usa con quella delle vendite grezze.
+- **Controllo sulle vendite che il motore usa** (eBay, ultimi 30 giorni, 2.761 voti). Il valore sta a 0,97 delle vendite usate, e le vendite usate coincidono con quelle grezze (rapporto 1,00). Le vendite poco credibili sono il 2,3%. Quindi i filtri non spiegano lo scarto.
+- **Controllo fuori campione** (fase R del §85, 2,7 milioni di vendite; ogni vendita confrontata con la stima della settimana prima). Lo scarto mediano tra valore e vendita è **1,002** su tutte le vendite e 0,997 su eBay; per trimestre sta tra 0,977 e 1,027, e l'ultimo è 1,018. **Il modello non sta sotto le vendite**: vendita per vendita, il valore è centrato.
+- **Conclusione.** Il −7% dei voti con almeno 5 vendite viene da quali voti si guardano, non da un errore del valore. I voti con tante vendite recenti sono spesso quelli il cui prezzo sta salendo (si vende di più quando sale), e si confrontano con le vendite più recenti. Per questo la misura «voti lontani» va letta come segnale di carte in movimento, non come errore. Sul sito quei voti restano «In revisione», come oggi.
+- **Prossimo passo (non fatto).** Capire da dove viene quel −4% fisso, senza toccare il modello. Le cause da controllare sono il peso di credibilità delle vendite (pgen), le vendite che il motore scarta (D332), le Best Offer nascoste e la spedizione nei prezzi eBay. Si confronta, carta per carta, la mediana delle vendite che il motore usa con quella delle vendite grezze.
 
 ## Verifica (a lavoro chiuso)
