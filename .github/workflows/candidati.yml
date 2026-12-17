@@ -122,3 +122,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: '[ -f /tmp/rebuild ] && gh workflow run sito.yml -R "$GITHUB_REPOSITORY" || true'
+      - name: Radar cards in (D401, after §86)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase || true
+          ids=$(python -c "import json; q=json.load(open('prototype/data/candidates_queue.json')); print(' '.join(sorted(k for k, e in q.items() if e.get('radar') and e.get('status') == 'pronta')))")
+          if [ -n "$ids" ]; then echo "radar: $(echo $ids | wc -w) carte"; gh workflow run approva.yml -R "$GITHUB_REPOSITORY" -f ids="$ids" -f gate_only=false; fi
