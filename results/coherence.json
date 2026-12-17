@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-16",
- "cards": 3975,
+ "cards": 3976,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 46,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,17 +18,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 109 < PSA 7 141"
-    ],
-    [
-     "sv03.5-202",
-     "Zapdos ex",
-     "PSA 8 59 < PSA 7 61"
-    ],
-    [
-     "smp-SM163",
-     "Mimikyu",
-     "PSA 8 80 < PSA 7 82"
+     "PSA 8 92 < PSA 7 119"
     ],
     [
      "sv03.5-166",
@@ -38,7 +28,7 @@
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 196 < PSA 7 196"
+     "PSA 8 195 < PSA 7 196"
     ],
     [
      "smp-SM210",
@@ -53,7 +43,7 @@
     [
      "sv10-229",
      "Team Rocket's Moltres ex",
-     "PSA 8 52 < PSA 7 67"
+     "PSA 8 52 < PSA 7 66"
     ],
     [
      "svp-208",
@@ -64,6 +54,24 @@
      "swshp-SWSH133",
      "Lance's Charizard V",
      "PSA 8 18 < PSA 7 18"
+    ],
+    [
+     "hgssp-HGSS02",
+     "Lugia",
+     "PSA 9 1866 < PSA 8 1969"
+    ],
+    [
+     "xy12-13",
+     "M Charizard EX",
+     "PSA 8 37 < PSA 7 38"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 1,
+   "examples": [
+    [
+     "ja:vstar-universe-232"
     ]
    ]
   }
