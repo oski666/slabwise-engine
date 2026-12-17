@@ -11392,5 +11392,23 @@
    2002,
    2003
   ]
+ ],
+ "ex13-83": [
+  "torchic",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  83,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "neo4-8": [
+  "dark porygon2",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?destiny\\b",
+  8,
+  [
+   2002,
+   2003
+  ]
  ]
 }

@@ -1256,5 +1256,45 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "ex13-83",
+  "n": "Torchic",
+  "no": "83",
+  "set": "Holon Phantoms",
+  "sid": "ex13",
+  "tot": "110",
+  "r": "Common",
+  "ill": "Kagemaru Himeno",
+  "hp": "40",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "neo4-8",
+  "n": "Dark Porygon2",
+  "no": "8",
+  "set": "Neo Destiny",
+  "sid": "neo4",
+  "tot": "105",
+  "r": "Rare",
+  "ill": null,
+  "hp": "60",
+  "ty": [
+   "Colorless"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]
