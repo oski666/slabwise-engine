@@ -3,7 +3,7 @@
  "cards": 3976,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 44,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,7 +18,7 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 92 < PSA 7 119"
+     "PSA 8 91 < PSA 7 119"
     ],
     [
      "sv03.5-166",
@@ -26,19 +26,14 @@
      "PSA 8 46 < PSA 7 50"
     ],
     [
-     "me02-130",
-     "Mega Charizard X ex",
-     "PSA 8 195 < PSA 7 196"
-    ],
-    [
      "smp-SM210",
      "Moltres & Zapdos & Articuno GX",
-     "PSA 8 104 < PSA 7 112"
+     "PSA 8 104 < PSA 7 111"
     ],
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 29 < PSA 7 34"
+     "PSA 8 29 < PSA 7 33"
     ],
     [
      "sv10-229",
@@ -58,20 +53,17 @@
     [
      "hgssp-HGSS02",
      "Lugia",
-     "PSA 9 1866 < PSA 8 1969"
+     "PSA 9 1865 < PSA 8 1968"
     ],
     [
      "xy12-13",
      "M Charizard EX",
      "PSA 8 37 < PSA 7 38"
-    ]
-   ]
-  },
-  "C9": {
-   "n": 1,
-   "examples": [
+    ],
     [
-     "ja:vstar-universe-232"
+     "cel25-7",
+     "Flying Pikachu VMAX",
+     "PSA 9 20 < PSA 8 20"
     ]
    ]
   }
