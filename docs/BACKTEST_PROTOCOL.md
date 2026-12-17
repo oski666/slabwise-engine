@@ -1099,6 +1099,16 @@ Scarto, era, fascia di voto, finestra, vendite giudicate e probabilità di esser
 
 **Esito §65, primo giro (16 novembre 2026, `results/slabrange/summary_P.json`): P passa tutto.** 678.452 vendite giudicate. P (senza le vendite non credibili): copertura 79,5% (S1 sì), terzili 79,4%, 79,6%, 79,5% (S2 sì), correlazione 0,305 contro 0,159 del campione A (S3 sì), valore dentro la forchetta 99,56% (S7 sì); larghezza mediana 0,362 in log contro 0,370 di Q2, 90° percentile 0,556 contro 0,589 (le forchette più larghe si stringono di più). P26 manca S1 (77,5%). Q2 di riferimento: 80,4%, S7 99,57%. Per era P: Classica 69,7% e Di mezzo 70,8% restano sotto (la corsa di ottobre), le altre 78–81%. Per il D265 P entra se passa anche il secondo giro (giro mensile di dicembre); fino ad allora resta Q2 con la regola del D304.
 
+**Esito §65, secondo giro (17 dicembre 2026, giro mensile di dicembre; `results/slabrange/summary_P.json`, 1.246.653 vendite giudicate dal 1° novembre 2025): P passa di nuovo tutto ed è confermata (D265).**
+- S1, copertura: 78,3%.
+- S2, terzili: 79,2%, 78,1%, 77,5%.
+- S3, correlazione: 0,335 contro 0,215 del campione A.
+- S7, valore dentro la forchetta: 99,6%.
+- Larghezza mediana: 0,415 in log, contro 0,426 di Q2.
+- Per era: Spada e Scudo 81,0%, Scarlatto e Violetto 80,1%, Moderna 78,6%, Giappone 77,0%, Vintage 76,7%, Di mezzo 70,7%, Classica 70,1%.
+
+Classica e Di mezzo restano circa 10 punti sotto, come a novembre (69,7% e 70,8%): la corsa di ottobre non si è riassorbita. Va guardato a parte, con un criterio registrato prima. P26 manca di nuovo S1 (76,5%).
+
 ## 66. Titoli con un altro ente di grading e un voto (registrato il 16 novembre 2026, prima del codice e prima di leggere lo storico; D306)
 
 **Domanda.** Le fonti di tcgcharts etichettano come PSA anche vendite che nel titolo nominano un altro ente (TAG, ACE, LCC, PCA, Beckett). Le vendite senza "PSA <voto>" nel titolo cadono già (il voto deve stare nel titolo, D258) e CGC, BGS e SGC sono già nelle parole escluse; restano i titoli che nominano PSA **e** un altro ente con un voto ("PSA 10 TAG 10", "PSA 8 Beckett 2.5", "PSA 10 + ACE 10"): lotti, o vendite in cui non si sa quale ente valga. Sulle vendite recenti (`sales.json`, guardate il 16 novembre prima di scrivere la regola) erano 7 su 217.545 tenute.
