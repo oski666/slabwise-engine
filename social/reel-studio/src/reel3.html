@@ -680,10 +680,13 @@ function sScene(sc){
    `<div class="a d3" style="left:570px;width:420px;top:${y+110}px;text-align:center"><div class="mono" style="position:relative;font-size:32px">${sesc(it.b.label.toUpperCase())}</div><div class="big ${/^[−-]/.test(it.b.val)?"dn":"up"}" style="position:relative;font-size:${it.b.val.length>8?88:110}px">${sesc(it.b.val)}</div></div>`}).join("");}
  return "";
 }
+/* spec 2026-12-reel-storie: every video lasts 15-45 s, so the scenes of a short idea are held a little longer */
+function sStretch(){const t=SCUR.scenes.reduce((a,sc)=>a+(SDUR[sc.t]||3.5),0);return t<15?15/t:t>45?45/t:1}
+const sDur=i=>(SDUR[SCUR.scenes[i].t]||3.5)*sStretch();
 function sPlay(i){clearTimeout(STM);if(!SCUR)return;SI=i;const box=$("#story");
  box.querySelectorAll(".sx").forEach((x,j)=>x.classList.toggle("on",j===i));
  box.querySelectorAll(".sbar b").forEach((b,j)=>{b.style.transition="none";b.style.width=j<i?"100%":"0"});
- const d=SDUR[SCUR.scenes[i].t]||3.5,b=box.querySelectorAll(".sbar b")[i];void b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width="100%";
+ const d=sDur(i),b=box.querySelectorAll(".sbar b")[i];void b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width="100%";
  STM=setTimeout(()=>sPlay((i+1)%SCUR.scenes.length),d*1000);}
 let SK=null;
 function sOpen(k){const st=REELS.stories[k];ICUR=null;SK=k;
@@ -802,7 +805,7 @@ $("#idl").onclick=async()=>{const msg=$("#idlmsg");
  const type=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
  const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];
  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- const total=SCUR.scenes.reduce((a,sc)=>a+(SDUR[sc.t]||3.5),0);
+ const total=SCUR.scenes.reduce((a,sc,k)=>a+sDur(k),0);
  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());document.body.classList.remove("rec");fit();
   const blob=new Blob(chunks,{type}),a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download=`slabwise-${ICUR.id.replace(/[^a-z0-9]+/gi,"-")}.${type.includes("mp4")?"mp4":"webm"}`;a.click();
@@ -828,7 +831,7 @@ $("#realbtn").onclick=()=>{const rr=realFor(D.card,D.mode==="ten"?10:(+D.grade||
  $("#realmsg").textContent=`Valori veri al ${rr.asof||""}: ${D.name} ${D.grader} ${rr.grade}.`;
  realHist(D.card,rr.grade).then(h=>{if(h&&h.length>=3){D.hist=h;save();build()}else $("#realmsg").textContent+=" Storico non disponibile qui: la curva è una retta tra i due valori."})};
 $("#lng").onclick=e=>{const v=e.target.dataset.v;if(v){D.lang=v;save();build()}};
-$("#cards").innerHTML=Object.keys(IMG).map(id=>`<button data-id="${id}" title="${META[id].n}"><img src="${IMG[id]}" alt="" loading="lazy"></button>`).join("")+`<button data-id="up" class="up">+ foto<br>del tuo slab</button>`;
+$("#cards").innerHTML=Object.keys(IMG).map(id=>`<button data-id="${id}" title="${(META[id]||{}).n||""}"><img src="${IMG[id]}" alt="" loading="lazy"></button>`).join("")+`<button data-id="up" class="up">+ foto<br>del tuo slab</button>`;
 $("#cards").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;
  if(id==="up"){$("#file").click();return}
  USERIMG=null;const m=META[id],rr=realFor(id,D.mode==="ten"?10:(+D.grade||10))||realFor(id,10),p=rr||PRE[id]||{};

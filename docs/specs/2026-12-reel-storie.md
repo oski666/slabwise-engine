@@ -1,5 +1,5 @@
 # Reel Studio che propone i contenuti
-Stato: approvata (4 dicembre 2026), stili scelti (4/12); motore delle idee fatto (D360), studio in costruzione
+Stato: fatta (17 dicembre 2026); resta la prova di Oscar e dei creator
 
 ## Perché
 Oscar, 4/12, dopo un video verticale giapponese (linea del tempo, un set per schermata, prezzi in grande, classifica finale): "il lavoro grosso non è copiare il tizio, ma prendere spunto e fare MOLTI contenuti di questo tipo... il reel studio deve essere abbastanza intelligente da proporci varie soluzioni a seconda di quello che vogliamo pubblicare". Oggi lo studio fa un reel alla volta, scelto a mano, e si esporta registrando lo schermo.
@@ -28,12 +28,16 @@ Dati in più: le date di uscita dei set (`data/set_dates.json`, set inglesi e gi
 - Non tocca motore, indici, SlabRange, Slabvalve; i numeri dei video sono quelli delle pagine (nessun calcolo nello studio).
 
 ## Finito quando
-- [ ] Il motore scrive ogni giorno almeno 200 idee su almeno 6 formati, di cui almeno 3 dei formati dalle nostre analisi, con punteggio, ganci, didascalia e copione.
-- [ ] Ogni prezzo di ogni idea, convertito, è lo Slabprice della pagina della carta (controllo automatico su tutte le idee).
-- [ ] Nello studio: per "Charizard", "Base Set", "Vintage giapponese" e senza richiesta escono almeno 5 idee diverse, con anteprima.
-- [ ] Ogni formato si scarica come video di 15–45 secondi su Chrome desktop.
-- [ ] Nessuna voce in Allerta prezzo senza avviso; nessun nome di fonte; le carte col loro nome, senza "giapponese" né "(Unlimited)" (D362).
-- [ ] METHOD (come nascono e si ordinano le idee), DATA_SOURCES, test verdi.
+- [x] Il motore scrive ogni giorno almeno 200 idee su almeno 6 formati, di cui almeno 3 dei formati dalle nostre analisi, con punteggio, ganci, didascalia e copione. *17/12: 1.512 idee su 18 formati, tra cui Gem Rate, le più difficili, la gemma nascosta, la concentrazione e la quota di PSA 10.*
+- [x] Ogni prezzo di ogni idea, convertito, è lo Slabprice della pagina della carta (controllo automatico su tutte le idee). *17/12: `reel_ideas.price_mismatches` su 4.615 prezzi, 0 diversi.*
+- [x] Nello studio: per "Charizard", "Base Set", "Vintage giapponese" e senza richiesta escono almeno 5 idee diverse, con anteprima. *17/12, prova automatica sullo studio costruito: 10 idee diverse per ciascuna richiesta (anche «Pikachu» e «Classica»); scelta un'idea, l'anteprima parte sulla tela. Corretto un errore della pagina all'avvio (immagine senza scheda).*
+- [x] Ogni formato si scarica come video di 15–45 secondi su Chrome desktop. *17/12: 991 idee su 1.512 duravano meno di 15 s (le scene sommate facevano 10-14 s). Ora la pagina allunga le scene di un'idea corta fino a 15 s e accorcia quelle oltre i 45. «Scarica video» provato su Chrome vero: Charizard («Storia di un Pokémon») 18,9 s in MP4; «Quanto vale il tuo…» 15,3 s, prima erano 11.*
+- [x] Nessuna voce in Allerta prezzo senza avviso; nessun nome di fonte; le carte col loro nome, senza "giapponese" né "(Unlimited)" (D362). *17/12, controllato su tutte le idee:*
+  - *nessun prezzo e nessuna scena di un voto in allerta senza avviso;*
+  - *nessun nome di fonte;*
+  - *«(Unlimited)» compariva in 7 idee «giapponese contro inglese» (storie D347, che usavano il nome grezzo): corretto in `stories.py` con il nome della carta;*
+  - *«giapponese» resta solo nei testi del confronto, non nei nomi delle carte.*
+- [x] METHOD (come nascono e si ordinano le idee), DATA_SOURCES, test verdi. *METHOD § Reel Studio e date dei set in DATA_SOURCES c'erano già; pytest verde il 17/12.*
 
 ## Stili (Oscar, 4/12: "il formato dei reel? i font, gli stili ecc? chi li decide? ... lo stile del reel che abbiamo visto mi piace abbastanza")
 - Lo stile è separato dal formato: ogni formato si può montare in ogni stile. Uno stile è un pacchetto di font, colori, sfondi, effetti sul testo e transizioni.

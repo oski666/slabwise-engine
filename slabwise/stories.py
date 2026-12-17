@@ -102,9 +102,9 @@ def twin_gap(cards, rate):
             continue                                     # a gap beyond 25 or a promo is more often a wrong pairing than a story
         popr = gl["pop"] / gh["pop"] if gh["pop"] else None
         ja_more = r < 1
-        hook = (f"Di solito la carta giapponese costa meno dell'inglese. {e['name']} fa il contrario." if ja_more else
-                f"Stessa illustrazione, stesso {e['name']}. Uno vale {eur(gl['value'], rate)}, l'altro {eur(gh['value'], rate)}.")
-        numbers = (f"{e['name']} di {_set(e)}, PSA 10: inglese {eur(b['value'], rate)}, giapponese ({_set(j)}) {eur(a['value'], rate)}. "
+        hook = (f"Di solito la carta giapponese costa meno dell'inglese. {_label(e)} fa il contrario." if ja_more else
+                f"Stessa illustrazione, stesso {_label(e)}. Uno vale {eur(gl['value'], rate)}, l'altro {eur(gh['value'], rate)}.")
+        numbers = (f"{_label(e)} di {_set(e)}, PSA 10: inglese {eur(b['value'], rate)}, giapponese ({_set(j)}) {eur(a['value'], rate)}. "
                    f"In PSA 10 ci sono {num(a['pop'])} copie giapponesi e {num(b['pop'])} inglesi.")
         if ja_more:
             why = "Qui l'offerta non spiega il prezzo: lo spiega chi compra. Prima di dire «la giapponese costa meno», controlla la carta."
@@ -115,7 +115,7 @@ def twin_gap(cards, rate):
             why = "Le copie in PSA 10 sono simili: la differenza la fa chi compra. Se ti importa l'illustrazione e non la lingua, è la stessa carta."
         close = "Tu quale terresti in vetrina?" if not ja_more else "Conosci un'altra carta dove la giapponese vale di più?"
         scenes = [
-            dict(t="statement", big=f"{eur(gl['value'], rate)} contro {eur(gh['value'], rate)}", small=f"Stesso {e['name']}."),
+            dict(t="statement", big=f"{eur(gl['value'], rate)} contro {eur(gh['value'], rate)}", small=f"Stesso {_label(e)}."),
             dict(t="vs", a=dict(card=j["id"], label="Giapponese", sub=f"{_set(j)} · PSA 10", value=eur(a["value"], rate)),
                  b=dict(card=e["id"], label="Inglese", sub=f"{_set(e)} · PSA 10", value=eur(b["value"], rate)),
                  tag=f"{rr:.0f} volte il prezzo".replace(".", ",")),
