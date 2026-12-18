@@ -104,6 +104,22 @@ def remove(cid):
     ac.save(p, [s for s in ac.load(p, []) if s["card"] != cid])
 
 
+GATE_SITE_PARAMS = False      # D403: True only after §87 passes
+
+
+def _site_params():
+    """D403 (§87): the site's calibrated parameters, if recent; else the gate calibrates as before."""
+    import datetime
+    p = os.path.join(ac.ROOT, "results", "engine_params.json")
+    if not GATE_SITE_PARAMS or not os.path.exists(p):
+        return []
+    try:
+        age = (datetime.date.today() - datetime.date.fromisoformat(json.load(open(p))["asof"])).days
+    except Exception:
+        return []
+    return ["--site-params", p] if age <= 14 else []
+
+
 if GATE_ONLY:
     added = [c for c in ids if c in have]
     for cid in added:
@@ -113,7 +129,7 @@ if added and "--no-gate" not in sys.argv:
     tmp = os.path.join(ac.RAW, "sales_gate.csv")
     subprocess.run([sys.executable, os.path.join(ac.ROOT, "scripts", "build_sales.py"), os.path.join(ac.RAW, "sales_base.csv"),
                     os.path.join(ac.RAW, "alt"), tmp, os.path.join(ac.RAW, "tcgcharts")], check=True, env=env, capture_output=True)
-    out = subprocess.run([sys.executable, os.path.join(ac.ROOT, "scripts", "real_r1.py"), tmp, os.path.join(ac.RAW, "era_map.json")] + ac.R1_FLAGS,
+    out = subprocess.run([sys.executable, os.path.join(ac.ROOT, "scripts", "real_r1.py"), tmp, os.path.join(ac.RAW, "era_map.json")] + ac.R1_FLAGS + _site_params(),
                          env=env, capture_output=True, text=True).stdout
     os.remove(tmp)
     lines = [ln for ln in out.splitlines() if ln.startswith("E2r:") or "R1:" in ln]   # E2r since D125 (§23); E2 printed for comparison

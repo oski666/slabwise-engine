@@ -182,6 +182,9 @@ jobs:
           if not n:
               print("::warning::Slabvalve vuota: né annunci di questo giro né conteggi delle ultime 48 ore")
           PY
+      - name: Engine parameters for the gate of Approva (D403)
+        continue-on-error: true
+        run: PYTHONPATH=. python scripts/engine_params.py prototype/data/real.json results/engine_params.json
       - name: Prices per market (D394)
         continue-on-error: true
         run: PYTHONPATH=. python scripts/mercati.py prototype/data/real.json data/raw/sales_all.csv data/costi_mercato.json
@@ -219,11 +222,12 @@ jobs:
           mkdir -p /tmp/pub/data/seals /tmp/pub/results && cp -a data/seals/. /tmp/pub/data/seals/
           cp prototype/data/pulse.json /tmp/pub/prototype/data/pulse.json 2>/dev/null || true
           cp results/coherence.json /tmp/pub/results/coherence.json 2>/dev/null || true
+          cp results/engine_params.json /tmp/pub/results/engine_params.json 2>/dev/null || true
           cd /tmp/pub
           git config user.name "slabwise-bot"
           git config user.email "slabwise-bot@users.noreply.github.com"
           git config core.hooksPath .githooks
-          git add data/seals prototype/data/pulse.json results/coherence.json   # D184: the stories of the week; D211: the coherence report
+          git add data/seals prototype/data/pulse.json results/coherence.json; git add results/engine_params.json 2>/dev/null || true   # D403: the gate's parameters; D184: the stories of the week; D211: the coherence report
           git diff --cached --quiet || { git commit -q -m "Istantanea sigillata dei valori" && for k in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }
       - name: Scorecard (D105)
         continue-on-error: true

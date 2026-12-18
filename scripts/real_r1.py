@@ -23,7 +23,14 @@ eras = sorted((set() if os.environ.get("SLABWISE_MODEL_ERAS") else set(era_map.v
 era = np.array([eras.index(era_of(c, era_map)) for c in cards])
 clean, _ = identity_layer(sales, None, verify_certs=False)
 W = int(clean["week"].max()) + 1
-params, _, _ = calibrate_clean(clean, len(cards), era, len(eras), max(26, W // 3), trend=False, coverage="--coverage" in sys.argv)   # v1.11 test (§16)
+_sp = sys.argv[sys.argv.index("--site-params") + 1] if "--site-params" in sys.argv else ""
+if _sp:                                               # D403 (§87): the parameters of the site's latest calibration
+    from dataclasses import replace as _replace
+    from slabwise.model import LVMParams
+    params = _replace(LVMParams(), **json.load(open(_sp))["params"])
+    print("parametri del sito (D403):", _sp, flush=True)
+else:
+    params, _, _ = calibrate_clean(clean, len(cards), era, len(eras), max(26, W // 3), trend=False, coverage="--coverage" in sys.argv)   # v1.11 test (§16)
 ADOPTED = "--adopted" in sys.argv                     # D110: the engine the site uses (LVMParams defaults)
 if "--v116" in sys.argv:                              # v1.16 test (protocol §25, D128)
     params.cov_halflife = 13.0

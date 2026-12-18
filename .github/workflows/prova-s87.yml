@@ -1,0 +1,50 @@
+# Protocol §87 (registered 18 Dec 2026, D403): the engine gate of Approva with the parameters of the site's latest
+# calibration, on the 40 radar cards of 17-18 Dec. Saves nothing: the six cards are read again only for the test.
+name: Prova §87
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pandas scipy pillow
+      - name: Parameters of the latest site build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rid=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sito.yml/runs?branch=main&status=success&per_page=1" -q '.workflow_runs[0].id')
+          echo "Sito run $rid"
+          gh run download "$rid" -R "$GITHUB_REPOSITORY" -n site-data -D /tmp/site
+          mkdir -p results && PYTHONPATH=. python scripts/engine_params.py /tmp/site/real.json results/engine_params.json
+      - name: The six cards the gate removed, read again (no gate, nothing saved)
+        run: |
+          export SLABWISE_TC_HIST=data/raw/tcgcharts/hist_waiting.json
+          PYTHONPATH=. python scripts/add_batch.py basep-50 dv1-5 ecard2-H26 ex1-11 ex3-8 ex5-100 --no-gate
+      - name: Gate with the site's parameters
+        run: |
+          SLABWISE_TC_HISTORY=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt /tmp/gate.csv data/raw/tcgcharts
+          t0=$(date +%s)
+          SLABWISE_TC_HISTORY=1 PYTHONPATH=. python scripts/real_r1.py /tmp/gate.csv data/raw/era_map.json --adopted --v120 --site-params results/engine_params.json | tee /tmp/r1.txt
+          t1=$(date +%s)
+          python scripts/s87_check.py /tmp/r1.txt $((t1 - t0)) /tmp/s87.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s87
+          path: |
+            /tmp/s87.json
+            /tmp/r1.txt
+            results/engine_params.json
+          retention-days: 7
