@@ -3,7 +3,7 @@
  "cards": 4017,
  "checks": {
   "C7": {
-   "n": 43,
+   "n": 41,
    "examples": [
     [
      "swsh3.5-79",
@@ -23,12 +23,12 @@
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 314 < PSA 7 322"
+     "PSA 8 315 < PSA 7 322"
     ],
     [
      "sv03.5-173",
      "Pikachu",
-     "PSA 8 42 < PSA 7 42"
+     "PSA 8 42 < PSA 7 43"
     ],
     [
      "me01-188",
@@ -43,7 +43,7 @@
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 29 < PSA 7 33"
+     "PSA 8 29 < PSA 7 34"
     ],
     [
      "sv10-229",
@@ -71,7 +71,7 @@
    "n": 1,
    "examples": [
     [
-     "ja:pokemon-vs-20"
+     "ja:pokemon-vs-77"
     ]
    ]
   }
