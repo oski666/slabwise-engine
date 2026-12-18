@@ -78,7 +78,8 @@ def check(row, ja_img, hires):
 
 
 def main():
-    hires = json.load(open(os.path.join(DATA, "hires.json")))
+    from slabwise.hires import load_hires
+    hires = load_hires(DATA)
     cp = os.path.join(DATA, "cards_ja.json")
     cards = json.load(open(cp))
     for c in cards:

@@ -29,7 +29,8 @@ from slabwise.print_match import same_print  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "prototype", "data")
-HIRES = json.load(open(os.path.join(DATA, "hires.json"))) if os.path.exists(os.path.join(DATA, "hires.json")) else {}
+from slabwise.hires import load_hires  # noqa: E402
+HIRES = load_hires(DATA)
 out_dir = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else os.path.join(ROOT, "candidates_out")  # D299: also imported
 TOP = int(sys.argv[sys.argv.index("--top") + 1]) if "--top" in sys.argv else 400
 # D365: the perimeter counts the first PERIM positions that can enter; a position the rules keep out (too few sales,

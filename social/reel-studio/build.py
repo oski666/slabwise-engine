@@ -7,7 +7,9 @@ import sys
 here = os.path.dirname(os.path.abspath(__file__))
 data = os.path.join(here, "..", "..", "prototype", "data")
 src = open(os.path.join(here, "src", "reel3.html")).read()
-img = json.load(open(os.path.join(data, "hires.json")))
+img = {}
+for _f in sorted(__import__("glob").glob(os.path.join(data, "hires_*.json"))) + [os.path.join(data, "hires.json")]:   # 18 Dec 2026: frozen shards plus hires.json
+    img.update(json.load(open(_f)))
 _meta_p = os.path.join(data, "cards_meta.json")                  # D369: bases kept only for their variants
 cards = {c["id"]: c for c in (json.load(open(_meta_p)) if os.path.exists(_meta_p) else [])}
 cards.update({c["id"]: c for c in json.load(open(os.path.join(data, "cards.json")))})

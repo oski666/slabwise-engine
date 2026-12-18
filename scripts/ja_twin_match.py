@@ -45,7 +45,8 @@ def key(s):
 cat = json.load(open(os.path.join(DATA, "cards.json")))
 cj = json.load(open(os.path.join(DATA, "cards_ja.json")))
 queue = json.load(open(os.path.join(DATA, "candidates_queue.json")))
-hires = json.load(open(os.path.join(DATA, "hires.json")))
+from slabwise.hires import load_hires  # noqa: E402
+hires = load_hires(DATA)
 images = json.load(open(os.path.join(DATA, "images.json")))
 
 pool = {}

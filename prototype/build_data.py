@@ -22,7 +22,8 @@ from slabwise.sim import ERAS, SimConfig, simulate  # noqa: E402
 
 cards = json.load(open(os.path.join(HERE, "data", "cards.json")))
 thumbs = json.load(open(os.path.join(HERE, "data", "images.json")))
-hires = json.load(open(os.path.join(HERE, "data", "hires.json")))
+from slabwise.hires import load_hires  # noqa: E402
+hires = load_hires(os.path.join(HERE, "data"))
 C = len(cards)
 
 # Demo scale for the PSA 10 value of each card today (USD). Only gives the

@@ -204,7 +204,8 @@ def match(c, hires):
 
 def main():
     cards = j(os.path.join(DATA, "cards.json"), [])
-    hires = j(os.path.join(DATA, "hires.json"), {})
+    from slabwise.hires import load_hires
+    hires = load_hires(DATA)
     ja = j(os.path.join(DATA, "cards_ja.json"), [])
     done_en = {x["en"] for x in ja if x.get("en_same")}
     state = j(STATE, {})

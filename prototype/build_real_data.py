@@ -46,7 +46,8 @@ def _shown(c):
     n, st, n_ja, st_ja, only = _ja_english(c, _EN_NAMES)
     return dict(name=n, set=st, name_ja=n_ja, set_ja=st_ja, ja_only=only)
 thumbs = json.load(open(os.path.join(HERE, "data", "images.json")))
-hires = json.load(open(os.path.join(HERE, "data", "hires.json")))
+from slabwise.hires import load_hires  # noqa: E402
+hires = load_hires(os.path.join(HERE, "data"))   # 18 Dec 2026: frozen shards plus hires.json
 from slabwise.series import ERAS, SERIES, JA_SERIES, series_of, is_promo, is_asian  # noqa: E402,F401  (D121, D154, D338)
 
 raw = pd.read_csv(path)
