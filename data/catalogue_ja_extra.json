@@ -13678,5 +13678,23 @@
   15,
   -1,
   "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:challenge-from-the-darkness-sabrinas-gaze-gym2-ja-78": [
+  "sabrina's gaze",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:adv-promos-20": [
+  "mudkip",
+  20,
+  -1,
+  "\\badv\\W*promos\\b"
+ ],
+ "ja:challenge-from-the-darkness-kogas-ninja-trick-gym2-ja-83": [
+  "koga's ninja trick",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
  ]
 }
