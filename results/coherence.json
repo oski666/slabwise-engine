@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "cards": 4012,
  "checks": {
   "C7": {
-   "n": 46,
+   "n": 42,
    "examples": [
     [
      "swsh3.5-79",
@@ -18,12 +18,12 @@
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 92 < PSA 7 120"
+     "PSA 8 92 < PSA 7 121"
     ],
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 315 < PSA 7 322"
+     "PSA 8 314 < PSA 7 321"
     ],
     [
      "sv03.5-173",
@@ -31,24 +31,19 @@
      "PSA 8 42 < PSA 7 42"
     ],
     [
-     "sv03.5-166",
-     "Bulbasaur",
-     "PSA 8 43 < PSA 7 46"
-    ],
-    [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 142 < PSA 7 145"
+     "PSA 8 143 < PSA 7 145"
     ],
     [
      "smp-SM210",
      "Moltres & Zapdos & Articuno GX",
-     "PSA 8 103 < PSA 7 111"
+     "PSA 8 103 < PSA 7 110"
     ],
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 29 < PSA 7 33"
+     "PSA 8 29 < PSA 7 34"
     ],
     [
      "sv10-229",
@@ -64,6 +59,11 @@
      "swshp-SWSH133",
      "Lance's Charizard V",
      "PSA 8 18 < PSA 7 18"
+    ],
+    [
+     "xy12-13",
+     "M Charizard EX",
+     "PSA 8 36 < PSA 7 37"
     ]
    ]
   },
@@ -71,7 +71,7 @@
    "n": 1,
    "examples": [
     [
-     "ja:cyber-judge-83"
+     "ja:pokemon-vs-20"
     ]
    ]
   }
