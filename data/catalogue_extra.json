@@ -11410,5 +11410,311 @@
    2002,
    2003
   ]
+ ],
+ "30th-150": [
+  "pikachu ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?celebration\\b",
+  150,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "30th-c-030": [
+  "magikarp",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  203,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "base4-11": [
+  "nidoking",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  11,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-13": [
+  "ninetales",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  13,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-15": [
+  "poliwrath",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  15,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-16": [
+  "raichu",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  16,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-17": [
+  "scyther",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  17,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-19": [
+  "wigglytuff",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  19,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-20": [
+  "zapdos",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  20,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "base4-6": [
+  "clefairy",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  6,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "basep-2": [
+  "electabuzz",
+  "\\bpromo",
+  2,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "basep-52": [
+  "ho\\-oh",
+  "\\bpromo",
+  52,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "bw5-103": [
+  "entei\\-ex",
+  "\\bdark\\W*(?:(?:of|the|and)\\W*)?explorers\\b",
+  103,
+  [
+   2012,
+   2013
+  ]
+ ],
+ "bw7-146": [
+  "white kyurem\\-ex",
+  "\\bboundaries\\W*(?:(?:of|the|and)\\W*)?crossed\\b",
+  146,
+  [
+   2012,
+   2013
+  ]
+ ],
+ "bw9-109": [
+  "heatran\\-ex",
+  "\\bplasma\\W*(?:(?:of|the|and)\\W*)?freeze\\b",
+  109,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "bw9-83": [
+  "dragonite",
+  "\\bplasma\\W*(?:(?:of|the|and)\\W*)?freeze\\b",
+  83,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "bwp-BW90": [
+  "glaceon",
+  "\\bpromo",
+  "bw90",
+  [
+   2011,
+   2012
+  ]
+ ],
+ "cel25-11": [
+  "mew",
+  "\\bcelebrations\\b",
+  11,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "col1-12": [
+  "kyogre",
+  "\\bcall\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  12,
+  [
+   2011,
+   2012
+  ]
+ ],
+ "col1-13": [
+  "leafeon",
+  "\\bcall\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  13,
+  [
+   2011,
+   2012
+  ]
+ ],
+ "dp1-122": [
+  "torterra",
+  "\\bdiamond\\W*(?:(?:of|the|and)\\W*)?pearl\\b",
+  122,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "dp5-10": [
+  "moltres",
+  "\\bmajestic\\W*(?:(?:of|the|and)\\W*)?dawn\\b",
+  10,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "dp5-14": [
+  "zapdos",
+  "\\bmajestic\\W*(?:(?:of|the|and)\\W*)?dawn\\b",
+  14,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "ecard1-7": [
+  "clefable",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  7,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ecard1-8": [
+  "cloyster",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  8,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex1-13": [
+  "swampert",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  13,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex1-97": [
+  "electabuzz ex",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  97,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex10-101": [
+  "blissey ex",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  101,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex13-11": [
+  "latias",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  11,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex15-2": [
+  "feraligatr",
+  "\\bdragon\\W*(?:(?:of|the|and)\\W*)?frontiers\\b",
+  2,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex15-92": [
+  "flygon ex",
+  "\\bdragon\\W*(?:(?:of|the|and)\\W*)?frontiers\\b",
+  92,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex2-5": [
+  "flareon",
+  "\\bsandstorm\\b",
+  5,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex3-91": [
+  "golem ex",
+  "\\bdragon\\b",
+  91,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex3-95": [
+  "magcargo ex",
+  "\\bdragon\\b",
+  95,
+  [
+   2003,
+   2004
+  ]
  ]
 }
