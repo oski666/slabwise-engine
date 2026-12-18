@@ -85,7 +85,6 @@
 
 - Revisione delle vendite sospette (issue n. 1 del repository privato).
 - Messaggio a Cardova (grazie e ritmo) e citazione di Cardova prima del lancio pubblico.
-- Ticket eBay.
 
 ## Controlli programmati
 
