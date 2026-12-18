@@ -36,7 +36,7 @@ jobs:
       - name: One sales file for both arms
         run: |
           SLABWISE_TC_HISTORY=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt /tmp/in/gate.csv data/raw/tcgcharts
-          cp data/raw/era_map.json /tmp/in/
+          cp data/raw/era_map.json data/raw/tcgcharts/cards.json /tmp/in/   # real_r1.py reads the PSA populations too
       - uses: actions/upload-artifact@v4
         with:
           name: s88-input
@@ -63,6 +63,7 @@ jobs:
       - run: pip install -q numpy pandas scipy
       - name: Gate, arm ${{ matrix.arm }}
         run: |
+          mkdir -p data/raw/tcgcharts && cp /tmp/in/cards.json data/raw/tcgcharts/cards.json
           extra=""; [ "${{ matrix.arm }}" = B ] && extra="--site-params /tmp/in/engine_params.json"
           t0=$(date +%s)
           SLABWISE_CALIB_CACHE=0 SLABWISE_TC_HISTORY=1 PYTHONPATH=. python scripts/real_r1.py /tmp/in/gate.csv /tmp/in/era_map.json --adopted --v120 $extra > /tmp/r1_${{ matrix.arm }}.txt
