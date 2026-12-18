@@ -1660,3 +1660,15 @@ Resta la v1.20. Nessuna delle tre velocità sposta il rapporto mediano, che rest
 
 Parametri del sito usati: q_L 0,0025, q_d 0,0001, sigma_e 0,15, sigma_q 0,09, tau_f 0,02. Con questo banco non si può dire se la differenza su dv1-5 venga dai parametri o dal giorno di vendite in più. I controlli restano calibrati, con 20 carte del radar per giro (D401). Il Sito continua a scrivere `results/engine_params.json`, che non è usato.
 
+## §88 (registrato il 18 dicembre 2026, prima del codice e della misura). Controlli calibrati e con i parametri del sito sugli stessi dati (D403)
+**Domanda.** Nel §87 dv1-5 è passata, ma i dati erano di un giorno più nuovi di quelli del giro di riferimento. La differenza viene dai parametri o dai dati?
+
+**Banco.** Come nel §87: le 40 carte del giro del 17-18 dicembre, con le 6 tolte rilette senza controlli e senza salvare. Un solo file di vendite (`build_sales.py`, come in `add_batch.py`). Su quel file `real_r1.py --adopted --v120` gira due volte: (A) calibrato come oggi e (B) con `--site-params` (i parametri dell'ultima costruzione del sito).
+
+**Criteri (tutti).**
+- Q1: fra le 40 carte, A e B tolgono esattamente le stesse carte.
+- Q2: su tutto il catalogo, le carte con almeno una voce segnalata (E2r o R1) differiscono fra A e B per al massimo il 5% delle carte segnalate da A (differenza simmetrica).
+- Q3: B dura meno di 2 ore.
+
+**Se passa:** i controlli di Approva usano i parametri del sito (D403, `GATE_SITE_PARAMS`), con il ritorno alla calibrazione se il file manca o ha più di 14 giorni. **Se non passa:** restano calibrati, con 20 carte del radar per giro. Se A non finisce nel tempo del job, la prova non è misurabile e resta tutto com'è.
+

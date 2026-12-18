@@ -1,0 +1,97 @@
+# Protocol §88 (registered 18 Dec 2026, D403): the engine gate calibrated (A) and with the site's parameters (B) on the
+# same sales, the 40 radar cards of 17-18 Dec. Saves nothing: the six removed cards are read again only for the test.
+name: Prova §88
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Private data (D163)
+        uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pandas scipy pillow
+      - name: Parameters of the latest site build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rid=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sito.yml/runs?branch=main&status=success&per_page=1" -q '.workflow_runs[0].id')
+          echo "Sito run $rid"
+          gh run download "$rid" -R "$GITHUB_REPOSITORY" -n site-data -D /tmp/site
+          mkdir -p /tmp/in && PYTHONPATH=. python scripts/engine_params.py /tmp/site/real.json /tmp/in/engine_params.json
+      - name: The six cards the gate removed, read again (no gate, nothing saved)
+        run: |
+          export SLABWISE_TC_HIST=data/raw/tcgcharts/hist_waiting.json
+          PYTHONPATH=. python scripts/add_batch.py basep-50 dv1-5 ecard2-H26 ex1-11 ex3-8 ex5-100 --no-gate
+      - name: One sales file for both arms
+        run: |
+          SLABWISE_TC_HISTORY=1 PYTHONPATH=. python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt /tmp/in/gate.csv data/raw/tcgcharts
+          cp data/raw/era_map.json /tmp/in/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s88-input
+          path: /tmp/in
+          retention-days: 3
+
+  arm:
+    needs: sales
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [A, B]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: s88-input
+          path: /tmp/in
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pandas scipy
+      - name: Gate, arm ${{ matrix.arm }}
+        run: |
+          extra=""; [ "${{ matrix.arm }}" = B ] && extra="--site-params /tmp/in/engine_params.json"
+          t0=$(date +%s)
+          SLABWISE_CALIB_CACHE=0 SLABWISE_TC_HISTORY=1 PYTHONPATH=. python scripts/real_r1.py /tmp/in/gate.csv /tmp/in/era_map.json --adopted --v120 $extra > /tmp/r1_${{ matrix.arm }}.txt
+          echo $(( $(date +%s) - t0 )) > /tmp/secs_${{ matrix.arm }}.txt
+          grep -E "^E2r:|R1:|parametri" /tmp/r1_${{ matrix.arm }}.txt | cut -c1-300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s88-${{ matrix.arm }}
+          path: /tmp/*_${{ matrix.arm }}.txt
+          retention-days: 7
+
+  compare:
+    needs: arm
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          ls -R /tmp/art
+          python scripts/s88_check.py /tmp/art/s88-A/r1_A.txt /tmp/art/s88-B/r1_B.txt "$(cat /tmp/art/s88-B/secs_B.txt)" /tmp/s88.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s88
+          path: /tmp/s88.json
+          retention-days: 7
