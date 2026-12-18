@@ -13696,5 +13696,77 @@
   -1,
   -1,
   "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:m6a-165": [
+  "magikarp|コイキング",
+  165,
+  103,
+  "\\b30th\\W*celebration\\b"
+ ],
+ "ja:adv1-023": [
+  "electabuzz ex|エレブー\\s?ex",
+  23,
+  55,
+  "\\badv\\W*expansion\\W*pack\\b"
+ ],
+ "ja:pokemon-vs-21": [
+  "morty's gengar",
+  21,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-90": [
+  "karen's tyranitar",
+  90,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-142": [
+  "rocket's tyranitar",
+  142,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-95": [
+  "rocket's entei",
+  95,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:xy-p-097": [
+  "warm pikachu",
+  97,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:pokemon-vs-96": [
+  "rocket's suicune",
+  96,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-94": [
+  "rocket's raikou",
+  94,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-vs-98": [
+  "lance's gyarados",
+  98,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:heartgold-collection-39": [
+  "slowking",
+  39,
+  -1,
+  "\\bheartgold\\W*collection\\b"
+ ],
+ "ja:pokemon-vs-5": [
+  "falkner's togetic",
+  5,
+  -1,
+  "\\bpok\\W*mon\\W*vs\\b"
  ]
 }
