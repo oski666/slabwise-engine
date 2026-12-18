@@ -1640,3 +1640,16 @@ Adottato (D398).
   - T5 e T6 non si misurano: la costruzione del sito ha superato le 6 ore ed è stata fermata. Già questo esclude il braccio, perché il sito non si costruisce in tempo.
 
 Resta la v1.20. Nessuna delle tre velocità sposta il rapporto mediano, che resta 0,92-0,93: il divario dalle vendite non sembra un problema di velocità del modello.
+
+## §87 (registrato il 18 dicembre 2026, prima del codice e della misura). Controlli d'ingresso con i parametri del sito (D403)
+**Domanda.** I controlli del motore di Approva danno lo stesso verdetto se, invece di ricalibrare, usano i parametri calibrati dell'ultima costruzione del sito?
+
+**Banco.** Le 40 carte del radar del giro del 17-18 dicembre (run 50130007050). In quel giro i controlli calibrati ne hanno tolte 6 (basep-50, dv1-5, ecard2-H26, ex1-11, ex3-8, ex5-100) e ne hanno fatte entrare 34. Per la prova, le 6 carte tolte si rileggono con gli stessi passi di `add_batch.py` (senza controlli e senza salvare nulla). Poi `real_r1.py` gira, con le stesse opzioni del sito (`--adopted --v120`), sulle vendite di tutte le 40, prendendo i parametri da `results/engine_params.json`.
+
+**Criteri (tutti).**
+- P1: fra le 40, i controlli tolgono esattamente le stesse 6 carte.
+- P2: le 34 entrate non hanno nessuna voce segnalata (né E2r né R1).
+- P3: il passo di `real_r1.py` dura meno di 2 ore.
+
+**Se passa:** i controlli di Approva usano i parametri del sito. Se `results/engine_params.json` manca o è più vecchio di 14 giorni, i controlli ricalibrano come prima. **Se non passa:** resta tutto com'è, con 20 carte del radar per giro (D401). I dati sono di un giorno più nuovi di quelli del giro di riferimento: è la differenza attesa e non cambia i criteri.
+
