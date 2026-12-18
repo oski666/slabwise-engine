@@ -1653,3 +1653,10 @@ Resta la v1.20. Nessuna delle tre velocità sposta il rapporto mediano, che rest
 
 **Se passa:** i controlli di Approva usano i parametri del sito. Se `results/engine_params.json` manca o è più vecchio di 14 giorni, i controlli ricalibrano come prima. **Se non passa:** resta tutto com'è, con 20 carte del radar per giro (D401). I dati sono di un giorno più nuovi di quelli del giro di riferimento: è la differenza attesa e non cambia i criteri.
 
+**Esito §87 (18 dicembre 2026, run 50313480592).** **Non passa.**
+- P1 non passa: i controlli con i parametri del sito tolgono 5 delle 6 carte (basep-50, ecard2-H26, ex1-11, ex3-8, ex5-100). dv1-5, riletta con 26 vendite, non viene segnalata.
+- P2 passa: nessuna delle 34 entrate ha voci segnalate.
+- P3 passa: 25 minuti (1.516 secondi) contro le oltre 5 ore e 20 dei controlli calibrati.
+
+Parametri del sito usati: q_L 0,0025, q_d 0,0001, sigma_e 0,15, sigma_q 0,09, tau_f 0,02. Con questo banco non si può dire se la differenza su dv1-5 venga dai parametri o dal giorno di vendite in più. I controlli restano calibrati, con 20 carte del radar per giro (D401). Il Sito continua a scrivere `results/engine_params.json`, che non è usato.
+
