@@ -127,5 +127,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git pull -q --rebase || true
-          ids=$(python -c "import json; q=json.load(open('prototype/data/candidates_queue.json')); print(' '.join(sorted(k for k, e in q.items() if e.get('radar') and e.get('status') == 'pronta')[:0]))")   # 17 Dec: 117 at once ran past 350 min in the engine gate; 18 Dec: 40 took 5h46 of 5h50, 20 took 5h38: paused until §88 decides
+          ids=$(python -c "import json; q=json.load(open('prototype/data/candidates_queue.json')); print(' '.join(sorted(k for k, e in q.items() if e.get('radar') and e.get('status') == 'pronta')[:40]))")   # 17-18 Dec: the calibrated gate took 5h+; since D403 (§88, 19 Dec) the gate uses the site's parameters (~35 min): 40 a run
           if [ -n "$ids" ]; then echo "radar: $(echo $ids | wc -w) carte"; gh workflow run approva.yml -R "$GITHUB_REPOSITORY" -f ids="$ids" -f gate_only=false; fi

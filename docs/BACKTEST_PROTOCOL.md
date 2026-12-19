@@ -1672,3 +1672,10 @@ Parametri del sito usati: q_L 0,0025, q_d 0,0001, sigma_e 0,15, sigma_q 0,09, ta
 
 **Se passa:** i controlli di Approva usano i parametri del sito (D403, `GATE_SITE_PARAMS`), con il ritorno alla calibrazione se il file manca o ha più di 14 giorni. **Se non passa:** restano calibrati, con 20 carte del radar per giro. Se A non finisce nel tempo del job, la prova non è misurabile e resta tutto com'è.
 
+**Esito §88 (19 dicembre 2026, run 50363757749).** **Passa.**
+- Q1 passa: fra le 40 carte, A (calibrato) e B (parametri del sito) tolgono le stesse 5 carte: basep-50, ecard2-H26, ex1-11, ex3-8, ex5-100.
+- Q2 passa: su tutto il catalogo A segnala 272 carte e B 270. La differenza è di 2 carte (gym2-13, svp-208), lo 0,7%.
+- Q3 passa: B ha preso 34 minuti, A 4 ore e 41 minuti.
+
+Anche i controlli calibrati, sugli stessi dati, lasciano passare dv1-5: la differenza del §87 veniva dal giorno di vendite in più, non dai parametri. D403 adottata.
+

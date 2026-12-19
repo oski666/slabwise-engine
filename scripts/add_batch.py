@@ -104,7 +104,7 @@ def remove(cid):
     ac.save(p, [s for s in ac.load(p, []) if s["card"] != cid])
 
 
-GATE_SITE_PARAMS = False      # D403: True only after §87 passes
+GATE_SITE_PARAMS = True       # D403: adopted 19 Dec 2026 after §88 (§87 did not pass on its own bench)
 
 
 def _site_params():
