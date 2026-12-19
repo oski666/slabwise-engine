@@ -11716,5 +11716,293 @@
    2003,
    2004
   ]
+ ],
+ "bw7-142": [
+  "keldeo\\-ex",
+  "\\bboundaries\\W*(?:(?:of|the|and)\\W*)?crossed\\b",
+  142,
+  [
+   2012,
+   2013
+  ]
+ ],
+ "cel25cc-CC022": [
+  "mewtwo ex",
+  "\\bcelebrations\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  54,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "dp2-9": [
+  "garchomp",
+  "\\bmysterious\\W*(?:(?:of|the|and)\\W*)?treasures\\b",
+  9,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "dp3-16": [
+  "raikou",
+  "\\bsecret\\W*(?:(?:of|the|and)\\W*)?wonders\\b",
+  16,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "ecard3-H17": [
+  "magcargo",
+  "\\bskyridge\\b",
+  "h17",
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex1-3": [
+  "blaziken",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  3,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex13-3": [
+  "deoxys",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  3,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex16-98": [
+  "skarmory ex",
+  "\\bpower\\W*(?:(?:of|the|and)\\W*)?keepers\\b",
+  98,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "ex3-96": [
+  "muk ex",
+  "\\bdragon\\b",
+  96,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex4-3": [
+  "team aqua's kyogre",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?magma\\W*(?:(?:of|the|and)\\W*)?vs\\W*(?:(?:of|the|and)\\W*)?team\\W*(?:(?:of|the|and)\\W*)?aqua\\b",
+  3,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex5-101": [
+  "wigglytuff ex",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  101,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex5-98": [
+  "regirock ex",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  98,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex6-106": [
+  "clefable ex",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  106,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex9-94": [
+  "dusclops ex",
+  "\\bemerald\\b",
+  94,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex9-98": [
+  "regice ex",
+  "\\bemerald\\b",
+  98,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "g1-25": [
+  "articuno",
+  "\\bgenerations\\b",
+  25,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "me01-155": [
+  "mega venusaur ex",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  155,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me01-160": [
+  "mega lucario ex",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  160,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me02-127": [
+  "mega sharpedo ex",
+  "\\bphantasmal\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  127,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me02.5-274": [
+  "mega feraligatr ex",
+  "\\bascended\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  274,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "me03-118": [
+  "mega starmie ex",
+  "\\bperfect\\W*(?:(?:of|the|and)\\W*)?order\\b",
+  118,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "mep-029": [
+  "mega charizard x ex",
+  "\\bpromo",
+  29,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-030": [
+  "mega charizard y ex",
+  "\\bpromo",
+  30,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-041": [
+  "chimchar",
+  "\\bpromo",
+  41,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-043": [
+  "rowlet",
+  "\\bpromo",
+  43,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "pl2-105": [
+  "flygon lv\\.x",
+  "\\brising\\W*(?:(?:of|the|and)\\W*)?rivals\\b",
+  105,
+  [
+   2009,
+   2010
+  ]
+ ],
+ "pl3-144": [
+  "electivire fb lv\\.x",
+  "\\bsupreme\\W*(?:(?:of|the|and)\\W*)?victors\\b",
+  144,
+  [
+   2009,
+   2010
+  ]
+ ],
+ "pl4-AR5": [
+  "arceus",
+  "\\barceus\\b",
+  "ar5",
+  [
+   2009,
+   2010
+  ]
+ ],
+ "pl4-AR9": [
+  "arceus",
+  "\\barceus\\b",
+  "ar9",
+  [
+   2009,
+   2010
+  ]
+ ],
+ "pop2-16": [
+  "pikachu",
+  "\\bpop\\W*(?:(?:of|the|and)\\W*)?series\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  16,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "sm1-152": [
+  "espeon gx",
+  "\\bsun\\W*(?:(?:of|the|and)\\W*)?moon\\b",
+  152,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sm10-204": [
+  "(?:gardevoir\\s*(?:&|and)\\s*sylveon|sylveon\\s*(?:&|and)\\s*gardevoir) gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  204,
+  [
+   2019,
+   2020
+  ]
  ]
 }
