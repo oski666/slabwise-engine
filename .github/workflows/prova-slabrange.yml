@@ -1,12 +1,13 @@
 # Protocol §61b (D294): the SlabRange as the real 8-in-10 of each card x grade (Q, Q2) against the site's band (A).
 # Protocol §65 (D304): Q2 without the sales the engine believes are not genuine (P) and with 26 weeks (P26).
+# Protocol §89 (D404): P against E1, the errors weighted by recency (half-life 13 weeks).
 # Runs on GitHub's machines.
 name: Prova SlabRange
 on:
   workflow_dispatch:
     inputs:
       prova:
-        description: "q = §61b (giro mensile), p = §65"
+        description: "q = §61b (giro mensile), p = §65, e = §89"
         default: "p"
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
       - name: Test
         run: |
           pip install -q numpy pandas scipy
-          if [ "${{ inputs.prova }}" = "q" ]; then t=slabrange_q_test.py; else t=slabrange_p_test.py; fi
+          if [ "${{ inputs.prova }}" = "q" ]; then t=slabrange_q_test.py; elif [ "${{ inputs.prova }}" = "e" ]; then t=slabrange_e_test.py; else t=slabrange_p_test.py; fi
           PYTHONPATH=. python scripts/$t /tmp/sr | tee /tmp/sr.txt
       - name: Keep the scored sales of the sample (reused by the next SlabRange tests)
         if: always()
