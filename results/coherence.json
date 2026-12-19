@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-18",
- "cards": 4029,
+ "cards": 4061,
  "checks": {
   "C7": {
-   "n": 39,
+   "n": 41,
    "examples": [
     [
      "swsh3.5-79",
@@ -64,6 +64,14 @@
      "xy12-13",
      "M Charizard EX",
      "PSA 8 36 < PSA 7 37"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 1,
+   "examples": [
+    [
+     "ja:vending-machine-series-2-red-125"
     ]
    ]
   }
