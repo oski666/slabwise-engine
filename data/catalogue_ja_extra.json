@@ -13768,5 +13768,29 @@
   5,
   -1,
   "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:pokemon-web-42": [
+  "dark charizard",
+  42,
+  -1,
+  "\\bpok\\W*mon\\W*web\\b"
+ ],
+ "ja:vending-machine-series-3-green-pokemon-machine-vnd3-ja-1010": [
+  "pok[eé]mon machine",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:unnumbered-promos-victory-medal": [
+  "victory medal",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:lost-link-28": [
+  "snorlax",
+  28,
+  -1,
+  "\\blost\\W*link\\b"
  ]
 }
