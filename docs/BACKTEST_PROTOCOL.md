@@ -1679,3 +1679,23 @@ Parametri del sito usati: q_L 0,0025, q_d 0,0001, sigma_e 0,15, sigma_q 0,09, ta
 
 Anche i controlli calibrati, sugli stessi dati, lasciano passare dv1-5: la differenza del §87 veniva dal giorno di vendite in più, non dai parametri. D403 adottata.
 
+## §89 (registrato il 19 dicembre 2026, prima del codice e della misura). SlabRange con più peso alle vendite recenti (D404)
+**Perché.** Nel secondo giro del §65 la variante P copre il 78,3% in totale, ma Classica è al 70,1% e Di mezzo al 70,7%, gli stessi valori di novembre. Le altre ere sono fra il 76,7 e l'81,0%.
+
+**Bracci.**
+- P: la forchetta adottata (D308), cioè il riferimento.
+- E1: come P, ma ogni scarto delle 52 settimane prima della vendita pesa 0,5^(età in settimane / 13), sia per la carta × voto sia per l'era × fascia. I percentili 10 e 90 sono pesati; la mescolanza (n q_carta + 10 q_gruppo) / (n + 10) usa ancora il numero di vendite n.
+
+**Banco.** Come il §65: le stesse vendite giudicate, dal 1° novembre 2025, con probabilità di essere genuine ≥ 0,5, e lo stesso campione A, ricalcolato nello stesso giro per entrambi i bracci.
+
+**Criteri per E1 (tutti).**
+- S1: copertura 78–82%.
+- S2: ogni terzile della larghezza 75–85%.
+- S3: correlazione di rango fra larghezza e scarto ≥ quella di A + 0,10.
+- S7: valore dentro la forchetta ≥ 99%.
+- S8: ogni era fra il 75 e l'86%.
+- S9: nessuna era che con P sta già fra il 75 e l'86% scende di più di 2 punti rispetto a P.
+- S10: larghezza mediana ≤ 1,15 volte quella di P.
+
+**Se passa** due volte (ora e al giro mensile di gennaio, D265): E1 diventa lo SlabRange del sito. **Se non passa:** resta P. Codice: `scripts/slabrange_e_test.py`, workflow «Prova SlabRange» con `prova = e`.
+
