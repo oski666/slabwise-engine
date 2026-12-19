@@ -1,0 +1,95 @@
+{
+ "n_eval": 1261449,
+ "from_": "2025-11-01",
+ "A": {
+  "cov": 0.8166,
+  "cov_tercile": {
+   "bassa": 0.8575,
+   "media": 0.8561,
+   "alta": 0.7361
+  },
+  "rho": 0.2146,
+  "value_inside": 1.0,
+  "cov_era": {
+   "Classica": 0.6897,
+   "Di mezzo": 0.6554,
+   "Giappone": 0.7583,
+   "Moderna": 0.8393,
+   "Scarlatto e Violetto": 0.886,
+   "Spada e Scudo": 0.8821,
+   "Vintage": 0.7715
+  },
+  "cov_bucket": {
+   "alta (≥26)": 0.8207,
+   "bassa (≤5)": 0.6262,
+   "media (6-25)": 0.6275
+  },
+  "width_median": 0.4672,
+  "width_p90": 0.5019
+ },
+ "P": {
+  "cov": 0.7819,
+  "cov_tercile": {
+   "bassa": 0.7917,
+   "media": 0.7798,
+   "alta": 0.7742
+  },
+  "rho": 0.3346,
+  "value_inside": 0.9962,
+  "cov_era": {
+   "Classica": 0.6988,
+   "Di mezzo": 0.7036,
+   "Giappone": 0.7702,
+   "Moderna": 0.7852,
+   "Scarlatto e Violetto": 0.8001,
+   "Spada e Scudo": 0.8088,
+   "Vintage": 0.766
+  },
+  "cov_bucket": {
+   "alta (≥26)": 0.7853,
+   "bassa (≤5)": 0.5473,
+   "media (6-25)": 0.6338
+  },
+  "width_median": 0.4147,
+  "width_p90": 0.63
+ },
+ "E1": {
+  "cov": 0.7802,
+  "cov_tercile": {
+   "bassa": 0.7873,
+   "media": 0.7792,
+   "alta": 0.774
+  },
+  "rho": 0.3496,
+  "value_inside": 0.9962,
+  "cov_era": {
+   "Classica": 0.7265,
+   "Di mezzo": 0.7225,
+   "Giappone": 0.7718,
+   "Moderna": 0.7794,
+   "Scarlatto e Violetto": 0.7937,
+   "Spada e Scudo": 0.7992,
+   "Vintage": 0.7694
+  },
+  "cov_bucket": {
+   "alta (≥26)": 0.7832,
+   "bassa (≤5)": 0.5514,
+   "media (6-25)": 0.653
+  },
+  "width_median": 0.4064,
+  "width_p90": 0.6431
+ },
+ "passed": {
+  "E1": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S7": true,
+   "S8": false,
+   "S9": true,
+   "S10": true
+  }
+ },
+ "passa": false,
+ "n_cg_median": 322.0
+}
