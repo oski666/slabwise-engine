@@ -12040,5 +12040,356 @@
    2016,
    2017
   ]
+ ],
+ "bw9-110": [
+  "thundurus\\-ex",
+  "\\bplasma\\W*(?:(?:of|the|and)\\W*)?freeze\\b",
+  110,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "col1-3": [
+  "dialga",
+  "\\bcall\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  3,
+  [
+   2011,
+   2012
+  ]
+ ],
+ "dp4-1": [
+  "blaziken",
+  "\\bgreat\\W*(?:(?:of|the|and)\\W*)?encounters\\b",
+  1,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "dp7-96": [
+  "dusknoir",
+  "\\bstormfront\\b",
+  96,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "ecard1-132": [
+  "squirtle",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  132,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex13-15": [
+  "raichu",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  15,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex6-107": [
+  "electrode ex",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  107,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex8-104": [
+  "sharpedo ex",
+  "\\bdeoxys\\b",
+  104,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "si1-8": [
+  "jigglypuff",
+  "\\bsouthern\\W*(?:(?:of|the|and)\\W*)?islands\\b",
+  8,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "sm10-218": [
+  "blastoise gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  218,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-126": [
+  "(?:mega sableye\\s*(?:&|and)\\s*tyranitar|tyranitar\\s*(?:&|and)\\s*mega sableye) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  126,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-146": [
+  "(?:garchomp\\s*(?:&|and)\\s*giratina|giratina\\s*(?:&|and)\\s*garchomp) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  146,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-215": [
+  "(?:rowlet\\s*(?:&|and)\\s*alolan exeggutor|alolan exeggutor\\s*(?:&|and)\\s*rowlet) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  215,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-217": [
+  "(?:slowpoke\\s*(?:&|and)\\s*psyduck|psyduck\\s*(?:&|and)\\s*slowpoke) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  217,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-239": [
+  "(?:slowpoke\\s*(?:&|and)\\s*psyduck|psyduck\\s*(?:&|and)\\s*slowpoke) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  239,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-248": [
+  "dragonite gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  248,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-54": [
+  "(?:raichu\\s*(?:&|and)\\s*alolan raichu|alolan raichu\\s*(?:&|and)\\s*raichu) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  54,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-72": [
+  "(?:espeon\\s*(?:&|and)\\s*deoxys|deoxys\\s*(?:&|and)\\s*espeon) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  72,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm115-31": [
+  "mewtwo gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\b",
+  31,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-143": [
+  "(?:togepi\\s*(?:&|and)\\s*cleffa \\& igglybuff|cleffa \\& igglybuff\\s*(?:&|and)\\s*togepi) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  143,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-211": [
+  "vileplume gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  211,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-212": [
+  "(?:charizard\\s*(?:&|and)\\s*braixen|braixen\\s*(?:&|and)\\s*charizard) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  212,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-214": [
+  "(?:blastoise\\s*(?:&|and)\\s*piplup|piplup\\s*(?:&|and)\\s*blastoise) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  214,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-230": [
+  "lillie’s full force",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  230,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-253": [
+  "(?:blastoise\\s*(?:&|and)\\s*piplup|piplup\\s*(?:&|and)\\s*blastoise) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  253,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-259": [
+  "(?:reshiram\\s*(?:&|and)\\s*zekrom|zekrom\\s*(?:&|and)\\s*reshiram) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  259,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm2-140": [
+  "sylveon gx",
+  "\\bguardians\\W*(?:(?:of|the|and)\\W*)?rising\\b",
+  140,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sm3.5-39": [
+  "mewtwo gx",
+  "\\bshining\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  39,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sm4-112": [
+  "gyarados gx",
+  "\\bcrimson\\W*(?:(?:of|the|and)\\W*)?invasion\\b",
+  112,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sm8-206": [
+  "mimikyu gx",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?thunder\\b",
+  206,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "sm8-226": [
+  "mimikyu gx",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?thunder\\b",
+  226,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "sma-SV41": [
+  "eevee",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv41",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV53": [
+  "alolan ninetales\\-gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv53",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV54": [
+  "articuno\\-gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv54",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV7": [
+  "charmeleon",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv7",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV72": [
+  "scizor\\-gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv72",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "smp-SM156": [
+  "dragonite gx",
+  "\\bpromo",
+  "sm156",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "smp-SM214": [
+  "mewtwo",
+  "\\bpromo",
+  "sm214",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sv01-215": [
+  "riolu",
+  "\\bscarlet\\W*(?:(?:of|the|and)\\W*)?violet\\b",
+  215,
+  [
+   2023,
+   2024
+  ]
  ]
 }
