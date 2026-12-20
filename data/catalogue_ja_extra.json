@@ -13798,5 +13798,11 @@
   2,
   -1,
   "\\bvmax\\W*starter\\W*set\\W*2\\W*charizard\\b"
+ ],
+ "ja:lost-link-35": [
+  "(?:darkrai\\s*(?:&|and)\\s*cresselia|cresselia\\s*(?:&|and)\\s*darkrai) legend",
+  35,
+  -1,
+  "\\blost\\W*link\\b"
  ]
 }
