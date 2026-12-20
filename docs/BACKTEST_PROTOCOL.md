@@ -1699,3 +1699,14 @@ Anche i controlli calibrati, sugli stessi dati, lasciano passare dv1-5: la diffe
 
 **Se passa** due volte (ora e al giro mensile di gennaio, D265): E1 diventa lo SlabRange del sito. **Se non passa:** resta P. Codice: `scripts/slabrange_e_test.py`, workflow «Prova SlabRange» con `prova = e`.
 
+**Esito §89 (20 dicembre 2026, run 50530268656, `results/slabrange/summary_E.json`, 1.261.449 vendite giudicate): E1 non passa (manca S8).**
+- S1: 78,0% (P 78,2%). Sì.
+- S2: terzili 78,7%, 77,9%, 77,4%. Sì.
+- S3: correlazione 0,350 (A 0,215). Sì.
+- S7: valore dentro la forchetta 99,6%. Sì.
+- S8: Classica 72,7% (P 69,9%) e Di mezzo 72,3% (P 70,4%) restano sotto il 75%. **No.**
+- S9: nessuna era perde più di 2 punti (Moderna −0,6, Scarlatto e Violetto −0,6, Spada e Scudo −1,0). Sì.
+- S10: larghezza mediana 0,406 contro 0,415 di P. Sì.
+
+Il peso alle vendite recenti recupera 2–3 punti nelle due ere, non abbastanza. Resta P.
+
