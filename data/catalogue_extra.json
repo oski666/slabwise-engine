@@ -12004,5 +12004,41 @@
    2019,
    2020
   ]
+ ],
+ "col1-6": [
+  "groudon",
+  "\\bcall\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  6,
+  [
+   2011,
+   2012
+  ]
+ ],
+ "ex16-94": [
+  "flygon ex",
+  "\\bpower\\W*(?:(?:of|the|and)\\W*)?keepers\\b",
+  94,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "me05-120": [
+  "mega darkrai ex",
+  "\\bpitch\\W*(?:(?:of|the|and)\\W*)?black\\b",
+  120,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "xy12-35": [
+  "pikachu",
+  "\\bevolutions\\b",
+  35,
+  [
+   2016,
+   2017
+  ]
  ]
 }

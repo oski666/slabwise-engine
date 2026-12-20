@@ -12523,10 +12523,10 @@
   "added": "2026-11-08"
  },
  "en:ecard1-12": {
-  "n": 49,
-  "recognised": 48,
-  "share": 0.98,
-  "contradicting": 0.02,
+  "n": 52,
+  "recognised": 51,
+  "share": 0.981,
+  "contradicting": 0.019,
   "tc_id": 18104,
   "tc_set": "Expedition Base Set",
   "tc_url": "/pokemon/expedition-base-set/feraligatr-12",
@@ -12535,7 +12535,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "12",
   "tc_img": "https://images.tcgcharts.com/pokemon/expedition-base-set/12-small.jpg",
-  "checked": "2026-12-10",
+  "checked": "2026-12-20",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -14121,20 +14121,22 @@
   "added": "2026-12-06"
  },
  "en:ex16-94": {
-  "n": 55,
-  "recognised": 52,
-  "share": 0.945,
+  "n": 52,
+  "recognised": 50,
+  "share": 0.962,
   "contradicting": 0.0,
   "tc_id": 15936,
   "tc_set": "Power Keepers",
   "tc_url": "/pokemon/power-keepers/flygon-ex-94",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "94",
-  "checked": "2026-12-07",
+  "tc_img": "https://images.tcgcharts.com/pokemon/power-keepers/94-small.jpg",
+  "checked": "2026-12-20",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-20"
  },
  "en:ex2-100": {
   "n": 48,
@@ -45180,10 +45182,10 @@
   "added": "2026-11-21"
  },
  "en:neo3-11": {
-  "n": 28,
-  "recognised": 22,
-  "share": 0.786,
-  "contradicting": 0.179,
+  "n": 31,
+  "recognised": 25,
+  "share": 0.806,
+  "contradicting": 0.161,
   "tc_id": 18471,
   "tc_set": "Neo Revelation",
   "tc_url": "/pokemon/neo-revelation/misdreavus-11",
@@ -45192,7 +45194,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "11",
   "tc_img": null,
-  "checked": "2026-12-10",
+  "checked": "2026-12-20",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -54383,9 +54385,9 @@
   "added": "2026-12-07"
  },
  "en:dpp-DP18": {
-  "n": 34,
-  "recognised": 34,
-  "share": 1.0,
+  "n": 39,
+  "recognised": 38,
+  "share": 0.974,
   "contradicting": 0.0,
   "tc_id": 15778,
   "tc_set": "DP Black Star Promos",
@@ -54394,7 +54396,8 @@
   "status": "attesa_motore",
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "DP18",
-  "checked": "2026-12-07",
+  "tc_img": null,
+  "checked": "2026-12-20",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -54654,20 +54657,22 @@
   "added": "2026-12-07"
  },
  "en:xy12-35": {
-  "n": 78,
-  "recognised": 73,
-  "share": 0.936,
-  "contradicting": 0.013,
+  "n": 93,
+  "recognised": 89,
+  "share": 0.957,
+  "contradicting": 0.011,
   "tc_id": 10390,
   "tc_set": "Evolutions",
   "tc_url": "/pokemon/evolutions/pikachu-35",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "35",
-  "checked": "2026-12-07",
+  "tc_img": null,
+  "checked": "2026-12-20",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-20"
  },
  "en:bw6-46": {
   "n": 36,
@@ -54925,20 +54930,22 @@
   "added": "2026-12-07"
  },
  "en:col1-6": {
-  "n": 29,
-  "recognised": 29,
+  "n": 27,
+  "recognised": 27,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 13826,
   "tc_set": "Call of Legends",
   "tc_url": "/pokemon/call-of-legends/groudon-6",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "6",
-  "checked": "2026-12-07",
+  "tc_img": null,
+  "checked": "2026-12-20",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-20"
  },
  "en:ecard2-41": {
   "n": 33,
@@ -55048,21 +55055,22 @@
   "added": "2026-12-07"
  },
  "en:me05-120": {
-  "n": 192,
-  "recognised": 177,
-  "share": 0.922,
-  "contradicting": 0.078,
+  "n": 248,
+  "recognised": 217,
+  "share": 0.875,
+  "contradicting": 0.117,
   "tc_id": 228704,
   "tc_set": "Pitch Black",
   "tc_url": "/pokemon/pitch-black/mega-darkrai-ex-120",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "120",
   "tc_img": "https://images.tcgcharts.com/pokemon/pitch-black/120-small.webp",
-  "checked": "2026-12-07",
+  "checked": "2026-12-20",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-20"
  },
  "en:ex7-5": {
   "n": 26,
@@ -55119,9 +55127,9 @@
   "added": "2026-12-07"
  },
  "en:ecard1-16": {
-  "n": 33,
-  "recognised": 32,
-  "share": 0.97,
+  "n": 26,
+  "recognised": 25,
+  "share": 0.962,
   "contradicting": 0.0,
   "tc_id": 18148,
   "tc_set": "Expedition Base Set",
@@ -55131,7 +55139,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "16",
   "tc_img": "https://images.tcgcharts.com/pokemon/expedition-base-set/16-small.jpg",
-  "checked": "2026-12-07",
+  "checked": "2026-12-20",
   "requests": 0,
   "source": "catalogo (D111)"
  },
