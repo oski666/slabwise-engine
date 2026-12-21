@@ -12436,5 +12436,365 @@
    2002,
    2003
   ]
+ ],
+ "ecard3-H19": [
+  "magneton",
+  "\\bskyridge\\b",
+  "h19",
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex5-12": [
+  "milotic",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  12,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex6-110": [
+  "mr\\. mime ex",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  110,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "me03-119": [
+  "mega clefable ex",
+  "\\bperfect\\W*(?:(?:of|the|and)\\W*)?order\\b",
+  119,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "pl4-AR3": [
+  "arceus",
+  "\\barceus\\b",
+  "ar3",
+  [
+   2009,
+   2010
+  ]
+ ],
+ "sm10-197": [
+  "(?:muk\\s*(?:&|and)\\s*alolan muk|alolan muk\\s*(?:&|and)\\s*muk) gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  197,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-1": [
+  "(?:venusaur\\s*(?:&|and)\\s*snivy|snivy\\s*(?:&|and)\\s*venusaur) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  1,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-254": [
+  "(?:solgaleo\\s*(?:&|and)\\s*lunala|lunala\\s*(?:&|and)\\s*solgaleo) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  254,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm2-158": [
+  "sylveon gx",
+  "\\bguardians\\W*(?:(?:of|the|and)\\W*)?rising\\b",
+  158,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sv02-259": [
+  "chi\\-yu ex",
+  "\\bpaldea\\W*(?:(?:of|the|and)\\W*)?evolved\\b",
+  259,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv03-205": [
+  "scizor",
+  "\\bobsidian\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  205,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv05-178": [
+  "metagross",
+  "\\btemporal\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  178,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv05-206": [
+  "iron crown ex",
+  "\\btemporal\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  206,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv06-181": [
+  "hisuian growlithe",
+  "\\btwilight\\W*(?:(?:of|the|and)\\W*)?masquerade\\b",
+  181,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv06.5-066": [
+  "houndoom",
+  "\\bshrouded\\W*(?:(?:of|the|and)\\W*)?fable\\b",
+  66,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv08-240": [
+  "hydreigon ex",
+  "\\bsurging\\W*(?:(?:of|the|and)\\W*)?sparks\\b",
+  240,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv08-242": [
+  "alolan exeggutor ex",
+  "\\bsurging\\W*(?:(?:of|the|and)\\W*)?sparks\\b",
+  242,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv10-236": [
+  "ethan's adventure",
+  "\\bdestined\\W*(?:(?:of|the|and)\\W*)?rivals\\b",
+  236,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "sv10.5w-105": [
+  "oshawott",
+  "\\bwhite\\W*(?:(?:of|the|and)\\W*)?flare\\b",
+  105,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "sv10.5w-169": [
+  "hydreigon ex",
+  "\\bwhite\\W*(?:(?:of|the|and)\\W*)?flare\\b",
+  169,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "svp-048": [
+  "squirtle",
+  "\\bpromo",
+  48,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "svp-190": [
+  "pikachu",
+  "\\bpromo",
+  190,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "svp-213": [
+  "feraligatr",
+  "\\bpromo",
+  213,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh10.5-079": [
+  "mewtwo vstar",
+  "\\bpokemon\\W*(?:(?:of|the|and)\\W*)?go\\b",
+  79,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh12-177": [
+  "unown v",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\b",
+  177,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh12-184": [
+  "regidrago v",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\b",
+  184,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh12-202": [
+  "lugia vstar",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\b",
+  202,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh12.5-019": [
+  "charizard vstar",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\b",
+  19,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG12": [
+  "deoxys",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg12",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG22": [
+  "ditto",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg22",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG39": [
+  "lumineon v",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg39",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG42": [
+  "zeraora vmax",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg42",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG43": [
+  "zeraora vstar",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg43",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG48": [
+  "zacian v",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg48",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG54": [
+  "zamazenta v",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg54",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12.5gg-GG55": [
+  "regigigas vstar",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg55",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12tg-TG14": [
+  "blaziken v",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg14",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh12tg-TG15": [
+  "blaziken vmax",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg15",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh4.5-21": [
+  "kyogre",
+  "\\bshining\\W*(?:(?:of|the|and)\\W*)?fates\\b",
+  21,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh5-146": [
+  "empoleon v",
+  "\\bbattle\\W*(?:(?:of|the|and)\\W*)?styles\\b",
+  146,
+  [
+   2021,
+   2022
+  ]
  ]
 }
