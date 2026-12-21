@@ -8,7 +8,7 @@
 |---|---|---|
 | Carte del radar | Entrano da sole: Candidati manda ad Approva fino a 40 carte del radar pronte per giro (17/12: 117 insieme sono scadute; 18/12 sospeso; ripreso il 19/12). Entrate 32 il 19/12, 39 il 20/12, 40 il 21/12; circa 90 ancora pronte | D397, D398, D401 |
 | Controlli d'ingresso | Usano i parametri dell'ultima costruzione del sito (`results/engine_params.json`, scritto dal Sito) invece di ricalibrare: Approva passa da oltre 5 ore a 1–2 ore. Ritorno alla calibrazione se il file manca o ha più di 14 giorni | D403, §87, §88 |
-| Storico del lunedì | Le carte entrate per ultime vanno per prime (`scripts/hist_todo.py`) | D402 |
+| Storico del lunedì | Le carte entrate per ultime vanno per prime (`scripts/hist_todo.py`). Giro anticipato al 21/12 pomeriggio: 186 carte, 132.857 vendite nuove (archivio a 4.000.807 vendite su 4.106 carte); nessuna carta del catalogo resta senza storico; ricostruzione completa lanciata | D402 |
 | Immagini grandi | `prototype/data/hires.json` aveva superato i 100 MB e bloccava il salvataggio di Approva: ora `hires_1.json` e `hires_2.json` (ferme, 1.333 immagini) più `hires.json` (nuove), lette con `slabwise/hires.py` | 18/12 |
 | Occasioni | Il passo «Sales collected after the engine's run» riscrive `real.json` (~220 MB) in modo atomico; limite 10 minuti (issue #36 chiusa) | 21/12 |
 | SlabRange di Classica e Di mezzo | E1 (§89) ed E3 (§90) non passati: resta P. Da giugno 2026 anche P copre solo il 76% (Classica e Di mezzo 66%): da riguardare al giro mensile di gennaio | D404 |
