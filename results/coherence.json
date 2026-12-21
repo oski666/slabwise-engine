@@ -3,17 +3,17 @@
  "cards": 4162,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 46,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 183 < PSA 8 195"
+     "PSA 9 184 < PSA 8 196"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 102 < PSA 7 124"
+     "PSA 8 108 < PSA 7 121"
     ],
     [
      "me03-094",
@@ -23,12 +23,12 @@
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 317 < PSA 7 332"
+     "PSA 8 321 < PSA 7 334"
     ],
     [
      "sv03.5-173",
      "Pikachu",
-     "PSA 8 42 < PSA 7 42"
+     "PSA 8 41 < PSA 7 42"
     ],
     [
      "sv03.5-171",
@@ -38,22 +38,22 @@
     [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 144 < PSA 7 145"
+     "PSA 8 142 < PSA 7 144"
     ],
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 943 < PSA 7 1989"
+     "PSA 8 945 < PSA 7 1963"
     ],
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 168 < PSA 7 235"
+     "PSA 8 168 < PSA 7 232"
     ],
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 31 < PSA 7 36"
+     "PSA 8 30 < PSA 7 35"
     ],
     [
      "sv09-161",
@@ -68,16 +68,10 @@
    ]
   },
   "C9": {
-   "n": 3,
+   "n": 1,
    "examples": [
     [
-     "base2-10"
-    ],
-    [
-     "sm2-158"
-    ],
-    [
-     "ja:adv1-023"
+     "ja:vstar-universe-232"
     ]
    ]
   }
