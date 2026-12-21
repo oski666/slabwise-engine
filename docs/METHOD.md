@@ -212,6 +212,8 @@ Ogni costruzione del sito scrive un catalogo di idee pronte (`slabwise/reel_idea
 - **Ordine**: dentro ogni formato le idee si ordinano per un punteggio proprio (quanto è sorprendente, quanto è solido in vendite); il punteggio pubblicato è la posizione nel formato (da 1 a 0) per il peso del formato (notizie 1,2; "Lo sapevi?" 1,15; offerta e PSA 10 per era 1,1; testa a testa e illustratore 1,05; gli altri tra 0,8 e 1). Al massimo 120 idee per formato. Il catalogo si legge a giro: la prima di ogni formato, poi la seconda di ogni formato, e così via.
 - **Testi**: ganci e copioni sono frasi scritte da noi riempite con i dati (nessuna intelligenza artificiale, P19); nessun nome di fonte; le carte col loro nome, la stampa in italiano dopo il nome se non è quella normale, senza "giapponese" (D362); i set giapponesi con il nome solo in giapponese non fanno storie di set.
 
+**Pacchetto e registrazione (D405).** In `carta.html` l'ultima barra separa il voto prima della decodifica dell'ID. Sono necessari un pacchetto locale corrispondente e un valore per quel voto. Senza frammento si riusa la selezione locale valida. In `reel3.html` il video automatico richiede il ritaglio riuscito della scheda sul riquadro del reel. In caso di errore o interruzione il file viene scartato. A fine registrazione si controlla l'anteprima locale e si sceglie se scaricare. Il registro locale segna la richiesta di download, non la conferma del salvataggio su disco.
+
 ## 8e. Prezzo per mercato e «arrivata a casa» (D394)
 Dopo il costruttore, `scripts/mercati.py` calcola per ogni carta e voto, su ogni gruppo di mercato con almeno 5 vendite negli ultimi 90 giorni:
 - quante vendite ci sono, la loro mediana e un intervallo al 90% della mediana (1.000 ricampionamenti, seme 394);
