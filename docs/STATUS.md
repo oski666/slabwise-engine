@@ -2,6 +2,12 @@
 
 **Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D405), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
 
+## Verifica delle stampe · ramo di prova D407, §91 (21 dicembre)
+
+14 segnalazioni su 49 proposte distinte, 13 titoli insufficienti. Solo diagnostica.
+Controllo su CSV e archivi locali in docs/GUIDA_LOCALE.md. Verifica indipendente,
+prova Windows, valutazione congiunta e test di adozione ancora da eseguire.
+
 ## Verifica del rientro delle vendite · ramo di prova (21 dicembre)
 
 Simulazione con lista settimanale e confronto delle vendite, lettura completa degli archivi e ripristino dopo errori di sostituzione. Prova sintetica su 186 carte, 132.857 vendite distinte e 20 copie identiche. Verifiche Windows e compatibilità dei campi reali ancora aperte. Vedi docs/GUIDA_LOCALE.md.
@@ -32,7 +38,7 @@ La correzione del passaggio al pacchetto conserva ID e voto per le 16.253 combin
 | GemRate | Lettura del 21/12 completa e salvata nel privato: popolazioni (180 set, 53.035 righe, `sets.json`) e andamento per set (180 set, 283.010 giorni fino al 18/12, `trend.json`, quota mensile ricalcolata in `severity.json`). Prossima lettura: domenica | D189, D334, D368 |
 | Documento di passaggio | «Slabwise — stato del lavoro» (Claude Doc): link, regole, motore, flussi, funzioni, fonti, prove, cose aperte | 21/12 |
 
-**Prossimi numeri liberi**: D407, §91 (controllare sempre, c'è un'altra sessione).
+**Prossimi numeri liberi**: D408, §92 (controllare sempre, c'è un'altra sessione).
 
 ## In breve
 

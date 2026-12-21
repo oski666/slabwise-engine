@@ -258,3 +258,11 @@ non è una lacuna se è certo che la versione precedente resta online.
 Il confronto riceve vendite già selezionate e deduplicate, con orario effettivo e provenienza
 della precisione temporale. Non usare la data di acquisizione. Il registro non sostituisce la
 pagella del sito o i sigilli D105. Non è collegato ai workflow durante la prova.
+
+## D407 · Controllo parallelo dell'identità
+Il comando di revisione legge una copia delle vendite prima della stima. Confronta il
+numero completo, la specie dichiarata e le indicazioni di ristampa con il catalogo.
+Segnala le incongruenze con motivazione, senza modificare il file. Un titolo senza
+conflitto riconosciuto non certifica la carta. Il prezzo non partecipa alla decisione.
+Le stime senza una singola vendita derivano dal rapporto D275 con/senza, arrotondato,
+sullo stesso voto. Non sono nuovi prezzi da pubblicare.

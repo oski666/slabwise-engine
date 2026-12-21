@@ -146,3 +146,24 @@ Una caduta di corrente o un errore durante il ripristino richiedono verifica man
 Se resta la cartella, sospendere le scritture, confrontare i file con backup e
 commit di partenza e conservare la cartella finché il recupero non è verificato.
 Non aggiungerla al repository. Il blocco protegge solo da altri avvii dello stesso importatore.
+
+## Controllo privato delle stampe (D407)
+
+Prima modalità, archivio grezzo. Con le due copie Git affiancate e i dati privati
+aggiornati, aprire controlla-archivio.bat nella copia del motore oppure eseguire
+`python scripts/scan_print_archive.py ../slabwise-data`. Il programma legge i file
+annuali locali, controlla il commit locale e scrive counts.json e checks.jsonl
+in una nuova cartella temporanea privata. Non contatta il sito. Il controllo grezzo
+precede il registro delle decisioni, esclude righe sospese o già marcate dalla fonte e
+può comprendere vendite che il motore non usa. Non sommare questi casi a quelli del CSV.
+
+Seconda modalità, ingresso del motore. Trascinare sales_all.csv su verifica-stampe.bat
+oppure usare `python scripts/review_prints.py sales_all.csv controlli.jsonl`.
+Il file di destinazione deve essere nuovo. Scartare l'uscita se il comando fallisce.
+Le righe già escluse o confermate non sono riaperte. Il CSV ordinario non contiene
+i ricalcoli individuali, quindi without_one resta nullo.
+
+I segnali number_suffix, deck_species, other_species ed edition_marker indicano
+rispettivamente numero completo, soggetto del mazzo, nome ed edizione da controllare.
+La presenza del nome di un'altra carta non dimostra l'errore. Verificare foto, etichetta
+e dati della vendita prima di una decisione. Non pubblicare gli elenchi.
