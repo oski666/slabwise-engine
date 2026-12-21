@@ -2,6 +2,10 @@
 
 **Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D405), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
 
+## Verifica del rientro delle vendite · ramo di prova (21 dicembre)
+
+Simulazione con lista settimanale e confronto delle vendite, lettura completa degli archivi e ripristino dopo errori di sostituzione. Prova sintetica su 186 carte, 132.857 vendite distinte e 20 copie identiche. Verifiche Windows e compatibilità dei campi reali ancora aperte. Vedi docs/GUIDA_LOCALE.md.
+
 ## Lista del lunedì · verifica su ramo separato (21 dicembre)
 
 Preparazione locale D312/D402 con verifica dei file privati rispetto a Git, controllo dei riferimenti remoti e lettura progressiva. Vedi docs/GUIDA_LOCALE.md. Prove su dati sintetici. Restano da verificare l'avvio Windows e il giro con l'archivio privato sul PC.
