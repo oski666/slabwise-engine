@@ -13810,5 +13810,29 @@
   9,
   -1,
   "\\bpokepark\\W*forest\\b"
+ ],
+ "ja:sm9b-010": [
+  "blastoise gx|カメックス\\s?gx",
+  10,
+  54,
+  "\\bfull\\W*metal\\W*wall\\b"
+ ],
+ "ja:sm11-103": [
+  "dragonite gx|カイリュー\\s?gx",
+  103,
+  94,
+  "\\bmiracle\\W*twin\\b"
+ ],
+ "ja:vending-machine-series-3-green-imakuni-s-pc-vnd3-ja-1006": [
+  "imakuni\\?'s pc",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:adv-promos-18": [
+  "torchic",
+  18,
+  -1,
+  "\\badv\\W*promos\\b"
  ]
 }
