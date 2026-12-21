@@ -5,7 +5,8 @@ Criteria for E1 (registered before the code): S1 78-82%, S2 each width tercile 7
 S7 value inside >= 99%, S8 every era 75-86%, S9 no era that P already has in 75-86% loses more than 2 points,
 S10 median width <= 1.15 x P's.
 
-Usage: PYTHONPATH=. python scripts/slabrange_e_test.py <work dir>     Writes results/slabrange/summary_E.json.
+Usage: PYTHONPATH=. python scripts/slabrange_e_test.py <work dir> [--e3]   Writes results/slabrange/summary_E.json
+(summary_E3.json with --e3: protocol §90, E1 times a factor per era set on Nov 2025 - May 2026, judged from June 2026).
 """
 import json
 import os
@@ -24,6 +25,7 @@ os.makedirs(work, exist_ok=True)
 RAW = os.path.join(ROOT, "data", "raw")
 ERA = os.path.join(RAW, "era_map.json")
 TIE, FROM = 10.0, "2025-11-01"
+CUT = "2026-06-01"               # §90: the factors are set before this date, judged from it
 
 
 def run(args, env=None, out=None):
@@ -106,6 +108,19 @@ for k, v in V.items():
     d[k + "_lo"], d[k + "_hi"] = v[:, 0], v[:, 1]
 
 ev = d[ev_mask & d[[k + "_lo" for k in V]].notna().all(axis=1)].copy()
+E3 = "--e3" in sys.argv          # §90: E1 times a factor per era, set on Nov 2025 - May 2026, judged from June 2026
+K = {}
+if E3:
+    w_cut = int((pd.Timestamp(CUT, tz="UTC") - t0).days // 7)
+    cal = ev[ev["week"] < w_cut]
+    grid = np.round(np.arange(0.80, 1.6001, 0.01), 2)
+    for era, g in cal.groupby("era"):
+        covs = [float(((g["e"] >= k * g["E1_lo"]) & (g["e"] <= k * g["E1_hi"])).mean()) for k in grid]
+        K[era] = float(grid[int(np.argmin(np.abs(np.array(covs) - 0.80)))])
+    k = ev["era"].map(K).fillna(1.0)
+    ev["E3_lo"], ev["E3_hi"] = k * ev["E1_lo"], k * ev["E1_hi"]
+    ev = ev[ev["week"] >= w_cut].copy()
+    V = {"P": None, "E3": None}
 ae = ev["e"].abs()
 
 
@@ -134,9 +149,11 @@ def passed(x, p):
                 S10=x["width_median"] <= 1.15 * p["width_median"])
 
 
-P_ = {"E1": passed(R["E1"], R["P"])}
-res = dict(n_eval=int(len(ev)), from_=FROM, A=A, **R, passed=P_, passa=all(P_["E1"].values()),
-           n_cg_median=float(np.median(n_cg[ev.index])))
+arm = "E3" if E3 else "E1"
+P_ = {arm: passed(R[arm], R["P"])}
+res = dict(n_eval=int(len(ev)), from_=CUT if E3 else FROM, A=A, **R, passed=P_, passa=all(P_[arm].values()),
+           factors=K, n_cg_median=float(np.median(n_cg[ev.index])))
 os.makedirs(os.path.join(ROOT, "results", "slabrange"), exist_ok=True)
-json.dump(res, open(os.path.join(ROOT, "results", "slabrange", "summary_E.json"), "w"), indent=1, ensure_ascii=False)
+json.dump(res, open(os.path.join(ROOT, "results", "slabrange", "summary_E3.json" if E3 else "summary_E.json"), "w"),
+          indent=1, ensure_ascii=False)
 print(json.dumps(res, indent=1, ensure_ascii=False))

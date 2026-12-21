@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       prova:
-        description: "q = §61b (giro mensile), p = §65, e = §89"
+        description: "q = §61b (giro mensile), p = §65, e = §89, e3 = §90"
         default: "p"
 permissions:
   contents: write
@@ -36,8 +36,8 @@ jobs:
       - name: Test
         run: |
           pip install -q numpy pandas scipy
-          if [ "${{ inputs.prova }}" = "q" ]; then t=slabrange_q_test.py; elif [ "${{ inputs.prova }}" = "e" ]; then t=slabrange_e_test.py; else t=slabrange_p_test.py; fi
-          PYTHONPATH=. python scripts/$t /tmp/sr | tee /tmp/sr.txt
+          if [ "${{ inputs.prova }}" = "q" ]; then t=slabrange_q_test.py; elif [ "${{ inputs.prova }}" = "e" ]; then t=slabrange_e_test.py; elif [ "${{ inputs.prova }}" = "e3" ]; then t="slabrange_e_test.py --e3"; else t=slabrange_p_test.py; fi
+          set -- $t; PYTHONPATH=. python scripts/$1 /tmp/sr $2 | tee /tmp/sr.txt
       - name: Keep the scored sales of the sample (reused by the next SlabRange tests)
         if: always()
         uses: actions/upload-artifact@v4
