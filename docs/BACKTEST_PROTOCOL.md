@@ -1710,3 +1710,25 @@ Anche i controlli calibrati, sugli stessi dati, lasciano passare dv1-5: la diffe
 
 Il peso alle vendite recenti recupera 2–3 punti nelle due ere, non abbastanza. Resta P.
 
+## §90 (registrato il 21 dicembre 2026, prima del codice e della misura). SlabRange E3: pesi recenti e un fattore per era (D404)
+**Perché.** Nel §89 E1 porta Classica al 72,7% e Di mezzo al 72,3%, ma non al 75%. Oscar: «Prova solo E3».
+
+**Bracci.**
+- P: la forchetta adottata, cioè il riferimento.
+- E3: i percentili 10 e 90 di E1 (mezza vita di 13 settimane, §89), moltiplicati per un fattore k proprio di ogni era. La forchetta diventa [k·q10, k·q90] intorno al valore, quindi si allarga o si stringe dai due lati.
+  - Il fattore si fissa solo sulle vendite giudicate dal 1° novembre 2025 al 31 maggio 2026 (finestra di taratura). In ogni era si prende il k, a passi di 0,01 fra 0,80 e 1,60, che porta la copertura di E1 più vicino all'80%.
+  - Le vendite dal 1° giugno 2026 (finestra di giudizio) non servono a fissare nulla.
+
+**Banco.** Come il §89: stesse vendite e stesso campione A, ricalcolato nello stesso giro.
+
+**Criteri (tutti), sulla sola finestra di giudizio e per E3 contro P nella stessa finestra.** Sono gli stessi del §89:
+- S1: copertura 78–82%.
+- S2: ogni terzile della larghezza 75–85%.
+- S3: correlazione di rango fra larghezza e scarto ≥ quella di A + 0,10.
+- S7: valore dentro la forchetta ≥ 99%.
+- S8: ogni era fra il 75 e l'86%.
+- S9: nessuna era che con P sta già fra il 75 e l'86% scende di più di 2 punti.
+- S10: larghezza mediana ≤ 1,15 volte quella di P.
+
+**Se passa** due volte (ora e al giro mensile di gennaio, D265, con i fattori ritarati allo stesso modo sulla finestra di taratura di quel giro): E3 diventa lo SlabRange del sito, con i fattori ritarati a ogni giro mensile. **Se non passa:** resta P. Codice: `scripts/slabrange_e_test.py` con `--e3`, workflow «Prova SlabRange» con `prova = e3`.
+
