@@ -12400,5 +12400,41 @@
    2005,
    2006
   ]
+ ],
+ "np-10": [
+  "mudkip",
+  "\\bpromo",
+  10,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "np-8": [
+  "torchic",
+  "\\bpromo",
+  8,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex4-95": [
+  "swampert ex",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?magma\\W*(?:(?:of|the|and)\\W*)?vs\\W*(?:(?:of|the|and)\\W*)?team\\W*(?:(?:of|the|and)\\W*)?aqua\\b",
+  95,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "lc-11": [
+  "gengar",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  11,
+  [
+   2002,
+   2003
+  ]
  ]
 }

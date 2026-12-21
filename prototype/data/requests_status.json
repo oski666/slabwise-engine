@@ -11365,21 +11365,22 @@
   "added": "2026-11-08"
  },
  "en:np-10": {
-  "n": 29,
-  "recognised": 28,
-  "share": 0.966,
-  "contradicting": 0.034,
+  "n": 33,
+  "recognised": 32,
+  "share": 0.97,
+  "contradicting": 0.03,
   "tc_id": 17460,
   "tc_set": "Nintendo Black Star Promos",
   "tc_url": "/pokemon/nintendo-black-star-promos/mudkip-10",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "10",
   "tc_img": "https://images.tcgcharts.com/pokemon/nintendo-black-star-promos/10-small.jpg",
-  "checked": "2026-12-11",
+  "checked": "2026-12-21",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-21"
  },
  "en:basep-40": {
   "n": 20,
@@ -15866,7 +15867,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "95",
   "tc_img": "https://images.tcgcharts.com/pokemon/power-keepers/95-small.jpg",
-  "checked": "2026-12-13",
+  "checked": "2026-12-21",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -18854,21 +18855,22 @@
   "added": "2026-11-14"
  },
  "en:ex4-95": {
-  "n": 31,
-  "recognised": 31,
+  "n": 30,
+  "recognised": 30,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 17356,
   "tc_set": "Team Magma vs Team Aqua",
   "tc_url": "/pokemon/team-magma-vs-team-aqua/swampert-ex-95",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "95",
   "tc_img": "https://images.tcgcharts.com/pokemon/team-magma-vs-team-aqua/95-small.jpg",
-  "checked": "2026-12-13",
+  "checked": "2026-12-21",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-21"
  },
  "en:ex4-96": {
   "n": 34,
@@ -51629,8 +51631,8 @@
   "added": "2026-11-30"
  },
  "en:ex6-83": {
-  "n": 22,
-  "recognised": 22,
+  "n": 20,
+  "recognised": 20,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 17121,
@@ -51641,7 +51643,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "83",
   "tc_img": null,
-  "checked": "2026-12-13",
+  "checked": "2026-12-21",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -52112,10 +52114,10 @@
   "added": "2026-12-04"
  },
  "en:ex7-20": {
-  "n": 25,
-  "recognised": 19,
-  "share": 0.76,
-  "contradicting": 0.2,
+  "n": 27,
+  "recognised": 21,
+  "share": 0.778,
+  "contradicting": 0.185,
   "tc_id": 16920,
   "tc_set": "Team Rocket Returns",
   "tc_url": "/pokemon/team-rocket-returns/dark-tyranitar-20",
@@ -52124,7 +52126,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "20",
   "tc_img": null,
-  "checked": "2026-12-13",
+  "checked": "2026-12-21",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -52505,21 +52507,22 @@
   "added": "2026-12-05"
  },
  "en:lc-11": {
-  "n": 44,
-  "recognised": 42,
-  "share": 0.955,
+  "n": 39,
+  "recognised": 36,
+  "share": 0.923,
   "contradicting": 0.0,
   "tc_id": 18258,
   "tc_set": "Legendary Collection",
   "tc_url": "/pokemon/legendary-collection/gengar-11",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "11",
   "tc_img": "https://images.tcgcharts.com/pokemon/legendary-collection/11-small.jpg",
-  "checked": "2026-12-13",
+  "checked": "2026-12-21",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-21"
  },
  "en:lc-5": {
   "n": 39,
@@ -55755,21 +55758,22 @@
   "added": "2026-12-11"
  },
  "en:np-8": {
-  "n": 30,
-  "recognised": 30,
+  "n": 26,
+  "recognised": 26,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 17497,
   "tc_set": "Nintendo Black Star Promos",
   "tc_url": "/pokemon/nintendo-black-star-promos/torchic-8",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "8",
   "tc_img": "https://images.tcgcharts.com/pokemon/nintendo-black-star-promos/8-small.jpg",
-  "checked": "2026-12-11",
+  "checked": "2026-12-21",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-21"
  },
  "en:swshp-SWSH241": {
   "n": 87,
@@ -56006,9 +56010,9 @@
   "added": "2026-12-11"
  },
  "en:ex11-9": {
-  "n": 47,
-  "recognised": 44,
-  "share": 0.936,
+  "n": 51,
+  "recognised": 48,
+  "share": 0.941,
   "contradicting": 0.0,
   "tc_id": 16508,
   "tc_set": "Delta Species",
@@ -56018,7 +56022,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "9",
   "tc_img": null,
-  "checked": "2026-12-11",
+  "checked": "2026-12-21",
   "requests": 0,
   "source": "catalogo (D111)"
  },
