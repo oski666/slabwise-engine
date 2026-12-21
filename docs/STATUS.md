@@ -2,6 +2,10 @@
 
 **Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D405), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
 
+## Lista del lunedì · verifica su ramo separato (21 dicembre)
+
+Preparazione locale D312/D402 con verifica dei file privati rispetto a Git, controllo dei riferimenti remoti e lettura progressiva. Vedi docs/GUIDA_LOCALE.md. Prove su dati sintetici. Restano da verificare l'avvio Windows e il giro con l'archivio privato sul PC.
+
 ## Pagella delle pubblicazioni · verifica su ramo separato (D406, 21 dicembre)
 
 Registro parallelo offline. Prezzo e fascia verificati su 16.253 combinazioni attive della pagina del 21/12, 15.342 con vendite proprie. Eventi simulati. Nessuna attivazione sui due workflow o modifica ai sigilli storici. Vedi docs/specs/2026-12-pagella-pubblicazioni.md.
