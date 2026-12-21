@@ -13,7 +13,7 @@
 | Occasioni | Il passo «Sales collected after the engine's run» riscrive `real.json` (~220 MB) in modo atomico; limite 10 minuti (issue #36 chiusa) | 21/12 |
 | SlabRange di Classica e Di mezzo | E1 (§89) ed E3 (§90) non passati: resta P. Da giugno 2026 anche P copre solo il 76% (Classica e Di mezzo 66%): da riguardare al giro mensile di gennaio | D404 |
 | eBay | Il limite più alto per la Browse API è stato rifiutato il 18/12: restano 5.000 chiamate al giorno | DATA_SOURCES |
-| GemRate | Lettura delle popolazioni del 21/12 unita e salvata (180 set, 53.035 righe); andamento per set in lettura nel browser di Oscar (DB `swgemtrend`), da ritirare con `scripts/consegna_ritira.py` | D189, D368 |
+| GemRate | Lettura del 21/12 completa e salvata nel privato: popolazioni (180 set, 53.035 righe, `sets.json`) e andamento per set (180 set, 283.010 giorni fino al 18/12, `trend.json`, quota mensile ricalcolata in `severity.json`). Prossima lettura: domenica | D189, D334, D368 |
 | Documento di passaggio | «Slabwise — stato del lavoro» (Claude Doc): link, regole, motore, flussi, funzioni, fonti, prove, cose aperte | 21/12 |
 
 **Prossimi numeri liberi**: D405, §91 (controllare sempre, c'è un'altra sessione).
