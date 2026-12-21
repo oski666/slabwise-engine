@@ -96,7 +96,7 @@ jobs:
           fi
       - name: Sales collected after the engine's run (D323)
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 10           # 21 Dec: 6 cut the write of a 220 MB real.json (the write is now atomic)
         run: PYTHONPATH=. python scripts/fresh_sales.py prototype/data/real.json data/raw/tcgcharts
       - name: Page
         run: |

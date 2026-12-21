@@ -42,7 +42,10 @@ def main(real_p, tc_dir):
         if c.get("fresh"):
             c["fresh"].sort(key=lambda s: s["date"], reverse=True)
     D["fresh_asof"] = max((s["date"] for c in D["cards"] for s in c.get("fresh", [])), default=None)
-    json.dump(D, open(real_p, "w"), ensure_ascii=False, separators=(",", ":"))
+    tmp = real_p + ".tmp"          # 21 Dec 2026: the step's timeout once cut this write and left the page a broken file
+    with open(tmp, "w") as f:
+        json.dump(D, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, real_p)
     print(f"D323: {sum(n.values())} vendite nuove su {len(n)} carte dopo il {asof} (scartate: {dict(why)})")
 
 
