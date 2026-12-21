@@ -1732,3 +1732,17 @@ Il peso alle vendite recenti recupera 2–3 punti nelle due ere, non abbastanza.
 
 **Se passa** due volte (ora e al giro mensile di gennaio, D265, con i fattori ritarati allo stesso modo sulla finestra di taratura di quel giro): E3 diventa lo SlabRange del sito, con i fattori ritarati a ogni giro mensile. **Se non passa:** resta P. Codice: `scripts/slabrange_e_test.py` con `--e3`, workflow «Prova SlabRange» con `prova = e3`.
 
+**Esito §90 (21 dicembre 2026, run 50757830734, `results/slabrange/summary_E3.json`): E3 non passa (mancano S1, S8 e S9).**
+
+Finestra di giudizio: 658.223 vendite dal 1° giugno 2026. Fattori tarati fino a maggio: Classica 1,09, Di mezzo 1,05, Giappone 1,04, Vintage 1,02, Moderna 0,97, Scarlatto e Violetto 0,96, Spada e Scudo 0,94.
+
+- S1: copertura 75,8% (P 76,0%). **No.**
+- S2: terzili 75,4%, 75,8%, 76,3%. Sì.
+- S3: correlazione 0,362 (A 0,201). Sì.
+- S7: valore dentro la forchetta 99,7%. Sì.
+- S8: Classica 73,4% (P 66,5%), Di mezzo 70,3% (P 65,9%), Moderna 73,6%, Spada e Scudo 74,3%. **No.**
+- S9: Spada e Scudo scende da 77,7% a 74,3% (−3,4 punti). **No.**
+- S10: larghezza mediana 0,400 contro 0,408 di P. Sì.
+
+Da notare: da giugno anche P copre solo il 76,0%, e Classica e Di mezzo stanno al 66%. I fattori fissati prima di giugno non anticipano il periodo della corsa. Resta P.
+
