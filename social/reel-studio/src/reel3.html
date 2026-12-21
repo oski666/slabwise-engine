@@ -794,25 +794,84 @@ $("#icap").onclick=()=>{if(ICUR&&navigator.clipboard)navigator.clipboard.writeTe
 $("#ivoice").onclick=()=>{if(ICUR&&navigator.clipboard)navigator.clipboard.writeText(ICUR.voice.replace(ICUR.hooks[0],ICUR.hooks[IHOOK]));$("#ivoice").textContent="Copiato ✓";setTimeout(()=>$("#ivoice").textContent="Copia copione",1500)};
 $("#iexit").onclick=()=>{ICUR=null;$("#st").className="";$("#iinfo").classList.add("hid");document.querySelectorAll("#ilist button").forEach(b=>b.classList.remove("on"));sExit()};
 /* "Scarica video": Chrome on a computer records this tab cut to the reel (Region Capture), the whole reel once */
-$("#idl").onclick=async()=>{const msg=$("#idlmsg");
- if(!ICUR){msg.textContent="Scegli prima un'idea.";return}
- if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder){msg.textContent="Qui non si può: su telefono usa la registrazione dello schermo con «● Registra».";return}
- let stream;
- try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false,preferCurrentTab:true,selfBrowserSurface:"include"})}catch(e){msg.textContent="Registrazione annullata.";return}
- const tr=stream.getVideoTracks()[0];
- document.body.classList.add("rec");fit();await new Promise(r=>setTimeout(r,500));
- try{if(window.CropTarget&&tr.cropTo)await tr.cropTo(await CropTarget.fromElement($("#vp")))}catch(e){}
- const type=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
- const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];
- rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- const total=SCUR.scenes.reduce((a,sc,k)=>a+sDur(k),0);
- rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());document.body.classList.remove("rec");fit();
-  const blob=new Blob(chunks,{type}),a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download=`slabwise-${ICUR.id.replace(/[^a-z0-9]+/gi,"-")}.${type.includes("mp4")?"mp4":"webm"}`;a.click();
-  try{const d=new Set(JSON.parse(localStorage.getItem("sw-done")||"[]"));d.add(ICUR.id);localStorage.setItem("sw-done",JSON.stringify([...d]))}catch(_){}
-  msg.textContent=`Video scaricato (${Math.round(total)} s).`+(type.includes("webm")?" È in formato WebM: Instagram e TikTok lo accettano dal computer.":"");iList()};
- clearTimeout(STM);sPlay(0);rec.start(500);msg.textContent=`Registro ${Math.round(total)} secondi…`;
- setTimeout(()=>{clearTimeout(STM);rec.stop()},total*1000+400);};
+function previewReel(blob, id, msg) {
+ const dialog=document.createElement("dialog");
+ dialog.innerHTML='<strong>Controlla il ritaglio prima di salvare</strong><video controls playsinline style="display:block;max-height:65vh;max-width:75vw;margin:12px auto"></video><a>Scarica video</a> <button type="button">Chiudi</button>';
+ const video=dialog.querySelector("video"), link=dialog.querySelector("a");
+ const url=URL.createObjectURL(blob);
+ video.src=url;
+ link.href=url;
+ link.download="slabwise-"+id.replace(/[^a-z0-9]+/gi,"-")+(blob.type.includes("mp4")?".mp4":".webm");
+ link.onclick=()=>{
+  msg.textContent="Download richiesto. Controlla il file nella cartella dei download.";
+  try {
+   const seen=new Set(JSON.parse(localStorage.getItem("sw-done")||"[]"));
+   seen.add(id);
+   localStorage.setItem("sw-done",JSON.stringify([...seen]));
+   iList();
+  } catch (_) {}
+ };
+ dialog.querySelector("button").onclick=()=>dialog.close();
+ const dispose=()=>{video.pause();dialog.remove();URL.revokeObjectURL(url)};
+ dialog.onclose=dispose;
+ try {document.body.append(dialog);dialog.showModal()}
+ catch(e){dispose();throw e}
+}
+$("#idl").onclick=async()=>{
+ const btn=$("#idl"),msg=$("#idlmsg"),idea=ICUR,story=SCUR;
+ if(btn.disabled)return;
+ if(!idea||!story){msg.textContent="Scegli prima un'idea.";return}
+ if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder||!window.CropTarget?.fromElement){
+  msg.textContent="Ritaglio automatico non disponibile. Usa la registrazione manuale.";return
+ }
+ btn.disabled=true;
+ let stream,rec,timer,active=false,finished=false,ended=false;
+ const release=()=>{
+  clearTimeout(timer);
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  btn.disabled=false;
+  if(active){active=false;clearTimeout(STM);document.body.classList.remove("rec");fit()}
+ };
+ const abort=()=>{
+  if(ended)return;
+  ended=true;
+  msg.textContent="Video non creato. Seleziona questa scheda e verifica il ritaglio.";
+  try {if(rec?.state==="recording")rec.stop()} finally {release()}
+ };
+ try {
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false,preferCurrentTab:true,selfBrowserSurface:"include"});
+  const tr=stream.getVideoTracks()[0];
+  if(!tr?.cropTo||tr.getSettings().displaySurface!=="browser"||idea!==ICUR||story!==SCUR)return abort();
+  tr.addEventListener("ended",abort,{once:true});
+  active=true;
+  document.body.classList.add("rec");fit();
+  await new Promise(r=>setTimeout(r,500));
+  if(ended)return;
+  await tr.cropTo(await CropTarget.fromElement($("#vp")));
+  if(ended||tr.readyState!=="live"||!document.body.classList.contains("rec"))return abort();
+  const type=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!type)return abort();
+  const chunks=[],total=story.scenes.reduce((a,sc,k)=>a+sDur(k),0);
+  if(!Number.isFinite(total)||total<=0)return abort();
+  rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6});
+  rec.ondataavailable=e=>{if(!ended&&e.data.size)chunks.push(e.data)};
+  rec.onerror=abort;
+  rec.onstop=()=>{
+   if(ended)return;
+   if(!finished||!chunks.length||tr.readyState!=="live")return abort();
+   ended=true;release();
+   msg.textContent="Registrazione terminata.";
+   try {previewReel(new Blob(chunks,{type}),idea.id,msg)}
+   catch(_){msg.textContent="Anteprima non disponibile. Video non salvato."}
+  };
+  clearTimeout(STM);sPlay(0);rec.start(500);
+  msg.textContent="Registro "+Math.round(total)+" secondi…";
+  timer=setTimeout(()=>{
+   if(rec.state!=="recording"||!document.body.classList.contains("rec")||idea!==ICUR||story!==SCUR)return abort();
+   finished=true;rec.stop()
+  },total*1000+400);
+ } catch(_){abort()}
+};
 
 /* ---------- form ---------- */
 function syncForm(){

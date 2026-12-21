@@ -212,6 +212,8 @@ Ogni costruzione del sito scrive un catalogo di idee pronte (`slabwise/reel_idea
 - **Ordine**: dentro ogni formato le idee si ordinano per un punteggio proprio (quanto è sorprendente, quanto è solido in vendite); il punteggio pubblicato è la posizione nel formato (da 1 a 0) per il peso del formato (notizie 1,2; "Lo sapevi?" 1,15; offerta e PSA 10 per era 1,1; testa a testa e illustratore 1,05; gli altri tra 0,8 e 1). Al massimo 120 idee per formato. Il catalogo si legge a giro: la prima di ogni formato, poi la seconda di ogni formato, e così via.
 - **Testi**: ganci e copioni sono frasi scritte da noi riempite con i dati (nessuna intelligenza artificiale, P19); nessun nome di fonte; le carte col loro nome, la stampa in italiano dopo il nome se non è quella normale, senza "giapponese" (D362); i set giapponesi con il nome solo in giapponese non fanno storie di set.
 
+**Pacchetto e registrazione (D405).** In `carta.html` l'ultima barra separa il voto prima della decodifica dell'ID. Sono necessari un pacchetto locale corrispondente e un valore per quel voto. Senza frammento si riusa la selezione locale valida. In `reel3.html` il video automatico richiede il ritaglio riuscito della scheda sul riquadro del reel. In caso di errore o interruzione il file viene scartato. A fine registrazione si controlla l'anteprima locale e si sceglie se scaricare. Il registro locale segna la richiesta di download, non la conferma del salvataggio su disco.
+
 ## 8e. Prezzo per mercato e «arrivata a casa» (D394)
 Dopo il costruttore, `scripts/mercati.py` calcola per ogni carta e voto, su ogni gruppo di mercato con almeno 5 vendite negli ultimi 90 giorni:
 - quante vendite ci sono, la loro mediana e un intervallo al 90% della mediana (1.000 ricampionamenti, seme 394);
@@ -240,3 +242,19 @@ Un mercato si dice più conveniente solo se l'estremo alto del suo intervallo, a
 
 Il motore gira una volta al giorno, dopo la raccolta del mattino. La raccolta di tcgcharts è divisa in quattro quarti di 18 minuti (il mattino e tre volte con Occasioni, alle 11:23, 17:23 e 23:23 UTC), con lo stesso numero di richieste di prima. A ogni giro di Occasioni `scripts/fresh_sales.py` prende le vendite raccolte dopo la data dei valori (`asof`) che passano i controlli che non chiedono il motore (quelli di `tcgcharts_rows`: doppioni, vendite escluse o non pagate, altro ente nel titolo, regole sul titolo, assegnazione alla carta) e non sono già nella lista della carta (stesso giorno, voto e prezzo), e le mette nella lista `fresh` della carta. La pagina le mostra tra le ultime vendite con l'esito "nuova: entra nel valore domani"; valore, SlabRange, indici e pagella non cambiano fino al calcolo del giorno dopo, che le legge come tutte le altre.
 
+
+## D406 · Registro parallelo delle pubblicazioni (verifica isolata)
+
+Il registro legge il catalogo incorporato nella pagina finale. Per ogni stampa e voto con prezzo
+positivo e non fuori stima conserva valore e SlabRange in centesimi USD, origine della fascia e
+presenza di vendite proprie. Le righe prive di vendite proprie sono conservate ma fuori dal
+confronto D105. L'assenza dell'origine nelle pagine precedenti è dichiarata, mai dedotta dalla forma.
+Ogni versione identifica il contenuto economico, la data di taglio e il motore. Un evento distinto
+registra conferma, origine, revisione, ora UTC e ID della distribuzione. Gli eventi di ripristino
+riusano il contenuto. La prima conferma registrata nella settimana ISO UTC rimane immutata.
+Un orario mancante, senza fuso, coincidente o fra versioni indistinguibili non è valutabile.
+Una lacuna esplicita sospende il confronto fino alla conferma successiva. Una pubblicazione fallita
+non è una lacuna se è certo che la versione precedente resta online.
+Il confronto riceve vendite già selezionate e deduplicate, con orario effettivo e provenienza
+della precisione temporale. Non usare la data di acquisizione. Il registro non sostituisce la
+pagella del sito o i sigilli D105. Non è collegato ai workflow durante la prova.
