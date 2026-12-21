@@ -1,11 +1,27 @@
 # Slabwise · Stato del progetto
 
-**Aggiornato il 14 dicembre 2026, sera** (storici lunghi D312); prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D325), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
+**Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D325), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
+
+## Ultimi giorni (16–21 dicembre)
+
+| Area | Stato | Decisioni |
+|---|---|---|
+| Carte del radar | Entrano da sole: Candidati manda ad Approva fino a 40 carte del radar pronte per giro (17/12: 117 insieme sono scadute; 18/12 sospeso; ripreso il 19/12). Entrate 32 il 19/12, 39 il 20/12, 40 il 21/12; circa 90 ancora pronte | D397, D398, D401 |
+| Controlli d'ingresso | Usano i parametri dell'ultima costruzione del sito (`results/engine_params.json`, scritto dal Sito) invece di ricalibrare: Approva passa da oltre 5 ore a 1–2 ore. Ritorno alla calibrazione se il file manca o ha più di 14 giorni | D403, §87, §88 |
+| Storico del lunedì | Le carte entrate per ultime vanno per prime (`scripts/hist_todo.py`) | D402 |
+| Immagini grandi | `prototype/data/hires.json` aveva superato i 100 MB e bloccava il salvataggio di Approva: ora `hires_1.json` e `hires_2.json` (ferme, 1.333 immagini) più `hires.json` (nuove), lette con `slabwise/hires.py` | 18/12 |
+| Occasioni | Il passo «Sales collected after the engine's run» riscrive `real.json` (~220 MB) in modo atomico; limite 10 minuti (issue #36 chiusa) | 21/12 |
+| SlabRange di Classica e Di mezzo | E1 (§89) ed E3 (§90) non passati: resta P. Da giugno 2026 anche P copre solo il 76% (Classica e Di mezzo 66%): da riguardare al giro mensile di gennaio | D404 |
+| eBay | Il limite più alto per la Browse API è stato rifiutato il 18/12: restano 5.000 chiamate al giorno | DATA_SOURCES |
+| GemRate | Lettura delle popolazioni del 21/12 unita e salvata (180 set, 53.035 righe); andamento per set in lettura nel browser di Oscar (DB `swgemtrend`), da ritirare con `scripts/consegna_ritira.py` | D189, D368 |
+| Documento di passaggio | «Slabwise — stato del lavoro» (Claude Doc): link, regole, motore, flussi, funzioni, fonti, prove, cose aperte | 21/12 |
+
+**Prossimi numeri liberi**: D405, §91 (controllare sempre, c'è un'altra sessione).
 
 ## In breve
 
 - **Sito**: slabwise.pages.dev, in sviluppo; Oscar lo usa come anteprima di quello che vedrà il pubblico. Nessuna anteprima separata (l'anteprima `giappone` è stata eliminata, D290).
-- **Catalogo**: 1.574 inglesi, 2.754 giapponesi, 46 cinesi il 12 dicembre. Perimetro sigillato al 99% della capitalizzazione (D380): da lì la copertura non si insegue più a mano, la pipeline automatica continua e le posizioni mancanti restano annotate in `perimetro.json`. Il 13/12 c'è stata la ricostruzione completa a tappe (D385). Dal 14/12 gli indici sono dal vivo, con lo SlabDex di tutte le lingue e l'indice Cina (D386). Il radar delle carte è adottato dal 16/12: il §82 non è passato per i titoli senza numero (D396), il §86 con il numero nel titolo sì (D397, D398). 99 carte del radar sono «pronta» e aspettano la lista di approvazione. Il 15/12 le pagine dei set rifatte sono state controllate su tutti i 434 set. La Slabvalve conta anche gli annunci giapponesi di Yahoo! Auctions per le carte con nome giapponese (D388–D390).
+- **Catalogo**: 4.061 carte sul sito il 19 dicembre (1.574 inglesi, 2.754 giapponesi, 46 cinesi il 12 dicembre). Perimetro sigillato al 99% della capitalizzazione (D380): da lì la copertura non si insegue più a mano, la pipeline automatica continua e le posizioni mancanti restano annotate in `perimetro.json`. Il 13/12 c'è stata la ricostruzione completa a tappe (D385). Dal 14/12 gli indici sono dal vivo, con lo SlabDex di tutte le lingue e l'indice Cina (D386). Il radar delle carte è adottato dal 16/12: il §82 non è passato per i titoli senza numero (D396), il §86 con il numero nel titolo sì (D397, D398). 99 carte del radar sono «pronta» e aspettano la lista di approvazione. Il 15/12 le pagine dei set rifatte sono state controllate su tutti i 434 set. La Slabvalve conta anche gli annunci giapponesi di Yahoo! Auctions per le carte con nome giapponese (D388–D390).
 - **Motore**: v1.20 (D210), con il ricalcolo veloce del §60 tutti i giorni tranne il 1° del mese (D286); ricostruzione completa a mano con l'opzione `full` del workflow Sito.
 - **Repository**: `oski666/slabwise-engine` (pubblico, codice e sito) e `oski666/slabwise-data` (privato: dati grezzi, D163). Le Actions del repository privato sono bloccate dalla fatturazione: tutto gira nelle Actions del repository pubblico, che legge e scrive i dati privati con il segreto `DATA_TOKEN`.
 - **Proprietario**: Oscar. Si scrive in italiano.
@@ -75,7 +91,7 @@
 8. **Coda**: 50 carte risultano ancora "pronta" nella issue n. 2 anche se sono già nel catalogo; si sistemano al prossimo giro delle candidate (17 novembre).
 
 9. **Corsa di Classica e Di mezzo** (settembre–ottobre 2026): le vendite eBay delle voci dei panieri sono salite di circa l'80% in due mesi (Lugia ex Unseen Forces PSA 10 da 2–5 mila a 90–156 mila dollari, titoli e sedi coerenti); l'indice segue con ritardo (+52% contro +79% delle vendite). È mercato, non un errore dei dati; il ritardo resta il problema 6, ora anche per le ere vecchie.
-10. **Esito della prova §65** (workflow "Prova SlabRange", 16 novembre): da scrivere nel protocollo quando arriva (`results/slabrange/summary_P.json`).
+10. ~~Esito della prova §65~~: scritto; P confermata il 17/12.
 
 ## Dopo la beta
 
