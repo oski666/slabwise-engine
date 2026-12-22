@@ -188,6 +188,9 @@ jobs:
       - name: Prices per market (D394)
         continue-on-error: true
         run: PYTHONPATH=. python scripts/mercati.py prototype/data/real.json data/raw/sales_all.csv data/costi_mercato.json
+      - name: Slab-Meter volume on a fully collected week (D409)
+        continue-on-error: true
+        run: PYTHONPATH=. python scripts/slabmeter.py prototype/data/real.json data/raw/sales_all.csv
       - name: Keep the Slabvalve counts (D303, numbers only)
         if: github.ref_name == 'main'
         continue-on-error: true
@@ -218,17 +221,29 @@ jobs:
           for f in data/seals/*.json; do [ -f "$f.ots" ] || ots stamp "$f"; done
           ots upgrade data/seals/*.ots || true
           # D227: commit in a separate clone, so a conflict can never touch the values about to be published
+          # D412: the first seal of a week stays. Two builds side by side both made one, and "-X theirs" kept the later;
+          # now every attempt starts from the newest main and adds only what is missing there
           rm -rf /tmp/pub && git clone -q --depth 50 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/pub
-          mkdir -p /tmp/pub/data/seals /tmp/pub/results && cp -a data/seals/. /tmp/pub/data/seals/
-          cp prototype/data/pulse.json /tmp/pub/prototype/data/pulse.json 2>/dev/null || true
-          cp results/coherence.json /tmp/pub/results/coherence.json 2>/dev/null || true
-          cp results/engine_params.json /tmp/pub/results/engine_params.json 2>/dev/null || true
-          cd /tmp/pub
-          git config user.name "slabwise-bot"
-          git config user.email "slabwise-bot@users.noreply.github.com"
-          git config core.hooksPath .githooks
-          git add data/seals prototype/data/pulse.json results/coherence.json; git add results/engine_params.json 2>/dev/null || true   # D403: the gate's parameters; D184: the stories of the week; D211: the coherence report
-          git diff --cached --quiet || { git commit -q -m "Istantanea sigillata dei valori" && for k in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }
+          git -C /tmp/pub config user.name "slabwise-bot"
+          git -C /tmp/pub config user.email "slabwise-bot@users.noreply.github.com"
+          git -C /tmp/pub config core.hooksPath .githooks
+          saved=false
+          for k in 1 2 3 4; do
+            git -C /tmp/pub fetch -q origin main && git -C /tmp/pub reset -q --hard origin/main
+            python scripts/seal.py --merge data/seals /tmp/pub/data/seals
+            mkdir -p /tmp/pub/results
+            cp prototype/data/pulse.json /tmp/pub/prototype/data/pulse.json 2>/dev/null || true
+            cp results/coherence.json /tmp/pub/results/coherence.json 2>/dev/null || true
+            cp results/engine_params.json /tmp/pub/results/engine_params.json 2>/dev/null || true
+            cd /tmp/pub
+            git add data/seals prototype/data/pulse.json results/coherence.json; git add results/engine_params.json 2>/dev/null || true   # D403: the gate's parameters; D184: the stories of the week; D211: the coherence report
+            if git diff --cached --quiet; then saved=true; cd "$GITHUB_WORKSPACE"; break; fi
+            git commit -q -m "Istantanea sigillata dei valori"
+            if git push -q origin HEAD:main; then saved=true; cd "$GITHUB_WORKSPACE"; break; fi
+            cd "$GITHUB_WORKSPACE"; sleep 5
+          done
+          [ "$saved" = true ] || { echo "::error::D412: istantanea non salvata dopo 4 tentativi"; exit 1; }
+          rm -rf data/seals && cp -a /tmp/pub/data/seals data/seals      # the scorecard reads the seals as published
       - name: Scorecard (D105)
         continue-on-error: true
         run: PYTHONPATH=. python scripts/pagella.py data/raw/sales_all.csv prototype/data/pagella.json
