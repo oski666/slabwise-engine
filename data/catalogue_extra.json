@@ -12796,5 +12796,23 @@
    2021,
    2022
   ]
+ ],
+ "gym1-10": [
+  "misty's tentacruel",
+  "\\bgym\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  10,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "lc-60": [
+  "rapidash",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  60,
+  [
+   2002,
+   2003
+  ]
  ]
 }
