@@ -56127,21 +56127,20 @@
   "source": "coda giapponese (D134)"
  },
  "en:xyp-XY156": {
-  "n": 19,
-  "recognised": 14,
-  "share": 0.737,
-  "contradicting": 0.211,
-  "tc_id": "12306",
+  "n": 17,
+  "recognised": 10,
+  "share": 0.588,
+  "contradicting": 0.294,
+  "tc_id": 12306,
   "tc_set": "XY Black Star Promos",
   "tc_url": "/pokemon/xy-black-star-promos/lugia-xy156",
   "tc_type": "base",
-  "status": "attesa_vendite",
-  "detail": "14 vendite PSA riconosciute in un anno (ne servono 20, con almeno 5 in 1 voto)",
+  "status": "pronta",
+  "detail": "10 vendite PSA in un anno",
   "tc_no": "XY156",
-  "tc_img": "https://images.tcgcharts.com/pokemon/xy-black-star-promos/xy156-small.webp",
-  "checked": "2026-12-15",
-  "requests": 0,
-  "source": "catalogo (D111)"
+  "tc_img": null,
+  "checked": "2026-12-22",
+  "requests": 1
  },
  "ja:heartgold-collection-15": {
   "n": 25,
