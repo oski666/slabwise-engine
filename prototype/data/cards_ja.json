@@ -44830,8 +44830,10 @@
   "r": "Double rare",
   "ill": "sadaji",
   "set_en": "Full Metal Wall",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "TCGdex ja (dati); immagine TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_sm9b-010.webp",
+  "img_url": "https://assets.tcgdex.net/ja/SM/SM9b/010/high.webp"
  },
  {
   "id": "ja:sm11-103",
@@ -44847,8 +44849,10 @@
   "r": "Ultra Rare",
   "ill": "ConceptLab",
   "set_en": "Miracle Twin",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "TCGdex ja (dati); immagine TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_sm11-103.webp",
+  "img_url": "https://assets.tcgdex.net/ja/SM/SM11/103/high.webp"
  },
  {
   "id": "ja:vending-machine-series-3-green-imakuni-s-pc-vnd3-ja-1006",
@@ -44902,8 +44906,10 @@
   "r": null,
   "ill": null,
   "set_en": "XY Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_xy-p-215.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/xy-promos-japanese/215-large.webp"
  },
  {
   "id": "ja:master-kit-side-deck-6",
@@ -44919,8 +44925,10 @@
   "r": null,
   "ill": null,
   "set_en": "Master Kit (Side Deck)",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_master-kit-side-deck-6.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/master-kit-side-deck-japanese/6-large.webp"
  },
  {
   "id": "ja:cold-flare-65",
@@ -44936,8 +44944,10 @@
   "r": null,
   "ill": null,
   "set_en": "Cold Flare",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_cold-flare-65.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/cold-flare-japanese/65-large.webp"
  },
  {
   "id": "ja:pcg-promos-68",
@@ -44953,7 +44963,9 @@
   "r": null,
   "ill": null,
   "set_en": "PCG Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_pcg-promos-68.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/pcg-promos-japanese/68-large.webp"
  }
 ]
