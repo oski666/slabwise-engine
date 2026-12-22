@@ -12823,5 +12823,293 @@
    2009,
    2010
   ]
+ ],
+ "30th-c-018": [
+  "gengar",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  94,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "bw10-102": [
+  "exeggcute",
+  "\\bplasma\\W*(?:(?:of|the|and)\\W*)?blast\\b",
+  102,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "bw10-104": [
+  "dusknoir",
+  "\\bplasma\\W*(?:(?:of|the|and)\\W*)?blast\\b",
+  104,
+  [
+   2013,
+   2014
+  ]
+ ],
+ "ex10-5": [
+  "flareon",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  5,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex6-111": [
+  "mr\\. mime ex",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  111,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex8-96": [
+  "crobat ex",
+  "\\bdeoxys\\b",
+  96,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "ex9-8": [
+  "milotic",
+  "\\bemerald\\b",
+  8,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "me02.5-272": [
+  "mega meganium ex",
+  "\\bascended\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  272,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "sm10-213": [
+  "red’s challenge",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  213,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv04.5-109": [
+  "charmander",
+  "\\bpaldean\\W*(?:(?:of|the|and)\\W*)?fates\\b",
+  109,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "swsh6-168": [
+  "galarian rapidash v",
+  "\\bchilling\\W*(?:(?:of|the|and)\\W*)?reign\\b",
+  168,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh6-170": [
+  "galarian articuno v",
+  "\\bchilling\\W*(?:(?:of|the|and)\\W*)?reign\\b",
+  170,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh6-174": [
+  "galarian zapdos v",
+  "\\bchilling\\W*(?:(?:of|the|and)\\W*)?reign\\b",
+  174,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh7-193": [
+  "rayquaza v",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  193,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh7-207": [
+  "gyarados vmax",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  207,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh8-250": [
+  "mew v",
+  "\\bfusion\\W*(?:(?:of|the|and)\\W*)?strike\\b",
+  250,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh9tg-TG05": [
+  "zekrom",
+  "\\bbrilliant\\W*(?:(?:of|the|and)\\W*)?stars\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg5",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swshp-SWSH087": [
+  "eevee vmax",
+  "\\bpromo",
+  "swsh87",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "swshp-SWSH229": [
+  "mewtwo v",
+  "\\bpromo",
+  "swsh229",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "xy10-117": [
+  "alakazam ex",
+  "\\bfates\\W*(?:(?:of|the|and)\\W*)?collide\\b",
+  117,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy11-111": [
+  "gardevoir ex",
+  "\\bsteam\\W*(?:(?:of|the|and)\\W*)?siege\\b",
+  111,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy12-52": [
+  "mewtwo ex",
+  "\\bevolutions\\b",
+  52,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy12-72": [
+  "dragonite ex",
+  "\\bevolutions\\b",
+  72,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy5-55": [
+  "primal kyogre ex",
+  "\\bprimal\\W*(?:(?:of|the|and)\\W*)?clash\\b",
+  55,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy6-101": [
+  "latios ex",
+  "\\broaring\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  101,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy7-85": [
+  "m sceptile ex",
+  "\\bancient\\W*(?:(?:of|the|and)\\W*)?origins\\b",
+  85,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy8-153": [
+  "houndoom ex",
+  "\\bbreakthrough\\b",
+  153,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy8-154": [
+  "m houndoom ex",
+  "\\bbreakthrough\\b",
+  154,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xyp-XY106": [
+  "gyarados ex",
+  "\\bpromo",
+  "xy106",
+  [
+   2013,
+   2014
+  ]
+ ],
+ "xyp-XY109": [
+  "gyarados",
+  "\\bpromo",
+  "xy109",
+  [
+   2013,
+   2014
+  ]
+ ],
+ "xyp-XY174": [
+  "pikachu\\-ex",
+  "\\bpromo",
+  "xy174",
+  [
+   2013,
+   2014
+  ]
+ ],
+ "xyp-XY29": [
+  "charizard ex",
+  "\\bpromo",
+  "xy29",
+  [
+   2013,
+   2014
+  ]
  ]
 }
