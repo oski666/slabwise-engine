@@ -13027,21 +13027,22 @@
   "added": "2026-11-14"
  },
  "en:pl1-124": {
-  "n": 27,
-  "recognised": 27,
+  "n": 30,
+  "recognised": 30,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 14761,
   "tc_set": "Platinum",
   "tc_url": "/pokemon/platinum/giratina-lv-x-124",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "124",
   "tc_img": "https://images.tcgcharts.com/pokemon/platinum/124-small.jpg",
-  "checked": "2026-12-13",
+  "checked": "2026-12-22",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-22"
  },
  "en:pl2-112": {
   "n": 29,
