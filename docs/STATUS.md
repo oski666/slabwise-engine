@@ -6,6 +6,7 @@
 
 | Area | Stato | Decisioni |
 |---|---|---|
+| Cinque correzioni del 22/12 | Accesso allo studio, volume dello Slab-Meter, note sulle foto, affidabilità con 1–2 vendite, sigillo settimanale. Sul ramo `correzioni-22dic`, da pubblicare con il sì di Oscar. **Prima di pubblicare**: creare in Cloudflare (Pages → slabwise → Impostazioni → Variabili e segreti) il segreto `CREATOR_SECRET`, almeno 32 caratteri casuali, e controllare che `STUDIO_PASSWORD` ci sia | D408–D412 |
 | Carte del radar | Entrano da sole: Candidati manda ad Approva fino a 40 carte del radar pronte per giro (17/12: 117 insieme sono scadute; 18/12 sospeso; ripreso il 19/12). Entrate 32 il 19/12, 39 il 20/12, 40 il 21/12; circa 90 ancora pronte | D397, D398, D401 |
 | Controlli d'ingresso | Usano i parametri dell'ultima costruzione del sito (`results/engine_params.json`, scritto dal Sito) invece di ricalibrare: Approva passa da oltre 5 ore a 1–2 ore. Ritorno alla calibrazione se il file manca o ha più di 14 giorni | D403, §87, §88 |
 | Storico del lunedì | Le carte entrate per ultime vanno per prime (`scripts/hist_todo.py`). Giro anticipato al 21/12 pomeriggio: 186 carte, 132.857 vendite nuove (archivio a 4.000.807 vendite su 4.106 carte); nessuna carta del catalogo resta senza storico; ricostruzione completa lanciata | D402 |
@@ -16,7 +17,7 @@
 | GemRate | Lettura del 21/12 completa e salvata nel privato: popolazioni (180 set, 53.035 righe, `sets.json`) e andamento per set (180 set, 283.010 giorni fino al 18/12, `trend.json`, quota mensile ricalcolata in `severity.json`). Prossima lettura: domenica | D189, D334, D368 |
 | Documento di passaggio | «Slabwise — stato del lavoro» (Claude Doc): link, regole, motore, flussi, funzioni, fonti, prove, cose aperte | 21/12 |
 
-**Prossimi numeri liberi**: D405, §91 (controllare sempre, c'è un'altra sessione).
+**Prossimi numeri liberi**: D413, §92 (D405–D407 e §91 sono dei rami `codex/*`) (controllare sempre, c'è un'altra sessione).
 
 ## In breve
 

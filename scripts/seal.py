@@ -6,13 +6,43 @@ Writes data/seals/<date>.json (canonical JSON: engine version, date, every card 
 and forecasts when present) and prints its SHA-256. The workflow then stamps it with OpenTimestamps
 (`ots stamp`), which anchors the hash in Bitcoin: anyone can later prove the file existed, unchanged, at that date.
 One snapshot per ISO week: an existing one for this week is left alone.
+
+       python scripts/seal.py --merge <new seals> <published seals>
+Adds to the published folder the seals of the weeks it does not have (D412). A published seal is never replaced; its
+time stamp is updated only when the two snapshots are the same file, byte for byte.
 """
 import hashlib
 import json
 import math
 import os
+import shutil
 import sys
 from datetime import date
+
+
+def iso_week(name):
+    return date.fromisoformat(name[:10]).isocalendar()[:2]
+
+
+def merge(new, pub):
+    os.makedirs(pub, exist_ok=True)
+    have = {iso_week(f): f for f in sorted(os.listdir(pub), reverse=True) if f.endswith(".json")}
+    for f in sorted(x for x in os.listdir(new) if x.endswith(".json")):
+        a, kept = os.path.join(new, f), have.get(iso_week(f))
+        if kept is None:
+            shutil.copy2(a, os.path.join(pub, f))
+            have[iso_week(f)] = f
+        elif kept != f or open(a, "rb").read() != open(os.path.join(pub, f), "rb").read():
+            print(f"istantanea già pubblicata per la settimana di {f}: resta {kept}")
+            continue
+        for ext in (".ots", ".ots.bak"):
+            if os.path.exists(a + ext):
+                shutil.copy2(a + ext, os.path.join(pub, f + ext))
+
+
+if len(sys.argv) == 4 and sys.argv[1] == "--merge":
+    merge(sys.argv[2], sys.argv[3])
+    sys.exit(0)
 
 src = sys.argv[1] if len(sys.argv) > 1 else "prototype/data/real.json"
 out_dir = sys.argv[2] if len(sys.argv) > 2 else "data/seals"
