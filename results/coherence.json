@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-21",
- "cards": 4162,
+ "cards": 4166,
  "checks": {
   "C7": {
-   "n": 44,
+   "n": 45,
    "examples": [
     [
      "swsh3.5-79",
@@ -23,12 +23,12 @@
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 319 < PSA 7 332"
+     "PSA 8 320 < PSA 7 333"
     ],
     [
      "sv03.5-173",
      "Pikachu",
-     "PSA 8 42 < PSA 7 42"
+     "PSA 8 42 < PSA 7 43"
     ],
     [
      "sv03.5-171",
@@ -43,7 +43,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 941 < PSA 7 1981"
+     "PSA 8 938 < PSA 7 1974"
     ],
     [
      "me02-130",
@@ -68,16 +68,10 @@
    ]
   },
   "C9": {
-   "n": 3,
+   "n": 1,
    "examples": [
     [
-     "ja:vstar-universe-233"
-    ],
-    [
-     "ja:split-earth-37"
-    ],
-    [
-     "ja:single-strike-master-80"
+     "ex7-103"
     ]
    ]
   }
