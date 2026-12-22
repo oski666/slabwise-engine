@@ -13834,5 +13834,29 @@
   18,
   -1,
   "\\badv\\W*promos\\b"
+ ],
+ "ja:xy-p-215": [
+  "rayquaza",
+  215,
+  -1,
+  "\\bxy\\W*(?:black\\W*star\\W*)?promo|\\bxy\\W?p\\b"
+ ],
+ "ja:master-kit-side-deck-6": [
+  "aura's lucario ex",
+  6,
+  -1,
+  "\\bmaster\\W*kit\\W*side\\W*deck\\b"
+ ],
+ "ja:cold-flare-65": [
+  "altaria",
+  65,
+  -1,
+  "\\bcold\\W*flare\\b"
+ ],
+ "ja:pcg-promos-68": [
+  "pikachu",
+  68,
+  -1,
+  "\\bpcg\\W*promos\\b"
  ]
 }
