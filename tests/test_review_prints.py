@@ -22,6 +22,31 @@ def test_identity(key, title, reason):
     assert inspect(CARDS[key], title, CARDS, vocabulary(CARDS)) == reason
 
 
+@pytest.mark.parametrize("title,expected", [
+    ("Charizard 30th 4/102", "no_signal"),
+    ("Charizard 30C 004/102", "no_signal"),
+    ("Charizard Classic Collection 4/102 2026", "no_signal"),
+    ("Charizard Classic Collection 4/102", "insufficient"),
+    ("Charizard 4/102 2026", "insufficient"),
+    ("Charizard 30th 4/102 4/159", "number_suffix"),
+    ("Charizard 30th 4/159", "number_suffix"),
+    ("Zapdos 30th 4/102", "other_species"),
+])
+def test_printed_reprint_number(title, expected):
+    card = dict(id="30th-c-004", n="Charizard", no="004", tot="30")
+    assert inspect(card, title, {}, {"zapdos"}) == expected
+    assert inspect(dict(card, id="other"), "Charizard 30th 4/102", {}, set()) == "number_suffix"
+
+
+@pytest.mark.parametrize("target,expected", [
+    ("Charizard G LV.X", "no_signal"), ("Charmeleon", "deck_species"),
+    ("Zapdos", "deck_species")])
+def test_deck_subject_after_number(target, expected):
+    card = dict(id="test", n="Charizard G LV.X", no="2")
+    title = "Charizard Half Deck #002 " + target
+    assert inspect(card, title, {}, {"charizard", "charmeleon", "zapdos"}) == expected
+
+
 def test_decisions_and_price_independence():
     row = dict(card="test/1st", title="Examplemon 014", item_id="x")
     out = StringIO()

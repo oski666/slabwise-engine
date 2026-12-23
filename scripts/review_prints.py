@@ -44,11 +44,22 @@ def inspect(card, title, cards, species):
             return "number_suffix"
         if expected.isdigit() and pairs:
             totals = [int(d) for _, d in pairs if d.isdigit()]
+            # The 30th reprint retains the original printed 4/102.
+            if cid == "30th-c-004" and int(no) == 4 and 102 in totals:
+                if any(d not in (30, 102) for d in totals):
+                    return "number_suffix"
+                if not (re.search(r"\b(?:30th|30c)\b", t)
+                        or ("classic collection" in t and re.search(r"\b2026\b", t))):
+                    return "insufficient"
+                totals = [d for d in totals if d != 102]
             if totals and int(expected) not in totals:
                 if any(len(str(t)) < len(str(int(expected))) for t in totals):
                     return "insufficient"
                 return "number_suffix"
         deck = DECK.search(t)
+        # Compare the species after the deck number, not the full game label.
+        if label == "charizard g lv.x" and deck and deck[2] == "charizard":
+            label = "charizard"
         if deck and int(deck[1]) == int(no) and deck[2] in species and label and deck[2] != label:
             return "deck_species"
     if not label or not re.fullmatch("[a-z]{3,}", label):
