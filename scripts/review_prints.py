@@ -50,8 +50,24 @@ def inspect(card, title, cards, species):
                     return "insufficient"
                 return "number_suffix"
         deck = DECK.search(t)
-        if deck and int(deck[1]) == int(no) and deck[2] in species and label and deck[2] != label:
-            return "deck_species"
+        if deck and int(deck[1]) == int(no) and label:
+            printed = t[deck.start(2):].replace("’", "'")
+            expected_name = label.replace("’", "'")
+            # A Gym deck and the expansion can share owner, species and number.
+            if re.search(r"\b(?:yamabuki|hanada) city gym deck\b", t):
+                group = str(card.get("set_en") or card.get("set") or "").lower()
+                owner = re.match(r"(?:sabrina|misty)'s\s+([a-z]+)", printed)
+                if owner and owner[1] != expected_name.split()[-1] and owner[1] in species:
+                    return "deck_species"
+                if owner and not group:
+                    return "insufficient"
+                if owner and "deck" not in group:
+                    return "edition_marker"
+            if re.match(re.escape(expected_name) + r"(?![\w.])", printed):
+                if " " in expected_name:
+                    return "insufficient"
+            elif deck[2] in species and deck[2] != label:
+                return "deck_species"
     if not label or not re.fullmatch("[a-z]{3,}", label):
         return "insufficient"
     tokens = set(re.findall("[a-z]+", t))

@@ -56,3 +56,17 @@ def test_print_spelling(word):
 def test_csv_false_flags():
     row = dict(card="test", title="Examplemon 014", excluded="0", confirmed="false")
     assert review([row], CARDS, StringIO())["other_species"] == 1
+
+
+@pytest.mark.parametrize("label,no,title,reason", [
+    ("Sabrina's Gengar", "94", "Yamabuki City Gym Deck #94 Sabrina’s Gengar PSA 9", "edition_marker"),
+    ("Sabrina's Jynx", "124", "Yamabuki City Gym Deck #124 Sabrina's Jynx", "edition_marker"),
+    ("Starmie", "121", "Hanada City Gym Deck #121 Misty's Starmie", "edition_marker"),
+    ("Sabrina's Gengar", "94", "Yamabuki City Gym Deck #94 Sabrina's Jynx", "deck_species"),
+    ("Charizard G LV.X", "2", "Half Deck #002 Charizard G LV.X-Holo", "insufficient"),
+    ("Charizard", "17", "Charizard Classic Deck #017 Miltank", "deck_species"),
+])
+def test_deck_label(label, no, title, reason):
+    card = dict(n=label, no=no, set_en="Expansion")
+    species = {"sabrina", "misty", "charizard", "miltank", "jynx"}
+    assert inspect(card, title, {}, species) == reason
