@@ -70,6 +70,9 @@ def ja_image(row, ja):
 
 
 def check(row, ja_img, hires):
+    # These stable sales keys collide with unrelated S12/SV4a prints.
+    if row["id"] in {"ja:s12-033", "ja:s12-105", "ja:sv4a-043"}:
+        return None, "ID storico, immagine XY da verificare"
     ja = tcgdex_card("ja", row.get("tcgdex") or tcgdex_id(row["id"]))
     en = tcgdex_card("en", row["en"])
     ja_img = ja_img or ja_image(row, ja)
