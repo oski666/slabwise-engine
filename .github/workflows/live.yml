@@ -15,7 +15,7 @@ concurrency:
 jobs:
   live:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +36,30 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Carte esaminate: '+r.checked+'\n\nAnomalie per regola: '+JSON.stringify(r.summary)+'\n');
           if (r.checked !== 12 || Object.values(r.summary).some(n => n > 0)) process.exitCode = 1;
           JS
+      - name: Scheda mobile IT e EN
+        if: success() || failure()
+        run: |
+          node <<'JS'
+          const {chromium} = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            try {
+              for (const lang of ['it','en']) {
+                const p = await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+                await p.addInitScript(l => localStorage.setItem('sw-lang',l),lang);
+                await p.goto('https://slabwise.pages.dev/',{waitUntil:'networkidle'});
+                await p.evaluate(()=>{ location.hash='c-'+D.cards.find(c=>c.grades.some(g=>g.value&&!noOwn(g))).id; });
+                await p.waitForSelector('.cardpage .legend',{timeout:20000});
+                const info = await p.evaluate(()=>({language:LANG,width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,legend:document.querySelector('.cardpage .legend').innerText}));
+                console.log(lang,info);
+                if(info.language!==lang || info.overflow>1) process.exitCode=1;
+                await p.close();
+              }
+            } finally { await b.close(); }
+          })();
+          JS
       - name: Verifica della versione pubblicata
         if: always()
         run: |
           curl -fsSL --max-time 45 --retry 2 https://slabwise.pages.dev/ -o "$RUNNER_TEMP/home.html"
-          grep -Fq 'Slabprice e intervallo di stima (80% teorico)' "$RUNNER_TEMP/home.html" && echo 'Legenda #38 presente' || { echo '::error::Legenda #38 non rilevata nella pagina pubblica'; exit 1; }
+          grep -Fq 'Slabprice e intervallo di stima (80% teorico)' "$RUNNER_TEMP/home.html" && echo 'Legenda #38 presente' || { if [ "$GITHUB_EVENT_NAME" = pull_request ]; then echo '::warning::Versione precedente durante la prova pre-deploy'; exit 0; fi; echo '::error::Legenda #38 non rilevata nella pagina pubblica'; exit 1; }
