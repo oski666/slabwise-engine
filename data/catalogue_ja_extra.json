@@ -13906,5 +13906,23 @@
   28,
   -1,
   "\\blegend\\W*promos\\b"
+ ],
+ "ja:unnumbered-promos-hama-chans-slowking": [
+  "hama\\-chan's slowking",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:gold-silver-to-a-new-world-moo-moo-milk-neo1-ja-77": [
+  "moo\\-moo milk",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:soulsilver-collection-17": [
+  "typhlosion",
+  17,
+  -1,
+  "\\bsoulsilver\\W*collection\\b"
  ]
 }
