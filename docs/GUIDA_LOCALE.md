@@ -78,3 +78,32 @@ Prima di lavorare fai sempre `git pull` (o *Fetch origin* in GitHub Desktop), co
 | Lo script `.bat` è bloccato dal PC aziendale | Apri il terminale nella cartella e scrivi `py prototype\v7\build.py`, poi apri `prototype\v7\slabwise.html` con il browser. |
 
 I dati veri del sito sono in `prototype\data\real.json`: li aggiorno io quando raccolgo nuove vendite. Il motore (stime, backtest) non serve per l'anteprima.
+
+## Preparare la lista del lunedì (D312, D345, D402)
+
+Su Windows servono Git, Python 3 con il comando py e due copie Git affiancate,
+slabwise-engine e slabwise-data. Usare il ramo di prova nel primo progetto,
+la copia aggiornata di main nel secondo. Serve lettura già configurata su entrambi
+gli origin. Un archivio ZIP non contiene le informazioni necessarie per verificare i file.
+
+Aprire prepara-storico.bat oppure eseguire dalla radice del motore
+`python scripts/prepare_history.py`. Il controllo legge i riferimenti remoti,
+senza aggiornare i checkout. Se il riferimento del motore manca in locale,
+aggiornare i riferimenti con git fetch origin e ricontrollare il catalogo.
+Non scartare modifiche locali per sbloccare un controllo.
+
+- Se non manca nulla, non viene prodotta una lista.
+- Le carte senza ID vengono elencate a parte. La lista include quelle collegate.
+- Se il controllo fallisce, non usare liste di giri precedenti.
+- Altrimenti usare soltanto il percorso temporaneo stampato a fine controllo.
+  Il formato di todo.json è quello di D402. La lista contiene dati privati.
+
+La verifica riguarda il catalogo inglese e le giapponesi attive, senza varianti
+con barra. Come in D402, basta una riga di archivio per considerare una carta
+presente. Non misura la completezza dello storico della singola carta.
+Il controllo legge la base, gli anni 2024–2026 e i successivi file tracciati.
+Il comando diretto hist_todo.py verifica solo HEAD locale e richiede un nome
+di uscita nuovo. Usare il comando completo per il confronto con main.
+
+La preparazione termina prima della raccolta nel browser personale.
+Non modifica l'archivio, non pubblica, non pianifica attività sul PC.
