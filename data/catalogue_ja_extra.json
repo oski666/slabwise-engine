@@ -10464,15 +10464,15 @@
   "\\btriplet\\W*beat\\b"
  ],
  "ja:s12-033": [
-  "gengar ex|レジエレキ\\s?v",
+  "gengar[ -]ex",
   33,
-  98,
+  88,
   "\\bphantom\\W*gate\\b"
  ],
  "ja:sv4a-043": [
-  "m tyranitar ex|ウェーニバル\\s?ex",
+  "m tyranitar[ -]ex",
   43,
-  190,
+  81,
   "\\bbandit\\W*ring\\b"
  ],
  "ja:forbidden-light-101": [
@@ -11142,10 +11142,10 @@
   "\\bshiny\\W*star\\W*v\\b"
  ],
  "ja:the-best-of-xy-43": [
-  "m mewtwo\\-ex",
+  "m mewtwo[ -]ex",
   43,
-  -1,
-  "\\bbest\\W*xy\\b"
+  171,
+  "\\bbest\\W*(?:of\\W*)?xy\\b"
  ],
  "ja:vending-machine-series-2-red-88": [
   "grimer",
@@ -13038,10 +13038,10 @@
   "\\bcold\\W*flare\\b"
  ],
  "ja:s12-105": [
-  "m rayquaza ex|スカタンク\\s?v",
+  "m rayquaza[ -]ex",
   105,
-  98,
-  "\\bbest\\W*xy\\b"
+  171,
+  "\\bbest\\W*(?:of\\W*)?xy\\b"
  ],
  "ja:shining-legends-80": [
   "mewtwo\\-gx",
