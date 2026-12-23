@@ -107,3 +107,42 @@ di uscita nuovo. Usare il comando completo per il confronto con main.
 
 La preparazione termina prima della raccolta nel browser personale.
 Non modifica l'archivio, non pubblica, non pianifica attività sul PC.
+
+## Verifica delle vendite prima dell'importazione
+
+Usare la lista privata del giro e il file JSON delle vendite di quello stesso giro.
+Da Windows, nella cartella del motore, eseguire ad esempio
+
+```bat
+verifica-storico.bat "C:\Temp\todo.json" "C:\Temp\vendite.json"
+```
+
+Da terminale è equivalente a
+`python scripts/preview_history.py TODO.json VENDITE.json --data ../slabwise-data`.
+Il programma confronta le carte con la lista, verifica i file privati rispetto
+al commit locale e ricostruisce solo in una cartella temporanea. Prima della
+verifica aggiornare i riferimenti come per la preparazione del giro.
+Servono spazio temporaneo per le copie e accesso in lettura al progetto privato.
+
+Una carta estranea alla lista o due versioni discordanti della stessa vendita
+bloccano la verifica. L'identità usa carta, voto e ID vendita. Per le righe pokedata con piattaforma unknown e ID vuoto si confronta la riga intera. Le copie identiche
+si contano una volta. Una carta o un voto senza righe è un avviso da confrontare
+con l'esito della lettura nel browser. Zero vendite è possibile. La presenza di
+righe non certifica che tutte le pagine siano state acquisite.
+
+### Manutenzione dell'importatore
+
+L'opzione --dry-run del comando di importazione simula la fusione senza controllare
+la lista del giro o il commit Git. Per il lunedì preferire la verifica completa sopra.
+Il comando di importazione senza questa opzione scrive sul disco e resta separato.
+Non avviare altre scritture o letture di produzione durante la sostituzione dei file.
+Il lettore richiede un archivio non vuoto e JSON completo. L'importazione richiede
+voti interi da 7 a 10, data valida e prezzo intero positivo in centesimi.
+Prima dell'uso su dati reali verificare i formati del file esportato.
+
+Durante la scrittura .history-merge contiene copie temporanee e backup locali.
+Un errore di sostituzione avvia il ripristino dei file già sostituiti.
+Una caduta di corrente o un errore durante il ripristino richiedono verifica manuale.
+Se resta la cartella, sospendere le scritture, confrontare i file con backup e
+commit di partenza e conservare la cartella finché il recupero non è verificato.
+Non aggiungerla al repository. Il blocco protegge solo da altri avvii dello stesso importatore.
