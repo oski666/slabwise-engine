@@ -68,8 +68,17 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
-def tcgdex(lang, cid):
+def card_details(lang, cid):
     c = get(f"{TCGDEX}/{lang}/cards/{urllib.parse.quote(cid)}")
+    # D366: printed number 4, verified against tcgcharts 230470 and both scans.
+    if lang == "en" and cid == "30th-c-004":
+        c = dict(c, name="Charizard", illustrator="Mitsuhiro Arita", hp=120, types=["Fire"])
+        c.pop("image", None)  # use the ranking scan, not a different card
+    return c
+
+
+def tcgdex(lang, cid):
+    c = card_details(lang, cid)
     s = c.get("set") or {}
     year = None
     try:

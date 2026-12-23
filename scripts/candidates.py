@@ -75,6 +75,8 @@ def tcgdex_id(card):
         except Exception:
             set_cards[sid] = []
     num = cr.num_key(card.get("cardNumber"))
+    if sid == "30th-c" and str(card.get("id")) == "230470":
+        return "30th-c-004"
     hits = [c["id"] for c in set_cards[sid] if cr.num_key(c.get("localId")) == num]
     if not hits and (sid in BY_NAME or (not num and len(set_cards[sid]) == 1)):     # D366: same name, only one in the set
         nm = re.sub(r"[^a-z0-9]", "", re.sub(r"\s*#\S+$", "", card.get("name") or "").lower())
