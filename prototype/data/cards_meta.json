@@ -1316,5 +1316,45 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "gym1-10",
+  "n": "Misty's Tentacruel",
+  "no": "10",
+  "set": "Gym Heroes",
+  "sid": "gym1",
+  "tot": "132",
+  "r": "Holo Rare",
+  "ill": "Ken Sugimori",
+  "hp": "70",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "lc-60",
+  "n": "Rapidash",
+  "no": "60",
+  "set": "Legendary Collection",
+  "sid": "lc",
+  "tot": "110",
+  "r": "Uncommon",
+  "ill": "Mitsuhiro Arita",
+  "hp": "70",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]

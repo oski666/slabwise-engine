@@ -219,7 +219,10 @@ const TIER_CLS = {hi: "t-live", mid: "t-mod", lo: "t-low"};
 const TIER_WHY = {hi: ["almeno 3 vendite nelle ultime 13 settimane e intervallo stretto", "at least 3 sales in the last 13 weeks and a narrow range"],
   mid: ["poche vendite recenti: il valore viene soprattutto dal modello", "few recent sales: the value comes mostly from the model"],
   lo: ["quasi nessuna vendita recente: prendilo come un'indicazione", "almost no recent sales: take it as a rough guide"]};
-const tierK = g => TIER_KEY[g.tier];
+/* D411: a grade with one or two sales in its whole history is never more than "low", whatever the model's own band says */
+const FEW_OWN = 2;
+const fewOwn = g => !!g && g.sales_all != null && g.sales_all <= FEW_OWN;
+const tierK = g => g.tier && fewOwn(g) ? "lo" : TIER_KEY[g.tier];
 /* D66: a grade with no sale of its own gets no published value: the grade ladder is not reliable enough there (D65) */
 const noOwn = g => !!(D.real && g && (g.sales_all === 0 || g.off));     // D66: no own sales; D98: estimate far from its own recent sales
 const shown = g => noOwn(g) ? 0 : g.value;                                // D66: a hidden value never ranks or shows
@@ -240,7 +243,9 @@ const refBlock = (c, g) => {
     ${rare ? `<p class="note">${rare}</p>` : ""}`;
 };
 const tierName = g => t("tier_" + tierK(g));
-const tierWhy = g => TIER_WHY[tierK(g)][LANG === "it" ? 0 : 1];
+const tierWhy = g => g.sales_all && fewOwn(g)
+  ? tx(`${g.sales_all === 1 ? "una sola vendita" : `solo ${g.sales_all} vendite`} in tutto in questo voto: guarda lo SlabRange, non la cifra secca`, `only ${g.sales_all} sale${g.sales_all === 1 ? "" : "s"} ever in this grade: look at the SlabRange, not the single figure`)
+  : TIER_WHY[tierK(g)][LANG === "it" ? 0 : 1];
 const STK = D.stickers || {};                               // D191: the reliability stickers, when drawn
 const tierBadge = g => g.tier ? `<span class="tierbadge ${TIER_CLS[tierK(g)]}" title="${esc(tierWhy(g))}">${esc(tierName(g))}</span>` : "";
 /* D201: the teacher (teacher.png) walks in next to the price, taps it with his pointer a few times, then leaves */
@@ -540,7 +545,7 @@ function meterSection() {
   const shards = Array.from({length: 9}, (_, i) => `<i style="--a:${i * 40 - 160}deg;--k:${i}"></i>`).join("");
   const facts = [
     tx(`<b>${m.up}</b> carte salgono e <b>${m.down}</b> scendono in 30 giorni`, `<b>${m.up}</b> cards rise and <b>${m.down}</b> fall over 30 days`),
-    tx(`<b>${nf0.format(m.sales_week)}</b> vendite l'ultima settimana, ${m.sales_week >= m.sales_avg8 ? "sopra" : "sotto"} la media di ${nf0.format(m.sales_avg8)}`, `<b>${nf0.format(m.sales_week)}</b> sales last week, ${m.sales_week >= m.sales_avg8 ? "above" : "below"} the average of ${nf0.format(m.sales_avg8)}`),
+    tx(`<b>${nf0.format(m.sales_week)}</b> vendite ${m.week_from ? `nella settimana ${dateF(m.week_from)} – ${dateF(m.week_to)}` : "l'ultima settimana"}, ${m.sales_week >= m.sales_avg8 ? "sopra" : "sotto"} la media di ${nf0.format(m.sales_avg8)}`, `<b>${nf0.format(m.sales_week)}</b> sales ${m.week_from ? `in the week ${dateF(m.week_from)} – ${dateF(m.week_to)}` : "last week"}, ${m.sales_week >= m.sales_avg8 ? "above" : "below"} the average of ${nf0.format(m.sales_avg8)}`),
     tx(`<b>${m.highs}</b> carte ai massimi dell'anno, <b>${m.lows}</b> ai minimi`, `<b>${m.highs}</b> cards at a one-year high, <b>${m.lows}</b> at a low`),
     tx(`SlabDex <b>${pct(m.index_4w)}</b> in 4 settimane`, `SlabDex <b>${pct(m.index_4w)}</b> over 4 weeks`)];
   const inner = `<div class="cs-in">${boxTitle(tx("Lo <em>Slab-Meter</em>", "The <em>Slab-Meter</em>"), tx("La temperatura del mercato delle carte gradate, da 33° (gelo) a 42° (febbre). Si aggiorna ogni mattina", "The temperature of the graded card market, from 33° (frozen) to 42° (fever). Updated every morning"), "meter")}
@@ -548,7 +553,7 @@ function meterSection() {
       <div class="tmc" aria-hidden="true">${(D.meter_poses || {})[m.state] ? thermoPose(D.meter_poses[m.state], m.state) : thermoSvg()}</div>
       <div class="meter-txt"><span class="label">${tx("Oggi", "Today")}</span><b class="deg num">${dg}°</b><p class="say">${tx(...METER_SAY[m.state])}</p>
         <ul class="mfacts">${facts.map(f => `<li>${f}</li>`).join("")}</ul>
-        <p class="note">${tx("Quattro misure, ognuna da 0 a 100, in media: quante carte salgono (sul voto più scambiato), quante vendite rispetto alle 8 settimane prima, massimi contro minimi dell'anno, lo SlabDex in 4 settimane.", "Four measures, each from 0 to 100, averaged: how many cards rise (on their most traded grade), sales against the 8 weeks before, one-year highs against lows, the SlabDex over 4 weeks.")}</p></div>
+        <p class="note">${tx("Quattro misure, ognuna da 0 a 100, in media: quante carte salgono (sul voto più scambiato), quante vendite nell'ultima settimana con la raccolta completa (finita da almeno 14 giorni) rispetto alle 8 prima, massimi contro minimi dell'anno, lo SlabDex in 4 settimane.", "Four measures, each from 0 to 100, averaged: how many cards rise (on their most traded grade), sales in the latest fully collected week (ended at least 14 days ago) against the 8 before, one-year highs against lows, the SlabDex over 4 weeks.")}</p></div>
     </div></div>`;
   return sectionWrap("meter", "HEAT", inner, "slab", "温度");
 }
@@ -946,6 +951,18 @@ function goPick(el) {
   el.classList.add("go");
   setTimeout(() => { location.href = `/studio/carta#${encodeURIComponent(c.id)}/${gr}`; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1100);
 }
+/* D410: one picture serves every printing of a card. In the English sets below that picture carries the 1st Edition stamp
+   (all 181 looked at on 22 Dec 2026), so it is right for the 1st Edition and wrong for the others. */
+const PHOTO_1ST = /^(base[1235]|gym[12]|neo[1-4])-|^basep-1(\/|$)/;
+function photoNote(c) {
+  if (c.noimg) return "";
+  const v = c.variant || "", stamped = PHOTO_1ST.test(c.id);
+  if (stamped ? v === "1st" : !v) return "";
+  const txt = stamped && !v ? tx("La foto mostra una copia 1st Edition: questa scheda e i suoi prezzi sono della stampa senza quel timbro.", "The picture shows a 1st Edition copy: this page and its prices are for the printing without that stamp.")
+    : stamped && v === "shadowless" ? tx("La foto mostra una copia 1st Edition: questa scheda e i suoi prezzi sono della Shadowless senza quel timbro.", "The picture shows a 1st Edition copy: this page and its prices are for the Shadowless without that stamp.")
+    : tx("La foto è condivisa con un'altra stampa della stessa carta: finitura e timbri possono essere diversi.", "The picture is shared with another printing of the same card: finish and stamps may differ.");
+  return `<p class="note photonote" style="text-align:center">${txt}</p>`;
+}
 /* D374 "Segnala un problema": a small dialog, POST /api/segnala. A report removes nothing from the values (P8). */
 let SEG_SALES = [];
 function segOpen(btn) {
@@ -997,9 +1014,10 @@ function viewCard(id) {
     <div class="leftcol">
       ${slab(c, g.grade, 320, "bob")}
       ${pickBadge(c, g)}
+      ${photoNote(c)}
       <div class="chips" role="group" aria-label="${tx("Voto", "Grade")}">${c.grades.map(x => `<button class="chip" data-cg="${x.grade}" aria-pressed="${x.grade === g.grade}">PSA ${x.grade}</button>`).join("")}</div>
       <p class="note" style="text-align:center">${esc(c.rarity || "")}${byIll(c)}</p>
-      ${c.variant || c.variants ? `<div class="edbox"><span class="label">${tx("Stampa", "Printing")}</span><div class="chips">${[c.variant ? cardById[c.base] : c, ...((c.variant ? cardById[c.base] : c).variants || []).map(id => cardById[id])].filter(Boolean).map(x => `<a class="chip" href="#c-${x.id}" aria-pressed="${x === c}" style="text-decoration:none">${edLabel(x)}</a>`).join("")}</div><p class="note">${tx("Sono carte diverse, con prezzi diversi. L'immagine è la stessa per tutte e può mostrare il timbro di un'altra stampa.", "They are different cards with different prices. The picture is shared and may show another printing's stamp.")}</p></div>` : ""}
+      ${c.variant || c.variants ? `<div class="edbox"><span class="label">${tx("Stampa", "Printing")}</span><div class="chips">${[c.variant ? cardById[c.base] : c, ...((c.variant ? cardById[c.base] : c).variants || []).map(id => cardById[id])].filter(Boolean).map(x => `<a class="chip" href="#c-${x.id}" aria-pressed="${x === c}" style="text-decoration:none">${edLabel(x)}</a>`).join("")}</div><p class="note">${tx("Sono carte diverse, con prezzi diversi.", "They are different cards with different prices.")}</p></div>` : ""}
       ${c.lang === "ja" && enOf(c) ? engBox(enOf(c)) : ""}
       ${(() => { const j = jaOf(c); return j ? `<a class="tile jabox" href="#c-${j.id}" style="text-decoration:none;color:inherit"><span class="label">${tx("Versione giapponese", "Japanese version")}</span>
         <div style="display:flex;gap:12px;align-items:center">${j.img ? `<img src="${j.img}" alt="" style="width:64px;border-radius:4px">` : ""}
@@ -1604,7 +1622,7 @@ function viewMethod() {
     </div>
     <div class="cols4">
       <div class="tile" style="padding:22px;display:grid;gap:10px;align-content:start"><span class="label">${tx("SlabRange e affidabilità", "SlabRange and confidence")}</span>
-        <p class="muted">${tx("Lo SlabRange è l'intervallo in cui ci aspettiamo 8 vendite su 10. È stretto quando le vendite sono tante e d'accordo, largo quando sono poche o litigano. L'affidabilità è <b>alta</b> con almeno 3 vendite del voto negli ultimi 3 mesi e uno SlabRange stretto, <b>media</b> con almeno una vendita recente o uno SlabRange non troppo largo, <b>bassa</b> altrimenti.", "The SlabRange is the interval where we expect 8 sales in 10 to land. It is narrow when sales are many and agree, wide when they are few or disagree. Confidence is <b>high</b> with at least 3 sales of the grade in the last 3 months and a narrow SlabRange, <b>medium</b> with at least one recent sale or a SlabRange that is not too wide, <b>low</b> otherwise.")}</p></div>
+        <p class="muted">${tx("Lo SlabRange è l'intervallo in cui ci aspettiamo 8 vendite su 10. È stretto quando le vendite sono tante e d'accordo, largo quando sono poche o litigano. L'affidabilità è <b>alta</b> con almeno 3 vendite del voto negli ultimi 3 mesi e uno SlabRange stretto, <b>media</b> con almeno una vendita recente o uno SlabRange non troppo largo, <b>bassa</b> altrimenti e sempre quando il voto ha una o due vendite in tutto.", "The SlabRange is the interval where we expect 8 sales in 10 to land. It is narrow when sales are many and agree, wide when they are few or disagree. Confidence is <b>high</b> with at least 3 sales of the grade in the last 3 months and a narrow SlabRange, <b>medium</b> with at least one recent sale or a SlabRange that is not too wide, <b>low</b> otherwise and always when the grade has one or two sales in all.")}</p></div>
       <div class="tile" style="padding:22px;display:grid;gap:10px;align-content:start"><span class="label">${tx("Quali carte entrano", "Which cards get in")}</span>
         <p class="muted">${tx("Una carta entra nel catalogo se nell'ultimo anno ha almeno 10 vendite gradate PSA che sappiamo riconoscere, almeno 5 nello stesso voto, se la maggior parte dei suoi titoli è leggibile e se il motore riesce a stimarla senza contraddizioni. Le carte che vendono poco restano, ma le segnaliamo come <b>poco scambiate</b>: lì il prezzo si muove di più.", "A card enters the catalogue if in the last year it has at least 10 PSA graded sales we can recognise, at least 5 in the same grade, if most of its titles are readable and if the engine can value it without contradictions. Cards that sell rarely stay, but we flag them as <b>thinly traded</b>: their price moves more.")}</p></div>
       <div class="tile" style="padding:22px;display:grid;gap:10px;align-content:start"><span class="label">${tx("Cosa non facciamo", "What we don't do")}</span>

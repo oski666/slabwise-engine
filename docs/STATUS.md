@@ -1,6 +1,6 @@
 # Slabwise · Stato del progetto
 
-**Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D405), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
+**Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D412), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
 
 ## Verifica delle stampe · ramo di prova D407, §91 (21 dicembre)
 
@@ -24,10 +24,11 @@ Registro parallelo offline. Prezzo e fascia verificati su 16.253 combinazioni at
 
 La correzione del passaggio al pacchetto conserva ID e voto per le 16.253 combinazioni attive osservate il 21/12, incluse 1.755 con barra. Cambio voto provato in Chromium a 390 e 1.440 px. Export e anteprima provati con flusso sintetico. Prima della pubblicazione verificare in una scheda di prova il ritaglio effettivo, l’interruzione e il file salvato. Nessuna modifica al metodo statistico.
 
-## Ultimi giorni (16–21 dicembre)
+## Ultimi giorni (16–22 dicembre)
 
 | Area | Stato | Decisioni |
 |---|---|---|
+| Cinque correzioni del 22/12 | Accesso allo studio, volume dello Slab-Meter, note sulle foto, affidabilità con 1–2 vendite, sigillo settimanale. Unite a `main` il 22/12 con il sì di Oscar. Il segreto `CREATOR_SECRET` è in Cloudflare (creato da Oscar il 22/12); vale dalla prima pubblicazione successiva | D408–D412 |
 | Carte del radar | Entrano da sole: Candidati manda ad Approva fino a 40 carte del radar pronte per giro (17/12: 117 insieme sono scadute; 18/12 sospeso; ripreso il 19/12). Entrate 32 il 19/12, 39 il 20/12, 40 il 21/12; circa 90 ancora pronte | D397, D398, D401 |
 | Controlli d'ingresso | Usano i parametri dell'ultima costruzione del sito (`results/engine_params.json`, scritto dal Sito) invece di ricalibrare: Approva passa da oltre 5 ore a 1–2 ore. Ritorno alla calibrazione se il file manca o ha più di 14 giorni | D403, §87, §88 |
 | Storico del lunedì | Le carte entrate per ultime vanno per prime (`scripts/hist_todo.py`). Giro anticipato al 21/12 pomeriggio: 186 carte, 132.857 vendite nuove (archivio a 4.000.807 vendite su 4.106 carte); nessuna carta del catalogo resta senza storico; ricostruzione completa lanciata | D402 |
@@ -38,7 +39,7 @@ La correzione del passaggio al pacchetto conserva ID e voto per le 16.253 combin
 | GemRate | Lettura del 21/12 completa e salvata nel privato: popolazioni (180 set, 53.035 righe, `sets.json`) e andamento per set (180 set, 283.010 giorni fino al 18/12, `trend.json`, quota mensile ricalcolata in `severity.json`). Prossima lettura: domenica | D189, D334, D368 |
 | Documento di passaggio | «Slabwise — stato del lavoro» (Claude Doc): link, regole, motore, flussi, funzioni, fonti, prove, cose aperte | 21/12 |
 
-**Prossimi numeri liberi**: D408, §92 (controllare sempre, c'è un'altra sessione).
+**Prossimi numeri liberi**: D413, §92 (D405–D407 e §91 sono dei rami `codex/*`) (controllare sempre, c'è un'altra sessione).
 
 ## In breve
 
