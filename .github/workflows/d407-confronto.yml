@@ -1,0 +1,70 @@
+name: D407 confronto isolato
+on:
+  push:
+    branches: [codex/d407-confronto-23]
+permissions:
+  contents: read
+jobs:
+  confronto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 09e4a61f27fe1debf62acfb0fcca3e1700c9a313
+          persist-credentials: false
+      - uses: ./.github/actions/private-data
+        with:
+          mode: pull
+          token: ${{ secrets.DATA_TOKEN }}
+      - name: Verifica versione dati
+        run: test "$(git -C /tmp/pd rev-parse HEAD)" = "0d15d395f46e20a38eb758d9878d4035a4ba9d1b"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy scipy pandas pillow
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/slabwise/calib
+          key: calib-d407-preview
+          restore-keys: calib-
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/slabwise/state
+          key: state-d407-preview
+          restore-keys: state-main-
+          fail-on-cache-miss: true
+      - name: Confronto a parità di stato iniziale
+        env:
+          PYTHONPATH: .
+          SLABWISE_TC_HISTORY: '1'
+          SLABWISE_REHIST: data/raw/tcgcharts/rehist.json
+          SLABWISE_IX_CINA: '1'
+          SLABWISE_INDEX_SELF: '1'
+          SLABWISE_INCREMENTAL: '1'
+          PYTHONHASHSEED: '0'
+        run: |
+          set -eu
+          for variant in 0 1; do
+            cp -a ~/.cache/slabwise/state /tmp/state-$variant
+            SLABWISE_D407_QUARANTINE=$variant SLABWISE_TITLE_CERT=1 SLABWISE_JA_MARKETS=1 SLABWISE_CONFIRMED=1 python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts > /tmp/rows-$variant.log 2>&1
+            SLABWISE_CKPT=/tmp/state-$variant SLABWISE_OUT=/tmp/values-$variant.json python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json > /tmp/model-$variant.log 2>&1
+            echo "Calcolo $variant completato"
+          done
+          python - <<'PY'
+          import json,math
+          def prices(i):
+              with open(f'/tmp/values-{i}.json') as f:
+                  return {(c['id'],g['grade']): g.get('value') for c in json.load(f)['cards'] for g in c['grades']}
+          a,b=prices(0),prices(1)
+          assert a and a.keys()==b.keys()
+          assert all(math.isfinite(v) and v>=0 for d in (a,b) for v in d.values() if v is not None)
+          changed=[k for k in a if a[k]!=b[k]]
+          print('Confrontate',len(a),'variate',len(changed),'perse',sum(bool(a[k]) and not b[k] for k in changed))
+          print('Oltre 5%',sum(abs(b[k]/a[k]-1)>.05 for k in changed if a[k] and b[k]))
+          for k in sorted(a):
+              if k[0]=='ja:challenge-from-the-darkness-94':
+                  print('Gengar variazione %',k[1],round(100*(b[k]/a[k]-1),2) if a[k] and b[k] else 'n.d.')
+          assert changed and any(k[0]=='ja:challenge-from-the-darkness-94' for k in changed)
+          PY
