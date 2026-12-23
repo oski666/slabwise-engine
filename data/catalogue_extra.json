@@ -13111,5 +13111,131 @@
    2013,
    2014
   ]
+ ],
+ "30th-151": [
+  "mewtwo ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?celebration\\b",
+  151,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "bw11-RC25": [
+  "meloetta\\-ex",
+  "\\blegendary\\W*(?:(?:of|the|and)\\W*)?treasures\\b",
+  "rc25",
+  [
+   2013,
+   2014
+  ]
+ ],
+ "dp2-16": [
+  "typhlosion",
+  "\\bmysterious\\W*(?:(?:of|the|and)\\W*)?treasures\\b",
+  16,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "dp7-101": [
+  "charmander",
+  "\\bstormfront\\b",
+  101,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "ex9-5": [
+  "groudon",
+  "\\bemerald\\b",
+  5,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "pl3-13": [
+  "venusaur",
+  "\\bsupreme\\W*(?:(?:of|the|and)\\W*)?victors\\b",
+  13,
+  [
+   2009,
+   2010
+  ]
+ ],
+ "sm12-220": [
+  "(?:arceus\\s*(?:&|and)\\s*dialga \\& palkia|dialga \\& palkia\\s*(?:&|and)\\s*arceus) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  220,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm8-213": [
+  "professor elm’s lecture",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?thunder\\b",
+  213,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "sv03-125": [
+  "charizard ex",
+  "\\bobsidian\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  125,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv03.5-094": [
+  "gengar",
+  "\\b151\\b",
+  94,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv08-212": [
+  "slakoth",
+  "\\bsurging\\W*(?:(?:of|the|and)\\W*)?sparks\\b",
+  212,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "swsh11-185": [
+  "giratina v",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?origin\\b",
+  185,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "xy12-21": [
+  "blastoise ex",
+  "\\bevolutions\\b",
+  21,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy6-102": [
+  "m latios ex",
+  "\\broaring\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  102,
+  [
+   2015,
+   2016
+  ]
  ]
 }
