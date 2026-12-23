@@ -88,7 +88,7 @@ def add(cid, st):
                 open(p, "wb").write(b)
 
     try:                                    # a failure half way (e.g. tcgcharts 503) leaves nothing behind
-        c = cr.get(f"{cr.TCGDEX}/en/cards/{urllib.parse.quote(cid)}")
+        c = cr.card_details("en", cid)
         s = c.get("set") or {}
         info = cr.tcgdex("en", cid)
         cards = load(paths["cards"], [])
@@ -150,7 +150,7 @@ def add_variant_alone(base, vid, x, st):
                 open(p, "wb").write(b)
 
     try:
-        c = cr.get(f"{cr.TCGDEX}/en/cards/{urllib.parse.quote(base)}")
+        c = cr.card_details("en", base)
         s = c.get("set") or {}
         info = cr.tcgdex("en", base)
         meta = load(paths["cards_meta"], [])

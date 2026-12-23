@@ -42,11 +42,20 @@ const store = (k, v) => { try { v === undefined ? null : localStorage.setItem(k,
 const H = {handle: store("sw-handle") || "", photo: null};   // D319: no raw price in the pack (no raw cards on Slabwise)
 
 function readPick() {
-  const [id, gr] = decodeURIComponent(location.hash.slice(1)).split("/");
-  let p = null; try { p = JSON.parse(localStorage.getItem("sw-pick") || "null"); } catch (e) { p = null; }
-  if (!p || (id && p.id !== id)) return null;
-  if (gr) p.grade = +gr;
-  return p;
+  try {
+    const p = JSON.parse(localStorage.getItem("sw-pick") || "null");
+    if (!p || !p.id || !Array.isArray(p.grades)) return null;
+    const hash = location.hash.slice(1);
+    if (hash) {
+      // A variant ID itself can contain a slash. Decode only after splitting.
+      const split = hash.lastIndexOf("/");
+      if (split < 1 || decodeURIComponent(hash.slice(0, split)) !== p.id) return null;
+      const grade = hash.slice(split + 1);
+      if (!/^[1-9][0-9]*$/.test(grade)) return null;
+      p.grade = Number(grade);
+    }
+    return p.grades.some(g => g.grade === p.grade && g.value > 0) ? p : null;
+  } catch (_) { return null; }
 }
 const G = (p, gr) => p.grades.find(x => x.grade === gr) || p.grades[0];
 const gemRate = p => { const g10 = G(p, 10); return g10 && g10.pop && p.psa_total ? g10.pop / p.psa_total : null; };
