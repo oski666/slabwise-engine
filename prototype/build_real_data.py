@@ -559,12 +559,12 @@ except Exception as ex:                                   # never stops the buil
 def _slabrange(i, gi, now, fallback):
     k = (("Giappone" if cards[i].startswith("ja:") else "Cina" if cards[i].startswith("zh:") else series_of(cards[i].split("/")[0])), min(gi, 2))
     if k not in _qg:
-        return fallback
+        return (*fallback, "D224:no-group")
     n, q = _SR.get((i, gi), (0, np.zeros(2)))
     lo, hi = (n * q + SR_TIE * _qg[k]) / (n + SR_TIE)
     if lo > 0 or hi < 0:                                  # D304: a SlabRange that leaves out the Slabprice is never shown
-        return fallback
-    return round(float(np.exp(now + lo)), 2), round(float(np.exp(now + hi)), 2)
+        return (*fallback, "D224:outside")
+    return round(float(np.exp(now + lo)), 2), round(float(np.exp(now + hi)), 2), "P"
 
 
 for c in catalog + variants:
@@ -628,7 +628,7 @@ for c in catalog + variants:
                           # D223: the real sales of the last 30 days (count; 10th, 25th, 75th, 90th percentile with >= 5)
                           n30=_s30, n30e=_e30, q30=[round(float(x), 2) for x in np.percentile(_p30, [10, 25, 75, 90])] if len(_p30) >= 5 else None,
                           # D224, D295: the SlabRange = where 8 sales in 10 land (see _slabrange); the D224 formula is the fallback
-                          **dict(zip(("slo", "shi"), _slabrange(i, gi, float(now), (round(float(np.exp(now - _sb)), 2),
+                          **dict(zip(("slo", "shi", "range_method"), _slabrange(i, gi, float(now), (round(float(np.exp(now - _sb)), 2),
                                                                                      round(float(np.exp(now + _sb)), 2))))),
                           history=hist))
     ob, pg = lvm.obs[i], lvm.fit[i]["pgen"]

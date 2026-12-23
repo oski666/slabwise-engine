@@ -78,3 +78,92 @@ Prima di lavorare fai sempre `git pull` (o *Fetch origin* in GitHub Desktop), co
 | Lo script `.bat` è bloccato dal PC aziendale | Apri il terminale nella cartella e scrivi `py prototype\v7\build.py`, poi apri `prototype\v7\slabwise.html` con il browser. |
 
 I dati veri del sito sono in `prototype\data\real.json`: li aggiorno io quando raccolgo nuove vendite. Il motore (stime, backtest) non serve per l'anteprima.
+
+## Preparare la lista del lunedì (D312, D345, D402)
+
+Su Windows servono Git, Python 3 con il comando py e due copie Git affiancate,
+slabwise-engine e slabwise-data. Usare il ramo di prova nel primo progetto,
+la copia aggiornata di main nel secondo. Serve lettura già configurata su entrambi
+gli origin. Un archivio ZIP non contiene le informazioni necessarie per verificare i file.
+
+Aprire prepara-storico.bat oppure eseguire dalla radice del motore
+`python scripts/prepare_history.py`. Il controllo legge i riferimenti remoti,
+senza aggiornare i checkout. Se il riferimento del motore manca in locale,
+aggiornare i riferimenti con git fetch origin e ricontrollare il catalogo.
+Non scartare modifiche locali per sbloccare un controllo.
+
+- Se non manca nulla, non viene prodotta una lista.
+- Se mancano collegamenti, correggerli prima di preparare la lista.
+- Se il controllo fallisce, non usare liste di giri precedenti.
+- Altrimenti usare soltanto il percorso temporaneo stampato a fine controllo.
+  Il formato di todo.json è quello di D402. La lista contiene dati privati.
+
+La verifica riguarda il catalogo inglese e le giapponesi attive, senza varianti
+con barra. Come in D402, basta una riga di archivio per considerare una carta
+presente. Non misura la completezza dello storico della singola carta.
+Il controllo legge la base, gli anni 2024–2026 e i successivi file tracciati.
+Il comando diretto hist_todo.py verifica solo HEAD locale e richiede un nome
+di uscita nuovo. Usare il comando completo per il confronto con main.
+
+La preparazione termina prima della raccolta nel browser personale.
+Non modifica l'archivio, non pubblica, non pianifica attività sul PC.
+
+## Verifica delle vendite prima dell'importazione
+
+Usare la lista privata del giro e il file JSON delle vendite di quello stesso giro.
+Da Windows, nella cartella del motore, eseguire ad esempio
+
+```bat
+verifica-storico.bat "C:\Temp\todo.json" "C:\Temp\vendite.json"
+```
+
+Da terminale è equivalente a
+`python scripts/preview_history.py TODO.json VENDITE.json --data ../slabwise-data`.
+Il programma confronta le carte con la lista, verifica i file privati rispetto
+al commit locale e ricostruisce solo in una cartella temporanea. Prima della
+verifica aggiornare i riferimenti come per la preparazione del giro.
+Servono spazio temporaneo per le copie e accesso in lettura al progetto privato.
+
+Una carta estranea alla lista o due versioni discordanti della stessa vendita
+bloccano la verifica. L'identità usa carta, voto e ID vendita. Le copie identiche
+si contano una volta. Una carta o un voto senza righe è un avviso da confrontare
+con l'esito della lettura nel browser. Zero vendite è possibile. La presenza di
+righe non certifica che tutte le pagine siano state acquisite.
+
+### Manutenzione dell'importatore
+
+L'opzione --dry-run del comando di importazione simula la fusione senza controllare
+la lista del giro o il commit Git. Per il lunedì preferire la verifica completa sopra.
+Il comando di importazione senza questa opzione scrive sul disco e resta separato.
+Non avviare altre scritture o letture di produzione durante la sostituzione dei file.
+Il lettore richiede un archivio non vuoto e JSON completo. L'importazione richiede
+voti interi da 7 a 10, data valida e prezzo intero positivo in centesimi.
+Prima dell'uso su dati reali verificare i formati del file esportato.
+
+Durante la scrittura .history-merge contiene copie temporanee e backup locali.
+Un errore di sostituzione avvia il ripristino dei file già sostituiti.
+Una caduta di corrente o un errore durante il ripristino richiedono verifica manuale.
+Se resta la cartella, sospendere le scritture, confrontare i file con backup e
+commit di partenza e conservare la cartella finché il recupero non è verificato.
+Non aggiungerla al repository. Il blocco protegge solo da altri avvii dello stesso importatore.
+
+## Controllo privato delle stampe (D407)
+
+Prima modalità, archivio grezzo. Con le due copie Git affiancate e i dati privati
+aggiornati, aprire controlla-archivio.bat nella copia del motore oppure eseguire
+`python scripts/scan_print_archive.py ../slabwise-data`. Il programma legge i file
+annuali locali, controlla il commit locale e scrive counts.json e checks.jsonl
+in una nuova cartella temporanea privata. Non contatta il sito. Il controllo grezzo
+precede il registro delle decisioni, esclude righe sospese o già marcate dalla fonte e
+può comprendere vendite che il motore non usa. Non sommare questi casi a quelli del CSV.
+
+Seconda modalità, ingresso del motore. Trascinare sales_all.csv su verifica-stampe.bat
+oppure usare `python scripts/review_prints.py sales_all.csv controlli.jsonl`.
+Il file di destinazione deve essere nuovo. Scartare l'uscita se il comando fallisce.
+Le righe già escluse o confermate non sono riaperte. Il CSV ordinario non contiene
+i ricalcoli individuali, quindi without_one resta nullo.
+
+I segnali number_suffix, deck_species, other_species ed edition_marker indicano
+rispettivamente numero completo, soggetto del mazzo, nome ed edizione da controllare.
+La presenza del nome di un'altra carta non dimostra l'errore. Verificare foto, etichetta
+e dati della vendita prima di una decisione. Non pubblicare gli elenchi.

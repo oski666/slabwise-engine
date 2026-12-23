@@ -1,8 +1,30 @@
 # Slabwise · Stato del progetto
 
-**Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D325), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
+**Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D412), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
 
-## Ultimi giorni (16–21 dicembre)
+## Verifica delle stampe · ramo di prova D407, §91 (21 dicembre)
+
+14 segnalazioni su 49 proposte distinte, 13 titoli insufficienti. Solo diagnostica.
+Controllo su CSV e archivi locali in docs/GUIDA_LOCALE.md. Verifica indipendente,
+prova Windows, valutazione congiunta e test di adozione ancora da eseguire.
+
+## Verifica del rientro delle vendite · ramo di prova (21 dicembre)
+
+Simulazione con lista settimanale e confronto delle vendite, lettura completa degli archivi e ripristino dopo errori di sostituzione. Prova sintetica su 186 carte, 132.857 vendite distinte e 20 copie identiche. Verifiche Windows e compatibilità dei campi reali ancora aperte. Vedi docs/GUIDA_LOCALE.md.
+
+## Lista del lunedì · verifica su ramo separato (21 dicembre)
+
+Preparazione locale D312/D402 con verifica dei file privati rispetto a Git, controllo dei riferimenti remoti e lettura progressiva. Vedi docs/GUIDA_LOCALE.md. Prove su dati sintetici. Restano da verificare l'avvio Windows e il giro con l'archivio privato sul PC.
+
+## Pagella delle pubblicazioni · verifica su ramo separato (D406, 21 dicembre)
+
+Registro parallelo offline. Prezzo e fascia verificati su 16.253 combinazioni attive della pagina del 21/12, 15.342 con vendite proprie. Eventi simulati. Nessuna attivazione sui due workflow o modifica ai sigilli storici. Vedi docs/specs/2026-12-pagella-pubblicazioni.md.
+
+## Studio · verifica su ramo separato (D405, 21 dicembre)
+
+La correzione del passaggio al pacchetto conserva ID e voto per le 16.253 combinazioni attive osservate il 21/12, incluse 1.755 con barra. Cambio voto provato in Chromium a 390 e 1.440 px. Export e anteprima provati con flusso sintetico. Prima della pubblicazione verificare in una scheda di prova il ritaglio effettivo, l’interruzione e il file salvato. Nessuna modifica al metodo statistico.
+
+## Ultimi giorni (16–22 dicembre)
 
 | Area | Stato | Decisioni |
 |---|---|---|
