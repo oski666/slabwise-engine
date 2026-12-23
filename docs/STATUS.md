@@ -1,5 +1,13 @@
 # Slabwise · Stato del progetto
 
+## Verifiche isolate del 23 dicembre 2026
+
+D405 è integrato con la correzione Charizard (#41). D406 conserva il primo riferimento
+settimanale e supera le prove di riavvio e di manomissione del pacchetto. Il registro
+rimane scollegato dai workflow. D407 verifica CSV e archivi locali in sola lettura.
+Per i casi da controllare e i limiti vedere [la scheda D407](specs/2026-12-verifica-stampe.md).
+Nessuna variazione al calcolo, all’importazione o alla pubblicazione.
+
 **Aggiornato il 21 dicembre 2026, ore 13** (D401–D404, §86–§90); prima il 14 dicembre 2026, sera (storici lunghi D312). prima il 17 novembre 2026, sera (D318–D325). Fotografia per chi riprende il lavoro (una chat nuova, o Oscar). Non sostituisce le regole: prima di toccare qualcosa leggi `CLAUDE.md` e `docs/PILLARS.md`; le scelte stanno in `docs/DECISIONS.md` (ultima voce D412), il metodo in `docs/METHOD.md`, le prove in `docs/BACKTEST_PROTOCOL.md`, le fonti in `docs/DATA_SOURCES.md`.
 
 ## Studio · verifica su ramo separato (D405, 21 dicembre)
@@ -21,7 +29,7 @@ La correzione del passaggio al pacchetto conserva ID e voto per le 16.253 combin
 | GemRate | Lettura del 21/12 completa e salvata nel privato: popolazioni (180 set, 53.035 righe, `sets.json`) e andamento per set (180 set, 283.010 giorni fino al 18/12, `trend.json`, quota mensile ricalcolata in `severity.json`). Prossima lettura: domenica | D189, D334, D368 |
 | Documento di passaggio | «Slabwise — stato del lavoro» (Claude Doc): link, regole, motore, flussi, funzioni, fonti, prove, cose aperte | 21/12 |
 
-**Prossimi numeri liberi**: D413, §92 (D405–D407 e §91 sono dei rami `codex/*`) (controllare sempre, c'è un'altra sessione).
+**Prossimi numeri liberi**: D413, §92 (controllare sempre, c'è un'altra sessione).
 
 ## In breve
 
