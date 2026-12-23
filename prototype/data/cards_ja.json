@@ -45001,8 +45001,10 @@
   "r": "Ultra Rare",
   "ill": "Masakazu Fukuda",
   "set_en": "Double Blaze",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "TCGdex ja (dati); immagine TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_sm10-099.webp",
+  "img_url": "https://assets.tcgdex.net/ja/SM/SM10/099/high.webp"
  },
  {
   "id": "ja:sv-p-061",
@@ -45018,8 +45020,10 @@
   "r": "Promo",
   "ill": "Gemi",
   "set_en": "Scarlet & Violet Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_sv-p-061.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/scarlet-violet-promos-japanese/61-large.webp"
  },
  {
   "id": "ja:s12-103",
@@ -45073,8 +45077,10 @@
   "r": null,
   "ill": null,
   "set_en": "Dawn Dash",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_dawn-dash-leafeon-lv-x-dp4d-ja-1001.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/dawn-dash-japanese/1001-large.webp"
  },
  {
   "id": "ja:heartgold-collection-25",
