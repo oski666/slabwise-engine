@@ -42,3 +42,17 @@ def test_leading_zero_and_incomplete_denominator():
     assert inspect(card, "Othermon 014/086", CARDS, set()) == "no_signal"
     assert inspect(card, "Othermon 014/08", CARDS, set()) == "insufficient"
     assert inspect(card, "Othermon 014/123", CARDS, set()) == "number_suffix"
+
+
+@pytest.mark.parametrize("label,no,title,reason", [
+    ("Sabrina's Gengar", "94", "Yamabuki City Gym Deck #94 Sabrina’s Gengar PSA 9", "edition_marker"),
+    ("Sabrina's Jynx", "124", "Yamabuki City Gym Deck #124 Sabrina's Jynx", "edition_marker"),
+    ("Starmie", "121", "Hanada City Gym Deck #121 Misty's Starmie", "edition_marker"),
+    ("Sabrina's Gengar", "94", "Yamabuki City Gym Deck #94 Sabrina's Jynx", "deck_species"),
+    ("Charizard G LV.X", "2", "Half Deck #002 Charizard G LV.X-Holo", "insufficient"),
+    ("Charizard", "17", "Charizard Classic Deck #017 Miltank", "deck_species"),
+])
+def test_deck_label(label, no, title, reason):
+    card = dict(n=label, no=no, set_en="Expansion")
+    species = {"sabrina", "misty", "charizard", "miltank", "jynx"}
+    assert inspect(card, title, {}, species) == reason
