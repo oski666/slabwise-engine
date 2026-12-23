@@ -1052,7 +1052,7 @@ function viewCard(id) {
       <div class="tile q"><div class="qhead"><span class="qn">?</span><h2>${tx("Quanto ne siamo sicuri?", "How sure are we?")}</h2></div>
         <div data-tour="chart">${noOwn(g) ? `<p class="note">${noEst(g.grade, g)}.</p>` : chart(g, sales)}</div>
         ${noOwn(g) ? "" : sinceBox(c, g)}
-        <div class="legend"><span><i style="background:var(--brand)"></i>${tx("Slabprice e quanto ne siamo sicuri (80%)", "Slabprice and how sure we are (80%)")}</span><span><i style="background:var(--ink)"></i>${tx("Vendita attendibile", "Reliable sale")}</span><span><i style="background:var(--coral)"></i>${tx("Vendita poco credibile", "Implausible sale")}</span><span>${tx("Passa sopra un punto", "Hover a point")}</span></div>
+        ${noOwn(g) ? "" : `<div class="legend"><span><i style="background:var(--brand)"></i>${tx("Slabprice e intervallo di stima (80% teorico)", "Slabprice and model interval (nominal 80%)")}</span><span><i style="background:var(--ink)"></i>${tx("Vendita attendibile", "Reliable sale")}</span><span><i style="background:var(--coral)"></i>${tx("Vendita poco credibile", "Implausible sale")}</span><span>${tx("Passa sopra un punto", "Hover a point")}</span></div>`}
         <div class="why">
           <div class="tile"><b class="num" data-count="${c.sales.length - low.length}">${c.sales.length - low.length}</b><span class="muted" style="font-size:15px">${tx("vendite misurate", "sales measured")}</span></div>
           <div class="tile"><b class="num" data-count="${low.length}">${low.length}</b><span class="muted" style="font-size:15px">${tx("colpaccio o fattaccio?", "hoax or luck?")}</span></div>
