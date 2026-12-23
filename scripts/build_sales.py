@@ -32,6 +32,7 @@ why["variante ambigua"] += n_amb
 import json
 import os
 _reg = os.path.join(os.path.dirname(os.path.abspath(base)), "eccezioni", "registro.json")   # D275: Oscar's decisions
+reg = {}
 if os.path.exists(_reg):
     reg = json.load(open(_reg))
     n_exc = 0
@@ -69,6 +70,10 @@ if os.environ.get("SLABWISE_JA_MARKETS") == "1":     # D280: SNKRDUNK and Cardov
 if os.environ.get("SLABWISE_S73") == "1":           # protocol §73 A and D(2) (D350): measured first, then adopted
     from slabwise.sources.suspects73 import apply73
     why += apply73(rows + got)
+if os.environ.get("SLABWISE_D407_QUARANTINE") == "1":
+    from slabwise.sources.print_conflicts import quarantine
+    why += quarantine(rows, reg)
+    why += quarantine(got, reg)
 fields = ["item_id", "date", "card", "grade", "price_usd", "venue", "cert", "best_offer_hidden", "title", "excluded", "confirmed"]
 with open(out, "w", newline="") as fh:
     wr = csv.DictWriter(fh, fieldnames=fields)
