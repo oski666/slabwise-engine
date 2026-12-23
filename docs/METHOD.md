@@ -242,3 +242,11 @@ Un mercato si dice più conveniente solo se l'estremo alto del suo intervallo, a
 
 Il motore gira una volta al giorno, dopo la raccolta del mattino. La raccolta di tcgcharts è divisa in quattro quarti di 18 minuti (il mattino e tre volte con Occasioni, alle 11:23, 17:23 e 23:23 UTC), con lo stesso numero di richieste di prima. A ogni giro di Occasioni `scripts/fresh_sales.py` prende le vendite raccolte dopo la data dei valori (`asof`) che passano i controlli che non chiedono il motore (quelli di `tcgcharts_rows`: doppioni, vendite escluse o non pagate, altro ente nel titolo, regole sul titolo, assegnazione alla carta) e non sono già nella lista della carta (stesso giorno, voto e prezzo), e le mette nella lista `fresh` della carta. La pagina le mostra tra le ultime vendite con l'esito "nuova: entra nel valore domani"; valore, SlabRange, indici e pagella non cambiano fino al calcolo del giorno dopo, che le legge come tutte le altre.
 
+
+## D407 · Controllo parallelo dell'identità
+Il comando di revisione legge una copia delle vendite prima della stima. Confronta il
+numero completo e specie dichiarata con il catalogo.
+Segnala le incongruenze con motivazione, senza modificare il file. Un titolo senza
+conflitto riconosciuto non certifica la carta. Il prezzo non partecipa alla decisione.
+Le stime senza una singola vendita derivano dal rapporto D275 con/senza, arrotondato,
+sullo stesso voto. Non sono nuovi prezzi da pubblicare.

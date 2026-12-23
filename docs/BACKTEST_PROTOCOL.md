@@ -1746,3 +1746,35 @@ Finestra di giudizio: 658.223 vendite dal 1° giugno 2026. Fattori tarati fino a
 
 Da notare: da giugno anche P copre solo il 76,0%, e Classica e Di mezzo stanno al 66%. I fattori fissati prima di giugno non anticipano il periodo della corsa. Resta P.
 
+
+## 91. Titolo e stampa, prova diagnostica del 21 dicembre 2026
+
+Prima di eseguire il filtro. I 12 casi già esaminati tra 30 proposte sono sviluppo,
+non validazione. Provare prima esempi sintetici con e senza conflitto, poi le letture
+§82 e §86, separando carte giuste da dubbie, deduplicando per carta, titolo, voto e data.
+Obiettivo per mantenere la proposta in prova: nessun allarme sui controlli sintetici
+corretti o sulle carte giudicate giuste e conservazione dei titoli promo coerenti.
+Qualunque allarme sui controlli va ispezionato. I giudizi storici sono a livello carta,
+non una certificazione di ogni transazione. Riportare copertura e astensioni.
+Sull'archivio proposte dei 30 aggiornamenti più recenti, deduplicare per ID e isolare le
+30 proposte iniziali. Non chiamare falsi positivi le vendite non giudicate.
+Calcolare esclusivamente scenari individuali dai rapporti già forniti da D275,
+mai sommarli. Nessun criterio di adozione automatica. Prima di escludere occorrono
+test sul mercato simulato, verifica delle vendite successive per liquidità e ricalcolo
+congiunto a parità di dati.
+
+### §91b · Correzione del formato dopo la prima lettura
+La prima versione fallisce il controllo (10 allarmi tra 448 righe di carte giudicate giuste).
+Normalizzare gli zeri a sinistra anche dopo la barra, astenersi se il denominatore
+è più corto del previsto, separare i suffissi di gioco e il simbolo stella dal nome.
+Stesso criterio di prova. Il riuso del campione è regressione e non conferma indipendente.
+
+### Esito diagnostico del 21 dicembre
+13 test mirati superati. Su 483 righe deduplicate, 448 riferite a carte classificate
+giuste (279 senza segnale, 169 non valutabili) e 35 a carte dubbie (20 senza segnale,
+15 non valutabili). Nessun allarme residuo su questo campione riutilizzato.
+Tra le 30 proposte di partenza il filtro ritrova i 12 casi esaminati. Sulle altre 19
+vendite distinte dei 30 aggiornamenti dal 12 al 21 dicembre segnala 2 ulteriori titoli.
+Totale 49, dei quali 14 da verificare, 22 senza segnale, 13 non valutabili.
+Nessuna etichetta di verità dedotta dal solo titolo. Conferma indipendente assente.
+Nessuna esclusione e nessuna adozione.

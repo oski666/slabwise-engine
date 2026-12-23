@@ -10,6 +10,11 @@ Preparazione locale D312/D402 con verifica dei file privati rispetto a Git, cont
 
 Simulazione con lista settimanale e confronto delle vendite, lettura completa degli archivi e ripristino dopo errori di sostituzione. Prova sintetica su 186 carte, 132.857 vendite distinte e 20 copie identiche. Simulazione Windows su una copia completa superata, compreso il caso pokedata con piattaforma unknown e ID vuoto. Vedi docs/GUIDA_LOCALE.md.
 
+## Verifica delle stampe · ramo di prova D407, §91 (21 dicembre)
+
+I risultati di §91b riguardano il filtro iniziale. Il segnale basato sulla sola edizione è stato rimosso.
+Controllo su CSV e archivi locali in docs/GUIDA_LOCALE.md. Scenario congiunto locale a fattori fissi completato. Rimangono forti anomalie. Nessuna adozione.
+
 ## Studio · verifica su ramo separato (D405, 21 dicembre)
 
 La correzione del passaggio al pacchetto conserva ID e voto per le 16.253 combinazioni attive osservate il 21/12, incluse 1.755 con barra. Cambio voto provato in Chromium a 390 e 1.440 px. Export e anteprima provati con flusso sintetico. Prima della pubblicazione verificare in una scheda di prova il ritaglio effettivo, l’interruzione e il file salvato. Nessuna modifica al metodo statistico.
