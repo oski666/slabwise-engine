@@ -7,7 +7,7 @@ permissions:
 jobs:
   confronto:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,9 +46,36 @@ jobs:
           PYTHONHASHSEED: '0'
         run: |
           set -eu
+          SLABWISE_TITLE_CERT=1 SLABWISE_JA_MARKETS=1 SLABWISE_CONFIRMED=1 python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts > /tmp/rows.log 2>&1
+          python - <<'PY'
+          import csv,json
+          from slabwise.sources.print_conflicts import quarantine
+          reg=json.load(open('data/raw/eccezioni/registro.json'))
+          count=0
+          with open('data/raw/sales_all.csv',newline='') as src, open('/tmp/filtered.csv','w',newline='') as dest:
+              rows=csv.DictReader(src)
+              out=csv.DictWriter(dest,fieldnames=rows.fieldnames)
+              out.writeheader()
+              for n,row in enumerate(rows,1):
+                  count+=bool(quarantine([row],reg))
+                  out.writerow(row)
+          assert n==3261291 and count==88
+          print('Conteggi confermati')
+          PY
+      - name: Ricalcolo valori
+        env:
+          PYTHONPATH: .
+          SLABWISE_TC_HISTORY: "1"
+          SLABWISE_REHIST: data/raw/tcgcharts/rehist.json
+          SLABWISE_IX_CINA: "1"
+          SLABWISE_INDEX_SELF: "1"
+          SLABWISE_INCREMENTAL: "1"
+          PYTHONHASHSEED: "0"
+        run: |
+          set -eu
           for variant in 0 1; do
             cp -a ~/.cache/slabwise/state /tmp/state-$variant
-            SLABWISE_D407_QUARANTINE=$variant SLABWISE_TITLE_CERT=1 SLABWISE_JA_MARKETS=1 SLABWISE_CONFIRMED=1 python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts > /tmp/rows-$variant.log 2>&1
+            if [ "$variant" = 1 ]; then cp /tmp/filtered.csv data/raw/sales_all.csv; fi
             SLABWISE_CKPT=/tmp/state-$variant SLABWISE_OUT=/tmp/values-$variant.json python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json > /tmp/model-$variant.log 2>&1
             echo "Calcolo $variant completato"
           done
