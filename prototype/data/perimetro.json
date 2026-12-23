@@ -1,55 +1,55 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "posizioni": 2000,
- "ultima_posizione": 2168,
- "copertura": 0.9843,
+ "ultima_posizione": 2166,
+ "copertura": 0.9842,
  "parti": {
   "EN variante": {
-   "carte": 303,
-   "dentro": 295,
-   "cap": 1770394409.5899985,
-   "cap_dentro": 1753846256.9399986,
-   "copertura": 0.9907
+   "carte": 300,
+   "dentro": 293,
+   "cap": 1764233014.1199965,
+   "cap_dentro": 1748763098.7399967,
+   "copertura": 0.9912
   },
   "EN": {
-   "carte": 912,
-   "dentro": 892,
-   "cap": 5561883597.490003,
-   "cap_dentro": 5429708105.84,
-   "copertura": 0.9762
+   "carte": 908,
+   "dentro": 889,
+   "cap": 5474007516.299991,
+   "cap_dentro": 5341704344.889989,
+   "copertura": 0.9758
   },
   "JA": {
-   "carte": 659,
-   "dentro": 648,
-   "cap": 4089683299.010002,
-   "cap_dentro": 4053923022.880002,
-   "copertura": 0.9913
+   "carte": 667,
+   "dentro": 656,
+   "cap": 4173221376.3399982,
+   "cap_dentro": 4137370902.609998,
+   "copertura": 0.9914
   },
   "JA variante": {
-   "carte": 107,
-   "dentro": 106,
-   "cap": 440042758.32999986,
-   "cap_dentro": 437811582.02999985,
+   "carte": 105,
+   "dentro": 104,
+   "cap": 434634160.93999994,
+   "cap_dentro": 432402984.6399999,
    "copertura": 0.9949
   },
   "ZH-CN": {
-   "carte": 19,
+   "carte": 20,
    "dentro": 18,
-   "cap": 119322463.07000004,
-   "cap_dentro": 117437923.68000004,
-   "copertura": 0.9842
+   "cap": 119992065.46000002,
+   "cap_dentro": 116802670.01000002,
+   "copertura": 0.9734
   },
   "altre varianti (fuori, da decidere)": {
    "carte": 62,
    "dentro": 2,
-   "cap": 196192149.15,
-   "cap_dentro": 6191581.72,
-   "copertura": 0.0316
+   "cap": 195791475.63,
+   "cap_dentro": 6152193.47,
+   "copertura": 0.0314
   }
  },
  "mancanti": [
   {
-   "pos": 41,
+   "pos": 40,
    "lingua": "EN",
    "nome": "Umbreon ☆",
    "set": "POP Series 5",
@@ -60,18 +60,18 @@
    "dettaglio": "15 vendite PSA in un anno"
   },
   {
-   "pos": 89,
+   "pos": 88,
    "lingua": "EN",
    "nome": "Ancient Mew",
    "set": "Miscellaneous",
    "variante": null,
-   "cap": 22703832,
+   "cap": 22683351,
    "tc": 229183,
    "stato": "pronta",
    "dettaglio": "699 vendite PSA in un anno"
   },
   {
-   "pos": 110,
+   "pos": 112,
    "lingua": "EN",
    "nome": "Pikachu (Xime)",
    "set": "Pokémon Art Academy Competition",
@@ -82,18 +82,18 @@
    "dettaglio": null
   },
   {
-   "pos": 359,
+   "pos": 364,
    "lingua": "JA",
    "nome": "Mew",
    "set": "Base Expansion Pack",
    "variante": null,
-   "cap": 7662394,
+   "cap": 7652844,
    "tc": 129736,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 386,
+   "pos": 390,
    "lingua": "EN",
    "nome": "Togepi & Cleffa & Igglybuff-GX",
    "set": "Cosmic Eclipse",
@@ -104,29 +104,29 @@
    "dettaglio": null
   },
   {
-   "pos": 402,
+   "pos": 394,
    "lingua": "JA",
    "nome": "Charizard",
    "set": "Base Expansion Pack",
    "variante": null,
-   "cap": 6966615,
+   "cap": 7128303,
    "tc": 129720,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 471,
+   "pos": 476,
    "lingua": "JA",
    "nome": "Gengar",
    "set": "Base Expansion Pack",
    "variante": null,
-   "cap": 5987060,
+   "cap": 5955281,
    "tc": 129734,
    "stato": "attesa_coerenza",
    "dettaglio": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 476,
+   "pos": 479,
    "lingua": "EN",
    "nome": "Rayquaza-GX",
    "set": "Celestial Storm",
@@ -137,29 +137,40 @@
    "dettaglio": null
   },
   {
-   "pos": 572,
+   "pos": 580,
    "lingua": "EN",
    "nome": "Feraligatr",
    "set": "Expedition Base Set",
    "variante": null,
-   "cap": 4886710,
+   "cap": 4884636,
    "tc": 18104,
    "stato": "attesa_motore",
    "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
   },
   {
-   "pos": 659,
+   "pos": 673,
    "lingua": "EN",
    "nome": "Deoxys",
    "set": "Call of Legends",
    "variante": null,
-   "cap": 4328938,
+   "cap": 4329538,
    "tc": 13866,
    "stato": "attesa_motore",
    "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
   },
   {
-   "pos": 744,
+   "pos": 743,
+   "lingua": "EN",
+   "nome": "Rocket's Mewtwo",
+   "set": "Best of Game",
+   "variante": null,
+   "cap": 3981419,
+   "tc": 18079,
+   "stato": "attesa_coerenza",
+   "dettaglio": "76% dei titoli contraddice la carta (al massimo il 40%)"
+  },
+  {
+   "pos": 755,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Expansion Pack",
@@ -170,7 +181,7 @@
    "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
   },
   {
-   "pos": 761,
+   "pos": 770,
    "lingua": "EN",
    "nome": "Rayquaza δ",
    "set": "Holon Phantoms",
@@ -181,7 +192,7 @@
    "dettaglio": null
   },
   {
-   "pos": 805,
+   "pos": 811,
    "lingua": "EN",
    "nome": "Primal Kyogre-EX (Mireil)",
    "set": "Pokémon Art Academy Competition",
@@ -192,62 +203,73 @@
    "dettaglio": null
   },
   {
-   "pos": 813,
-   "lingua": "EN",
-   "nome": "Charizard",
-   "set": "Pokémon TCG Classic - Charizard",
-   "variante": null,
-   "cap": 3572249,
-   "tc": 28003,
-   "stato": null,
-   "dettaglio": null
-  },
-  {
-   "pos": 970,
+   "pos": 951,
    "lingua": "EN",
    "nome": "Surfing Pikachu",
    "set": "Rising Rivals",
    "variante": null,
-   "cap": 2973392,
+   "cap": 3010458,
    "tc": 14613,
    "stato": "pronta",
    "dettaglio": "23 vendite PSA in un anno"
   },
   {
-   "pos": 999,
+   "pos": 995,
    "lingua": "EN",
    "nome": "Psyduck",
    "set": "Aquapolis",
    "variante": "Reverse Foil",
-   "cap": 2886387,
+   "cap": 2906947,
    "tc": 11018,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 1056,
+   "pos": 1031,
    "lingua": "JA",
    "nome": "Blastoise",
    "set": "Base Expansion Pack",
    "variante": null,
-   "cap": 2720840,
+   "cap": 2765960,
    "tc": 129725,
    "stato": "attesa_coerenza",
    "dettaglio": "da ricontrollare con la regola del D342 (formato dei negozi giapponesi)"
   },
   {
-   "pos": 1129,
+   "pos": 1131,
    "lingua": "EN",
    "nome": "Lugia",
    "set": "Unseen Forces",
    "variante": "Reverse Foil",
-   "cap": 2500910,
+   "cap": 2504914,
    "tc": 13194,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 1234,
+   "pos": 1134,
+   "lingua": "EN",
+   "nome": "Charizard",
+   "set": "Pokémon TCG Classic - Charizard",
+   "variante": null,
+   "cap": 2495269,
+   "tc": 28003,
+   "stato": null,
+   "dettaglio": null
+  },
+  {
+   "pos": 1229,
+   "lingua": "JA",
+   "nome": "Tyranitar",
+   "set": "Base Expansion Pack",
+   "variante": null,
+   "cap": 2251486,
+   "tc": 129744,
+   "stato": null,
+   "dettaglio": null
+  },
+  {
+   "pos": 1242,
    "lingua": "EN",
    "nome": "Chespin (Gabi)",
    "set": "Pokémon Art Academy Competition",
@@ -258,7 +280,7 @@
    "dettaglio": null
   },
   {
-   "pos": 1235,
+   "pos": 1244,
    "lingua": "JA",
    "nome": "Umbreon",
    "set": "Reviving Legends",
@@ -269,18 +291,7 @@
    "dettaglio": null
   },
   {
-   "pos": 1258,
-   "lingua": "JA",
-   "nome": "Tyranitar",
-   "set": "Base Expansion Pack",
-   "variante": null,
-   "cap": 2184632,
-   "tc": 129744,
-   "stato": null,
-   "dettaglio": null
-  },
-  {
-   "pos": 1334,
+   "pos": 1335,
    "lingua": "EN",
    "nome": "Haunter",
    "set": "Legendary Collection",
@@ -291,7 +302,7 @@
    "dettaglio": null
   },
   {
-   "pos": 1391,
+   "pos": 1398,
    "lingua": "EN",
    "nome": "Delphox (Peegeray)",
    "set": "Pokémon Art Academy Competition",
@@ -302,40 +313,29 @@
    "dettaglio": null
   },
   {
-   "pos": 1425,
+   "pos": 1433,
    "lingua": "ZH-CN",
    "nome": "Captain Pikachu",
    "set": "Gem Pack Vol. 5",
    "variante": null,
-   "cap": 1884539,
+   "cap": 1884919,
    "tc": 248604,
    "stato": "attesa_coerenza",
    "dettaglio": "82% dei titoli contraddice la carta (al massimo il 40%)"
   },
   {
-   "pos": 1460,
+   "pos": 1472,
    "lingua": "EN",
    "nome": "Dark Slowbro",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 1835154,
+   "cap": 1828307,
    "tc": 3825,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 1570,
-   "lingua": "EN",
-   "nome": "Giratina LV.X",
-   "set": "Platinum",
-   "variante": null,
-   "cap": 1683088,
-   "tc": 14761,
-   "stato": "attesa_motore",
-   "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
-  },
-  {
-   "pos": 1624,
+   "pos": 1623,
    "lingua": "EN",
    "nome": "Pikachu (Meli)",
    "set": "Pokémon Art Academy Competition",
@@ -346,51 +346,40 @@
    "dettaglio": null
   },
   {
-   "pos": 1690,
+   "pos": 1678,
    "lingua": "EN",
    "nome": "Mew ex",
    "set": "30th Celebration",
    "variante": null,
-   "cap": 1532024,
+   "cap": 1550714,
    "tc": 230650,
    "stato": "pronta",
    "dettaglio": "445 vendite PSA in un anno"
   },
   {
-   "pos": 1695,
+   "pos": 1696,
    "lingua": "EN",
    "nome": "Metagross ex",
    "set": "Power Keepers",
    "variante": null,
-   "cap": 1519202,
+   "cap": 1525987,
    "tc": 15937,
    "stato": "attesa_motore",
    "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
   },
   {
-   "pos": 1759,
+   "pos": 1763,
    "lingua": "EN",
    "nome": "Charizard",
    "set": "e-Card Box Toppers",
    "variante": null,
-   "cap": 1435173,
+   "cap": 1435950,
    "tc": 290891,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 1812,
-   "lingua": "JA",
-   "nome": "Oricorio ex",
-   "set": "Inferno X",
-   "variante": null,
-   "cap": 1379708,
-   "tc": 111436,
-   "stato": "attesa_motore",
-   "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
-  },
-  {
-   "pos": 1838,
+   "pos": 1847,
    "lingua": "EN",
    "nome": "Tyranitar",
    "set": "Mysterious Treasures",
@@ -401,29 +390,40 @@
    "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
   },
   {
-   "pos": 1854,
+   "pos": 1884,
    "lingua": "EN",
    "nome": "Snorlax",
    "set": "Unbroken Bonds",
    "variante": null,
-   "cap": 1342587,
+   "cap": 1327174,
    "tc": 8112,
    "stato": "pronta",
    "dettaglio": "43 vendite PSA in un anno"
   },
   {
-   "pos": 1917,
+   "pos": 1912,
+   "lingua": "ZH-CN",
+   "nome": "Gengar & Mimikyu-GX",
+   "set": "Shining Synergy (Supreme)",
+   "variante": null,
+   "cap": 1304476,
+   "tc": 242318,
+   "stato": "pronta",
+   "dettaglio": "19 vendite PSA in un anno"
+  },
+  {
+   "pos": 1916,
    "lingua": "JA",
    "nome": "Alakazam",
    "set": "Base Expansion Pack",
    "variante": null,
-   "cap": 1304918,
+   "cap": 1301004,
    "tc": 129733,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 1943,
+   "pos": 1947,
    "lingua": "JA",
    "nome": "Haunter",
    "set": "Vending Machine Series 3 (Green)",
@@ -434,68 +434,57 @@
    "dettaglio": null
   },
   {
-   "pos": 2032,
-   "lingua": "EN",
-   "nome": "Dark Scizor",
-   "set": "Neo Destiny",
-   "variante": "1st Edition",
-   "cap": 1196819,
-   "tc": 23219,
-   "stato": null,
-   "dettaglio": null
+   "pos": 2014,
+   "lingua": "JA",
+   "nome": "Oricorio ex",
+   "set": "Inferno X",
+   "variante": null,
+   "cap": 1220121,
+   "tc": 111436,
+   "stato": "attesa_motore",
+   "dettaglio": "i controlli del motore non tornano ancora: si riprova ogni settimana (D157)"
   },
   {
-   "pos": 2051,
+   "pos": 2036,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Scarlet & Violet Promos",
    "variante": null,
-   "cap": 1182899,
+   "cap": 1200875,
    "tc": 231003,
    "stato": "pronta",
    "dettaglio": "1002 vendite PSA in un anno"
   },
   {
-   "pos": 2067,
+   "pos": 2042,
+   "lingua": "EN",
+   "nome": "Dark Scizor",
+   "set": "Neo Destiny",
+   "variante": "1st Edition",
+   "cap": 1193369,
+   "tc": 23219,
+   "stato": null,
+   "dettaglio": null
+  },
+  {
+   "pos": 2061,
    "lingua": "JA",
    "nome": "Feraligatr",
    "set": "Base Expansion Pack",
    "variante": null,
-   "cap": 1169998,
+   "cap": 1173388,
    "tc": 129729,
    "stato": null,
    "dettaglio": null
   },
   {
-   "pos": 2100,
+   "pos": 2092,
    "lingua": "EN",
    "nome": "Hitmonlee",
    "set": "Legendary Collection",
    "variante": "Reverse Foil",
-   "cap": 1141292,
+   "cap": 1151788,
    "tc": 3749,
-   "stato": null,
-   "dettaglio": null
-  },
-  {
-   "pos": 2128,
-   "lingua": "EN",
-   "nome": "Pikachu-EX",
-   "set": "XY Black Star Promos",
-   "variante": null,
-   "cap": 1119620,
-   "tc": 12326,
-   "stato": "pronta",
-   "dettaglio": "36 vendite PSA in un anno · radar, numero nel titolo dove serve (§86, D398)"
-  },
-  {
-   "pos": 2159,
-   "lingua": "EN",
-   "nome": "Magneton",
-   "set": "Legendary Collection",
-   "variante": "Reverse Foil",
-   "cap": 1103000,
-   "tc": 3765,
    "stato": null,
    "dettaglio": null
   }
@@ -511,7 +500,7 @@
    "perche": "poche vendite PSA (D97) · 1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 37,
+   "pos": 36,
    "lingua": "JA",
    "nome": "Umbreon Prime",
    "set": "LEGEND Promos",
@@ -529,7 +518,7 @@
    "perche": "poche vendite PSA (D97) · 3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 127,
+   "pos": 128,
    "lingua": "JA",
    "nome": "Espeon Prime",
    "set": "LEGEND Promos",
@@ -547,7 +536,7 @@
    "perche": "poche vendite PSA (D97) · 3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 161,
+   "pos": 163,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Expansion Pack",
@@ -556,7 +545,7 @@
    "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:expansion-pack-25/norarity) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 167,
+   "pos": 169,
    "lingua": "JA",
    "nome": "Lugia",
    "set": "LEGEND Promos",
@@ -565,7 +554,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 187,
+   "pos": 188,
    "lingua": "JA",
    "nome": "Rayquaza-EX",
    "set": "Black & White Promos",
@@ -574,7 +563,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 195,
+   "pos": 203,
    "lingua": "JA",
    "nome": "Mudkip (Art Academy, Daisuke Ochiai)",
    "set": "XY Promos",
@@ -583,7 +572,7 @@
    "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 198,
+   "pos": 207,
    "lingua": "JA",
    "nome": "Eevee",
    "set": "Unnumbered Promos",
@@ -592,7 +581,7 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 232,
+   "pos": 235,
    "lingua": "JA",
    "nome": "Flareon ☆",
    "set": "PLAY Promos",
@@ -601,7 +590,7 @@
    "perche": "scartata dai controlli · non è la stampa giapponese di ex16-100: Pokémon diverso (D152)"
   },
   {
-   "pos": 237,
+   "pos": 239,
    "lingua": "JA",
    "nome": "Pikachu (Art Academy, Y. Fujishima)",
    "set": "XY Promos",
@@ -610,7 +599,7 @@
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 254,
+   "pos": 257,
    "lingua": "JA",
    "nome": "Acerola",
    "set": "Sun & Moon Promos",
@@ -619,7 +608,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 273,
+   "pos": 281,
    "lingua": "JA",
    "nome": "Giovanni's Scheme",
    "set": "XY Promos",
@@ -628,16 +617,16 @@
    "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 349,
+   "pos": 354,
    "lingua": "ZH-CN",
    "nome": "Cubone",
    "set": "Gem Pack Vol. 3",
    "variante": null,
-   "cap": 7842214,
+   "cap": 7829506,
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 350,
+   "pos": 355,
    "lingua": "JA",
    "nome": "Master's Scroll",
    "set": "LEGEND Promos",
@@ -646,7 +635,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 362,
+   "pos": 367,
    "lingua": "JA",
    "nome": "Lugia",
    "set": "Unnumbered Promos",
@@ -655,7 +644,7 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 389,
+   "pos": 393,
    "lingua": "JA",
    "nome": "Here Comes Team Rocket!",
    "set": "XY Promos",
@@ -664,7 +653,7 @@
    "perche": "poche vendite PSA (D97) · 1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 408,
+   "pos": 415,
    "lingua": "JA",
    "nome": "Umbreon ☆",
    "set": "PLAY Promos",
@@ -673,7 +662,7 @@
    "perche": "poche vendite PSA (D97) · 0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 481,
+   "pos": 483,
    "lingua": "JA",
    "nome": "Flareon ☆",
    "set": "World Champions Pack",
@@ -682,7 +671,7 @@
    "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:world-champions-pack-11/1st) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 485,
+   "pos": 488,
    "lingua": "JA",
    "nome": "Giratina-EX",
    "set": "Black & White Promos",
@@ -691,7 +680,7 @@
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 494,
+   "pos": 505,
    "lingua": "JA",
    "nome": "Vaporeon ☆",
    "set": "PLAY Promos",
@@ -700,16 +689,16 @@
    "perche": "scartata dai controlli · non è la stampa giapponese di ex16-102: Pokémon diverso (D152)"
   },
   {
-   "pos": 527,
+   "pos": 535,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Unnumbered Promos",
    "variante": null,
-   "cap": 5338955,
+   "cap": 5330735,
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 573,
+   "pos": 581,
    "lingua": "JA",
    "nome": "Raichu Prime",
    "set": "LEGEND Promos",
@@ -718,7 +707,7 @@
    "perche": "poche vendite PSA (D97) · 0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 670,
+   "pos": 681,
    "lingua": "JA",
    "nome": "Mewtwo",
    "set": "Base Expansion Pack",
@@ -727,7 +716,7 @@
    "perche": "poche vendite PSA (D97) · da ricontrollare con la regola del D342 (formato dei negozi giapponesi)"
   },
   {
-   "pos": 685,
+   "pos": 698,
    "lingua": "JA",
    "nome": "Rayquaza",
    "set": "Dragon Blast",
@@ -736,7 +725,7 @@
    "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:dragon-blast-55/1st) · 9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 700,
+   "pos": 713,
    "lingua": "JA",
    "nome": "Porygon",
    "set": "Unnumbered Promos",
@@ -745,16 +734,7 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 732,
-   "lingua": "EN",
-   "nome": "Rocket's Mewtwo",
-   "set": "Best of Game",
-   "variante": null,
-   "cap": 3981419,
-   "perche": "poche vendite PSA (D97) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 747,
+   "pos": 757,
    "lingua": "JA",
    "nome": "Sableye (Art Academy, Iwaiya)",
    "set": "XY Promos",
@@ -763,7 +743,7 @@
    "perche": "poche vendite PSA (D97) · 1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 791,
+   "pos": 798,
    "lingua": "JA",
    "nome": "Deoxys",
    "set": "LEGEND Promos",
@@ -772,16 +752,7 @@
    "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 838,
-   "lingua": "JA",
-   "nome": "Mew (Battle Festa)",
-   "set": "XY Promos",
-   "variante": null,
-   "cap": 3442109,
-   "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 876,
+   "pos": 877,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Unnumbered Promos",
@@ -790,7 +761,7 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 888,
+   "pos": 890,
    "lingua": "JA",
    "nome": "Jolteon ☆",
    "set": "World Champions Pack",
@@ -799,7 +770,16 @@
    "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:world-champions-pack-27/1st) · 3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 912,
+   "pos": 902,
+   "lingua": "JA",
+   "nome": "Mew (Battle Festa)",
+   "set": "XY Promos",
+   "variante": null,
+   "cap": 3195294,
+   "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+  },
+  {
+   "pos": 913,
    "lingua": "JA",
    "nome": "Charizard",
    "set": "Plasma Gale",
@@ -808,7 +788,7 @@
    "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:plasma-gale-77/1st) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 917,
+   "pos": 916,
    "lingua": "JA",
    "nome": "Sabrina's Gengar",
    "set": "Yamabuki City Gym",
@@ -817,16 +797,16 @@
    "perche": "poche vendite PSA (D97) · 44% dei titoli contraddice la carta (al massimo il 40%)"
   },
   {
-   "pos": 923,
+   "pos": 926,
    "lingua": "EN",
    "nome": "Dark Alakazam",
    "set": "Team Rocket",
    "variante": "1st Edition",
-   "cap": 3100676,
+   "cap": 3102029,
    "perche": "poche vendite PSA (D97) · variante misurata da sola (base5-1/1st) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 968,
+   "pos": 961,
    "lingua": "JA",
    "nome": "The Masked Royal",
    "set": "Sun & Moon Promos",
@@ -835,7 +815,7 @@
    "perche": "poche vendite PSA (D97) · solo giapponese, dalla classifica (D231): si controllano le vendite"
   },
   {
-   "pos": 972,
+   "pos": 967,
    "lingua": "JA",
    "nome": "Mewtwo-GX",
    "set": "Sun & Moon Promos",
@@ -844,7 +824,7 @@
    "perche": "poche vendite PSA (D97) · 3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 986,
+   "pos": 987,
    "lingua": "JA",
    "nome": "Goomy (Art Academy, Mio Muroi)",
    "set": "XY Promos",
@@ -853,7 +833,7 @@
    "perche": "poche vendite PSA (D97) · 1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1003,
+   "pos": 1001,
    "lingua": "JA",
    "nome": "Psyduck (Pokémon Center Booster Pack)",
    "set": "XY Promos",
@@ -862,7 +842,7 @@
    "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1015,
+   "pos": 1013,
    "lingua": "JA",
    "nome": "Mewtwo-EX (Battle Festa)",
    "set": "XY Promos",
@@ -871,7 +851,7 @@
    "perche": "poche vendite PSA (D97) · 0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1043,
+   "pos": 1040,
    "lingua": "JA",
    "nome": "M Sachiko-EX",
    "set": "XY Promos",
@@ -880,7 +860,7 @@
    "perche": "poche vendite PSA (D97) · solo giapponese, dalla classifica (D231): si controllano le vendite"
   },
   {
-   "pos": 1046,
+   "pos": 1044,
    "lingua": "JA",
    "nome": "Poncho-wearing Pikachu",
    "set": "XY Promos",
@@ -889,16 +869,7 @@
    "perche": "poche vendite PSA (D97) · 3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1053,
-   "lingua": "JA",
-   "nome": "Raikou",
-   "set": "LEGEND Promos",
-   "variante": null,
-   "cap": 2730047,
-   "perche": "poche vendite PSA (D97) · 7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 1079,
+   "pos": 1088,
    "lingua": "JA",
    "nome": "Master's Key",
    "set": "LEGEND Promos",
@@ -907,22 +878,22 @@
    "perche": "poche vendite PSA (D97) · 1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1132,
+   "pos": 1106,
+   "lingua": "JA",
+   "nome": "Raikou",
+   "set": "LEGEND Promos",
+   "variante": null,
+   "cap": 2571534,
+   "perche": "poche vendite PSA (D97) · 7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+  },
+  {
+   "pos": 1138,
    "lingua": "JA",
    "nome": "Hama-chan's Slowking",
    "set": "Unnumbered Promos",
    "variante": null,
    "cap": 2485797,
-   "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 1173,
-   "lingua": "EN",
-   "nome": "Champions Festival",
-   "set": "BW Black Star Promos",
-   "variante": null,
-   "cap": 2378635,
-   "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+   "perche": "poche vendite PSA (D97) · 23 vendite PSA in un anno"
   },
   {
    "pos": 1210,
@@ -934,7 +905,7 @@
    "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1259,
+   "pos": 1267,
    "lingua": "JA",
    "nome": "Gyarados (Pokémon Center Hiroshima)",
    "set": "XY Promos",
@@ -943,7 +914,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1283,
+   "pos": 1289,
    "lingua": "JA",
    "nome": "Suicune",
    "set": "LEGEND Promos",
@@ -952,7 +923,7 @@
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1314,
+   "pos": 1319,
    "lingua": "ZH-CN",
    "nome": "Eevee",
    "set": "Gem Pack Vol. 2",
@@ -961,7 +932,7 @@
    "perche": "poche vendite PSA (D97) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1316,
+   "pos": 1321,
    "lingua": "ZH-CN",
    "nome": "Lillie",
    "set": "Storming Emergence (Verdant)",
@@ -970,7 +941,7 @@
    "perche": "poche vendite PSA (D97) · 0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1348,
+   "pos": 1357,
    "lingua": "ZH-CN",
    "nome": "Sylveon",
    "set": "Gem Pack Vol. 2",
@@ -979,7 +950,7 @@
    "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1372,
+   "pos": 1381,
    "lingua": "JA",
    "nome": "Mew",
    "set": "Unnumbered Promos",
@@ -988,16 +959,25 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 1480,
+   "pos": 1491,
    "lingua": "ZH-CN",
    "nome": "Leafeon",
    "set": "Gem Pack Vol. 2",
    "variante": null,
-   "cap": 1793425,
+   "cap": 1793801,
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1499,
+   "pos": 1495,
+   "lingua": "EN",
+   "nome": "Charizard",
+   "set": "SWSH Black Star Promos",
+   "variante": null,
+   "cap": 1790844,
+   "perche": "poche vendite PSA (D97) · 9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+  },
+  {
+   "pos": 1501,
    "lingua": "JA",
    "nome": "Mew",
    "set": "PCG Promos",
@@ -1006,7 +986,7 @@
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1523,
+   "pos": 1525,
    "lingua": "JA",
    "nome": "Charizard",
    "set": "Plasma Gale",
@@ -1015,25 +995,16 @@
    "perche": "scartata dai controlli · non è la stampa giapponese di bw8-136: Pokémon diverso (D152)"
   },
   {
-   "pos": 1527,
+   "pos": 1531,
    "lingua": "JA",
    "nome": "Rayquaza ex",
    "set": "Emerald Gift Box (Rayquaza)",
    "variante": null,
-   "cap": 1736405,
+   "cap": 1736128,
    "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1538,
-   "lingua": "EN",
-   "nome": "Charizard",
-   "set": "SWSH Black Star Promos",
-   "variante": null,
-   "cap": 1720388,
-   "perche": "poche vendite PSA (D97) · 9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 1574,
+   "pos": 1572,
    "lingua": "EN",
    "nome": "Champions Festival",
    "set": "SM Black Star Promos",
@@ -1042,7 +1013,7 @@
    "perche": "poche vendite PSA (D97) · 9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1682,
+   "pos": 1683,
    "lingua": "JA",
    "nome": "Magikarp (Battle Festa)",
    "set": "XY Promos",
@@ -1051,7 +1022,16 @@
    "perche": "poche vendite PSA (D97) · 0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1706,
+   "pos": 1708,
+   "lingua": "JA",
+   "nome": "Charmander",
+   "set": "Expansion Pack",
+   "variante": "No Rarity Symbol",
+   "cap": 1513115,
+   "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:expansion-pack-4/norarity) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+  },
+  {
+   "pos": 1711,
    "lingua": "JA",
    "nome": "Blastoise",
    "set": "P Promos",
@@ -1060,16 +1040,16 @@
    "perche": "poche vendite PSA (D97) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1707,
-   "lingua": "JA",
-   "nome": "Charmander",
-   "set": "Expansion Pack",
-   "variante": "No Rarity Symbol",
-   "cap": 1505153,
-   "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:expansion-pack-4/norarity) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+   "pos": 1747,
+   "lingua": "EN",
+   "nome": "Snorlax",
+   "set": "XY Black Star Promos",
+   "variante": null,
+   "cap": 1460611,
+   "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1746,
+   "pos": 1749,
    "lingua": "JA",
    "nome": "Mewtwo",
    "set": "Unnumbered Promos",
@@ -1078,16 +1058,7 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 1764,
-   "lingua": "EN",
-   "nome": "Snorlax",
-   "set": "XY Black Star Promos",
-   "variante": null,
-   "cap": 1428616,
-   "perche": "poche vendite PSA (D97) · 8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 1783,
+   "pos": 1787,
    "lingua": "JA",
    "nome": "Venusaur",
    "set": "P Promos",
@@ -1096,16 +1067,16 @@
    "perche": "poche vendite PSA (D97) · 9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1817,
+   "pos": 1824,
    "lingua": "EN",
    "nome": "Lucario & Melmetal-GX",
    "set": "SM Black Star Promos",
    "variante": null,
-   "cap": 1376030,
+   "cap": 1375612,
    "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1846,
+   "pos": 1854,
    "lingua": "JA",
    "nome": "Pikachu (Pokémon With You Wagon)",
    "set": "XY Promos",
@@ -1114,7 +1085,7 @@
    "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1867,
+   "pos": 1872,
    "lingua": "JA",
    "nome": "Dark Venusaur",
    "set": "Unnumbered Promos",
@@ -1123,7 +1094,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1876,
+   "pos": 1883,
    "lingua": "JA",
    "nome": "Computer Search",
    "set": "Expansion Pack",
@@ -1133,15 +1104,6 @@
   },
   {
    "pos": 1908,
-   "lingua": "ZH-CN",
-   "nome": "Meowth",
-   "set": "Gem Pack Vol. 3",
-   "variante": null,
-   "cap": 1308283,
-   "perche": "poche vendite PSA (D97) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 1914,
    "lingua": "JA",
    "nome": "Blastoise",
    "set": "Intro Pack (Squirtle)",
@@ -1150,7 +1112,7 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 1920,
+   "pos": 1918,
    "lingua": "JA",
    "nome": "Entei",
    "set": "LEGEND Promos",
@@ -1159,16 +1121,7 @@
    "perche": "poche vendite PSA (D97) · 4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1926,
-   "lingua": "ZH-CN",
-   "nome": "Gengar & Mimikyu-GX",
-   "set": "Shining Synergy (Supreme)",
-   "variante": null,
-   "cap": 1298231,
-   "perche": "poche vendite PSA (D97) · 9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
-  },
-  {
-   "pos": 1931,
+   "pos": 1929,
    "lingua": "JA",
    "nome": "Pitch's Pikachu (J.League Soccer, 2nd Print)",
    "set": "XY Promos",
@@ -1177,52 +1130,61 @@
    "perche": "nessun id possibile (promo senza numero con un nome che i titoli non distinguono, D367)"
   },
   {
-   "pos": 1956,
-   "lingua": "EN",
-   "nome": "Dark Alakazam",
-   "set": "Team Rocket",
+   "pos": 1930,
+   "lingua": "ZH-CN",
+   "nome": "Meowth",
+   "set": "Gem Pack Vol. 3",
    "variante": null,
-   "cap": 1270425,
+   "cap": 1295267,
    "perche": "poche vendite PSA (D97) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1963,
+   "pos": 1959,
    "lingua": "JA",
    "nome": "Sky-Splitting Deoxys",
    "set": "Movie Commemoration VS Pack: Sky-Splitting Deoxys",
    "variante": null,
-   "cap": 1261158,
+   "cap": 1271673,
    "perche": "poche vendite PSA (D97) · 0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1965,
+   "pos": 1980,
    "lingua": "JA",
    "nome": "Rayquaza ex",
    "set": "Rayquaza Constructed Starter Deck",
    "variante": "1st Edition",
-   "cap": 1260485,
+   "cap": 1252838,
    "perche": "poche vendite PSA (D97) · variante misurata da sola (ja:rayquaza-constructed-starter-deck-8/1st) · 7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1966,
+   "pos": 1987,
+   "lingua": "EN",
+   "nome": "Dark Alakazam",
+   "set": "Team Rocket",
+   "variante": null,
+   "cap": 1244067,
+   "perche": "poche vendite PSA (D97) · 6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+  },
+  {
+   "pos": 1988,
    "lingua": "EN",
    "nome": "Gyarados",
    "set": "XY Black Star Promos",
    "variante": null,
-   "cap": 1258321,
+   "cap": 1243794,
    "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 1992,
+   "pos": 2004,
    "lingua": "JA",
    "nome": "Typhlosion",
    "set": "P Promos",
    "variante": null,
-   "cap": 1236391,
+   "cap": 1230523,
    "perche": "poche vendite PSA (D97) · 7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 2039,
+   "pos": 2045,
    "lingua": "JA",
    "nome": "Championship Arena",
    "set": "PCG Promos",
@@ -1231,16 +1193,25 @@
    "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 2056,
+   "pos": 2096,
    "lingua": "JA",
    "nome": "Misty's Gyarados",
    "set": "Leaders' Stadium",
    "variante": null,
-   "cap": 1180111,
+   "cap": 1149665,
    "perche": "scartata dai controlli · non è la stampa giapponese di gym2-13: tipo di carta diverso (D152)"
   },
   {
-   "pos": 2104,
+   "pos": 2100,
+   "lingua": "EN",
+   "nome": "Milotic",
+   "set": "Supreme Victors",
+   "variante": null,
+   "cap": 1146699,
+   "perche": "poche vendite PSA (D97) · 2 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
+  },
+  {
+   "pos": 2109,
    "lingua": "EN",
    "nome": "Darkrai",
    "set": "Majestic Dawn",
@@ -1249,7 +1220,7 @@
    "perche": "poche vendite PSA (D97) · 5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)"
   },
   {
-   "pos": 2152,
+   "pos": 2157,
    "lingua": "JA",
    "nome": "Pikachu",
    "set": "Diamond & Pearl Promos",
