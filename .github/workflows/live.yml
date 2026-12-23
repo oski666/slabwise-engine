@@ -1,0 +1,43 @@
+name: Verifica sito pubblico
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths: ['.github/workflows/live.yml']
+  workflow_run:
+    workflows: ['Sito']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  live:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Controllo pubblico su 12 carte
+        run: |
+          node scripts/page_audit.js https://slabwise.pages.dev/ live.json 12
+          node <<'JS'
+          const r = require('./live.json');
+          const fs = require('fs');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Carte esaminate: '+r.checked+'\n\nAnomalie per regola: '+JSON.stringify(r.summary)+'\n');
+          if (r.checked !== 12 || Object.values(r.summary).some(n => n > 0)) process.exitCode = 1;
+          JS
+      - name: Verifica della versione pubblicata
+        if: always()
+        run: |
+          curl -fsSL --max-time 45 --retry 2 https://slabwise.pages.dev/ -o "$RUNNER_TEMP/home.html"
+          grep -Fq 'Slabprice e intervallo di stima (80% teorico)' "$RUNNER_TEMP/home.html" && echo 'Legenda #38 presente' || { echo '::error::Legenda #38 non rilevata nella pagina pubblica'; exit 1; }
