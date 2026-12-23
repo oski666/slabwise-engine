@@ -1,0 +1,50 @@
+name: D407 verifica aggregata
+on:
+  push:
+    branches: [codex/d407-archivio-online]
+    paths: [.github/workflows/d407-online.yml]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/codex/d407-archivio-online'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c1b4a9c9874100574df9806a70159bede568b24
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            prototype/data
+      - uses: actions/checkout@v4
+        with:
+          repository: oski666/slabwise-data
+          path: private-data
+          persist-credentials: false
+          token: ${{ secrets.DATA_TOKEN }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/raw/tcgcharts/history*.json.gz
+      - name: Controllo integrità e classificazione in memoria
+        run: |
+          python3 - <<'PY'
+          import contextlib, io, os, json
+          from pathlib import Path
+          from scripts import scan_print_archive as scan
+          root = Path('private-data')
+          try:
+              with contextlib.redirect_stdout(io.StringIO()):
+                  scan.hist_todo.checked_archive(root)
+              print('Integrità verificata', flush=True)
+              with open(os.devnull,'w') as sink:
+                  counts = scan.review_prints.review(scan.sales(root/'data/raw/tcgcharts'), scan.review_prints.catalogue(), sink)
+              assert counts['rows'] > 0
+              keys = ['insufficient','no_signal','number_suffix','deck_species','other_species','edition_marker']
+              assert counts['rows'] == sum(counts[k] for k in keys)
+              print(json.dumps({k:int(counts[k]) for k in ['rows']+keys}))
+          except Exception as exc:
+              raise SystemExit('Verifica interrotta: '+type(exc).__name__) from None
+          PY
