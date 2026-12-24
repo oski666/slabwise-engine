@@ -23,3 +23,16 @@ jobs:
           python-version: "3.12"
       - run: pip install -q numpy scipy pandas pillow pytest
       - run: python -m pytest -q tests
+
+  blas-comparison:
+    if: github.event_name == 'pull_request' && github.head_ref == 'codex/perf-checkpoint-24dic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy pandas threadpoolctl
+      - run: python -m threadpoolctl -i numpy
+      - run: PYTHONPATH=. python scripts/bench_blas24.py
