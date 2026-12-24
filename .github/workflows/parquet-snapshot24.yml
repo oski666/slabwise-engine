@@ -1,0 +1,51 @@
+name: Private Parquet snapshot
+on:
+  push:
+    branches: [codex/parquet-trial24]
+    paths: ['.github/workflows/parquet-snapshot24.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    if: github.repository == 'oski666/slabwise-engine'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb==2.0.1
+      - uses: actions/checkout@v4
+        with:
+          repository: oski666/slabwise-data
+          ref: 3f6c62b6ae12f07692d7dd42f3791156747ea603
+          token: ${{ secrets.DATA_TOKEN }}
+          path: private-snapshot
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/raw/tcgcharts/history*.json.gz
+      - name: Validate four historical partitions
+        run: |
+          python - 2>"$RUNNER_TEMP/diagnostics" <<'PY'
+          from slabwise.sources.history_cache import refresh
+          parts, built = refresh('private-snapshot/data/raw/tcgcharts','private-snapshot/derived/parquet-v1')
+          assert len(parts)==len(built)==4 and sum(p['rows'] for p in parts)==4000807
+          print("STORE25 validated",len(parts),sum(p['rows'] for p in parts))
+          PY
+      - name: Create immutable trial branch only in the private data repository
+        working-directory: private-snapshot
+        env:
+          GH_TOKEN: ${{ secrets.DATA_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/oski666/slabwise-data --jq .private)" = true
+          test "$(git rev-parse HEAD)" = "3f6c62b6ae12f07692d7dd42f3791156747ea603"
+          test "$(git remote get-url origin)" = "https://github.com/oski666/slabwise-data"
+          git add --sparse -f -- derived/parquet-v1/history-v1.json derived/parquet-v1/v1-*.parquet
+          test "$(git diff --cached --name-only | wc -l)" = 5
+          git -c user.name=slabwise-bot -c user.email=slabwise-bot@users.noreply.github.com commit -qm "Parquet v1 trial from 3f6c62b [skip ci]"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -q origin HEAD:refs/heads/codex/parquet-v1-3f6c62b
+          echo "STORE25 saved"
