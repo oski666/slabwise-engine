@@ -1,0 +1,35 @@
+name: Private archive parity trial
+on:
+  push:
+    branches: [codex/parquet-trial24]
+    paths: ['scripts/parquet_trial24.py', '.github/workflows/parquet-trial24.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb==2.0.1
+      - uses: actions/checkout@v4
+        with:
+          repository: oski666/slabwise-data
+          ref: 3f6c62b6ae12f07692d7dd42f3791156747ea603
+          token: ${{ secrets.DATA_TOKEN }}
+          path: private-snapshot
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/raw/sales_base.csv
+            /data/raw/tcgcharts/history*.json.gz
+      - name: Validate every record locally on this runner
+        run: |
+          set -eu
+          raw=private-snapshot/data/raw
+          python scripts/parquet_trial24.py "$raw/sales_base.csv" "$raw"/tcgcharts/history*.json.gz
