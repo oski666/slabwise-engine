@@ -13924,5 +13924,11 @@
   17,
   -1,
   "\\bsoulsilver\\W*collection\\b"
+ ],
+ "ja:remix-bout-76": [
+  "(?:blastoise\\s*(?:&|and)\\s*piplup\\-gx|piplup\\-gx\\s*(?:&|and)\\s*blastoise)",
+  76,
+  -1,
+  "\\bremix\\W*bout\\b"
  ]
 }
