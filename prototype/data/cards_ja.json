@@ -45195,5 +45195,43 @@
   "added": "D134",
   "img": "file:img/ja_remix-bout-76.webp",
   "img_url": "https://images.tcgcharts.com/pokemon/remix-bout-japanese/76-large.webp"
+ },
+ {
+  "id": "ja:s11-110",
+  "en": "swsh11-185",
+  "en_same": true,
+  "en_check": "illustrazione uguale (distanza 49/256)",
+  "en_ext": null,
+  "lang": "ja",
+  "n": "ギラティナV",
+  "no": "110",
+  "set": "ロストアビス",
+  "tot": 100,
+  "r": "Ultra Rare",
+  "ill": "N-DESIGN Inc.",
+  "set_en": "Lost Abyss",
+  "source": "TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_s11-110.webp",
+  "img_url": "https://assets.tcgdex.net/ja/S/S11/110/high.webp"
+ },
+ {
+  "id": "ja:l-p-048",
+  "en": null,
+  "en_same": null,
+  "en_check": null,
+  "en_ext": null,
+  "lang": "ja",
+  "n": "Ho-Oh (giapponese)",
+  "no": "48",
+  "set": "LEGEND Promos",
+  "tot": null,
+  "r": null,
+  "ill": null,
+  "set_en": "LEGEND Promos",
+  "source": "TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_l-p-048.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/legend-promos-japanese/48-small.webp"
  }
 ]
