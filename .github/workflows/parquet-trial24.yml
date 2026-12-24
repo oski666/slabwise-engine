@@ -2,7 +2,7 @@ name: Private archive parity trial
 on:
   push:
     branches: [codex/parquet-trial24]
-    paths: ['scripts/parquet_trial24.py', '.github/workflows/parquet-trial24.yml']
+    paths: ['scripts/check_incremental24.py', 'slabwise/sources/history_cache.py', 'slabwise/sources/tc_history.py', '.github/workflows/parquet-trial24.yml']
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q duckdb==2.0.1
+      - run: pip install -q duckdb==2.0.1 numpy scipy pandas pillow
       - uses: actions/checkout@v4
         with:
           repository: oski666/slabwise-data
@@ -32,4 +32,4 @@ jobs:
         run: |
           set -eu
           raw=private-snapshot/data/raw
-          python scripts/parquet_trial24.py "$raw/sales_base.csv" "$raw"/tcgcharts/history*.json.gz
+          PYTHONPATH=. python -u scripts/check_incremental24.py "$raw/tcgcharts" 2>"$RUNNER_TEMP/diagnostics"
