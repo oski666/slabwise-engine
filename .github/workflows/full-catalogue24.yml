@@ -1,0 +1,115 @@
+name: Full catalogue parity
+on:
+  push:
+    branches: [codex/parquet-trial24]
+    paths: ['.github/workflows/full-catalogue24.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONHASHSEED: "0"
+      PYTHONPATH: .
+      SLABWISE_TC_HISTORY: "1"
+      SLABWISE_OUT: /tmp/catalogue-result.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy pandas pillow duckdb==2.0.1
+      - uses: actions/checkout@v4
+        with:
+          repository: oski666/slabwise-data
+          ref: cf3628a23e9aca682af365ad9c168e1791906944
+          token: ${{ secrets.DATA_TOKEN }}
+          path: private-snapshot
+          persist-credentials: false
+      - name: Restore isolated inputs
+        run: |
+          set -eu
+          while read -r p; do
+            if [ -e "private-snapshot/$p" ]; then
+              mkdir -p "$(dirname "$p")"
+              cp -a "private-snapshot/$p" "$p"
+            fi
+          done < <(grep -v '^#' .github/private-paths.txt | sed '/^$/d')
+          z=data/raw/tcgcharts/sales.json.gz
+          gzip -dc "$z" > data/raw/tcgcharts/sales.json
+          python - 2>"$RUNNER_TEMP/diagnostics" <<'PY'
+          from slabwise.sources.history_cache import refresh
+          import time
+          start = time.perf_counter()
+          parts, rebuilt = refresh("data/raw/tcgcharts","private-snapshot/derived/parquet-v1")
+          if rebuilt or len(parts)!=4 or sum(p["rows"] for p in parts)!=4000807:
+              raise SystemExit(1)
+          print("CAT24 verified 4 partitions, zero rebuilds", round(time.perf_counter()-start,3))
+          PY
+      - name: Original sales pipeline
+        env: &sales
+          SLABWISE_JA_MARKETS: "1"
+          SLABWISE_TITLE_CERT: "1"
+          SLABWISE_CONFIRMED: "1"
+        run: |
+          t=$SECONDS
+          python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt "$RUNNER_TEMP/reference.csv" data/raw/tcgcharts >"$RUNNER_TEMP/old.log" 2>&1
+          echo "CAT24 original seconds $((SECONDS-t))"
+      - name: Parquet sales pipeline
+        env: *sales
+        run: |
+          t=$SECONDS
+          export SLABWISE_HISTORY_PARQUET="$PWD/private-snapshot/derived/parquet-v1"
+          python scripts/build_sales.py data/raw/sales_base.csv data/raw/alt data/raw/sales_all.csv data/raw/tcgcharts >"$RUNNER_TEMP/new.log" 2>&1
+          echo "CAT24 parquet seconds $((SECONDS-t))"
+      - name: Require identical complete CSV before fitting
+        run: |
+          cmp -s "$RUNNER_TEMP/reference.csv" data/raw/sales_all.csv || { echo "Sales differ"; exit 1; }
+          python - 2>"$RUNNER_TEMP/count.log" <<'PY'
+          import csv
+          with open('data/raw/sales_all.csv',encoding='utf-8',newline='') as fp:
+              it=csv.reader(fp)
+              fields=next(it)
+              cards=set()
+              count=excluded=confirmed=0
+              for row in it:
+                  if len(row)!=len(fields):
+                      raise SystemExit(1)
+                  count+=1
+                  cards.add(row[2])
+                  excluded+=bool(row[9])
+                  confirmed+=row[10].lower() in ('true','1','yes')
+              if count<3000000 or len(cards)<4000:
+                  raise SystemExit(1)
+              print('CAT24 exact rows, cards, excluded, confirmed',count,len(cards),excluded,confirmed)
+          PY
+      - name: Rebuild all weeks without production caches or publishing
+        env:
+          SLABWISE_INDEX_SELF: "1"
+          SLABWISE_IX_CINA: "1"
+          SLABWISE_CONFIRMED_TEST: data/raw/eccezioni/registro.json
+        run: |
+          set -eu
+          t=$SECONDS
+          if [ -f data/raw/gemrate/sets.json ]; then
+            python scripts/gemrate_tap.py data/raw/gemrate/sets.json data/raw/sales_all.csv data/raw/gemrate/tap.json >"$RUNNER_TEMP/tap.log" 2>&1
+          fi
+          if [ -f data/raw/gemrate/tap.json ]; then
+            python scripts/gemrate_pophistory.py data/raw/gemrate/tap.json data/raw/gemrate/pop_history.json >"$RUNNER_TEMP/pop.log" 2>&1
+          fi
+          python prototype/build_real_data.py data/raw/sales_all.csv data/raw/era_map.json >"$RUNNER_TEMP/model.log" 2>&1
+          echo "CAT24 model seconds $((SECONDS-t))"
+      - name: Check full catalogue coverage
+        run: |
+          python - 2>"$RUNNER_TEMP/check.log" <<'PY'
+          import os,json
+          with open(os.environ['SLABWISE_OUT']) as fp:
+              result=json.load(fp)
+          cards=result['cards']
+          if len(cards)<4000 or not result['indexes'] or not result['index_history']:
+              raise SystemExit(1)
+          print('CAT24 result cards, grades',len(cards),sum(len(c['grades']) for c in cards))
+          PY
