@@ -25,9 +25,9 @@ def prepare(path, csv):
         era = np.zeros(len(ids), dtype=int)
         weeks = 52
     else:
-        weeks = 32
-        market = simulate(SimConfig(seed=24, weeks=weeks, n_cards=32,
-                                    rate_scale=30.0, flood=False))
+        weeks = 52
+        market = simulate(SimConfig(seed=24, weeks=weeks, n_cards=80,
+                                    rate_scale=20.0, flood=False))
         s, _ = identity_layer(market.sales, None, verify_certs=False)
         era = market.era_obs
     s = s[s.week.between(0, weeks-1)]
@@ -46,11 +46,19 @@ def worker(path, label):
     m = LatentValueModel(len(era), era, int(era.max()) + 1)
     np.linalg.solve(np.eye(8), np.ones(8))
     out = []
+    if label == "profile":
+        import cProfile
+        import pstats
+        profiler = cProfile.Profile()
+        profiler.enable()
     start = time.perf_counter()
     for w in range(weeks):
         m.ingest(w, groups.get(w, s.iloc[:0]))
         out.append(np.stack(m.estimates_with_sd(w)))
     elapsed = time.perf_counter() - start
+    if label == "profile":
+        profiler.disable()
+        pstats.Stats(profiler).strip_dirs().sort_stats("tottime").print_stats(12)
     print("BLAS24", label, elapsed, flush=True)
     np.savez(path / label, result=np.stack(out), seconds=elapsed)
 
@@ -80,6 +88,9 @@ def run(csv=None):
             np.testing.assert_allclose(x, ref, rtol=1e-10, atol=1e-10, equal_nan=True)
             np.testing.assert_array_equal(np.round(np.exp(x[:, 0]), 2),
                                           np.round(np.exp(ref[:, 0]), 2))
+        if not csv:
+            subprocess.run([sys.executable, __file__, "--worker", tmp, "profile"],
+                           check=True, timeout=600)
         print("BLAS24 parity OK, median ratio",
               np.median(timings["default"]) / np.median(timings["one"]))
 
