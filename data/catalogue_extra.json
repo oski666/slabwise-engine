@@ -13237,5 +13237,41 @@
    2015,
    2016
   ]
+ ],
+ "basep-50": [
+  "celebi",
+  "\\bpromo",
+  50,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "dv1-5": [
+  "dragonite",
+  "\\bdragon\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  5,
+  [
+   2012,
+   2013
+  ]
+ ],
+ "ecard2-H26": [
+  "tentacruel",
+  "\\baquapolis\\b",
+  "h26",
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex1-11": [
+  "sceptile",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  11,
+  [
+   2003,
+   2004
+  ]
  ]
 }
