@@ -1,0 +1,53 @@
+name: Storage benchmark (synthetic)
+on:
+  pull_request:
+    paths: ['.github/workflows/storage-trial.yml']
+permissions:
+  contents: read
+jobs:
+  storage:
+    if: github.head_ref == 'codex/perf-checkpoint-24dic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb
+      - name: Compare typed CSV and Parquet scans
+        shell: python
+        run: |
+          import duckdb, os, statistics, time
+          con = duckdb.connect()
+          con.execute("SET threads=2")
+          print("STORE24 DuckDB", duckdb.__version__)
+          con.execute("""
+            COPY (SELECT 'sale-'||i as item_id, date '2022-07-01' + (i%1600)::int as sold,
+                 'card-'||(hash(i)%4228) as card, (7+hash(i+1)%4)::int as grade,
+                 ((hash(i+2)%1000000+1)/100)::decimal(12,2) as price_usd,
+                 if(i%3=0,'fixed','ebay') as venue, 'cert-'||(i%900000) as cert,
+                 i%23=0 as best_offer_hidden, 'PSA graded card '||i as title,
+                 if(i%43=0,'invalid',NULL) as excluded, i%201=0 as confirmed
+                 FROM range(3260195) t(i)) TO 'sales.csv' (HEADER)
+          """)
+          csv = """read_csv('sales.csv', header=true, auto_detect=false, columns={
+            'item_id':'VARCHAR','sold':'DATE','card':'VARCHAR','grade':'INTEGER',
+            'price_usd':'DECIMAL(12,2)','venue':'VARCHAR','cert':'VARCHAR',
+            'best_offer_hidden':'BOOLEAN','title':'VARCHAR','excluded':'VARCHAR','confirmed':'BOOLEAN'})"""
+          pq = "read_parquet('sales.parquet')"
+          start = time.perf_counter()
+          con.execute(f"COPY (SELECT * FROM {csv}) TO 'sales.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)")
+          print("STORE24 convert", time.perf_counter()-start, "bytes", os.stat("sales.csv").st_size, os.stat("sales.parquet").st_size)
+          for name, sql in [
+              ("all", "SELECT card,grade,count(*),sum(price_usd) FROM {} WHERE excluded IS NULL GROUP BY card,grade ORDER BY card,grade"),
+              ("one", "SELECT * FROM {} WHERE card='card-120' ORDER BY item_id"),
+              ("recent", "SELECT sold,count(*),sum(price_usd) FROM {} WHERE sold>=date '2026-10-01' GROUP BY sold ORDER BY sold")]:
+              times = {csv:[], pq:[]}
+              ref = None
+              for src in [csv,pq,pq,csv,csv,pq]:
+                  start = time.perf_counter()
+                  rows = con.execute(sql.format(src)).fetchall()
+                  times[src].append(time.perf_counter()-start)
+                  if ref is None: ref = rows
+                  assert rows and ref == rows
+              print("STORE24", name, len(ref), "CSV/Parquet seconds", *(statistics.median(times[x]) for x in (csv,pq)))
