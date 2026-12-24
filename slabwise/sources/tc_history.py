@@ -23,6 +23,10 @@ def paths(tc_dir):
 
 
 def load(tc_dir):
+    cache = os.getenv("SLABWISE_HISTORY_PARQUET")
+    if cache:
+        from .history_cache import stream
+        return list(stream(tc_dir, cache))
     out = []
     for p in paths(tc_dir):
         out += json.load(gzip.open(p, "rt", encoding="utf-8"))
