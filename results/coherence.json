@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-23",
- "cards": 4229,
+ "cards": 4250,
  "checks": {
   "C7": {
    "n": 42,
@@ -8,7 +8,7 @@
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 184 < PSA 8 196"
+     "PSA 9 183 < PSA 8 196"
     ],
     [
      "me01-187",
@@ -23,7 +23,7 @@
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 320 < PSA 7 336"
+     "PSA 8 319 < PSA 7 335"
     ],
     [
      "sv03.5-173",
@@ -48,7 +48,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 929 < PSA 7 1956"
+     "PSA 8 927 < PSA 7 1952"
     ],
     [
      "me02-130",
@@ -64,6 +64,17 @@
      "sv09-161",
      "Articuno",
      "PSA 8 17 < PSA 7 18"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 2,
+   "examples": [
+    [
+     "ja:vstar-universe-232"
+    ],
+    [
+     "ja:battle-partners-130"
     ]
    ]
   }
