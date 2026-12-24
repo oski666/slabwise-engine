@@ -51,8 +51,13 @@ def en_url(cid):
 JA_SERIES = (("sv", "SV"), ("sm", "SM"), ("s", "S"))
 
 
+LEGACY_XY = frozenset({"ja:s12-033", "ja:s12-105", "ja:sv4a-043"})
+
+
 def ja_url(cid):
     """TCGdex (ja) image asset, also for cards whose API record has no image field (e.g. ja/SM/SM9/103)."""
+    if cid in LEGACY_XY:
+        return None  # D134 catalogue aliases identify unrelated modern cards at TCGdex.
     sid, no = cid[3:].rsplit("-", 1)
     serie = next((v for k, v in JA_SERIES if sid.lower().startswith(k)), None)
     return f"https://assets.tcgdex.net/ja/{serie}/{sid[:1].upper() + sid[1:2].upper() + sid[2:]}/{no}/high.webp" if serie else None
@@ -77,6 +82,8 @@ def main():
     json.dump(hires, open(os.path.join(HERE, "hires.json"), "w"))
     ja = json.load(open(os.path.join(HERE, "cards_ja.json"), encoding="utf-8"))
     for c in ja:
+        if c["id"] in LEGACY_XY:
+            continue  # Only manually verified artwork may be associated with these prints.
         url = JA.get(c["id"]) or (None if c.get("img") else ja_url(c["id"]))
         if not url or (c.get("img") and (c["id"] not in JA or c.get("img_url") == url)):
             continue
@@ -107,7 +114,7 @@ def from_queue(thumbs, hires, cards, ja):
                 if r.get(k):
                     by[str(r[k])] = r["tc_img"]
     got = 0
-    for cid in [c["id"] for c in cards if not thumbs.get(c["id"]) and not hires.get(c["id"])] + [c["id"] for c in ja if not c.get("img")]:
+    for cid in [c["id"] for c in cards if not thumbs.get(c["id"]) and not hires.get(c["id"])] + [c["id"] for c in ja if c["id"] not in LEGACY_XY and not c.get("img")]:
         url = by.get(cid) or by.get(cid.split("/")[0])
         if not url:
             continue
@@ -140,7 +147,7 @@ def from_tcgcharts(thumbs, hires, cards, ja):
         return
     mapping = json.load(open(mp))
     t0, budget = time.time(), float(os.environ.get("TC_BUDGET_MIN", "80")) * 60
-    want = [c["id"] for c in cards if not thumbs.get(c["id"]) and not hires.get(c["id"])] + [c["id"] for c in ja if not c.get("img")]
+    want = [c["id"] for c in cards if not thumbs.get(c["id"]) and not hires.get(c["id"])] + [c["id"] for c in ja if c["id"] not in LEGACY_XY and not c.get("img")]
     got = 0
     for cid in want:
         m = mapping.get(cid)
