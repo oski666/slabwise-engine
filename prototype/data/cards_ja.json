@@ -32873,8 +32873,10 @@
   "r": null,
   "ill": null,
   "set_en": "Phantom Gate",
-  "source": "tcgcharts (D134)",
-  "added": "D134"
+  "source": "TCGdex ja (dati); immagine TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_s12-033.webp",
+  "img_url": "https://assets.tcgdex.net/ja/S/S12/033/high.webp"
  },
  {
   "id": "ja:sv4a-043",
@@ -32889,8 +32891,10 @@
   "r": null,
   "ill": null,
   "set_en": "Bandit Ring",
-  "source": "tcgcharts (D134)",
-  "added": "D134"
+  "source": "TCGdex ja (dati); immagine TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_sv4a-043.webp",
+  "img_url": "https://assets.tcgdex.net/ja/SV/SV4a/043/high.webp"
  },
  {
   "id": "ja:forbidden-light-101",
@@ -42083,8 +42087,10 @@
   "r": null,
   "ill": null,
   "set_en": "The Best of XY",
-  "source": "tcgcharts (D134)",
-  "added": "D134"
+  "source": "TCGdex ja (dati); immagine TCGdex ja",
+  "added": "D134",
+  "img": "file:img/ja_s12-105.webp",
+  "img_url": "https://assets.tcgdex.net/ja/S/S12/105/high.webp"
  },
  {
   "id": "ja:beat-of-the-frontier-78",
@@ -45128,8 +45134,10 @@
   "r": null,
   "ill": null,
   "set_en": "Unnumbered Promos",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_unnumbered-promos-hama-chans-slowking.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/unnumbered-promos-japanese/114-large.webp"
  },
  {
   "id": "ja:gold-silver-to-a-new-world-moo-moo-milk-neo1-ja-77",
@@ -45183,7 +45191,9 @@
   "r": null,
   "ill": null,
   "set_en": "Remix Bout",
-  "source": "TCGdex ja",
-  "added": "D134"
+  "source": "immagine da tcgcharts (permesso, D298)",
+  "added": "D134",
+  "img": "file:img/ja_remix-bout-76.webp",
+  "img_url": "https://images.tcgcharts.com/pokemon/remix-bout-japanese/76-large.webp"
  }
 ]
