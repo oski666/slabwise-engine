@@ -719,23 +719,28 @@ class LatentValueModel:
             z = (D @ th_[1:4] - ms) / ss
             return z, (nu + 1) / (nu + z ** 2)
 
+        # The design and contamination priors are fixed during one local fit.
+        rhs = np.column_stack([X, y])
+        cert_priors = np.where(ok[:, None], self._pis(True), self._pis(False))
+        genuine, low, high = cert_priors.T
+        norm = np.sqrt(2 * np.pi * var)
+        conf = getattr(self, "_conf", None)
+        confirmed = conf is not None and len(conf) == len(y) and conf.any()
         for _ in range(iters):
             if tprior is not None:
                 _, wt = tweights(th)
                 prec0[1:4, 1:4] = D.T @ np.diag(wt / tprior[1] ** 2) @ D
             r = y - X @ th
-            pg = np.empty(len(r))
-            pl = np.empty(len(r))
-            ph = np.empty(len(r))
-            for flag in (False, True):
-                sel = ok == flag
-                if sel.any():
-                    pg[sel], pl[sel], ph[sel], _ = self._mix(r[sel], var[sel], flag)
-            conf = getattr(self, "_conf", None)
-            if conf is not None and len(conf) == len(pg) and conf.any():   # D355: a confirmed sale is genuine
-                pg[conf], pl[conf], ph[conf] = 1.0, 0.0, 0.0
+            # Only P(genuine) enters the solve. Keep the final full mixture
+            # below for log likelihood and the posterior of each sale.
+            a = genuine * (np.exp(-0.5 * r * r / var) / norm)
+            b_low = low * np.where((r < 0) & (r > -LOW_SPAN), 1 / LOW_SPAN, FLOOR)
+            b_high = high * np.where((r > 0) & (r < HIGH_SPAN), 1 / HIGH_SPAN, FLOOR)
+            pg = a / (a + b_low + b_high)
+            if confirmed:
+                pg[conf] = 1.0
             S = shared + np.diag(base / np.maximum(pg, 1e-4))
-            SX = np.linalg.solve(S, np.column_stack([X, y]))
+            SX = np.linalg.solve(S, rhs)
             A = X.T @ SX[:, :-1] + (prec0 if prec0.ndim == 2 else np.diag(prec0))
             b = X.T @ SX[:, -1] + (prec0 @ m0 if prec0.ndim == 2 else prec0 * m0)
             th = np.linalg.solve(A, b)
