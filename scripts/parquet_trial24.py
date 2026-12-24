@@ -20,9 +20,17 @@ def validate(con, source, dest):
         fields = "*"
     else:
         scan = "read_json_objects(?, format='array', maximum_object_size=536870912)"
-        fields = """json::VARCHAR as payload, json->>'card' as card,
-                    json->>'grade' as grade, json->>'sold_date' as sold_date,
-                    json->>'price_cents' as price_cents, json->>'is_excluded' as is_excluded"""
+        # Discover every source key. Preserve the difference between absent keys
+        # (SQL NULL) and explicit JSON null (the literal string "null").
+        import re
+        keys = [r[0] for r in con.execute(
+            f"SELECT DISTINCT unnest(json_keys(json)) AS k FROM {scan} ORDER BY k",
+            [str(source)]).fetchall()]
+        if not all(re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", k) for k in keys):
+            raise ValueError("unexpected key")
+        paths = ",".join("'$." + k + "'" for k in keys)
+        scan = f"(SELECT json_extract(json, [{paths}]) AS v FROM {scan})"
+        fields = ", ".join(f'v[{i}]::VARCHAR AS "{k}"' for i,k in enumerate(keys, 1))
     con.execute(f"CREATE OR REPLACE TEMP TABLE trial AS SELECT row_number() over () AS seq, {fields} FROM {scan}", [str(source)])
     con.execute("COPY trial TO 'trial.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)")
     con.execute("DROP TABLE trial")
@@ -46,17 +54,19 @@ def validate(con, source, dest):
         with gzip.open(source, "rt", encoding="utf-8") as fp:
             data = json.load(fp)
         for n, (original, row) in enumerate(zip(data, rows, strict=True), 1):
-            if row[0] != n or original != json.loads(row[1]):
+            restored = {k: json.loads(v) for k,v in zip(fields_out, row[1:], strict=True)
+                        if v is not None}
+            if row[0] != n or original != restored or any(
+                    type(v) is not type(restored[k]) for k,v in original.items()):
                 raise ValueError("JSON mismatch")
-            for key, value in zip(fields_out[1:], row[2:], strict=True):
-                x = original.get(key)
-                expected = str(x).lower() if isinstance(x, bool) else None if x is None else str(x)
-                if value != expected:
-                    raise ValueError("projection mismatch")
+        del data
     if n == 0:
         raise ValueError("empty input")
     sizes = source.stat().st_size, dest.stat().st_size
     sql = "SELECT card, grade, count(*) FROM {} GROUP BY card,grade ORDER BY card,grade"
+    if not is_csv:
+        sql = ("SELECT card,grade,is_excluded,count(*),sum(try_cast(price_cents AS BIGINT)) "
+               "FROM {} GROUP BY card,grade,is_excluded ORDER BY card,grade,is_excluded")
     ref = None
     times = [[], []]
     for i in [0,1,1,0,0,1]:
@@ -64,7 +74,10 @@ def validate(con, source, dest):
         if i:
             result = con.execute(sql.format("read_parquet('trial.parquet')")).fetchall()
         else:
-            src = scan if is_csv else "(SELECT json->>'card' AS card, json->>'grade' AS grade FROM " + scan + ")"
+            src = scan if is_csv else """(SELECT (json->'card')::VARCHAR AS card,
+                (json->'grade')::VARCHAR AS grade, (json->'is_excluded')::VARCHAR AS is_excluded,
+                (json->'price_cents')::VARCHAR AS price_cents
+                FROM read_json_objects(?, format='array', maximum_object_size=536870912))"""
             result = con.execute(sql.format(src), [str(source)]).fetchall()
         times[i].append(time.perf_counter()-t)
         if ref is None:
