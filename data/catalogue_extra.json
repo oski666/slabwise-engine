@@ -13273,5 +13273,104 @@
    2003,
    2004
   ]
+ ],
+ "ecard1-11": [
+  "fearow",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  11,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ecard2-H07": [
+  "electrode",
+  "\\baquapolis\\b",
+  "h7",
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ecard2-H30": [
+  "victreebel",
+  "\\baquapolis\\b",
+  "h30",
+  [
+   2003,
+   2004
+  ]
+ ],
+ "ex2-10": [
+  "sableye",
+  "\\bsandstorm\\b",
+  10,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "sm10-225": [
+  "(?:gardevoir\\s*(?:&|and)\\s*sylveon|sylveon\\s*(?:&|and)\\s*gardevoir) gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  225,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm6-135": [
+  "lucario gx",
+  "\\bforbidden\\W*(?:(?:of|the|and)\\W*)?light\\b",
+  135,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "smp-SM196": [
+  "mewtwo gx",
+  "\\bpromo",
+  "sm196",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sv09-186": [
+  "hop's zacian ex",
+  "\\bjourney\\W*(?:(?:of|the|and)\\W*)?together\\b",
+  186,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "svp-161": [
+  "charizard ex",
+  "\\bpromo",
+  161,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12-139": [
+  "lugia vstar",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\b",
+  139,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "xy12-38": [
+  "magneton",
+  "\\bevolutions\\b",
+  38,
+  [
+   2016,
+   2017
+  ]
  ]
 }
