@@ -1,19 +1,19 @@
 {
- "asof": "2026-12-23",
- "cards": 4253,
+ "asof": "2026-12-24",
+ "cards": 4255,
  "checks": {
   "C7": {
-   "n": 42,
+   "n": 43,
    "examples": [
     [
      "swsh3.5-79",
      "Charizard V",
-     "PSA 9 184 < PSA 8 196"
+     "PSA 9 183 < PSA 8 196"
     ],
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 104 < PSA 7 127"
+     "PSA 8 102 < PSA 7 135"
     ],
     [
      "me03-094",
@@ -23,12 +23,12 @@
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 319 < PSA 7 335"
+     "PSA 8 319 < PSA 7 334"
     ],
     [
      "sv03.5-173",
      "Pikachu",
-     "PSA 8 43 < PSA 7 43"
+     "PSA 8 42 < PSA 7 43"
     ],
     [
      "sv03.5-171",
@@ -48,7 +48,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 924 < PSA 7 1946"
+     "PSA 8 920 < PSA 7 1938"
     ],
     [
      "me02-130",
@@ -68,13 +68,10 @@
    ]
   },
   "C9": {
-   "n": 2,
+   "n": 1,
    "examples": [
     [
-     "ja:generations-start-decks-38"
-    ],
-    [
-     "ja:cold-flare-62"
+     "ja:pokemon-card-151-9"
     ]
    ]
   }
