@@ -13372,5 +13372,140 @@
    2016,
    2017
   ]
+ ],
+ "30th-157": [
+  "mewtwo ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?celebration\\b",
+  157,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "dp3-131": [
+  "gardevoir",
+  "\\bsecret\\W*(?:(?:of|the|and)\\W*)?wonders\\b",
+  131,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "dp4-2": [
+  "cresselia",
+  "\\bgreat\\W*(?:(?:of|the|and)\\W*)?encounters\\b",
+  2,
+  [
+   2008,
+   2009
+  ]
+ ],
+ "ecard1-55": [
+  "mew",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  55,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "ex12-86": [
+  "dustox ex",
+  "\\blegend\\W*(?:(?:of|the|and)\\W*)?maker\\b",
+  86,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex14-10": [
+  "sableye",
+  "\\bcrystal\\W*(?:(?:of|the|and)\\W*)?guardians\\b",
+  10,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex4-7": [
+  "team magma's aggron",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?magma\\W*(?:(?:of|the|and)\\W*)?vs\\W*(?:(?:of|the|and)\\W*)?team\\W*(?:(?:of|the|and)\\W*)?aqua\\b",
+  7,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex9-6": [
+  "kyogre",
+  "\\bemerald\\b",
+  6,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "sm10-82": [
+  "(?:marshadow\\s*(?:&|and)\\s*machamp|machamp\\s*(?:&|and)\\s*marshadow) gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  82,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-224": [
+  "(?:naganadel\\s*(?:&|and)\\s*guzzlord|guzzlord\\s*(?:&|and)\\s*naganadel) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  224,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv02-258": [
+  "skeledirge ex",
+  "\\bpaldea\\W*(?:(?:of|the|and)\\W*)?evolved\\b",
+  258,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv06.5-068": [
+  "duskull",
+  "\\bshrouded\\W*(?:(?:of|the|and)\\W*)?fable\\b",
+  68,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv10-241": [
+  "cynthia's garchomp ex",
+  "\\bdestined\\W*(?:(?:of|the|and)\\W*)?rivals\\b",
+  241,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "xy1-146": [
+  "xerneas ex",
+  "\\bxy\\b",
+  146,
+  [
+   2014,
+   2015
+  ]
+ ],
+ "xy11-109": [
+  "m steelix ex",
+  "\\bsteam\\W*(?:(?:of|the|and)\\W*)?siege\\b",
+  109,
+  [
+   2016,
+   2017
+  ]
  ]
 }
