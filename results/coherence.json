@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-25",
- "cards": 4273,
+ "cards": 4277,
  "checks": {
   "C7": {
-   "n": 38,
+   "n": 39,
    "examples": [
     [
      "me01-187",
@@ -13,12 +13,12 @@
     [
      "me03-094",
      "Clefairy",
-     "PSA 8 16 < PSA 7 16"
+     "PSA 8 16 < PSA 7 17"
     ],
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 317 < PSA 7 333"
+     "PSA 8 317 < PSA 7 332"
     ],
     [
      "sv03.5-173",
@@ -43,7 +43,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 932 < PSA 7 1964"
+     "PSA 8 934 < PSA 7 1969"
     ],
     [
      "me02-130",
@@ -64,6 +64,20 @@
      "sv10-229",
      "Team Rocket's Moltres ex",
      "PSA 8 51 < PSA 7 60"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 3,
+   "examples": [
+    [
+     "ja:battle-partners-130"
+    ],
+    [
+     "ja:generations-start-decks-38"
+    ],
+    [
+     "ja:vending-machine-series-3-green-117"
     ]
    ]
   }
