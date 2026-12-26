@@ -13507,5 +13507,32 @@
    2016,
    2017
   ]
+ ],
+ "dp3-20": [
+  "venusaur",
+  "\\bsecret\\W*(?:(?:of|the|and)\\W*)?wonders\\b",
+  20,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "ex5-8": [
+  "jirachi",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  8,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex9-1": [
+  "blaziken",
+  "\\bemerald\\b",
+  1,
+  [
+   2005,
+   2006
+  ]
  ]
 }
