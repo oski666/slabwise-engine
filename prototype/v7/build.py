@@ -37,11 +37,19 @@ if which == "real" and os.path.exists(cur):
 tcd = os.path.join(here, "..", "..", "data", "raw", "tcgcharts")    # D115: last known sale of a grade with no sales of its own
 if which == "real" and os.path.exists(os.path.join(tcd, "sales.json")):
     import gzip
-    allsales = json.load(open(os.path.join(tcd, "sales.json"), encoding="utf-8"))
+    from itertools import chain
     import sys
     sys.path.insert(0, os.path.join(here, "..", ".."))
     from slabwise.sources import tc_history                     # 27 Nov 2026: year shards (D345)
-    allsales += tc_history.load(tcd)
+    def sale_batches():
+        with open(os.path.join(tcd, "sales.json"), encoding="utf-8") as recent:
+            yield json.load(recent)
+        for shard in tc_history.paths(tcd):
+            with gzip.open(shard, "rt", encoding="utf-8") as history:
+                yield json.load(history)
+
+    # Preserve the priority of recent sales on equal dates. Release each shard before the next.
+    allsales = chain.from_iterable(sale_batches())
     last = {}
     for s in allsales:
         if s.get("is_excluded") or (s.get("grading_service") or "").upper() != "PSA" or not s.get("price_cents"):
@@ -210,6 +218,27 @@ for _st in ("esplode", "caldo", "tiepido", "freddo", "gelo"):
         except ImportError:
             METER_POSES[_st] = "data:image/png;base64," + base64.b64encode(open(_p, "rb").read()).decode()
 data["meter_poses"] = METER_POSES
+
+# Keep standalone previews self-contained. In the deployed build the browser can
+# reuse identical artwork even when the daily values in index.html change.
+if split and which == "real":
+    import hashlib
+    import re
+    from pathlib import Path
+
+    def artwork(uri):
+        header, encoded = uri.split(",", 1)
+        payload = base64.b64decode(encoded, validate=True)
+        suffix = header.split(";")[0].split("/")[1]
+        name = f"img/art-{hashlib.sha256(payload).hexdigest()[:24]}.{suffix}"
+        (Path(split) / name).write_bytes(payload)
+        return name
+
+    char["svg"] = re.sub(r'data:image/(?:webp|png|jpeg);base64,[A-Za-z0-9+/=]+',
+                         lambda match: artwork(match.group()), char["svg"])
+    for images in (STICKERS, METER_POSES):
+        for state, uri in images.items():
+            images[state] = artwork(uri)
 out = (src.replace("__CHAR_FONT__", font_link).replace("__STYLE__", css + "\n" + char["css"]).replace("__SLABBY_SVG__", char["svg"]).replace("__SLABBY__", js).replace("__GSAP__", gsap_js)
        .replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
 open(os.path.join(split, "index.html") if split else os.path.join(here, "slabwise.html"), "w", encoding="utf-8").write(out)
