@@ -13534,5 +13534,158 @@
    2005,
    2006
   ]
+ ],
+ "30th-155": [
+  "jirachi ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?celebration\\b",
+  155,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "base4-87": [
+  "pikachu",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  87,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "basep-6": [
+  "arcanine",
+  "\\bpromo",
+  6,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "ecard2-H16": [
+  "magneton",
+  "\\baquapolis\\b",
+  "h16",
+  [
+   2003,
+   2004
+  ]
+ ],
+ "gym1-8": [
+  "lt\\. surge's magneton",
+  "\\bgym\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  8,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "me01-136": [
+  "shuckle",
+  "\\bmega\\W*(?:(?:of|the|and)\\W*)?evolution\\b",
+  136,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "neo4-13": [
+  "light azumarill",
+  "\\bneo\\W*(?:(?:of|the|and)\\W*)?destiny\\b",
+  13,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "sm6-133": [
+  "greninja gx",
+  "\\bforbidden\\W*(?:(?:of|the|and)\\W*)?light\\b",
+  133,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "sm7-107": [
+  "latias ◇",
+  "\\bcelestial\\W*(?:(?:of|the|and)\\W*)?storm\\b",
+  107,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "sm7-109": [
+  "rayquaza gx",
+  "\\bcelestial\\W*(?:(?:of|the|and)\\W*)?storm\\b",
+  109,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "smp-SM227": [
+  "pikachu",
+  "\\bpromo",
+  "sm227",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sv02-201": [
+  "fuecoco",
+  "\\bpaldea\\W*(?:(?:of|the|and)\\W*)?evolved\\b",
+  201,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv05-165": [
+  "deerling",
+  "\\btemporal\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  165,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "swsh12.5gg-GG60": [
+  "cynthia's ambition",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg60",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh7-191": [
+  "dragonite v",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  191,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "xy11-108": [
+  "steelix ex",
+  "\\bsteam\\W*(?:(?:of|the|and)\\W*)?siege\\b",
+  108,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy7-86": [
+  "kyurem ex",
+  "\\bancient\\W*(?:(?:of|the|and)\\W*)?origins\\b",
+  86,
+  [
+   2015,
+   2016
+  ]
  ]
 }
