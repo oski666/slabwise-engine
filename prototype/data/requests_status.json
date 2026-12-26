@@ -61709,5 +61709,50 @@
   "requests": 0,
   "source": "catalogo (D111)",
   "added": "2026-12-26"
+ },
+ "ja:unnumbered-promos-championship-arena": {
+  "n": 3,
+  "recognised": 3,
+  "share": 1.0,
+  "contradicting": 0.0,
+  "tc_id": "131322",
+  "tc_set": "Unnumbered Promos",
+  "tc_url": "/pokemon/unnumbered-promos-japanese/championship-arena",
+  "tc_type": "base",
+  "status": "attesa_vendite",
+  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-26",
+  "requests": 0,
+  "source": "coda giapponese (D134)"
+ },
+ "ja:magma-vs-aqua-two-ambitions-40": {
+  "n": 13,
+  "recognised": 12,
+  "share": 0.923,
+  "contradicting": 0.0,
+  "tc_id": "128932",
+  "tc_set": "Magma vs Aqua: Two Ambitions",
+  "tc_url": "/pokemon/magma-vs-aqua-two-ambitions-japanese/espeon-40",
+  "tc_type": "base",
+  "status": "attesa_vendite",
+  "detail": "12 vendite PSA riconosciute in un anno (ne servono 20, con almeno 5 in 1 voto)",
+  "checked": "2026-12-26",
+  "requests": 0,
+  "source": "coda giapponese (D134)"
+ },
+ "ja:southern-islands-15": {
+  "n": 30,
+  "recognised": 0,
+  "share": 0.0,
+  "contradicting": 0.733,
+  "tc_id": "250435",
+  "tc_set": "Southern Islands",
+  "tc_url": "/pokemon/southern-islands-japanese/wartortle-15",
+  "tc_type": "base",
+  "status": "attesa_vendite",
+  "detail": "0 vendite PSA riconosciute in un anno (ne servono 20, con almeno 5 in 1 voto)",
+  "checked": "2026-12-26",
+  "requests": 0,
+  "source": "coda giapponese (D134)"
  }
 }
