@@ -50,9 +50,8 @@ from slabwise.hires import load_hires  # noqa: E402
 hires = load_hires(os.path.join(HERE, "data"))   # 18 Dec 2026: frozen shards plus hires.json
 from slabwise.series import ERAS, SERIES, JA_SERIES, series_of, is_promo, is_asian  # noqa: E402,F401  (D121, D154, D338)
 
-raw = pd.read_csv(path)
-t0 = pd.to_datetime(raw["date"], utc=True, format="mixed").min().normalize()
-sales, cards = load_sales_csv(path)
+from slabwise.checkpoint_read import readable
+sales, cards, t0 = load_sales_csv(path, with_origin=True)
 era_map = json.load(open(era_path))
 eras = sorted((set() if os.environ.get("SLABWISE_MODEL_ERAS") else set(era_map.values())) | {era_of(c, era_map) for c in cards})   # eras known only by prefix too (D117)
 era = np.array([eras.index(era_of(c, era_map)) for c in cards])
@@ -78,17 +77,7 @@ if (os.environ.get("SLABWISE_INCREMENTAL") == "1" and os.environ.get("SLABWISE_C
                       f"{' settimana non prima di ' + str(W) if _head['w'] >= W else ''}", flush=True)
         except Exception as _e:
             print("§60: stato non letto:", _f, _e, flush=True)
-    if _cand:
-        _ws, _pf, _meta = max(_cand, key=lambda x: x[0])
-        try:
-            with open(_pf, "rb") as _fh:
-                _st = _pickle.load(_fh)
-            if len(_st) >= 7:                           # D296: a state without the grade indices is not used: full run
-                _incr_pre = (_ws, _meta, _st[:7])
-            else:
-                print("§60: stato senza indici per voto (D296), calcolo completo", flush=True)
-        except Exception as _ex:
-            print("§60: stato illeggibile, calcolo completo:", _ex, flush=True)
+    _incr_pre = readable(_cand)
 if _incr_pre:                                           # the shared parameters stay those of the full rebuild: no calibration
     params = _incr_pre[2][0].p
     print(f"§60: parametri dello stato della settimana {_incr_pre[0]}, calibrazione saltata", flush=True)
@@ -172,27 +161,21 @@ for w in range(W):
 w0 = 0
 if CKPT:
     os.makedirs(CKPT, exist_ok=True)
-    best = None
+    _exact = []
     for f in glob.glob(os.path.join(CKPT, "state_*.pkl")):
         try:
             head = json.load(open(f[:-4] + ".json"))
-            if head["w"] < W and head["chain"] == _chain[head["w"]] and (best is None or head["w"] > best[0]):
-                best = (head["w"], f)
+            if type(head["w"]) is int and 0 <= head["w"] < W and head["chain"] == _chain[head["w"]]:
+                _exact.append((head["w"], f, None))
         except Exception:
             pass
-    if best:
-        try:
-            with open(best[1], "rb") as fh:
-                _st = pickle.load(fh)
-            if len(_st) < 7:                            # D296: a state without the grade indices: full run
-                raise ValueError("stato senza indici per voto (D296)")
-            lvm_, eidx_, aidx_, sidx_, e_, s_, gidx_ = _st[:7]
-            lvm, eidx, aidx, sidx, gidx = lvm_, eidx_, aidx_, sidx_, gidx_
-            est[:best[0] + 1], sd[:best[0] + 1] = e_, s_
-            w0 = best[0] + 1
-        except Exception as ex:                         # an unreadable state never stops the build: full run
-            print("D244: stato illeggibile, calcolo completo:", ex, flush=True)
-    if not best and INCR and _incr_pre:                 # §60 (D270): new cards on top of the last full rebuild
+    _match = readable(_exact, shape=est.shape[1:])
+    if _match:
+        _week, _, _state = _match
+        lvm, eidx, aidx, sidx, e_, s_, gidx = _state
+        w0 = _week + 1
+        est[:w0], sd[:w0] = e_, s_
+    if not _exact and INCR and _incr_pre:                 # §60 (D270): new cards on top of the last full rebuild
         if True:
             _ws, _meta = _incr_pre[0], _incr_pre[1]
             try:
@@ -488,6 +471,8 @@ if os.path.exists(_tp0):
             POP[_k] = {str(g): _v[f"psa{g}"] for g in (10, 9, 8, 7) if _v.get(f"psa{g}")}
             GR_TOTAL.setdefault(_k, _v["total"])
 out_cards = []
+_removed_by_card = dict(iter(removed.groupby("card", sort=False)))
+_empty_removed = removed.iloc[:0]
 # D141: 1st Edition and Shadowless printings estimated by the engine get a page of their own; their base becomes "Unlimited"
 # D369: bases kept only so their variants have a page (name, set, picture); never priced or listed themselves
 _meta_p = os.path.join(HERE, "data", "cards_meta.json")
@@ -639,7 +624,7 @@ for c in catalog + variants:
         sl.append(dict(date=day(o["t"] * 7), grade=GRADES[gi], price=round(float(np.exp(o["y"])), 2),
                        venue={0: "eBay", 1: "Casa d'aste", 2: "Prezzo fisso"}[o.get("v", int(o["a"]))], cert=bool(o["k"]), pgen=round(float(p_), 3),
                        why=why(p_, o["y"] - est[w, i, gi])))
-    rem = removed[removed["card"] == i]
+    rem = _removed_by_card.get(i, _empty_removed)
     excluded = [dict(date=day(d_), grade=int(g), price=round(float(p), 2), why=r)
                 for d_, g, p, r in zip(rem["day"], rem["grade"], rem["price"], rem["reason"])]
     out_cards.append(dict(lang=c.get("lang", "en"), en=c.get("en"), en_same=c.get("en_same"), en_ext=c.get("en_ext"), id=c["id"], **_shown(c), variant=c.get("variant"), base=c["id"].split("/")[0] if "/" in c["id"] else None, no=c["no"], tot=c.get("tot"), series=series_of(c["id"]),
