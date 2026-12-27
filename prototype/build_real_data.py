@@ -10,6 +10,24 @@ import os
 import sys
 import time as _time_mod
 _T_PROC = _time_mod.time()                              # D385: a stage counts its minutes from the start of the process
+_phase_started = _time_mod.perf_counter()
+
+
+def _phase(label):
+    """Report wall time and process high-water mark without touching published data."""
+    global _phase_started
+    end = _time_mod.perf_counter()
+    if os.getenv("GITHUB_ACTIONS") or os.getenv("SLABWISE_TIMINGS"):
+        try:
+            import resource
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            peak = round(peak / (1048576 if sys.platform == "darwin" else 1024))
+        except (ImportError, OSError, AttributeError):
+            peak = None
+        print("site_phase", label, "seconds", round(end - _phase_started, 3), "peak_mib", peak, flush=True)
+    _phase_started = end
+
+
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
@@ -50,13 +68,14 @@ from slabwise.hires import load_hires  # noqa: E402
 hires = load_hires(os.path.join(HERE, "data"))   # 18 Dec 2026: frozen shards plus hires.json
 from slabwise.series import ERAS, SERIES, JA_SERIES, series_of, is_promo, is_asian  # noqa: E402,F401  (D121, D154, D338)
 
-raw = pd.read_csv(path)
-t0 = pd.to_datetime(raw["date"], utc=True, format="mixed").min().normalize()
-sales, cards = load_sales_csv(path)
+_phase("catalogue")
+sales, cards, t0 = load_sales_csv(path, with_origin=True)
 era_map = json.load(open(era_path))
 eras = sorted((set() if os.environ.get("SLABWISE_MODEL_ERAS") else set(era_map.values())) | {era_of(c, era_map) for c in cards})   # eras known only by prefix too (D117)
 era = np.array([eras.index(era_of(c, era_map)) for c in cards])
+_phase("sales_csv")
 clean, removed = identity_layer(sales, None, verify_certs=False)
+_phase("identity")
 W = int(clean["week"].max()) + 1
 train = max(26, W // 3)
 _incr_pre = None                                       # §60 (D270, D277): the state the new cards are added to, read first
@@ -89,6 +108,7 @@ if (os.environ.get("SLABWISE_INCREMENTAL") == "1" and os.environ.get("SLABWISE_C
                 print("§60: stato senza indici per voto (D296), calcolo completo", flush=True)
         except Exception as _ex:
             print("§60: stato illeggibile, calcolo completo:", _ex, flush=True)
+_phase("state_lookup")
 if _incr_pre:                                           # the shared parameters stay those of the full rebuild: no calibration
     params = _incr_pre[2][0].p
     print(f"§60: parametri dello stato della settimana {_incr_pre[0]}, calibrazione saltata", flush=True)
@@ -97,6 +117,7 @@ else:
     if os.environ.get("SLABWISE_CALIB_ONLY") == "1":   # D385: the first stage only calibrates (3-4 hours) and leaves the cache
         print("D385: calibrazione salvata, la tappa successiva parte dal ciclo", flush=True)
         sys.exit(75)
+_phase("parameters_reused" if _incr_pre else "calibration")
 _v = os.environ.get("SLABWISE_LADDER", "")             # test switch for v1.14 (protocol §20): "steps" or "pops"
 params.step_prior = params.step_prior or _v in ("steps", "pops")
 params.pop_steps = params.pop_steps or _v == "pops"
@@ -267,9 +288,14 @@ _save_at = set() if _save_off else {W - k for k in (2, 5, 9, 14, 27) if W - k >=
 _saved = []
 _STOP = float(os.environ.get("SLABWISE_STOP_MIN", "0")) * 60   # D385: a full rebuild in stages; each stage stops in time
 _T_START = _T_PROC
+_phase("prepare_indices_and_restore")
+_fit_seconds = _ix_seconds = 0.0
 for w in range(w0, W):
+    _tick = _time_mod.perf_counter()
     lvm.ingest(w, groups.get(w, clean.iloc[:0]))
     est[w], sd[w] = lvm.estimates_with_sd(w)
+    _t_index = _time_mod.perf_counter()
+    _fit_seconds += _t_index - _tick
     eidx.update(w, lvm, est[w])
     aidx.update(w, lvm, est[w])
     sidx.update(w, lvm, est[w])
@@ -282,6 +308,7 @@ for w in range(w0, W):
     if JTEST:
         jqidx.update(w, lvm, est[w])
         jmidx.update(w, lvm, est[w])
+    _ix_seconds += _time_mod.perf_counter() - _t_index
     if CKPT and w in _save_at:
         f = os.path.join(CKPT, f"state_new_{w}.pkl")
         with open(f, "wb") as fh:
@@ -312,6 +339,11 @@ if CKPT and _saved:                                     # states before the rest
         w_ = f.rsplit("_", 1)[1][:-4]
         for ext in (".pkl", ".json"):
             os.replace(f[:-4] + ext, os.path.join(CKPT, f"state_{w_}{ext}"))
+_phase("weekly_replay_including_checkpoints")
+if os.getenv("GITHUB_ACTIONS") or os.getenv("SLABWISE_TIMINGS"):
+    print("replay_detail", "weeks", W - w0, "fit_s", round(_fit_seconds, 3),
+          "indices_s", round(_ix_seconds, 3), flush=True)
+
 if QTEST:                                               # §51: the series for scripts/ix_quota_test.py
     os.makedirs(os.path.join(HERE, "..", "results", "ix_quota"), exist_ok=True)
     _eras5 = [n for n in series_names if n != "Giappone"]
@@ -487,6 +519,7 @@ if os.path.exists(_tp0):
         if not POP.get(_k) and _v.get("total"):
             POP[_k] = {str(g): _v[f"psa{g}"] for g in (10, 9, 8, 7) if _v.get(f"psa{g}")}
             GR_TOTAL.setdefault(_k, _v["total"])
+_phase("checks_and_metadata")
 out_cards = []
 # D141: 1st Edition and Shadowless printings estimated by the engine get a page of their own; their base becomes "Unlimited"
 # D369: bases kept only so their variants have a page (name, set, picture); never priced or listed themselves
@@ -567,32 +600,42 @@ def _slabrange(i, gi, now, fallback):
     return round(float(np.exp(now + lo)), 2), round(float(np.exp(now + hi)), 2)
 
 
+# Index once. GroupBy.indices preserves row order and iloc retains the labels used by D332.
+_card_sizes = clean["card"].value_counts(sort=False).to_dict()
+_first_weeks = clean.groupby("card", sort=False)["week"].min().to_dict()
+_grade_rows = clean.groupby(["card", "grade"], sort=False).indices
+_grade_data = clean[["week", "day", "venue", "price", "cert"]]
+_day30 = clean["day"].max() - 30
+_old_counts = clean.loc[clean["week"] <= W - 53].groupby(["card", "grade"], sort=False).size().to_dict()
+_removed_rows = removed.groupby("card", sort=False).indices
 for c in catalog + variants:
     i = cid.get(c["id"])
-    if i is None or (clean["card"] == i).sum() < MIN_SALES or lvm.fit[i] is None:
+    if i is None or _card_sizes.get(i, 0) < MIN_SALES or lvm.fit[i] is None:
         continue
-    first_w = int(clean.loc[clean["card"] == i, "week"].min())
+    first_w = int(_first_weeks[i])
     g_out = []
     for gi, g in enumerate(GRADES):
         now, s_now = est[-1, i, gi], sd[-1, i, gi]
         hist = [[wk(w), round(float(np.exp(est[w, i, gi])), 2), round(float(np.exp(est[w, i, gi] - Z * sd[w, i, gi])), 2),
                  round(float(np.exp(est[w, i, gi] + Z * sd[w, i, gi])), 2)]
                 for w in range(first_w, W) if np.isfinite(est[w, i, gi])]
-        n_g = int(((clean["card"] == i) & (clean["grade"] == g)).sum())
-        n13 = int(((clean["card"] == i) & (clean["grade"] == g) & (clean["week"] >= W - 13)).sum())
-        rec = clean.loc[(clean["card"] == i) & (clean["grade"] == g) & (clean["week"] >= W - 13), "price"]
+        _grade_sales = _grade_data.iloc[_grade_rows.get((i, g), [])]
+        _recent = _grade_sales.loc[_grade_sales["week"] >= W - 13]
+        n_g = len(_grade_sales)
+        n13 = len(_recent)
+        rec = _recent.loc[:, "price"]
         rec = rec[~rec.index.isin(_NOTCRED)]              # D332: a $32 "Charizard PSA 10" the engine rejected does not put the value under review
         med13 = float(rec.median()) if len(rec) else None
         if REVIEW_RECENT and len(rec):                    # D204 test: 30 days if >= 5 sales, else the last 5 of the 13 weeks
-            _r = clean.loc[(clean["card"] == i) & (clean["grade"] == g) & (clean["week"] >= W - 13)].sort_values("day")
+            _r = _recent.sort_values("day")
             _r = _r[~_r.index.isin(_NOTCRED)]
-            _d30 = _r.loc[_r["day"] >= clean["day"].max() - 30, "price"]
+            _d30 = _r.loc[_r["day"] >= _day30, "price"]
             med13 = float((_d30 if len(_d30) >= 5 else _r["price"].tail(5)).median())
         # D98: an estimate more than 2x away from the median of its own sales of the last 13 weeks is not shown
         off = bool(med13 and abs(float(now) - np.log(med13)) > np.log(2))
         # D226: eBay (>= 2 sales) and the auction houses (>= 1) of the last 13 weeks more than 5x apart: not the same card
         # and grade for sure (another printing under the same number, or a wrong record); the grade goes under review
-        _v13 = clean.loc[(clean["card"] == i) & (clean["grade"] == g) & (clean["week"] >= W - 13), ["price", "venue"]]
+        _v13 = _recent.loc[:, ["price", "venue"]]
         _eb, _au = _v13.loc[_v13["venue"] == "ebay", "price"], _v13.loc[_v13["venue"] != "ebay", "price"]
         venue_split = [round(float(_eb.median()), 2), round(float(_au.median()), 2)] if len(_eb) >= 2 and len(_au) >= 1 and abs(np.log(_au.median() / _eb.median())) > np.log(5) else None
         off = off or bool(venue_split)
@@ -603,17 +646,17 @@ for c in catalog + variants:
             if _ok and abs(float(now) - _ok[-1]["y"]) > np.log(2):
                 off = stale = True
         # D161: a change is shown only when the grade already had 3 sales of its own at the start of the period
-        _mine = clean.loc[(clean["card"] == i) & (clean["grade"] == g), "week"]
+        _mine = _grade_sales.loc[:, "week"]
         ch30 = round(float(np.exp(now - est[-5, i, gi]) - 1), 4) if (_mine <= W - 5).sum() >= 3 and np.isfinite(est[-5, i, gi]) else None
         ch90 = round(float(np.exp(now - est[-14, i, gi]) - 1), 4) if (_mine <= W - 14).sum() >= 3 and np.isfinite(est[-14, i, gi]) else None
         if off or stale:                                  # D211: no change shown on an estimate the page does not show
             ch30 = ch90 = None
-        _m30 = (clean["card"] == i) & (clean["grade"] == g) & (clean["day"] >= clean["day"].max() - 30)
-        _p30 = clean.loc[_m30, "price"].to_numpy()
-        _e30 = distinct_slabs(clean.loc[_m30 & (clean["venue"] == "ebay"), "cert"])    # D303: eBay sales only; D378: different copies
-        _s30 = distinct_slabs(clean.loc[_m30, "cert"])                # D378: a copy resold in the window counts once
-        _s13 = distinct_slabs(clean.loc[(clean["card"] == i) & (clean["grade"] == g) & (clean["week"] >= W - 13), "cert"])
-        _days_g = clean.loc[(clean["card"] == i) & (clean["grade"] == g), "day"]
+        _m30 = _grade_sales["day"] >= _day30
+        _p30 = _grade_sales.loc[_m30, "price"].to_numpy()
+        _e30 = distinct_slabs(_grade_sales.loc[_m30 & (_grade_sales["venue"] == "ebay"), "cert"])    # D303: eBay sales only; D378: different copies
+        _s30 = distinct_slabs(_grade_sales.loc[_m30, "cert"])                # D378: a copy resold in the window counts once
+        _s13 = distinct_slabs(_recent.loc[:, "cert"])
+        _days_g = _grade_sales.loc[:, "day"]
         last_sale = str((t0 + pd.Timedelta(days=float(_days_g.max()))).date()) if len(_days_g) else None   # D232
         _sb = Z * float(np.sqrt(s_now ** 2 + params.sigma_e ** 2 + params.sigma_q ** 2))
         g_out.append(dict(grade=g, value=round(float(np.exp(now)), 2), lo=round(float(np.exp(now - Z * s_now)), 2),
@@ -639,14 +682,15 @@ for c in catalog + variants:
         sl.append(dict(date=day(o["t"] * 7), grade=GRADES[gi], price=round(float(np.exp(o["y"])), 2),
                        venue={0: "eBay", 1: "Casa d'aste", 2: "Prezzo fisso"}[o.get("v", int(o["a"]))], cert=bool(o["k"]), pgen=round(float(p_), 3),
                        why=why(p_, o["y"] - est[w, i, gi])))
-    rem = removed[removed["card"] == i]
+    rem = removed.iloc[_removed_rows.get(i, [])]
     excluded = [dict(date=day(d_), grade=int(g), price=round(float(p), 2), why=r)
                 for d_, g, p, r in zip(rem["day"], rem["grade"], rem["price"], rem["reason"])]
     out_cards.append(dict(lang=c.get("lang", "en"), en=c.get("en"), en_same=c.get("en_same"), en_ext=c.get("en_ext"), id=c["id"], **_shown(c), variant=c.get("variant"), base=c["id"].split("/")[0] if "/" in c["id"] else None, no=c["no"], tot=c.get("tot"), series=series_of(c["id"]),
                           rarity=c.get("r"), illustrator=c.get("ill"), img=hires.get(c["id"].split("/")[0]) or thumbs.get(c["id"].split("/")[0]) or c.get("img"),
                           thumb=thumbs.get(c["id"].split("/")[0]), grades=g_out, sales=sl, excluded=excluded, deals=[],
-                          beta=round(float(lvm.fit[i]["theta"][4]), 3), n_sales=int((clean["card"] == i).sum())))
+                          beta=round(float(lvm.fit[i]["theta"][4]), 3), n_sales=int(_card_sizes.get(i, 0))))
 
+_phase("card_statistics")
 _with_var = {c["base"] for c in out_cards if c.get("base")}
 for c in out_cards:                                                # D141: the base printing says which one it is
     if c["id"] in _with_var:
@@ -660,6 +704,7 @@ for c in out_cards:
         c["deals_off"] = True
 # deals from active eBay listings (D72): only listings with deal probability >= 0.5 reach the site
 DEALS_MIN = 0.5
+del _grade_data, _grade_rows, _removed_rows
 lst_path = os.path.join(HERE, "..", "data", "raw", "ebay", "listings.json")
 deals_asof, deal_stats = None, None
 if os.path.exists(lst_path):
@@ -851,7 +896,7 @@ for c in out_cards:                                     # D296: each grade again
         if _n is None or g["grade"] not in gidx or g.get("off"):
             continue
         i_, gi_ = cid[c["id"]], GRADES.index(g["grade"])
-        _old = int(((clean["card"] == i_) & (clean["grade"] == g["grade"]) & (clean["week"] <= W - 53)).sum())
+        _old = int(_old_counts.get((i_, g["grade"]), 0))
         g["ch1y"] = (round(float(np.exp(est[-1, i_, gi_] - est[-53, i_, gi_]) - 1), 4)          # same rule as ch30 (D161)
                      if W > 53 and _old >= 3 and np.isfinite(est[-53, i_, gi_]) and np.isfinite(est[-1, i_, gi_]) else None)
         g["vs_ix"] = dict(era=_n, ch30=grade_ix_change(_n, g["grade"], 4), ch90=grade_ix_change(_n, g["grade"], 13),
@@ -1105,7 +1150,7 @@ venues = clean["venue"].value_counts().to_dict()
 sold = {c["id"] for c in out_cards}
 ja_pending = [dict(id=c["id"], **_shown(c), no=c["no"], tot=c.get("tot"), rarity=c.get("r"), illustrator=c.get("ill"),
                    img=c.get("img"), en=c.get("en"), en_same=c.get("en_same"), en_ext=c.get("en_ext"), series=series_of(c["id"]), source=c.get("source"),
-                   sales=int((clean["card"] == cid[c["id"]]).sum()) if c["id"] in cid else 0)
+                   sales=int(_card_sizes.get(cid[c["id"]], 0)) if c["id"] in cid else 0)
               for c in catalog_ja if c["id"] not in sold]
 ENGINE = ("LVM v1.20" if params.grade_jump and params.step_t > 0 else "LVM v1.15" if params.step_t > 0 else "LVM v1.14") if params.step_prior and params.pop_steps else "LVM v1.10"      # shown in the seals (D105)
 # D149: indices computed with the long history (protocol §29), when the daily run has written them
@@ -1296,5 +1341,7 @@ try:
 except Exception as e:
     print("RWND non calcolato:", e, flush=True)
 # SLABWISE_OUT: another output file, for test runs (protocol §27) that must not replace the site's data
+_phase("summaries_and_studio")
 json.dump(res, open(os.environ.get("SLABWISE_OUT") or os.path.join(HERE, "data", "real.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+_phase("write_json")
 print("cards", len(out_cards), "stories", len(stories), "sales", len(clean), "EUR", EUR, rate_date)

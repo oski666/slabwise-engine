@@ -90,6 +90,11 @@ jobs:
         run: |
           if [ -f data/raw/gemrate/sets.json ]; then PYTHONPATH=. python scripts/gemrate_tap.py data/raw/gemrate/sets.json data/raw/sales_all.csv data/raw/gemrate/tap.json; fi
           if [ -f data/raw/gemrate/tap.json ]; then python scripts/gemrate_pophistory.py data/raw/gemrate/tap.json data/raw/gemrate/pop_history.json; fi   # D335: every read is kept
+      - name: Reuse rendered Slabby artwork
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/slabwise/art
+          key: art-v1-${{ runner.os }}-${{ hashFiles('prototype/character/load.py', 'prototype/character/slabby/**') }}
       - name: Calibration cache (D228)
         uses: actions/cache@v4
         with:
@@ -268,7 +273,7 @@ jobs:
           print("valori da pubblicare:", len(D["cards"]), "carte, del", D["asof"])
           PY
           mkdir -p site
-          python prototype/v7/build.py real --split site
+          SLABWISE_ART_CACHE=$HOME/.cache/slabwise/art python prototype/v7/build.py real --split site
           sed -i 's#<meta charset="utf-8">#<meta charset="utf-8">\n<meta name="robots" content="noindex">#' site/index.html
           python social/reel-studio/build.py site
           sed 's#<meta charset="utf-8">#<meta charset="utf-8">\n<meta name="robots" content="noindex">#' social/reel-studio/studio.html > site/x/studio.html

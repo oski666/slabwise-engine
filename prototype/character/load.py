@@ -63,7 +63,14 @@ def _defringe(im):
     alpha = a[..., 3]
     clear = (alpha < 128).astype(np.uint8) * 255
     r = max(3, round(min(im.size) / 260)) | 1                     # band width scales with the image
-    band = np.asarray(Image.fromarray(clear).filter(ImageFilter.MaxFilter(2 * r + 1))) > 0
+    # Separable square extrema preserve the edge pixels (nearest = PIL edge replication).
+    try:
+        from scipy.ndimage import maximum_filter, minimum_filter
+    except ImportError:
+        minimum_filter = None
+        band = np.asarray(Image.fromarray(clear).filter(ImageFilter.MaxFilter(2 * r + 1))) > 0
+    else:
+        band = maximum_filter(clear, size=2 * r + 1, mode="nearest") > 0
     band &= alpha > 0
     rgb = a[..., :3]
     lum = rgb.mean(2)
@@ -73,7 +80,10 @@ def _defringe(im):
         return im
     alpha = np.where(light, 0, alpha)
     soft = (alpha > 0) & (alpha < 250)
-    dark = np.asarray(im.convert("RGB").filter(ImageFilter.MinFilter(5))).astype(np.int16)
+    if minimum_filter is None:
+        dark = np.asarray(im.convert("RGB").filter(ImageFilter.MinFilter(5))).astype(np.int16)
+    else:
+        dark = minimum_filter(rgb, size=(5, 5, 1), mode="nearest")
     a[..., :3] = np.where(soft[..., None], dark, rgb)
     a[..., 3] = alpha
     out = Image.fromarray(a.astype(np.uint8), "RGBA")
@@ -101,6 +111,46 @@ def _image_size(path):
 
 
 def load(folder):
+    """Reuse only an unchanged package, renderer and encoding environment."""
+    cache = os.getenv("SLABWISE_ART_CACHE")
+    if not cache:
+        return _render(folder)
+    import hashlib
+    import tempfile
+    from pathlib import Path
+    from importlib.metadata import version, PackageNotFoundError
+    try:
+        key = hashlib.sha256(Path(__file__).read_bytes())
+        for dependency in ("Pillow", "numpy", "scipy"):
+            try:
+                key.update(version(dependency).encode())
+            except PackageNotFoundError:
+                key.update(b"absent")
+        for source in sorted(Path(folder).rglob("*")):
+            if source.is_file():
+                key.update(source.relative_to(folder).as_posix().encode())
+                key.update(hashlib.sha256(source.read_bytes()).digest())
+        target = Path(cache) / (key.hexdigest() + ".json")
+    except OSError:
+        return _render(folder)
+    try:
+        cached = json.loads(target.read_text(encoding="utf-8"))
+        if isinstance(cached, dict) and all(isinstance(cached.get(k), str) for k in ("name", "svg", "css", "font")):
+            return cached
+    except (OSError, ValueError):
+        pass
+    result = _render(folder)
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent, delete=False) as tmp:
+            json.dump(result, tmp)
+        os.replace(tmp.name, target)
+    except OSError:
+        pass
+    return result
+
+
+def _render(folder):
     path = os.path.join(folder, "character.json")
     c = json.load(open(path, encoding="utf-8"))
     poses = dict(c.get("poses", {}))

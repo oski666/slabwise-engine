@@ -22,7 +22,7 @@ def _flag(raw, col):
     return raw[col].astype(str).str.strip().str.lower().isin(["true", "1", "yes"]).to_numpy()
 
 
-def load_sales_csv(path: str, start: str | None = None) -> tuple[pd.DataFrame, list[str]]:
+def load_sales_csv(path: str, start: str | None = None, *, with_origin: bool = False):
     raw = pd.read_csv(path)
     need = {"item_id", "date", "card", "grade", "price_usd", "venue"}
     missing = need - set(raw.columns)
@@ -52,7 +52,7 @@ def load_sales_csv(path: str, start: str | None = None) -> tuple[pd.DataFrame, l
     out["week"] = (out["day"] // 7).astype(int)
     out = out.sort_values("day").reset_index(drop=True)
     out["sale_id"] = np.arange(len(out))
-    return out, cards
+    return (out, cards, t0) if with_origin else (out, cards)
 
 
 PREFIX_ERA = (("ja:mystery-of-the-fossils", "wotc"),                       # D183: vintage Japanese set names before "ja:m"
