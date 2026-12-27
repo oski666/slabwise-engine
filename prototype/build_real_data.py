@@ -69,6 +69,7 @@ hires = load_hires(os.path.join(HERE, "data"))   # 18 Dec 2026: frozen shards pl
 from slabwise.series import ERAS, SERIES, JA_SERIES, series_of, is_promo, is_asian  # noqa: E402,F401  (D121, D154, D338)
 
 _phase("catalogue")
+from slabwise.checkpoint_read import readable, saved_week
 sales, cards, t0 = load_sales_csv(path, with_origin=True)
 era_map = json.load(open(era_path))
 eras = sorted((set() if os.environ.get("SLABWISE_MODEL_ERAS") else set(era_map.values())) | {era_of(c, era_map) for c in cards})   # eras known only by prefix too (D117)
@@ -97,17 +98,7 @@ if (os.environ.get("SLABWISE_INCREMENTAL") == "1" and os.environ.get("SLABWISE_C
                       f"{' settimana non prima di ' + str(W) if _head['w'] >= W else ''}", flush=True)
         except Exception as _e:
             print("§60: stato non letto:", _f, _e, flush=True)
-    if _cand:
-        _ws, _pf, _meta = max(_cand, key=lambda x: x[0])
-        try:
-            with open(_pf, "rb") as _fh:
-                _st = _pickle.load(_fh)
-            if len(_st) >= 7:                           # D296: a state without the grade indices is not used: full run
-                _incr_pre = (_ws, _meta, _st[:7])
-            else:
-                print("§60: stato senza indici per voto (D296), calcolo completo", flush=True)
-        except Exception as _ex:
-            print("§60: stato illeggibile, calcolo completo:", _ex, flush=True)
+    _incr_pre = readable(_cand)
 _phase("state_lookup")
 if _incr_pre:                                           # the shared parameters stay those of the full rebuild: no calibration
     params = _incr_pre[2][0].p
@@ -193,27 +184,21 @@ for w in range(W):
 w0 = 0
 if CKPT:
     os.makedirs(CKPT, exist_ok=True)
-    best = None
+    _exact = []
     for f in glob.glob(os.path.join(CKPT, "state_*.pkl")):
         try:
             head = json.load(open(f[:-4] + ".json"))
-            if head["w"] < W and head["chain"] == _chain[head["w"]] and (best is None or head["w"] > best[0]):
-                best = (head["w"], f)
+            if type(head["w"]) is int and 0 <= head["w"] < W and head["chain"] == _chain[head["w"]]:
+                _exact.append((head["w"], f, None))
         except Exception:
             pass
-    if best:
-        try:
-            with open(best[1], "rb") as fh:
-                _st = pickle.load(fh)
-            if len(_st) < 7:                            # D296: a state without the grade indices: full run
-                raise ValueError("stato senza indici per voto (D296)")
-            lvm_, eidx_, aidx_, sidx_, e_, s_, gidx_ = _st[:7]
-            lvm, eidx, aidx, sidx, gidx = lvm_, eidx_, aidx_, sidx_, gidx_
-            est[:best[0] + 1], sd[:best[0] + 1] = e_, s_
-            w0 = best[0] + 1
-        except Exception as ex:                         # an unreadable state never stops the build: full run
-            print("D244: stato illeggibile, calcolo completo:", ex, flush=True)
-    if not best and INCR and _incr_pre:                 # §60 (D270): new cards on top of the last full rebuild
+    _match = readable(_exact, shape=est.shape[1:])
+    if _match:
+        _week, _, _state = _match
+        lvm, eidx, aidx, sidx, e_, s_, gidx = _state
+        w0 = _week + 1
+        est[:w0], sd[:w0] = e_, s_
+    if not _match and INCR and _incr_pre:                 # §60 (D270): new cards on top of the last full rebuild
         if True:
             _ws, _meta = _incr_pre[0], _incr_pre[1]
             try:
@@ -331,7 +316,7 @@ for w in range(w0, W):
         sys.exit(75)
 if CKPT and _saved:                                     # states before the restart point are still valid (the chain is cumulative)
     for f in glob.glob(os.path.join(CKPT, "state_*.pkl")):
-        if f not in _saved and json.load(open(f[:-4] + ".json"))["w"] >= w0:
+        if f not in _saved and (week_saved := saved_week(f)) is not None and week_saved >= w0:
             for x in (f, f[:-4] + ".json"):
                 if os.path.exists(x):
                     os.remove(x)
@@ -386,8 +371,9 @@ if GTEST:                                               # §59: the series for s
                          for i, n in enumerate(series_names)}),
               open(os.path.join(HERE, "..", "results", "ix_grade", "series.json"), "w"))
 if CKPT:                                                # at most 6 states, the most recent ones
-    _all = sorted(glob.glob(os.path.join(CKPT, "state_*.pkl")), key=lambda f: json.load(open(f[:-4] + ".json"))["w"])
-    for f in _all[:-6]:
+    _all = sorted((week_saved, f) for f in glob.glob(os.path.join(CKPT, "state_*.pkl"))
+                  if (week_saved := saved_week(f)) is not None)
+    for _, f in _all[:-6]:
         for x in (f, f[:-4] + ".json"):
             os.remove(x)
 
