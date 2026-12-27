@@ -626,7 +626,9 @@ function tileHTML(c, i) { const g = gradeOf(c, S.g), hid = noOwn(g); return `<a 
       ${fork(g, true)}<span class="note">±${nf1.format(halfw(g) * 100)}% SlabRange</span>${mkTag(g)}`}${capRow(c)}</div></a>`; }
 function tiles(list) {
   const key = {cap: c => capOf(c), mcap: c => capPSA(c), ch30: c => gradeOf(c, S.g).ch30 ?? -Infinity, sales: c => gradeOf(c, S.g).sales90, sure: c => -halfw(gradeOf(c, S.g))}[S.sort] || (c => capOf(c));
-  const all = [...(list || D.cards)].sort((a, b) => noOwn(gradeOf(a, S.g)) - noOwn(gradeOf(b, S.g)) || key(b) - key(a));
+  // Compute each sort key once, including the per-grade market cap.
+  const all = (list || D.cards).map(c => ({c, missing: noOwn(gradeOf(c, S.g)), value: key(c)}))
+    .sort((a, b) => a.missing - b.missing || b.value - a.value).map(x => x.c);
   if (!all.length) return `<div class="tile empty">${tx("Nessuna carta.", "No cards.")}</div>`;
   let more = "";
   if (all.length > TILE_PAGE) { const t = "m" + (++tileSeq); TILE_MORE.set(t, {all, at: TILE_PAGE}); more = `<div class="tile-more" data-more="${t}"><button class="chip" type="button">${tx(`Mostra altre carte (${all.length - TILE_PAGE})`, `Show more cards (${all.length - TILE_PAGE})`)}</button></div>`; }
@@ -2058,6 +2060,7 @@ function viewGradeIx() {
 }
 /* router */
 function route() {
+  TILE_MORE.clear(); // Old grids are replaced on every navigation.
   const hash0 = location.hash;
   let h = (location.hash || "#mercato").slice(1);
   if (h.startsWith("c-") && h.includes("%")) { try { h = "c-" + decodeURIComponent(h.slice(2)); } catch (e) {} }   // shared links with "/" encoded
