@@ -13705,5 +13705,140 @@
    2002,
    2003
   ]
+ ],
+ "ex10-8": [
+  "jolteon",
+  "\\bunseen\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  8,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "me02-128": [
+  "mega lopunny ex",
+  "\\bphantasmal\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  128,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "me02.5-283": [
+  "mega hawlucha ex",
+  "\\bascended\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  283,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "sm11-243": [
+  "latios gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  243,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm4-18": [
+  "gyarados gx",
+  "\\bcrimson\\W*(?:(?:of|the|and)\\W*)?invasion\\b",
+  18,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sm9-174": [
+  "erika’s hospitality",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?up\\b",
+  174,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV65": [
+  "zygarde\\-gx",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv65",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "smp-SM232": [
+  "pikachu gx",
+  "\\bpromo",
+  "sm232",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sv03-207": [
+  "pidgey",
+  "\\bobsidian\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  207,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv03.5-172": [
+  "caterpie",
+  "\\b151\\b",
+  172,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv03.5-182": [
+  "venusaur ex",
+  "\\b151\\b",
+  182,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv10-192": [
+  "blaziken",
+  "\\bdestined\\W*(?:(?:of|the|and)\\W*)?rivals\\b",
+  192,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "svp-215": [
+  "toxtricity ex",
+  "\\bpromo",
+  215,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh7-211": [
+  "sylveon vmax",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  211,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "xy6-103": [
+  "hydreigon ex",
+  "\\broaring\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  103,
+  [
+   2015,
+   2016
+  ]
  ]
 }
