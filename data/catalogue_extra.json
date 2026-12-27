@@ -13696,5 +13696,14 @@
    2003,
    2004
   ]
+ ],
+ "ecard1-16": [
+  "machamp",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  16,
+  [
+   2002,
+   2003
+  ]
  ]
 }

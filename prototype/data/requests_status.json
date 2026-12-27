@@ -12524,10 +12524,10 @@
   "added": "2026-11-08"
  },
  "en:ecard1-12": {
-  "n": 52,
-  "recognised": 51,
-  "share": 0.981,
-  "contradicting": 0.019,
+  "n": 51,
+  "recognised": 50,
+  "share": 0.98,
+  "contradicting": 0.02,
   "tc_id": 18104,
   "tc_set": "Expedition Base Set",
   "tc_url": "/pokemon/expedition-base-set/feraligatr-12",
@@ -12536,7 +12536,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "12",
   "tc_img": "https://images.tcgcharts.com/pokemon/expedition-base-set/12-small.jpg",
-  "checked": "2026-12-20",
+  "checked": "2026-12-27",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -45190,10 +45190,10 @@
   "added": "2026-11-21"
  },
  "en:neo3-11": {
-  "n": 31,
-  "recognised": 25,
-  "share": 0.806,
-  "contradicting": 0.161,
+  "n": 25,
+  "recognised": 21,
+  "share": 0.84,
+  "contradicting": 0.12,
   "tc_id": 18471,
   "tc_set": "Neo Revelation",
   "tc_url": "/pokemon/neo-revelation/misdreavus-11",
@@ -45202,7 +45202,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "11",
   "tc_img": null,
-  "checked": "2026-12-20",
+  "checked": "2026-12-27",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -54397,9 +54397,9 @@
   "added": "2026-12-07"
  },
  "en:dpp-DP18": {
-  "n": 39,
+  "n": 38,
   "recognised": 38,
-  "share": 0.974,
+  "share": 1.0,
   "contradicting": 0.0,
   "tc_id": 15778,
   "tc_set": "DP Black Star Promos",
@@ -54409,7 +54409,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "DP18",
   "tc_img": null,
-  "checked": "2026-12-20",
+  "checked": "2026-12-27",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -55139,21 +55139,22 @@
   "added": "2026-12-07"
  },
  "en:ecard1-16": {
-  "n": 26,
-  "recognised": 25,
-  "share": 0.962,
+  "n": 21,
+  "recognised": 20,
+  "share": 0.952,
   "contradicting": 0.0,
   "tc_id": 18148,
   "tc_set": "Expedition Base Set",
   "tc_url": "/pokemon/expedition-base-set/machamp-16",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "16",
   "tc_img": "https://images.tcgcharts.com/pokemon/expedition-base-set/16-small.jpg",
-  "checked": "2026-12-20",
+  "checked": "2026-12-27",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-27"
  },
  "en:bw11-53": {
   "n": 23,
@@ -58545,10 +58546,10 @@
   "added": "2026-12-20"
  },
  "en:smp-SM190": {
-  "n": 53,
-  "recognised": 48,
-  "share": 0.906,
-  "contradicting": 0.075,
+  "n": 55,
+  "recognised": 51,
+  "share": 0.927,
+  "contradicting": 0.055,
   "tc_id": "10208",
   "tc_set": "SM Black Star Promos",
   "tc_url": "/pokemon/sm-black-star-promos/detective-pikachu-sm190",
@@ -58557,7 +58558,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "SM190",
   "tc_img": "https://images.tcgcharts.com/pokemon/sm-black-star-promos/sm190-sold-copy-146c1cd0-small.webp",
-  "checked": "2026-12-20",
+  "checked": "2026-12-27",
   "requests": 0,
   "source": "catalogo (D111)"
  },
