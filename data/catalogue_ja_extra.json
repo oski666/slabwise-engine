@@ -13948,5 +13948,23 @@
   58,
   -1,
   "\\bpok\\W*mon\\W*vs\\b"
+ ],
+ "ja:m6a-132": [
+  "jirachi ex|ジラーチ\\s?ex",
+  132,
+  103,
+  "\\b30th\\W*celebration\\b"
+ ],
+ "ja:xy-p-mew-battle-festa": [
+  "mew",
+  -1,
+  -1,
+  "\\bbattle\\W*festa\\b"
+ ],
+ "ja:vending-machine-series-3-green-imakuni-s-nasty-plot-vnd3-ja-1007": [
+  "imakuni\\?'s nasty plot",
+  -1,
+  -1,
+  "promo|\\bpromo|unnumbered|no\\W*number"
  ]
 }
