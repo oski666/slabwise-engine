@@ -1376,5 +1376,45 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "ex12-7",
+  "n": "Kabutops",
+  "no": "7",
+  "set": "Legend Maker",
+  "sid": "ex12",
+  "tot": "92",
+  "r": "Rare",
+  "ill": "Mitsuhiro Arita",
+  "hp": "110",
+  "ty": [
+   "Fighting"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "ex7-50",
+  "n": "Togepi",
+  "no": "50",
+  "set": "Team Rocket Returns",
+  "sid": "ex7",
+  "tot": "109",
+  "r": "Uncommon",
+  "ill": "Sumiyoshi Kizuki",
+  "hp": "40",
+  "ty": [
+   "Colorless"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]

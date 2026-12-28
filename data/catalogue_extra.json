@@ -13840,5 +13840,23 @@
    2015,
    2016
   ]
+ ],
+ "ex12-7": [
+  "kabutops",
+  "\\blegend\\W*(?:(?:of|the|and)\\W*)?maker\\b",
+  7,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex7-50": [
+  "togepi",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  50,
+  [
+   2004,
+   2005
+  ]
  ]
 }
