@@ -1,88 +1,88 @@
 {
- "monday": "2026-12-21",
- "week": "2026-12-17/2026-12-23",
+ "monday": "2026-12-28",
+ "week": "2026-12-21/2026-12-27",
  "stories": [
   {
    "kind": "mover",
    "title": "Lo slab del mese",
    "card": "ex14-14",
    "grade": 10,
-   "value": 930.28,
-   "lo": 807.3,
-   "hi": 1071.99,
-   "change7": 2.7555,
-   "hook": "Blastoise (Unlimited) PSA 10: +276% in 30 giorni",
+   "value": 930.46,
+   "lo": 797.0,
+   "hi": 1086.26,
+   "change7": 2.5623,
+   "hook": "Blastoise (Unlimited) PSA 10: +256% in 30 giorni",
    "reel": {
     "mode": "trend",
     "card": "ex14-14",
     "grade": 10,
-    "prev": 232,
-    "now": 871,
+    "prev": 244,
+    "now": 870,
     "days": 30
    }
   },
   {
    "kind": "mover",
    "title": "In discesa",
-   "card": "ru1-1",
-   "grade": 8,
-   "value": 542.09,
-   "lo": 476.85,
-   "hi": 616.25,
-   "change7": -0.7079,
-   "hook": "Venusaur PSA 8: −71% in 30 giorni",
+   "card": "ja:pokemon-go-10",
+   "grade": 9,
+   "value": 21.21,
+   "lo": 18.87,
+   "hi": 23.85,
+   "change7": -0.6467,
+   "hook": "Charizard PSA 9: −65% in 30 giorni",
    "reel": {
     "mode": "trend",
-    "card": "ru1-1",
-    "grade": 8,
-    "prev": 1738,
-    "now": 508,
+    "card": "ja:pokemon-go-10",
+    "grade": 9,
+    "prev": 56,
+    "now": 20,
     "days": 30
    }
   },
   {
    "kind": "caught",
    "title": "Smascherata",
-   "card": "base1-4",
-   "grade": 8,
-   "price": 4999.0,
+   "card": "base1-15",
+   "grade": 9,
+   "price": 1062.62,
    "pgen": 0.0,
    "why": "molto sopra il valore: possibile lotto, asta gonfiata o Best Offer",
-   "value": 1227.03,
-   "hook": "Venduto a $4.999, ma per il nostro modello non è credibile"
+   "value": 535.81,
+   "hook": "Venduto a $1.063, ma per il nostro modello non è credibile"
   },
   {
    "kind": "ladder",
    "title": "Il salto di voto",
    "card": "neo2-17",
    "ratio": 90.96,
-   "v10": 15429.49,
-   "v9": 169.63,
+   "v10": 15857.17,
+   "v9": 174.33,
    "hook": "Yanma (Unlimited): un PSA 10 vale 91,0 volte un PSA 9"
   },
   {
    "kind": "era",
    "title": "L'era della settimana",
    "series": "Di mezzo",
-   "change": -0.1348,
-   "cap": 327121088,
-   "hook": "Indice Di mezzo: −13,5% in 4 settimane"
+   "change": -0.0684,
+   "cap": 333832242,
+   "hook": "Indice Di mezzo: −6,8% in 4 settimane"
   }
  ],
  "reels": [
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 3.0526,
+   "score": 3.0495,
    "hook": "Di solito la carta giapponese costa meno dell'inglese. Charmander fa il contrario.",
-   "numbers": "Charmander di Base Set, PSA 10: inglese 284 €, giapponese (Expansion Pack) 2.982 €. In PSA 10 ci sono 1.487 copie giapponesi e 3.643 inglesi.",
+   "numbers": "Charmander di Base Set, PSA 10: inglese 289 €, giapponese (Expansion Pack) 3.033 €. In PSA 10 ci sono 1.487 copie giapponesi e 3.643 inglesi.",
    "why": "Qui l'offerta non spiega il prezzo: lo spiega chi compra. Prima di dire «la giapponese costa meno», controlla la carta.",
    "close": "Conosci un'altra carta dove la giapponese vale di più?",
-   "voice": "Di solito la carta giapponese costa meno dell'inglese. Charmander fa il contrario. Charmander di Base Set, PSA 10: inglese 284 €, giapponese (Expansion Pack) 2.982 €. In PSA 10 ci sono 1.487 copie giapponesi e 3.643 inglesi. Qui l'offerta non spiega il prezzo: lo spiega chi compra. Prima di dire «la giapponese costa meno», controlla la carta. Conosci un'altra carta dove la giapponese vale di più?",
+   "voice": "Di solito la carta giapponese costa meno dell'inglese. Charmander fa il contrario. Charmander di Base Set, PSA 10: inglese 289 €, giapponese (Expansion Pack) 3.033 €. In PSA 10 ci sono 1.487 copie giapponesi e 3.643 inglesi. Qui l'offerta non spiega il prezzo: lo spiega chi compra. Prima di dire «la giapponese costa meno», controlla la carta. Conosci un'altra carta dove la giapponese vale di più?",
    "scenes": [
     {
      "t": "statement",
-     "big": "284 € contro 2.982 €",
+     "big": "289 € contro 3.033 €",
      "small": "Stesso Charmander."
     },
     {
@@ -91,15 +91,15 @@
       "card": "ja:expansion-pack-4",
       "label": "Giapponese",
       "sub": "Expansion Pack · PSA 10",
-      "value": "2.982 €"
+      "value": "3.033 €"
      },
      "b": {
       "card": "base1-46",
       "label": "Inglese",
       "sub": "Base Set · PSA 10",
-      "value": "284 €"
+      "value": "289 €"
      },
-     "tag": "11 volte il prezzo"
+     "tag": "10 volte il prezzo"
     },
     {
      "t": "bars",
@@ -137,16 +137,16 @@
   {
    "kind": "twin",
    "title": "Giapponese contro inglese",
-   "score": 2.7987,
-   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 163 €, l'altro 2.679 €.",
-   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 2.679 €, giapponese (Triplet Beat) 163 €. In PSA 10 ci sono 61.512 copie giapponesi e 4.010 inglesi.",
-   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 16 volte meno care.",
+   "score": 2.8065,
+   "hook": "Stessa illustrazione, stesso Magikarp. Uno vale 168 €, l'altro 2.789 €.",
+   "numbers": "Magikarp di Paldea Evolved, PSA 10: inglese 2.789 €, giapponese (Triplet Beat) 168 €. In PSA 10 ci sono 61.512 copie giapponesi e 4.010 inglesi.",
+   "why": "Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 17 volte meno care.",
    "close": "Tu quale terresti in vetrina?",
-   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 163 €, l'altro 2.679 €. Magikarp di Paldea Evolved, PSA 10: inglese 2.679 €, giapponese (Triplet Beat) 163 €. In PSA 10 ci sono 61.512 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 16 volte meno care. Tu quale terresti in vetrina?",
+   "voice": "Stessa illustrazione, stesso Magikarp. Uno vale 168 €, l'altro 2.789 €. Magikarp di Paldea Evolved, PSA 10: inglese 2.789 €, giapponese (Triplet Beat) 168 €. In PSA 10 ci sono 61.512 copie giapponesi e 4.010 inglesi. Il prezzo non lo fa l'illustrazione, lo fa quante copie perfette esistono: 15 volte tante, 17 volte meno care. Tu quale terresti in vetrina?",
    "scenes": [
     {
      "t": "statement",
-     "big": "163 € contro 2.679 €",
+     "big": "168 € contro 2.789 €",
      "small": "Stesso Magikarp."
     },
     {
@@ -155,15 +155,15 @@
       "card": "ja:sv1a-080",
       "label": "Giapponese",
       "sub": "Triplet Beat · PSA 10",
-      "value": "163 €"
+      "value": "168 €"
      },
      "b": {
       "card": "sv02-203",
       "label": "Inglese",
       "sub": "Paldea Evolved · PSA 10",
-      "value": "2.679 €"
+      "value": "2.789 €"
      },
-     "tag": "16 volte il prezzo"
+     "tag": "17 volte il prezzo"
     },
     {
      "t": "bars",
@@ -197,54 +197,6 @@
    ],
    "check": false,
    "ja_more": false
-  },
-  {
-   "kind": "high",
-   "title": "Nuovo massimo storico",
-   "score": 2.2212,
-   "hook": "Moltres PSA 8 non è mai costato così tanto.",
-   "numbers": "Moltres di Majestic Dawn, PSA 8: Slabprice 247 €, sopra il massimo di sempre (153 €). Nel 2022 valeva 32,9 €.",
-   "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
-   "close": "Lo terresti o venderesti adesso?",
-   "voice": "Moltres PSA 8 non è mai costato così tanto. Moltres di Majestic Dawn, PSA 8: Slabprice 247 €, sopra il massimo di sempre (153 €). Nel 2022 valeva 32,9 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
-   "scenes": [
-    {
-     "t": "statement",
-     "big": "Massimo storico",
-     "small": "Moltres · PSA 8"
-    },
-    {
-     "t": "beforeafter",
-     "items": [
-      {
-       "card": "dp5-10",
-       "label": "Moltres",
-       "a": {
-        "label": "Nel 2022",
-        "val": "32,9 €"
-       },
-       "b": {
-        "label": "Oggi",
-        "val": "247 €"
-       }
-      }
-     ]
-    },
-    {
-     "t": "statement",
-     "big": "247 €",
-     "small": "prima il massimo era 153 €"
-    },
-    {
-     "t": "question",
-     "text": "Lo terresti o venderesti adesso?"
-    }
-   ],
-   "cards": [
-    "dp5-10"
-   ],
-   "check": false,
-   "grade": 8
   },
   {
    "kind": "era_share",
@@ -301,12 +253,12 @@
   {
    "kind": "high",
    "title": "Nuovo massimo storico",
-   "score": 1.8928,
+   "score": 1.9498,
    "hook": "Articuno PSA 9 non è mai costato così tanto.",
-   "numbers": "Articuno di Vending Machine Series 2 (Red), PSA 9: Slabprice 803 €, sopra il massimo di sempre (539 €). Nel 2023 valeva 151 €.",
+   "numbers": "Articuno di Vending Machine Series 2 (Red), PSA 9: Slabprice 813 €, sopra il massimo di sempre (538 €). Nel 2023 valeva 151 €.",
    "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
    "close": "Lo terresti o venderesti adesso?",
-   "voice": "Articuno PSA 9 non è mai costato così tanto. Articuno di Vending Machine Series 2 (Red), PSA 9: Slabprice 803 €, sopra il massimo di sempre (539 €). Nel 2023 valeva 151 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
+   "voice": "Articuno PSA 9 non è mai costato così tanto. Articuno di Vending Machine Series 2 (Red), PSA 9: Slabprice 813 €, sopra il massimo di sempre (538 €). Nel 2023 valeva 151 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
@@ -325,15 +277,15 @@
        },
        "b": {
         "label": "Oggi",
-        "val": "803 €"
+        "val": "813 €"
        }
       }
      ]
     },
     {
      "t": "statement",
-     "big": "803 €",
-     "small": "prima il massimo era 539 €"
+     "big": "813 €",
+     "small": "prima il massimo era 538 €"
     },
     {
      "t": "question",
@@ -347,52 +299,100 @@
    "grade": 9
   },
   {
-   "kind": "fall",
-   "title": "La caduta",
-   "score": 1.2307,
-   "hook": "Venusaur PSA 8 si vendeva a 1.738 €. Oggi a 508 €.",
-   "numbers": "Venusaur di Pokémon Rumble, PSA 8: Slabprice 508 €, −71% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 8 ne esistono 172.",
-   "why": "Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa.",
-   "close": "È il momento di comprare o scende ancora?",
-   "voice": "Venusaur PSA 8 si vendeva a 1.738 €. Oggi a 508 €. Venusaur di Pokémon Rumble, PSA 8: Slabprice 508 €, −71% in 30 giorni, 4 vendite negli ultimi due mesi. In PSA 8 ne esistono 172. Più vendite in due mesi, tutte più basse: la prossima dirà se è un nuovo livello o una pausa. È il momento di comprare o scende ancora?",
+   "kind": "high",
+   "title": "Nuovo massimo storico",
+   "score": 1.7128,
+   "hook": "Wartortle PSA 7 non è mai costato così tanto.",
+   "numbers": "Wartortle di Base Set, PSA 7: Slabprice 53,4 €, sopra il massimo di sempre (37,5 €). Nel 2022 valeva 9,7 €.",
+   "why": "Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene.",
+   "close": "Lo terresti o venderesti adesso?",
+   "voice": "Wartortle PSA 7 non è mai costato così tanto. Wartortle di Base Set, PSA 7: Slabprice 53,4 €, sopra il massimo di sempre (37,5 €). Nel 2022 valeva 9,7 €. Il prezzo supera il vecchio massimo: la prossima vendita dirà se tiene. Lo terresti o venderesti adesso?",
    "scenes": [
     {
      "t": "statement",
-     "big": "1.738 € → 508 €",
-     "small": "Venusaur · PSA 8"
+     "big": "Massimo storico",
+     "small": "Wartortle · PSA 7"
     },
     {
      "t": "beforeafter",
      "items": [
       {
-       "card": "ru1-1",
-       "label": "Venusaur",
+       "card": "base1-42",
+       "label": "Wartortle",
        "a": {
-        "label": "Un mese fa",
-        "val": "1.738 €"
+        "label": "Nel 2022",
+        "val": "9,7 €"
        },
        "b": {
         "label": "Oggi",
-        "val": "508 €"
+        "val": "53,4 €"
        }
       }
      ]
     },
     {
      "t": "statement",
-     "big": "Nuovo livello o pausa?",
-     "small": "4 vendite in due mesi"
+     "big": "53,4 €",
+     "small": "prima il massimo era 37,5 €"
     },
     {
      "t": "question",
-     "text": "È il momento di comprare o scende ancora?"
+     "text": "Lo terresti o venderesti adesso?"
     }
    ],
    "cards": [
-    "ru1-1"
+    "base1-42"
    ],
    "check": false,
-   "grade": 8
+   "grade": 7
+  },
+  {
+   "kind": "jump",
+   "title": "Il salto",
+   "score": 0.7622,
+   "hook": "Blastoise PSA 10 si vendeva a 244 €. Oggi a 870 €.",
+   "numbers": "Blastoise di Crystal Guardians, PSA 10: Slabprice 870 €, +256% in 30 giorni, 3 vendite negli ultimi due mesi. In PSA 10 ne esistono 71.",
+   "why": "Con poche copie bastano due compratori decisi per spostare il prezzo: la prossima vendita dirà se è un nuovo livello.",
+   "close": "Nuovo prezzo o bolla?",
+   "voice": "Blastoise PSA 10 si vendeva a 244 €. Oggi a 870 €. Blastoise di Crystal Guardians, PSA 10: Slabprice 870 €, +256% in 30 giorni, 3 vendite negli ultimi due mesi. In PSA 10 ne esistono 71. Con poche copie bastano due compratori decisi per spostare il prezzo: la prossima vendita dirà se è un nuovo livello. Nuovo prezzo o bolla?",
+   "scenes": [
+    {
+     "t": "statement",
+     "big": "244 € → 870 €",
+     "small": "Blastoise · PSA 10"
+    },
+    {
+     "t": "beforeafter",
+     "items": [
+      {
+       "card": "ex14-14",
+       "label": "Blastoise",
+       "a": {
+        "label": "Un mese fa",
+        "val": "244 €"
+       },
+       "b": {
+        "label": "Oggi",
+        "val": "870 €"
+       }
+      }
+     ]
+    },
+    {
+     "t": "statement",
+     "big": "Nuovo prezzo o bolla?",
+     "small": "3 vendite in due mesi"
+    },
+    {
+     "t": "question",
+     "text": "Nuovo prezzo o bolla?"
+    }
+   ],
+   "cards": [
+    "ex14-14"
+   ],
+   "check": true,
+   "grade": 10
   }
  ]
 }
