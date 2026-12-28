@@ -118,7 +118,7 @@ if rows:
             continue
         c["deals"].append(dict(grade=r["grade"], ask_usd=r["ask_usd"], cert=bool(r.get("cert")),
                                **{k: round(v, 2) if isinstance(v, float) else v for k, v in cost.items()},
-                               value_eur=round(g["value"] * EUR, 2), p_gen=round(float(pg_), 3), p_deal=round(float(pd_), 3),
+                               value_eur=round(g["value"] * EUR, 2), p_gen=round(float(pg_), 3), p_deal=float(pd_),
                                suspicious=False, url=r["url"], title=r["title"], market=r["market"], seller_pct=r.get("seller_pct"),
                                seller_n=r.get("seller_n"), authenticity=r.get("authenticity", False), best_offer=r.get("best_offer", False)))
     for c in R["cards"]:
