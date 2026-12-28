@@ -143,6 +143,17 @@ _SPECIES = _json.load(open(_SPECIES_FILE, encoding="utf-8"))["names"] if _os.pat
 _SPECIES_RE = re.compile("|".join(re.escape(k) for k in sorted(_SPECIES, key=len, reverse=True))) if _SPECIES else None
 
 
+# Index once, preserving catalogue order even for multi-number titles.
+_JA_BY_NUMBER = {}
+for _pos, (_cid, _entry) in enumerate(JA_CATALOGUE.items()):
+    _JA_BY_NUMBER.setdefault(_entry[1], []).append((_pos, _cid, _entry))
+
+
+def _ja_candidates(nums, pairs):
+    numbers = set(nums).union(n for n, _ in pairs)
+    return sorted(row for n in numbers for row in _JA_BY_NUMBER.get(n, ()))
+
+
 def _species_en(t):
     """D237: "リザードンex" -> "リザードン charizard ex", "メガリザードン" -> "メガ mega リザードン charizard"."""
     t = _SPECIES_RE.sub(lambda m: f" {m.group(0)} {_SPECIES[m.group(0)]} ", t)
@@ -261,7 +272,7 @@ def match_japanese(title: str):
         nums |= {int(x) for x in _JA_PROMO_NO.findall(t)}
     if JA_BARE and not pairs and not re.search(r"#\s*\d|\bno\.?\s*\d", t) and not _JA_PROMO_NO.search(t):   # D238 b (protocol §49)
         nums |= {int(x) for x in _BARE.findall(_NOT_NUM.sub(" ", t))}
-    hits = [k for k, (name, no, tot, setre) in JA_CATALOGUE.items() if _rx_search(name.replace("'", "") if NEW_JA_RULES else name, t)
+    hits = [k for _, k, (name, no, tot, setre) in _ja_candidates(nums, pairs) if _rx_search(name.replace("'", "") if NEW_JA_RULES else name, t)
             and ((no, tot) in pairs or (no in nums and _set_ok(k, setre, t)))]
     if JA_PROMO_NONAME and not hits:                      # D233 (protocol §43): "ポンチョを着たピカチュウ #207/XY-P" is 207/XY-P
         promo = {(int(n), c) for n, c in _JA_PROMO_FULL.findall(t)}
