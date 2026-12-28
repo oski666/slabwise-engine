@@ -13858,5 +13858,23 @@
    2004,
    2005
   ]
+ ],
+ "ex6-83": [
+  "squirtle",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  83,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "ex7-20": [
+  "dark tyranitar",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  20,
+  [
+   2004,
+   2005
+  ]
  ]
 }
