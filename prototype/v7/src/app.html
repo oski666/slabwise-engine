@@ -256,8 +256,10 @@ const STK_SAY = {hi: "PWNED!", mid: "SUS…", lo: "NOPE!"};
 const stickerPop = g => !g || !g.tier || noOwn(g) || !STK[tierK(g)] ? "" : `<div class="stkpop" title="${esc(tierName(g) + ": " + tierWhy(g))}"><img src="${STK[tierK(g)]}" alt="${esc(tierName(g))}"><b class="stk-say st-${tierK(g)}">${STK_SAY[tierK(g)]}</b></div>`;
 const probTag = p => `<span class="prob ${p >= 0.8 ? "hi" : p >= 0.4 ? "mid" : "lo"}">${Math.round(p * 100)}%</span>`;
 function ring(p) {
+  // A rounded label must not cross a filter threshold.
+  const percent = Math.min(Math.round(p * 100), p < 0.5 ? 49 : p < 0.8 ? 79 : 100);
   const r = 30, C = 2 * Math.PI * r, col = p >= 0.8 ? "var(--mint)" : p >= 0.4 ? "var(--sun)" : "var(--line)";
-  return `<div class="ring" role="img" aria-label="${tx("Probabilità di occasione", "Deal probability")} ${Math.round(p * 100)}%"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="${r}"/><circle class="f" cx="36" cy="36" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${reduce ? C * (1 - p) : C}" data-off="${C * (1 - p)}"/></svg><b>${Math.round(p * 100)}%</b></div>`;
+  return `<div class="ring" role="img" aria-label="${tx("Probabilità di occasione", "Deal probability")} ${percent}%"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="${r}"/><circle class="f" cx="36" cy="36" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${reduce ? C * (1 - p) : C}" data-off="${C * (1 - p)}"/></svg><b>${percent}%</b></div>`;
 }
 function receipt(d) {
   return `<div class="receipt">
