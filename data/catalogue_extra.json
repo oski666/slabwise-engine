@@ -13876,5 +13876,149 @@
    2004,
    2005
   ]
+ ],
+ "bwp-BW83": [
+  "lugia\\-ex",
+  "\\bpromo",
+  "bw83",
+  [
+   2011,
+   2012
+  ]
+ ],
+ "dp1-1": [
+  "dialga",
+  "\\bdiamond\\W*(?:(?:of|the|and)\\W*)?pearl\\b",
+  1,
+  [
+   2007,
+   2008
+  ]
+ ],
+ "ex7-9": [
+  "dark slowking",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?rocket\\W*(?:(?:of|the|and)\\W*)?returns\\b",
+  9,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "g1-11": [
+  "charizard ex",
+  "\\bgenerations\\b",
+  11,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "g1-35": [
+  "gengar",
+  "\\bgenerations\\b",
+  35,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "me02-126": [
+  "rotom ex",
+  "\\bphantasmal\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  126,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "mep-022": [
+  "charcadet",
+  "\\bpromo",
+  22,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "sm3.5-75": [
+  "raichu gx",
+  "\\bshining\\W*(?:(?:of|the|and)\\W*)?legends\\b",
+  75,
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sm9-159": [
+  "(?:celebi\\s*(?:&|and)\\s*venusaur|venusaur\\s*(?:&|and)\\s*celebi) gx",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?up\\b",
+  159,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm9-182": [
+  "(?:celebi\\s*(?:&|and)\\s*venusaur|venusaur\\s*(?:&|and)\\s*celebi) gx",
+  "\\bteam\\W*(?:(?:of|the|and)\\W*)?up\\b",
+  182,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sma-SV22": [
+  "lucario",
+  "\\bhidden\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv22",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv01-214": [
+  "greavard",
+  "\\bscarlet\\W*(?:(?:of|the|and)\\W*)?violet\\b",
+  214,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv08.5-168": [
+  "bloodmoon ursaluna ex",
+  "\\bprismatic\\W*(?:(?:of|the|and)\\W*)?evolutions\\b",
+  168,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "swsh11-212": [
+  "giratina vstar",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?origin\\b",
+  212,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh4.5-46": [
+  "yveltal",
+  "\\bshining\\W*(?:(?:of|the|and)\\W*)?fates\\b",
+  46,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh5-148": [
+  "mimikyu v",
+  "\\bbattle\\W*(?:(?:of|the|and)\\W*)?styles\\b",
+  148,
+  [
+   2021,
+   2022
+  ]
  ]
 }
