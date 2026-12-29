@@ -14056,5 +14056,113 @@
    2016,
    2017
   ]
+ ],
+ "ex13-9": [
+  "kabutops",
+  "\\bholon\\W*(?:(?:of|the|and)\\W*)?phantoms\\b",
+  9,
+  [
+   2006,
+   2007
+  ]
+ ],
+ "ex6-7": [
+  "marowak",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  7,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "hgss4-3": [
+  "celebi",
+  "\\btriumphant\\b",
+  3,
+  [
+   2010,
+   2011
+  ]
+ ],
+ "me02-102": [
+  "paldean wooper",
+  "\\bphantasmal\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  102,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "si1-12": [
+  "lapras",
+  "\\bsouthern\\W*(?:(?:of|the|and)\\W*)?islands\\b",
+  12,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "sm10-192": [
+  "(?:pheromosa\\s*(?:&|and)\\s*buzzwole|buzzwole\\s*(?:&|and)\\s*pheromosa) gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  192,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv03-209": [
+  "lechonk",
+  "\\bobsidian\\W*(?:(?:of|the|and)\\W*)?flames\\b",
+  209,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "svp-141": [
+  "noctowl",
+  "\\bpromo",
+  141,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh7-204": [
+  "leafeon vmax",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  204,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "xy7-43": [
+  "m tyranitar ex",
+  "\\bancient\\W*(?:(?:of|the|and)\\W*)?origins\\b",
+  43,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy8-63": [
+  "m mewtwo ex",
+  "\\bbreakthrough\\b",
+  63,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy8-64": [
+  "m mewtwo ex",
+  "\\bbreakthrough\\b",
+  64,
+  [
+   2015,
+   2016
+  ]
  ]
 }
