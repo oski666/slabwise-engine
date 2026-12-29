@@ -3,12 +3,12 @@
  "cards": 4342,
  "checks": {
   "C7": {
-   "n": 43,
+   "n": 44,
    "examples": [
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 103 < PSA 7 139"
+     "PSA 8 103 < PSA 7 140"
     ],
     [
      "me03-094",
@@ -33,7 +33,7 @@
     [
      "me01-188",
      "Mega Lucario ex",
-     "PSA 8 146 < PSA 7 148"
+     "PSA 8 147 < PSA 7 148"
     ],
     [
      "swsh10-172",
@@ -43,17 +43,17 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 912 < PSA 7 1923"
+     "PSA 8 903 < PSA 7 1905"
     ],
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 174 < PSA 7 249"
+     "PSA 8 174 < PSA 7 251"
     ],
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 31 < PSA 7 36"
+     "PSA 8 31 < PSA 7 37"
     ],
     [
      "sv09-161",
@@ -63,18 +63,15 @@
     [
      "sv10-229",
      "Team Rocket's Moltres ex",
-     "PSA 8 52 < PSA 7 61"
+     "PSA 8 52 < PSA 7 62"
     ]
    ]
   },
   "C9": {
-   "n": 2,
+   "n": 1,
    "examples": [
     [
-     "ecard2-H17"
-    ],
-    [
-     "ex15-2"
+     "xy11-108"
     ]
    ]
   }
