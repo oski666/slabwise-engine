@@ -62783,5 +62783,53 @@
   "requests": 0,
   "source": "catalogo (D111)",
   "added": "2026-12-29"
+ },
+ "ja:s5i-073": {
+  "n": 73,
+  "recognised": 62,
+  "share": 0.849,
+  "contradicting": 0.123,
+  "tc_id": 117726,
+  "tc_set": "Single Strike Master",
+  "tc_url": "/pokemon/single-strike-master-japanese/mimikyu-v-73",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-29",
+  "requests": 0,
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-29"
+ },
+ "ja:l-p-059": {
+  "n": 32,
+  "recognised": 30,
+  "share": 0.938,
+  "contradicting": 0.031,
+  "tc_id": "126499",
+  "tc_set": "LEGEND Promos",
+  "tc_url": "/pokemon/legend-promos-japanese/entei-59",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-29",
+  "requests": 0,
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-29"
+ },
+ "ja:soulsilver-collection-37": {
+  "n": 53,
+  "recognised": 35,
+  "share": 0.66,
+  "contradicting": 0.132,
+  "tc_id": "126318",
+  "tc_set": "SoulSilver Collection",
+  "tc_url": "/pokemon/soulsilver-collection-japanese/crobat-37",
+  "tc_type": "base",
+  "status": "aggiunta",
+  "detail": "",
+  "checked": "2026-12-29",
+  "requests": 0,
+  "source": "coda giapponese (D134)",
+  "added": "2026-12-29"
  }
 }
