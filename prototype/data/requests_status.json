@@ -59875,9 +59875,9 @@
   "added": "2026-12-22"
  },
  "en:xy5-151": {
-  "n": 36,
-  "recognised": 35,
-  "share": 0.972,
+  "n": 33,
+  "recognised": 32,
+  "share": 0.97,
   "contradicting": 0.0,
   "tc_id": "11443",
   "tc_set": "Primal Clash",
@@ -59887,7 +59887,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "151",
   "tc_img": "https://images.tcgcharts.com/pokemon/primal-clash/151-small.webp",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -59910,9 +59910,9 @@
   "added": "2026-12-22"
  },
  "en:xy6-100": {
-  "n": 26,
-  "recognised": 24,
-  "share": 0.923,
+  "n": 24,
+  "recognised": 23,
+  "share": 0.958,
   "contradicting": 0.0,
   "tc_id": "11241",
   "tc_set": "Roaring Skies",
@@ -59922,7 +59922,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "100",
   "tc_img": "https://images.tcgcharts.com/pokemon/roaring-skies/100-small.webp",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -59945,9 +59945,9 @@
   "added": "2026-12-22"
  },
  "en:xy7-68": {
-  "n": 83,
-  "recognised": 79,
-  "share": 0.952,
+  "n": 76,
+  "recognised": 72,
+  "share": 0.947,
   "contradicting": 0.0,
   "tc_id": "11203",
   "tc_set": "Ancient Origins",
@@ -59957,7 +59957,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "68",
   "tc_img": "https://images.tcgcharts.com/pokemon/ancient-origins/68-small.webp",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -60016,10 +60016,10 @@
   "added": "2026-12-22"
  },
  "en:xy9-119": {
-  "n": 75,
-  "recognised": 72,
-  "share": 0.96,
-  "contradicting": 0.013,
+  "n": 71,
+  "recognised": 68,
+  "share": 0.958,
+  "contradicting": 0.014,
   "tc_id": "10858",
   "tc_set": "BREAKpoint",
   "tc_url": "/pokemon/breakpoint/scizor-ex-119",
@@ -60028,26 +60028,27 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "119",
   "tc_img": "https://images.tcgcharts.com/pokemon/breakpoint/119-small.webp",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "requests": 0,
   "source": "catalogo (D111)"
  },
  "en:xy9-120": {
-  "n": 92,
-  "recognised": 85,
-  "share": 0.924,
+  "n": 91,
+  "recognised": 84,
+  "share": 0.923,
   "contradicting": 0.011,
   "tc_id": "10860",
   "tc_set": "BREAKpoint",
   "tc_url": "/pokemon/breakpoint/m-scizor-ex-120",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "120",
   "tc_img": "https://images.tcgcharts.com/pokemon/breakpoint/120-small.webp",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-29"
  },
  "en:xyp-XY106": {
   "n": 94,
