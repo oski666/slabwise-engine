@@ -3,7 +3,7 @@
  "cards": 4342,
  "checks": {
   "C7": {
-   "n": 42,
+   "n": 43,
    "examples": [
     [
      "me01-187",
@@ -18,12 +18,12 @@
     [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 323 < PSA 7 340"
+     "PSA 8 324 < PSA 7 340"
     ],
     [
      "sv03.5-173",
      "Pikachu",
-     "PSA 8 43 < PSA 7 44"
+     "PSA 8 44 < PSA 7 44"
     ],
     [
      "sv03.5-171",
@@ -43,7 +43,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 919 < PSA 7 1938"
+     "PSA 8 912 < PSA 7 1923"
     ],
     [
      "me02-130",
@@ -68,16 +68,13 @@
    ]
   },
   "C9": {
-   "n": 3,
+   "n": 2,
    "examples": [
     [
      "ecard2-H17"
     ],
     [
      "ex15-2"
-    ],
-    [
-     "ja:single-strike-master-80"
     ]
    ]
   }
