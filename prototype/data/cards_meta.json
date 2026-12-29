@@ -1416,5 +1416,65 @@
   "th": null,
   "added": "D369",
   "meta_only": true
+ },
+ {
+  "id": "ex10-27",
+  "n": "Ho-Oh",
+  "no": "27",
+  "set": "Unseen Forces",
+  "sid": "ex10",
+  "tot": "115",
+  "r": "Rare",
+  "ill": "Kouki Saitou",
+  "hp": "80",
+  "ty": [
+   "Fire"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "base1-38",
+  "n": "Poliwhirl",
+  "no": "38",
+  "set": "Base Set",
+  "sid": "base1",
+  "tot": "102",
+  "r": "Uncommon",
+  "ill": "Ken Sugimori",
+  "hp": "60",
+  "ty": [
+   "Water"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
+ },
+ {
+  "id": "base1-43",
+  "n": "Abra",
+  "no": "43",
+  "set": "Base Set",
+  "sid": "base1",
+  "tot": "102",
+  "r": "Common",
+  "ill": "Mitsuhiro Arita",
+  "hp": "30",
+  "ty": [
+   "Psychic"
+  ],
+  "tv": null,
+  "tm": null,
+  "tl": null,
+  "th": null,
+  "added": "D369",
+  "meta_only": true
  }
 ]
