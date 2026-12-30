@@ -3,7 +3,7 @@
  "cards": 4365,
  "checks": {
   "C7": {
-   "n": 46,
+   "n": 45,
    "examples": [
     [
      "me01-187",
@@ -11,14 +11,9 @@
      "PSA 8 113 < PSA 7 124"
     ],
     [
-     "me03-094",
-     "Clefairy",
-     "PSA 8 17 < PSA 7 17"
-    ],
-    [
      "swshp-SWSH074",
      "Special Delivery Pikachu",
-     "PSA 8 323 < PSA 7 339"
+     "PSA 8 330 < PSA 7 342"
     ],
     [
      "sv03.5-173",
@@ -43,7 +38,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 897 < PSA 7 1894"
+     "PSA 8 889 < PSA 7 1876"
     ],
     [
      "me02-130",
@@ -53,7 +48,7 @@
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 31 < PSA 7 37"
+     "PSA 8 31 < PSA 7 36"
     ],
     [
      "sv09-161",
@@ -64,6 +59,11 @@
      "sv10-229",
      "Team Rocket's Moltres ex",
      "PSA 8 52 < PSA 7 62"
+    ],
+    [
+     "sv10-233",
+     "Team Rocket's Nidoking ex",
+     "PSA 8 55 < PSA 7 57"
     ]
    ]
   }
