@@ -14032,5 +14032,29 @@
   74,
   -1,
   "\\bgaia\\W*volcano\\b"
+ ],
+ "ja:sm9b-056": [
+  "(?:pheromosa\\s*(?:&|and)\\s*buzzwole|buzzwole\\s*(?:&|and)\\s*pheromosa) gx|フェローチェ\\&マッシブーン\\s?gx",
+  56,
+  54,
+  "\\bfull\\W*metal\\W*wall\\b"
+ ],
+ "ja:sv7-114": [
+  "noctowl|ヨルノズク",
+  114,
+  102,
+  "\\bstellar\\W*miracle\\b"
+ ],
+ "ja:30th-celebration-127": [
+  "pikachu ex",
+  127,
+  -1,
+  "\\b30th\\W*celebration\\b"
+ ],
+ "ja:soulsilver-collection-9": [
+  "meganium",
+  9,
+  -1,
+  "\\bsoulsilver\\W*collection\\b"
  ]
 }
