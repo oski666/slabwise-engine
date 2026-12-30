@@ -14164,5 +14164,140 @@
    2015,
    2016
   ]
+ ],
+ "30th-153": [
+  "sylveon ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?celebration\\b",
+  153,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "base4-9": [
+  "magneton",
+  "\\bbase\\W*(?:(?:of|the|and)\\W*)?set\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  9,
+  [
+   2000,
+   2001
+  ]
+ ],
+ "bw2-97": [
+  "thundurus",
+  "\\bemerging\\W*(?:(?:of|the|and)\\W*)?powers\\b",
+  97,
+  [
+   2011,
+   2012
+  ]
+ ],
+ "ex6-14": [
+  "slowbro",
+  "(?:\\bfire\\W?red\\W*(?:(?:of|the|and)\\W*)?leaf\\W?green\\b|\\bfrlg\\b)",
+  14,
+  [
+   2004,
+   2005
+  ]
+ ],
+ "g1-29": [
+  "zapdos",
+  "\\bgenerations\\b",
+  29,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "mep-110": [
+  "umbreon ex",
+  "\\bpromo",
+  110,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "sm11-245": [
+  "(?:mega sableye\\s*(?:&|and)\\s*tyranitar|tyranitar\\s*(?:&|and)\\s*mega sableye) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  245,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm12-249": [
+  "(?:venusaur\\s*(?:&|and)\\s*snivy|snivy\\s*(?:&|and)\\s*venusaur) gx",
+  "\\bcosmic\\W*(?:(?:of|the|and)\\W*)?eclipse\\b",
+  249,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm8-220": [
+  "suicune gx",
+  "\\blost\\W*(?:(?:of|the|and)\\W*)?thunder\\b",
+  220,
+  [
+   2018,
+   2019
+  ]
+ ],
+ "sv02-261": [
+  "chien\\-pao ex",
+  "\\bpaldea\\W*(?:(?:of|the|and)\\W*)?evolved\\b",
+  261,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "sv05-203": [
+  "iron leaves ex",
+  "\\btemporal\\W*(?:(?:of|the|and)\\W*)?forces\\b",
+  203,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "swsh12.5-101": [
+  "rayquaza vmax",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\b",
+  101,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "xy12-59": [
+  "machamp",
+  "\\bevolutions\\b",
+  59,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy2-12": [
+  "charizard ex",
+  "\\bflashfire\\b",
+  12,
+  [
+   2014,
+   2015
+  ]
+ ],
+ "xyp-XY140": [
+  "lucario",
+  "\\bpromo",
+  "xy140",
+  [
+   2013,
+   2014
+  ]
  ]
 }
