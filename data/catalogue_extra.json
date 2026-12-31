@@ -14317,5 +14317,131 @@
    2018,
    2019
   ]
+ ],
+ "cel25-22": [
+  "lugia",
+  "\\bcelebrations\\b",
+  22,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "cel25cc-CC018": [
+  "garchomp c lv\\.x",
+  "\\bcelebrations\\W*(?:(?:of|the|and)\\W*)?classic\\W*(?:(?:of|the|and)\\W*)?collection\\b",
+  145,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "mep-108": [
+  "espeon ex",
+  "\\bpromo",
+  108,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "pop2-17": [
+  "celebi ex",
+  "\\bpop\\W*(?:(?:of|the|and)\\W*)?series\\W*(?:(?:of|the|and)\\W*)?2\\b",
+  17,
+  [
+   2005,
+   2006
+  ]
+ ],
+ "si1-10": [
+  "tentacruel",
+  "\\bsouthern\\W*(?:(?:of|the|and)\\W*)?islands\\b",
+  10,
+  [
+   2001,
+   2002
+  ]
+ ],
+ "sm10-35": [
+  "blastoise gx",
+  "\\bunbroken\\W*(?:(?:of|the|and)\\W*)?bonds\\b",
+  35,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sm11-241": [
+  "(?:raichu\\s*(?:&|and)\\s*alolan raichu|alolan raichu\\s*(?:&|and)\\s*raichu) gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  241,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv10.5b-164": [
+  "serperior ex",
+  "\\bblack\\W*(?:(?:of|the|and)\\W*)?bolt\\b",
+  164,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "swsh12.5gg-GG51": [
+  "hisuian samurott v",
+  "\\bcrown\\W*(?:(?:of|the|and)\\W*)?zenith\\W*(?:(?:of|the|and)\\W*)?galarian\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "gg51",
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh3.5-76": [
+  "gardevoir vmax",
+  "\\bchampion\\W*(?:(?:of|the|and)\\W*)?s\\W*(?:(?:of|the|and)\\W*)?path\\b",
+  76,
+  [
+   2020,
+   2021
+  ]
+ ],
+ "swsh5-179": [
+  "houndoom",
+  "\\bbattle\\W*(?:(?:of|the|and)\\W*)?styles\\b",
+  179,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "xy12-15": [
+  "ninetales",
+  "\\bevolutions\\b",
+  15,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy5-86": [
+  "primal groudon ex",
+  "\\bprimal\\W*(?:(?:of|the|and)\\W*)?clash\\b",
+  86,
+  [
+   2015,
+   2016
+  ]
+ ],
+ "xy7-90": [
+  "machamp ex",
+  "\\bancient\\W*(?:(?:of|the|and)\\W*)?origins\\b",
+  90,
+  [
+   2015,
+   2016
+  ]
  ]
 }
