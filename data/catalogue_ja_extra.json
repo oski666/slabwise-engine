@@ -14056,5 +14056,35 @@
   9,
   -1,
   "\\bsoulsilver\\W*collection\\b"
+ ],
+ "ja:m6a-130": [
+  "sylveon ex|ニンフィア\\s?ex",
+  130,
+  103,
+  "\\b30th\\W*celebration\\b"
+ ],
+ "ja:sv2p-093": [
+  "chien\\-pao ex|パオジアン\\s?ex",
+  93,
+  71,
+  "\\bsnow\\W*hazard\\b"
+ ],
+ "ja:sv5m-093": [
+  "iron leaves ex|テツノイサハ\\s?ex",
+  93,
+  71,
+  "\\bcyber\\W*judge\\b"
+ ],
+ "ja:adv-promos-35": [
+  "absol",
+  35,
+  -1,
+  "\\badv\\W*promos\\b"
+ ],
+ "ja:heartgold-collection-34": [
+  "ampharos",
+  34,
+  -1,
+  "\\bheartgold\\W*collection\\b"
  ]
 }
