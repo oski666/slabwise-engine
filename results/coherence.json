@@ -3,7 +3,7 @@
  "cards": 4385,
  "checks": {
   "C7": {
-   "n": 46,
+   "n": 45,
    "examples": [
     [
      "me01-187",
@@ -11,24 +11,24 @@
      "PSA 8 113 < PSA 7 125"
     ],
     [
-     "swshp-SWSH074",
-     "Special Delivery Pikachu",
-     "PSA 8 330 < PSA 7 342"
+     "me02.5-295",
+     "Mega Dragonite ex",
+     "PSA 8 114 < PSA 7 134"
     ],
     [
-     "sv03.5-173",
-     "Pikachu",
-     "PSA 8 44 < PSA 7 44"
+     "swshp-SWSH074",
+     "Special Delivery Pikachu",
+     "PSA 8 330 < PSA 7 341"
+    ],
+    [
+     "sv08-239",
+     "Latias ex",
+     "PSA 9 144 < PSA 8 149"
     ],
     [
      "sv03.5-171",
      "Wartortle",
-     "PSA 8 46 < PSA 7 48"
-    ],
-    [
-     "me01-188",
-     "Mega Lucario ex",
-     "PSA 8 147 < PSA 7 148"
+     "PSA 8 47 < PSA 7 47"
     ],
     [
      "swsh10-172",
@@ -38,17 +38,17 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 889 < PSA 7 1875"
+     "PSA 8 900 < PSA 7 1900"
     ],
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 174 < PSA 7 250"
+     "PSA 8 170 < PSA 7 240"
     ],
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 31 < PSA 7 36"
+     "PSA 8 31 < PSA 7 37"
     ],
     [
      "sv09-161",
@@ -63,7 +63,18 @@
     [
      "sv10-233",
      "Team Rocket's Nidoking ex",
-     "PSA 8 55 < PSA 7 57"
+     "PSA 8 55 < PSA 7 58"
+    ]
+   ]
+  },
+  "C9": {
+   "n": 2,
+   "examples": [
+    [
+     "ex5-4"
+    ],
+    [
+     "sv06-181"
     ]
    ]
   }
