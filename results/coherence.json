@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-31",
- "cards": 4401,
+ "cards": 4406,
  "checks": {
   "C7": {
-   "n": 46,
+   "n": 45,
    "examples": [
     [
      "me01-187",
@@ -13,12 +13,7 @@
     [
      "me02.5-295",
      "Mega Dragonite ex",
-     "PSA 8 114 < PSA 7 139"
-    ],
-    [
-     "swshp-SWSH074",
-     "Special Delivery Pikachu",
-     "PSA 8 330 < PSA 7 342"
+     "PSA 8 114 < PSA 7 132"
     ],
     [
      "sv08-239",
@@ -38,7 +33,7 @@
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 906 < PSA 7 1912"
+     "PSA 8 908 < PSA 7 1915"
     ],
     [
      "me02-130",
@@ -64,6 +59,11 @@
      "sv10-233",
      "Team Rocket's Nidoking ex",
      "PSA 8 56 < PSA 7 58"
+    ],
+    [
+     "svp-208",
+     "Victini",
+     "PSA 8 13 < PSA 7 15"
     ]
    ]
   },
@@ -74,7 +74,7 @@
      "ex5-4"
     ],
     [
-     "sm11-243"
+     "sv05-165"
     ]
    ]
   }
