@@ -57027,10 +57027,10 @@
   "added": "2026-12-17"
  },
  "en:ex5-100": {
-  "n": 29,
-  "recognised": 28,
-  "share": 0.966,
-  "contradicting": 0.034,
+  "n": 24,
+  "recognised": 23,
+  "share": 0.958,
+  "contradicting": 0.042,
   "tc_id": "17146",
   "tc_set": "Hidden Legends",
   "tc_url": "/pokemon/hidden-legends/vileplume-ex-100",
@@ -57039,7 +57039,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "100",
   "tc_img": "https://images.tcgcharts.com/pokemon/hidden-legends/100-small.jpg",
-  "checked": "2026-12-24",
+  "checked": "2026-12-31",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -60717,19 +60717,19 @@
   "added": "2026-12-24"
  },
  "en:ex3-1": {
-  "n": 20,
-  "recognised": 20,
+  "n": 16,
+  "recognised": 16,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "17359",
   "tc_set": "Dragon",
   "tc_url": "/pokemon/dragon/absol-1",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "attesa_vendite",
+  "detail": "16 vendite PSA riconosciute in un anno (ne servono 20, con almeno 5 in 1 voto)",
   "tc_no": "1",
   "tc_img": "https://images.tcgcharts.com/pokemon/dragon/1-small.webp",
-  "checked": "2026-12-24",
+  "checked": "2026-12-31",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -60752,21 +60752,22 @@
   "added": "2026-12-24"
  },
  "en:sm5-77": {
-  "n": 31,
-  "recognised": 31,
+  "n": 32,
+  "recognised": 32,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "9323",
   "tc_set": "Ultra Prism",
   "tc_url": "/pokemon/ultra-prism/darkrai-77",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "77",
   "tc_img": "https://images.tcgcharts.com/pokemon/ultra-prism/77-small.webp",
-  "checked": "2026-12-24",
+  "checked": "2026-12-31",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2026-12-31"
  },
  "en:sm6-135": {
   "n": 29,
