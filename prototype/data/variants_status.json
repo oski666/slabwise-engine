@@ -2,16 +2,16 @@
  "199308": {
   "vid": "ja:world-champions-pack-11/1st",
   "status": "attesa_vendite",
-  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-24",
-  "r": 491
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-31",
+  "r": 488
  },
  "5314": {
   "vid": "ja:dragon-blast-55/1st",
   "status": "attesa_vendite",
-  "detail": "10 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-24",
-  "r": 700
+  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-31",
+  "r": 675
  },
  "3746": {
   "vid": "lc-11/reverse",
@@ -30,9 +30,9 @@
  "3212": {
   "vid": "base5-1/1st",
   "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-24",
-  "r": 940
+  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2026-12-31",
+  "r": 905
  },
  "17268": {
   "vid": "ex6-83/reverse",
@@ -318,8 +318,8 @@
   "vid": "ja:expansion-pack-107/norarity",
   "status": "attesa_vendite",
   "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-24",
-  "r": 2018
+  "checked": "2026-12-31",
+  "r": 2042
  },
  "25613": {
   "vid": "ja:beat-of-the-frontier-78/1st",
@@ -409,8 +409,8 @@
   "vid": "ja:expansion-pack-symbol/norarity",
   "status": "attesa_vendite",
   "detail": "0 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-24",
-  "r": 1843
+  "checked": "2026-12-31",
+  "r": 1893
  },
  "23154": {
   "vid": "neo4-8/1st",
@@ -509,5 +509,12 @@
   "detail": "24 vendite PSA in un anno",
   "checked": "2026-12-30",
   "r": 2363
+ },
+ "3823": {
+  "vid": "lc-78/reverse",
+  "status": "pronta",
+  "detail": "37 vendite PSA in un anno",
+  "checked": "2026-12-31",
+  "r": 2349
  }
 }
