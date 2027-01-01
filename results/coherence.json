@@ -3,47 +3,47 @@
  "cards": 4406,
  "checks": {
   "C7": {
-   "n": 46,
+   "n": 55,
    "examples": [
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 113 < PSA 7 125"
+     "PSA 8 126 < PSA 7 131"
     ],
     [
      "me02.5-295",
      "Mega Dragonite ex",
-     "PSA 8 114 < PSA 7 135"
-    ],
-    [
-     "sv08-239",
-     "Latias ex",
-     "PSA 9 144 < PSA 8 149"
+     "PSA 8 109 < PSA 7 154"
     ],
     [
      "sv03.5-171",
      "Wartortle",
-     "PSA 8 47 < PSA 7 47"
+     "PSA 8 46 < PSA 7 47"
     ],
     [
      "neo3-7",
      "Ho-oh (Unlimited)",
-     "PSA 8 341 < PSA 7 358"
+     "PSA 8 342 < PSA 7 361"
+    ],
+    [
+     "me02.5-277",
+     "Pikachu ex",
+     "PSA 8 186 < PSA 7 188"
     ],
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 912 < PSA 7 1924"
+     "PSA 8 933 < PSA 7 1941"
     ],
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 170 < PSA 7 240"
+     "PSA 8 168 < PSA 7 225"
     ],
     [
      "sv03-199",
      "Ninetales",
-     "PSA 8 31 < PSA 7 37"
+     "PSA 8 31 < PSA 7 36"
     ],
     [
      "sv09-161",
@@ -53,34 +53,25 @@
     [
      "sv10-229",
      "Team Rocket's Moltres ex",
-     "PSA 8 52 < PSA 7 62"
+     "PSA 8 51 < PSA 7 62"
+    ],
+    [
+     "svp-053",
+     "Mew ex",
+     "PSA 8 55 < PSA 7 55"
     ],
     [
      "sv10-233",
      "Team Rocket's Nidoking ex",
-     "PSA 8 56 < PSA 7 58"
-    ],
-    [
-     "svp-208",
-     "Victini",
-     "PSA 8 13 < PSA 7 15"
+     "PSA 8 55 < PSA 7 58"
     ]
    ]
   },
   "C9": {
-   "n": 4,
+   "n": 1,
    "examples": [
     [
-     "ex5-4"
-    ],
-    [
-     "sv05-165"
-    ],
-    [
-     "ja:violet-ex-89"
-    ],
-    [
-     "ja:mcdonalds-pokemon-e-minimum-pack-8"
+     "swsh8-114"
     ]
    ]
   }
