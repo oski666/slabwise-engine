@@ -3,7 +3,7 @@
  "cards": 4406,
  "checks": {
   "C7": {
-   "n": 45,
+   "n": 46,
    "examples": [
     [
      "me01-187",
@@ -13,7 +13,7 @@
     [
      "me02.5-295",
      "Mega Dragonite ex",
-     "PSA 8 114 < PSA 7 132"
+     "PSA 8 114 < PSA 7 135"
     ],
     [
      "sv08-239",
@@ -28,12 +28,12 @@
     [
      "neo3-7",
      "Ho-oh (Unlimited)",
-     "PSA 8 340 < PSA 7 357"
+     "PSA 8 341 < PSA 7 358"
     ],
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 908 < PSA 7 1915"
+     "PSA 8 912 < PSA 7 1924"
     ],
     [
      "me02-130",
@@ -68,13 +68,19 @@
    ]
   },
   "C9": {
-   "n": 2,
+   "n": 4,
    "examples": [
     [
      "ex5-4"
     ],
     [
      "sv05-165"
+    ],
+    [
+     "ja:violet-ex-89"
+    ],
+    [
+     "ja:mcdonalds-pokemon-e-minimum-pack-8"
     ]
    ]
   }
