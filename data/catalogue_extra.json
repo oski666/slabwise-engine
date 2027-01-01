@@ -14461,5 +14461,131 @@
    2010,
    2011
   ]
+ ],
+ "30th-158": [
+  "mew ex",
+  "\\b30th\\W*(?:(?:of|the|and)\\W*)?celebration\\b",
+  158,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "basep-30": [
+  "togepi",
+  "\\bpromo",
+  30,
+  [
+   1999,
+   2000
+  ]
+ ],
+ "ecard1-98": [
+  "charmander",
+  "\\bexpedition\\W*(?:(?:of|the|and)\\W*)?base\\W*(?:(?:of|the|and)\\W*)?set\\b",
+  98,
+  [
+   2002,
+   2003
+  ]
+ ],
+ "me02.5-275": [
+  "mega froslass ex",
+  "\\bascended\\W*(?:(?:of|the|and)\\W*)?heroes\\b",
+  275,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "ru1-2": [
+  "cherrim",
+  "\\bpokemon\\W*(?:(?:of|the|and)\\W*)?rumble\\b",
+  2,
+  [
+   2009,
+   2010
+  ]
+ ],
+ "sm11-223": [
+  "latios gx",
+  "\\bunified\\W*(?:(?:of|the|and)\\W*)?minds\\b",
+  223,
+  [
+   2019,
+   2020
+  ]
+ ],
+ "sv03.5-178": [
+  "tangela",
+  "\\b151\\b",
+  178,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh12tg-TG05": [
+  "gardevoir",
+  "\\bsilver\\W*(?:(?:of|the|and)\\W*)?tempest\\W*(?:(?:of|the|and)\\W*)?trainer\\W*(?:(?:of|the|and)\\W*)?gallery\\b",
+  "tg5",
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swsh4.5sv-SV119": [
+  "ditto vmax",
+  "\\bshining\\W*(?:(?:of|the|and)\\W*)?fates\\W*(?:(?:of|the|and)\\W*)?shiny\\W*(?:(?:of|the|and)\\W*)?vault\\b",
+  "sv119",
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swsh7-182": [
+  "golurk v",
+  "\\bevolving\\W*(?:(?:of|the|and)\\W*)?skies\\b",
+  182,
+  [
+   2021,
+   2022
+  ]
+ ],
+ "swshp-SWSH126": [
+  "galarian slowpoke",
+  "\\bpromo",
+  "swsh126",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "xy11-107": [
+  "volcanion ex",
+  "\\bsteam\\W*(?:(?:of|the|and)\\W*)?siege\\b",
+  107,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy12-16": [
+  "ninetales break",
+  "\\bevolutions\\b",
+  16,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy7-88": [
+  "m ampharos ex",
+  "\\bancient\\W*(?:(?:of|the|and)\\W*)?origins\\b",
+  88,
+  [
+   2015,
+   2016
+  ]
  ]
 }
