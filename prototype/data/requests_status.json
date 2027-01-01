@@ -60973,19 +60973,19 @@
   "added": "2026-12-25"
  },
  "en:bw4-95": {
-  "n": 20,
-  "recognised": 20,
+  "n": 18,
+  "recognised": 18,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "13338",
   "tc_set": "Next Destinies",
   "tc_url": "/pokemon/next-destinies/reshiram-ex-95",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "attesa_vendite",
+  "detail": "18 vendite PSA riconosciute in un anno (ne servono 20, con almeno 5 in 1 voto)",
   "tc_no": "95",
   "tc_img": "https://images.tcgcharts.com/pokemon/next-destinies/95-small.webp",
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "requests": 0,
   "source": "catalogo (D111)"
  },
@@ -61116,21 +61116,22 @@
   "added": "2026-12-25"
  },
  "en:hgss2-84": {
-  "n": 26,
-  "recognised": 26,
+  "n": 24,
+  "recognised": 24,
   "share": 1.0,
   "contradicting": 0.0,
   "tc_id": "14153",
   "tc_set": "HS—Unleashed",
   "tc_url": "/pokemon/hs-unleashed/crobat-84",
   "tc_type": "base",
-  "status": "attesa_motore",
-  "detail": "i controlli del motore non tornano ancora",
+  "status": "aggiunta",
+  "detail": "",
   "tc_no": "84",
   "tc_img": "https://images.tcgcharts.com/pokemon/hs-unleashed/84-small.webp",
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "requests": 0,
-  "source": "catalogo (D111)"
+  "source": "catalogo (D111)",
+  "added": "2027-01-01"
  },
  "en:sm10-82": {
   "n": 80,
@@ -61259,9 +61260,9 @@
   "added": "2026-12-25"
  },
  "en:xyp-XY186": {
-  "n": 58,
-  "recognised": 55,
-  "share": 0.948,
+  "n": 55,
+  "recognised": 52,
+  "share": 0.945,
   "contradicting": 0.0,
   "tc_id": "12340",
   "tc_set": "XY Black Star Promos",
@@ -61271,7 +61272,7 @@
   "detail": "i controlli del motore non tornano ancora",
   "tc_no": "XY186",
   "tc_img": "https://images.tcgcharts.com/pokemon/xy-black-star-promos/xy186-small.webp",
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "requests": 0,
   "source": "catalogo (D111)"
  },
