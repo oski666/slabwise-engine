@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-31",
- "cards": 4409,
+ "asof": "2027-01-01",
+ "cards": 4423,
  "checks": {
   "C7": {
-   "n": 54,
+   "n": 49,
    "examples": [
     [
      "me01-187",
@@ -16,14 +16,9 @@
      "PSA 8 110 < PSA 7 153"
     ],
     [
-     "sv03.5-171",
-     "Wartortle",
-     "PSA 8 46 < PSA 7 47"
-    ],
-    [
      "neo3-7",
      "Ho-oh (Unlimited)",
-     "PSA 8 345 < PSA 7 359"
+     "PSA 8 342 < PSA 7 359"
     ],
     [
      "me02.5-277",
@@ -64,6 +59,11 @@
      "sv10-233",
      "Team Rocket's Nidoking ex",
      "PSA 8 55 < PSA 7 58"
+    ],
+    [
+     "svp-208",
+     "Victini",
+     "PSA 8 13 < PSA 7 15"
     ]
    ]
   },
@@ -71,7 +71,7 @@
    "n": 1,
    "examples": [
     [
-     "swsh8-114"
+     "ja:xy-p-282"
     ]
    ]
   }
