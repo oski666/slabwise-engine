@@ -14086,5 +14086,47 @@
   34,
   -1,
   "\\bheartgold\\W*collection\\b"
+ ],
+ "ja:sm9b-057": [
+  "blastoise gx|カメックス\\s?gx",
+  57,
+  54,
+  "\\bfull\\W*metal\\W*wall\\b"
+ ],
+ "ja:sm12a-077": [
+  "darkrai ◇|ダークライ",
+  77,
+  173,
+  "\\btag\\W*team\\W*gx\\W*tag\\W*all\\W*stars\\b"
+ ],
+ "ja:sv11b-167": [
+  "serperior ex|ジャローダ\\s?ex",
+  167,
+  86,
+  "\\bblack\\W*bolt\\b"
+ ],
+ "ja:p-promos-47": [
+  "lugia",
+  47,
+  -1,
+  "\\bp\\W*promos\\b"
+ ],
+ "ja:movie-commemoration-random-pack-10": [
+  "spiky\\-eared pichu m",
+  10,
+  -1,
+  "\\bmovie\\W*commemoration\\W*random\\W*pack\\b"
+ ],
+ "ja:30th-celebration-126": [
+  "pikachu ex",
+  126,
+  -1,
+  "\\b30th\\W*celebration\\b"
+ ],
+ "ja:violet-ex-106": [
+  "miraidon ex",
+  106,
+  -1,
+  "\\bviolet\\W*ex\\b"
  ]
 }
