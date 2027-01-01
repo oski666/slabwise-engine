@@ -94,15 +94,15 @@
   "vid": "ja:expansion-pack-4/norarity",
   "status": "attesa_vendite",
   "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 1692
+  "checked": "2027-01-01",
+  "r": 1709
  },
  "1800": {
   "vid": "ja:expansion-pack-25/norarity",
   "status": "attesa_vendite",
-  "detail": "7 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 159
+  "detail": "9 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2027-01-01",
+  "r": 161
  },
  "10880": {
   "vid": "ja:base-expansion-pack-119/1st",
@@ -149,16 +149,16 @@
  "199323": {
   "vid": "ja:world-champions-pack-27/1st",
   "status": "attesa_vendite",
-  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 891
+  "detail": "1 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2027-01-01",
+  "r": 816
  },
  "5856": {
   "vid": "ja:plasma-gale-77/1st",
   "status": "attesa_vendite",
   "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 922
+  "checked": "2027-01-01",
+  "r": 933
  },
  "10889": {
   "vid": "ja:base-expansion-pack-127/1st",
@@ -198,9 +198,9 @@
  "1380102": {
   "vid": "ja:rayquaza-constructed-starter-deck-8/1st",
   "status": "attesa_vendite",
-  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 1988
+  "detail": "8 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2027-01-01",
+  "r": 1736
  },
  "39080": {
   "vid": "ja:awakening-psychic-king-88/1st",
@@ -226,9 +226,9 @@
  "10145": {
   "vid": "ja:ex-battle-boost-95/1st",
   "status": "attesa_vendite",
-  "detail": "4 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 2305
+  "detail": "3 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2027-01-01",
+  "r": 2338
  },
  "38529": {
   "vid": "ja:pokemon-web-35/1st",
@@ -268,9 +268,9 @@
  "20394": {
   "vid": "ja:reviving-legends-44/1st",
   "status": "attesa_vendite",
-  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
-  "checked": "2026-12-25",
-  "r": 2280
+  "detail": "6 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2027-01-01",
+  "r": 2320
  },
  "42026": {
   "vid": "ja:red-flash-65/1st",
@@ -516,5 +516,19 @@
   "detail": "37 vendite PSA in un anno",
   "checked": "2026-12-31",
   "r": 2349
+ },
+ "41974": {
+  "vid": "ja:blue-shock-63/1st",
+  "status": "pronta",
+  "detail": "20 vendite PSA in un anno",
+  "checked": "2027-01-01",
+  "r": 2395
+ },
+ "17364": {
+  "vid": "ex7-37/reverse",
+  "status": "pronta",
+  "detail": "24 vendite PSA in un anno",
+  "checked": "2027-01-01",
+  "r": 1789
  }
 }
