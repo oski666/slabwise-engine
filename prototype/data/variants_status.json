@@ -530,5 +530,12 @@
   "detail": "24 vendite PSA in un anno",
   "checked": "2027-01-01",
   "r": 1789
+ },
+ "199312": {
+  "vid": "ja:world-champions-pack-15/1st",
+  "status": "attesa_vendite",
+  "detail": "5 vendite PSA riconosciute in un anno (ne servono 10, con almeno 5 in 1 voto)",
+  "checked": "2027-01-02",
+  "r": 2075
  }
 }
