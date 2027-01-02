@@ -14134,5 +14134,11 @@
   -1,
   -1,
   "promo|\\bpromo|unnumbered|no\\W*number"
+ ],
+ "ja:l-p-006": [
+  "cyndaquil",
+  6,
+  -1,
+  "\\blegend\\W*promos\\b"
  ]
 }
