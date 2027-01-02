@@ -14596,5 +14596,113 @@
    2010,
    2011
   ]
+ ],
+ "ex1-14": [
+  "wailord",
+  "\\bruby\\W*(?:(?:of|the|and)\\W*)?sapphire\\b",
+  14,
+  [
+   2003,
+   2004
+  ]
+ ],
+ "hgss1-106": [
+  "blissey",
+  "(?:\\bheart\\W?gold\\W*(?:(?:of|the|and)\\W*)?soul\\W?silver\\b|\\bhgss\\b)",
+  106,
+  [
+   2010,
+   2011
+  ]
+ ],
+ "me04-088": [
+  "froakie",
+  "\\bchaos\\W*(?:(?:of|the|and)\\W*)?rising\\b",
+  88,
+  [
+   2026,
+   2027
+  ]
+ ],
+ "smp-SM57": [
+  "ho\\-oh gx",
+  "\\bpromo",
+  "sm57",
+  [
+   2017,
+   2018
+  ]
+ ],
+ "sv06.5-071": [
+  "cresselia",
+  "\\bshrouded\\W*(?:(?:of|the|and)\\W*)?fable\\b",
+  71,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv08-198": [
+  "feebas",
+  "\\bsurging\\W*(?:(?:of|the|and)\\W*)?sparks\\b",
+  198,
+  [
+   2024,
+   2025
+  ]
+ ],
+ "sv08.5-164": [
+  "gholdengo ex",
+  "\\bprismatic\\W*(?:(?:of|the|and)\\W*)?evolutions\\b",
+  164,
+  [
+   2025,
+   2026
+  ]
+ ],
+ "svp-169": [
+  "jolteon",
+  "\\bpromo",
+  169,
+  [
+   2023,
+   2024
+  ]
+ ],
+ "swsh10.5-076": [
+  "dragonite v",
+  "\\bpokemon\\W*(?:(?:of|the|and)\\W*)?go\\b",
+  76,
+  [
+   2022,
+   2023
+  ]
+ ],
+ "swshp-SWSH203": [
+  "umbreon v",
+  "\\bpromo",
+  "swsh203",
+  [
+   2019,
+   2020
+  ]
+ ],
+ "xy11-79": [
+  "m gardevoir ex",
+  "\\bsteam\\W*(?:(?:of|the|and)\\W*)?siege\\b",
+  79,
+  [
+   2016,
+   2017
+  ]
+ ],
+ "xy7-87": [
+  "ampharos ex",
+  "\\bancient\\W*(?:(?:of|the|and)\\W*)?origins\\b",
+  87,
+  [
+   2015,
+   2016
+  ]
  ]
 }
