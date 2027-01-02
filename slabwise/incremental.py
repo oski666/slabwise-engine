@@ -82,3 +82,10 @@ def transplant_series(old, o2n, n_cards, weeks):
     out = np.full((weeks, n_cards, 4), np.nan)
     out[:old.shape[0], o2n] = old
     return out
+
+
+def registry_replay_cards(sales, cards, saved_week):
+    """D275: a saved fit may still include a sale now excluded by the registry."""
+    historical = sales["week"] <= saved_week
+    excluded = sales["pre_reason"].str.startswith("esclusa da Oscar:", na=False)
+    return {cards[int(i)] for i in sales.loc[historical & excluded, "card"].unique()}

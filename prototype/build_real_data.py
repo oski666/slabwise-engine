@@ -211,6 +211,8 @@ if CKPT:
                     _sd = str((t0 + pd.Timedelta(weeks=_ws)).date())
                     _rh = [c_ for c_, d_ in _rh.items() if d_ >= _sd]
                 _redo = set(_rh)
+                from slabwise.incremental import registry_replay_cards
+                _redo.update(registry_replay_cards(sales, cards, _ws))
                 if "confirmed" in clean and clean["confirmed"].any():   # D355 (§75): cards with confirmed sales, replayed with them
                     _cc = {cards[int(c_)] for c_ in clean.loc[clean["confirmed"].astype(bool), "card"].unique()}
                     _redo |= _cc
