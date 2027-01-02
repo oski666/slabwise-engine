@@ -3,12 +3,12 @@
  "cards": 4431,
  "checks": {
   "C7": {
-   "n": 50,
+   "n": 51,
    "examples": [
     [
      "me01-187",
      "Mega Gardevoir ex",
-     "PSA 8 128 < PSA 7 133"
+     "PSA 8 127 < PSA 7 133"
     ],
     [
      "me02.5-295",
@@ -18,22 +18,22 @@
     [
      "neo3-7",
      "Ho-oh (Unlimited)",
-     "PSA 8 344 < PSA 7 362"
+     "PSA 8 342 < PSA 7 360"
     ],
     [
      "me02.5-277",
      "Pikachu ex",
-     "PSA 8 189 < PSA 7 190"
+     "PSA 8 188 < PSA 7 189"
     ],
     [
      "col1-SL3",
      "Entei",
-     "PSA 8 933 < PSA 7 1962"
+     "PSA 8 928 < PSA 7 1951"
     ],
     [
      "me02-130",
      "Mega Charizard X ex",
-     "PSA 8 171 < PSA 7 228"
+     "PSA 8 170 < PSA 7 227"
     ],
     [
      "sv03-199",
@@ -48,7 +48,7 @@
     [
      "sv10-229",
      "Team Rocket's Moltres ex",
-     "PSA 8 52 < PSA 7 63"
+     "PSA 8 52 < PSA 7 62"
     ],
     [
      "svp-053",
@@ -64,14 +64,6 @@
      "svp-208",
      "Victini",
      "PSA 8 13 < PSA 7 15"
-    ]
-   ]
-  },
-  "C9": {
-   "n": 1,
-   "examples": [
-    [
-     "ja:expansion-pack-20th-anniversary-101"
     ]
    ]
   }
