@@ -35,8 +35,11 @@ _reg = os.path.join(os.path.dirname(os.path.abspath(base)), "eccezioni", "regist
 reg = {}
 if os.path.exists(_reg):
     reg = json.load(open(_reg))
+
+
+def apply_registry(batch):
     n_exc = 0
-    for r in rows + got:
+    for r in batch:
         d = reg.get(str(r["item_id"]))
         if d and str(r["card"]) in os.environ.get("SLABWISE_REG_IGNORE", "").split(","):   # §73 D1: the case before the hand exclusion
             continue
@@ -47,6 +50,10 @@ if os.path.exists(_reg):
             r["confirmed"] = True
             why["vendita confermata da Oscar (D355)"] += 1
     why["eccezione confermata da Oscar"] += n_exc
+
+
+if reg:
+    apply_registry(rows + got)
 if os.environ.get("SLABWISE_JA_MARKETS") == "1":     # D280: SNKRDUNK and Cardova, preview branch only
     from slabwise.sources.ja_markets import ja_market_rows
     _jr, _jw = ja_market_rows(os.path.dirname(os.path.abspath(base)), os.path.join("data", "fx_jpy.json"))
@@ -65,6 +72,8 @@ if os.environ.get("SLABWISE_JA_MARKETS") == "1":     # D280: SNKRDUNK and Cardov
     _jw["SNKRDUNK: scambi di tcgcharts lasciati ai nostri"] += sum(n for k, n in _n_tc.items() if k in _drop_tc)
     got = [r for r in got if not (str(r["item_id"]).startswith("tc-snkrdunk:") and _wk(r) in _drop_tc)]
     _jr = [r for r in _jr if not (r["venue"] == "snkrdunk_fixed" and _wk(r) in _drop_own)]
+    if reg:
+        apply_registry(_jr)
     got += _jr
     why += _jw
 if os.environ.get("SLABWISE_S73") == "1":           # protocol §73 A and D(2) (D350): measured first, then adopted
